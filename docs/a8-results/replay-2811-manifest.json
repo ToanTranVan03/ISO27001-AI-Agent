@@ -1,0 +1,13 @@
+{
+  "commit": "d77e87dc329a625d1dd569b78372237cf699c532",
+  "implementation_sha256": "2c4775e5e05e47b753ef632da28a96bf4b2d65ba91e930f719c86582a1dc7b64",
+  "sources_sha256": "95eeaec9a7abafc647bf0a3c45fecc5ce01805d91dff34ffa744bb21808ed42f",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model_options": {
+    "temperature": 0,
+    "num_predict": 400,
+    "num_ctx": 4096
+  },
+  "note": "Exact archived evidence and rubric. Local current model digest. Historical digest unavailable."
+}
