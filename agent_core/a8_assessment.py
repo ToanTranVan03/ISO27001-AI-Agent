@@ -59,7 +59,17 @@ def rules(evidence):
     elif all(values): status = 'Compliant'
     elif any(values): status = 'Partially Compliant'
     else: status = 'Non-Compliant'
-    return dict(status=status, rationale='Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.', evidence_ids=[evidence['evidence_id']])
+    rationale='Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.'
+    if status=='Insufficient Evidence':
+        known=[key for key,value in facts.items() if value is True]
+        unknown=[key for key,value in facts.items() if value is None]
+        rationale=f'Chưa đủ bằng chứng cho: {", ".join(unknown)}.'
+        if known:rationale+=f' Đã quan sát tiêu chí đạt: {", ".join(known)}.'
+        issues=evidence.get('collection_errors') or []
+        if any(issue.get('error')=='independent_capture_digest_conflict' for issue in issues):
+            names=[artifact['artifact'] for artifact in evidence.get('artifacts',[]) if artifact['artifact']!='capture.json']
+            rationale+=f' Mã băm của bản thu thứ hai mâu thuẫn với nhóm tệp {", ".join(names)}; cần đối chiếu lại bản gốc.'
+    return dict(status=status, rationale=rationale, evidence_ids=[evidence['evidence_id']])
 
 
 class InvalidEvidenceCitation(ValueError):
@@ -82,17 +92,16 @@ class RubricConclusionMismatch(ValueError):
                          'rubric_status':expected,'response_sha256':response_hash}
 
 
-def assess(control, evidence, mode, feedback=None):
+def assess(control, evidence, mode, feedback=None, *, diagnostic_inference=False):
     if set(evidence.get('facts',{}))!=set(control['checks']):
         raise ValueError('Evidence facts do not cover the control checks')
     # Validate before either engine; empty facts must never pass through all([]).
-    rules(evidence)
+    reference=rules(evidence)
     if mode == 'rules':
-        return {**rules(evidence), 'execution_source':'a8-lab-rules'}
+        return {**reference, 'execution_source':'a8-lab-rules'}
     if mode != 'llm': raise ValueError('Unknown engine')
-    if not evidence.get('observation_available',bool(evidence.get('artifacts'))) and all(v is None for v in evidence['facts'].values()):
-        return dict(status='Insufficient Evidence',rationale='Không thu được nguồn bằng chứng; chưa gọi LLM và không suy đoán kết luận.',
-                    evidence_ids=[evidence['evidence_id']],execution_source='evidence-availability-check')
+    if not diagnostic_inference and reference['status']=='Insufficient Evidence':
+        return {**reference,'execution_source':'evidence-availability-check'}
     model_evidence = {k:evidence[k] for k in ('evidence_id','control_id','asset_id','facts','is_synthetic')}
     model_evidence['raw_artifacts']=evidence.get('artifacts',[])
     model_evidence['collection_errors']=evidence.get('collection_errors',[])
@@ -113,9 +122,11 @@ def assess(control, evidence, mode, feedback=None):
         raise InvalidEvidenceCitation(result['evidence_ids'],evidence['evidence_id'],hashlib.sha256(response['message']['content'].encode()).hexdigest())
     if any(v is None for v in evidence['facts'].values()) and result['status']!='Insufficient Evidence':
         raise UnsupportedConclusion(result['status'],hashlib.sha256(response['message']['content'].encode()).hexdigest())
-    expected=rules(evidence)['status']
+    expected=reference['status']
     if result['status']!=expected:
         raise RubricConclusionMismatch(result['status'],expected,hashlib.sha256(response['message']['content'].encode()).hexdigest())
+    if expected=='Insufficient Evidence':
+        result.update(model_rationale=result['rationale'],rationale=reference['rationale'])
     return {**result,'execution_source':'ollama-a8-evidence-judgment'}
 
 
@@ -189,7 +200,7 @@ def run(profile, mode, transport="files", snapshot=None):
         records.append(record)
     report=dict(profile=profile,mode=mode,created_at=datetime.now(timezone.utc).isoformat(),
                 is_synthetic=True,rubric_version=controls[0]['rubric_version'] if transport=='live' else 'a8-raw-v2',
-                assessor_version='evidence-guard-v5-bounded-repair',transport=transport,catalog_sha256=digest(controls),
+                assessor_version='evidence-guard-v6-preflight',transport=transport,catalog_sha256=digest(controls),
                 capture_sha256=snapshot['sha256'] if snapshot else None,
                 implementation_sha256=code_hash,ollama_sdk_version=version('ollama'),
                 model=os.getenv('OLLAMA_MODEL','qwen2.5:7b') if mode=='llm' else None,

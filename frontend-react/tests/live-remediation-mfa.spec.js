@@ -190,6 +190,10 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   await expect.poll(async()=>(await call('GET',runPath)).state,{timeout:120000}).not.toBe('running');
   const finished=await call('GET',runPath);
   expect(finished.state,finished.error).toBe('finished');
+  const blind=await call('GET',runPath,undefined,operator);
+  expect(blind.blind).toBe(true);
+  expect(blind.report).toBeUndefined();
+  expect(blind.evidence_pack.find(row=>row.control_id==='A.8.8').evidence.facts).toBeUndefined();
   await call('POST',runPath+'/import-sources',{});
  }
  if(linuxLab)await page.getByRole('combobox',{name:'Môi trường thu nguồn đầu',exact:true}).selectOption('linux_lab');
@@ -321,6 +325,13 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
    await tasks.nth(index).click();
    const taskSaved=await taskResult;expect(taskSaved.status(),await taskSaved.text()).toBe(200);
    await expect(tasks.nth(index)).toBeChecked();
+  }
+  if(linuxLab){
+   await expect(card.getByText(/Cần nguồn đo đã lưu từ đúng ứng dụng/)).toBeVisible();
+   await expect(card.getByRole('button',{name:'Gửi xác minh — chưa kết luận đạt',exact:true})).toBeDisabled();
+   const fresh=(await call('GET',path)).records.find(row=>row.record_id===trackedId);
+   await call('POST',softwareEvents,{command:'submit',expected_version:fresh.version,
+    note:'Thử gửi khi chưa gắn nguồn đo lại.'},operator,409);
   }
   await card.getByRole('combobox',{name:/Bằng chứng sau thực hiện/}).selectOption(softwareSource);
   await card.getByRole('button',{name:'Gắn nguồn vào hành động',exact:true}).click();

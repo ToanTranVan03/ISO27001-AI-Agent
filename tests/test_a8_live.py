@@ -86,7 +86,10 @@ def test_unsupported_model_conclusion_is_error_never_replaced(monkeypatch):
     client=MagicMock()
     client.chat.return_value={'message':{'content':json.dumps({'status':'Partially Compliant','rationale':'bad', 'evidence_ids':['E1']})}}
     monkeypatch.setattr(a8.ollama,'Client',lambda **_:client)
-    with pytest.raises(a8.UnsupportedConclusion):a8.assess(c,e,'llm')
+    blocked=a8.assess(c,e,'llm')
+    assert blocked['status']=='Insufficient Evidence' and blocked['execution_source']=='evidence-availability-check'
+    client.chat.assert_not_called()
+    with pytest.raises(a8.UnsupportedConclusion):a8.assess(c,e,'llm',diagnostic_inference=True)
     assert client.chat.call_args.kwargs['format']=='json'
 
 

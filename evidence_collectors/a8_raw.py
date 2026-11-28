@@ -50,6 +50,12 @@ def collect_raw(profile,control,transport='files'):
   value=read(name)
   if value is None:raise ValueError('Missing')
   return value
+ def substantive(name):
+  value=text(name)
+  if not value.strip():
+   errors.append({'artifact':name,'error':'empty_required_source'})
+   raise ValueError('Empty required source')
+  return value
  def recent(value,days):
   stamp=datetime.fromisoformat(value)
   if stamp.tzinfo is None:stamp=stamp.replace(tzinfo=timezone.utc)
@@ -70,7 +76,7 @@ def collect_raw(profile,control,transport='files'):
  elif n==3:
   a=check(lambda:all(r['subject']!='everyone' and r['permission']=='read' for r in rows('acl.csv')));b=check(lambda:all(r['decision']=='approved' and recent(r['reviewed_at'],90) for r in rows('access-review.csv')))
  elif n==5:
-  a=check(lambda:'AuthenticationMethods publickey,keyboard-interactive' in text('sshd_config'));b=check(lambda:'PasswordAuthentication no' in text('legacy-auth.conf'))
+  a=check(lambda:'AuthenticationMethods publickey,keyboard-interactive' in substantive('sshd_config'));b=check(lambda:'PasswordAuthentication no' in substantive('legacy-auth.conf'))
  elif n==7:
   a=check(lambda:'active (running)' in text('clamd.status'));b=check(lambda:recent(text('freshclam.log').strip().split('=',1)[1],2))
  elif n==8:
@@ -82,7 +88,7 @@ def collect_raw(profile,control,transport='files'):
  elif n==12:
   a=check(lambda:'mode=block' in text('dlp.conf'));b=check(lambda:'decision=blocked' in text('dlp.log'))
  elif n==13:
-  a=check(lambda:hashlib.sha256(text('backup.dat').encode()).hexdigest()==text('backup.sha256').strip());b=check(lambda:text('backup.dat')==text('restored.dat'))
+  a=check(lambda:hashlib.sha256(substantive('backup.dat').encode()).hexdigest()==substantive('backup.sha256').strip());b=check(lambda:substantive('backup.dat')==substantive('restored.dat'))
  elif n==15:
   a=check(lambda:bool(re.search(r'^write_logs\s*=\s*yes\s*$',text('auditd.conf'),re.M)));b=check(lambda:hashlib.sha256(text('audit.log').encode()).hexdigest()==text('audit.sha256').strip())
  elif n==16:
@@ -92,7 +98,7 @@ def collect_raw(profile,control,transport='files'):
  elif n==19:
   a=check(lambda:all(r['install_permission']=='deny' for r in rows('installer-permissions.csv') if r['subject']=='user') and any(r['subject']=='user' for r in rows('installer-permissions.csv')));b=check(lambda:all(re.fullmatch(r'CAB-\d+',r['approval']) for r in rows('packages.tsv','\t')))
  elif n==20:
-  a=check(lambda:'policy drop;' in text('nftables.conf') and 'policy accept;' not in text('nftables.conf'));b=check(lambda:all(r['decision']=='approved' for r in rows('firewall-review.csv')))
+  a=check(lambda:'policy drop;' in substantive('nftables.conf') and 'policy accept;' not in substantive('nftables.conf'));b=check(lambda:all(r['decision']=='approved' for r in rows('firewall-review.csv')))
  elif n==22:
   def disjoint():
    nets=[ipaddress.ip_network(r['cidr']) for r in rows('zones.csv')]
