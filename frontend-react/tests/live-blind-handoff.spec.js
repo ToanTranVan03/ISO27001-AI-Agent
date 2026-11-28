@@ -45,12 +45,29 @@ test('sealed four-case handoff stays blind to a real reviewer account',async({re
   expect(hidden.designer_reference).toBeUndefined();
   expect(hidden.evidence_pack[0].evidence).toEqual(row.evidence);
   expect(hidden.submitted_controls).toEqual([]);
-  caseUrls.push(rid);
+  caseUrls.push({rid,url,row,hash:report.sha256});
  }
- await page.goto('/#view=a8&control=A.8.8&assessment='+assessment+'&run='+caseUrls[0]);
+ await page.goto('/#view=a8&control=A.8.8&assessment='+assessment+'&run='+caseUrls[0].rid);
  await page.getByLabel('Tên đăng nhập',{exact:true}).fill('blind_handoff_test');
  await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.ISO_ASSESSOR_PASSWORD);
  await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
  await expect(page.getByText(/Gói đánh giá mù/)).toBeVisible();
  await expect(page.getByRole('heading',{name:'Kết quả kiểm tra A.8'})).toHaveCount(0);
+ for(const [index,{url,row,hash}] of caseUrls.entries()){
+  const wrongHash=caseUrls[(index+1)%caseUrls.length].hash;
+  const submission={control_id:'A.8.8',expected:'Insufficient Evidence',
+   rationale:'SYNTHETIC TEST ONLY — nguồn '+row.evidence.artifacts[0].artifact+
+    ' được dùng để kiểm tra bản ghi nộp và ghép theo phiên bản.',
+   assistance:'ai_assisted',prior_exposure:'no',quality_warning_acknowledged:true};
+  expect((await call('POST',url+'/reviews',reviewer,{...submission,report_sha256:wrongHash})).status()).toBe(409);
+  expect((await call('POST',url+'/reviews',reviewer,{...submission,report_sha256:hash})).ok()).toBe(true);
+  expect((await call('POST',url+'/reviews',reviewer,{...submission,report_sha256:hash})).status()).toBe(409);
+  const after=await (await call('GET',url,admin)).json();
+  expect(after.reviews).toHaveLength(1);
+  expect(after.reviews[0]).toMatchObject({case_id:row.case_id,report_sha256:hash,
+   evidence_sha256:row.evidence.source_sha256,rationale:submission.rationale});
+  expect(after.report.records[0].criteria_details).toEqual(row.rubric);
+  expect(after.review_analysis.rejected_labels).toBe(0);
+  expect(after.review_analysis.complete_independent_reviewers).toEqual([]);
+ }
 });
