@@ -23,6 +23,10 @@ Luật và pipeline **đồng thuận 4/4**. Nhãn độc lập **0/4**, còn ch
 
 Demo Edge đã lưu vẫn dùng ba tình huống. Thiếu nguồn đo lại thì khóa gửi. Phiên bản 1.0.0 giữ việc mở. Phiên bản 1.1.0 đề nghị chuyên viên xác minh. [Biên bản demo](DEMO_AGENT_A88_BAO_CAO_CHIEU_2811.md)
 
+**Lời trình bày khoảng 30 giây**
+
+> Trên 108 ca lịch sử chạy hai lượt mỗi ca, pipeline khớp đáp án thiết kế 214 trên 216 lượt. Hai lượt sai của cùng ca A.8.16 đều bị chặn vì kết luận trái rubric. Trên bộ A.8.8 mới, luật và pipeline đồng thuận cả bốn ca. Nhóm đang chờ phiếu chấm độc lập hợp lệ cho bốn ca này, vì vậy chỉ số đối chiếu với chuyên gia vẫn để trống.
+
 ## Chạy lại và bàn giao
 
 ```powershell

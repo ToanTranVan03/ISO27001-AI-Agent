@@ -36,6 +36,8 @@ Remove-Item Env:ISO_TEST_A88_NOOP
 
 ## Khi nhận phiếu chấm
 
+Lần rà gần nhất chỉ tìm thấy hai bản phiếu mẫu còn trống. Cả bốn ca ABC-C01 đến ABC-C04 vẫn chờ bản nộp có kết luận, viện dẫn và lý do. Đã đối chiếu mã ca, hash nguồn và rubric của bốn kết quả máy lưu từ trước. [Bảng điều phối chờ phiếu](../work/doi-chieu-a88-cho-phieu.csv) chứa kết quả máy và dùng sau khi khóa nhãn.
+
 1. Lưu nguyên phiếu và xác nhận người chấm đủ chuyên môn, tự chấm và chưa xem kết quả trước khi nộp. Chạy lệnh kiểm phiếu bên dưới. Chỉ đối chiếu khi đủ bốn mã ca, đúng hash gói, hợp lệ về kết luận, nguồn viện dẫn và căn cứ.
 2. Giữ bản gốc riêng. Nối từng mã ca với hai kết quả trong [báo cáo luật](../work/a8-doi-chieu-guard-2811/candidate-rules.json) và [báo cáo pipeline](../work/a8-doi-chieu-guard-2811/candidate-llm.json), kiểm hash nguồn từng ca và rubric trong ZIP trước khi tính số khớp. Lưu bảng mới riêng theo ngày. Với ca bất đồng, lưu căn cứ nguyên văn trong phạm vi được phép.
 3. Điền riêng số khớp của luật và pipeline trên số ca có nhãn hợp lệ. Hiện có **0/4 nhãn hợp lệ**, **4 ca chờ**, ô tỷ lệ độc lập để trống.
