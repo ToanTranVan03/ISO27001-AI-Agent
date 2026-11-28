@@ -5,6 +5,8 @@ test.setTimeout(360000);
 
 test('real remediation: approve, assign, evidence, reject, recheck, verify, preserve and export',async({request,page},testInfo)=>{
  page.setDefaultTimeout(20000);
+ const startedAt=Date.now();
+ const chapter=name=>{if(process.env.ISO_DEMO_VIDEO==='1')console.log('DEMO_CHAPTER',Math.floor((Date.now()-startedAt)/1000),name);};
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database required');
  const login=async(user,password)=>{const r=await request.post('/api/auth/login',{data:{username:user,password}});expect(r.status()).toBe(200);return (await r.json()).access_token;};
  const admin=await login('release_admin',process.env.INITIAL_ADMIN_PASSWORD);
@@ -177,6 +179,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  }
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
  const linuxLab=process.env.ISO_TEST_LINUX_LAB==='1';
+ chapter('a88-start');
  let studyRunId;
  if(linuxLab){
   const a8Path=base+'/a8/runs';
@@ -294,7 +297,9 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  expect(softwareCurrent.human_review_current).toBe(false);
  const softwareEvents=softwarePath+'/'+appAction+'/events';
  await call('POST',softwareEvents,{command:'attach',expected_version:software.version,note:'Thử chặn nguồn ban đầu thay cho phép đo sau.',evidence_id:softwareBaseline},operator,409);
- const workContext=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL});
+ chapter('a88-employee-start');
+ const workContext=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL,
+  ...(process.env.ISO_DEMO_VIDEO==='1'?{recordVideo:{dir:testInfo.outputPath('employee-video'),size:{width:960,height:540}},viewport:{width:1280,height:720}}:{})});
  try {
   const worker=await workContext.newPage();
   await worker.goto('/');
@@ -319,6 +324,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   const submitted=await submission;expect(submitted.status(),await submitted.text()).toBe(200);
   software=await submitted.json();
  }finally{await workContext.close();}
+ chapter('a88-employee-end');
  await call('POST',softwareEvents,{command:'verify',expected_version:software.version,note:'Thử chặn người thực hiện tự xác minh.',outcome:'partial'},operator,403);
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
  const softwareCard=page.locator('article').filter({has:page.getByRole('heading',{name:/Kiểm kê phiên bản và lập kế hoạch/})}).last();
@@ -340,6 +346,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:label,exact:true}).click()]);
   await download.saveAs(testInfo.outputPath('mfa-before-after.'+extension));
  }
+ chapter('a88-exports');
  await source('mfa-new-observation','MÔ PHỎNG IAM-LAB: quan sát mới cần rà lại chính sách LAB-ADMIN-MFA.');
  const stale=(await call('GET',path+'/report')).records.find(r=>r.record_id===rid);
  expect(stale.verification_stale).toBe(true);

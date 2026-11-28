@@ -53,7 +53,9 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  await move('approve',{assignee:employee.user_id,due_date:'2099-12-31'});
  let asset=await create('asset_return');
  const loginUI=async(p,name,password)=>{await p.goto('/#view=scope56&assessment='+aid);await p.getByLabel('Tên đăng nhập',{exact:true}).fill(name);await p.getByLabel('Mật khẩu',{exact:true}).fill(password);await p.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();};
- const context=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL});
+ const demoContext=role=>page.context().browser().newContext({baseURL:process.env.UI_BASE_URL,
+  ...(process.env.ISO_DEMO_VIDEO==='1'?{recordVideo:{dir:testInfo.outputPath(role),size:{width:960,height:540}},viewport:{width:1280,height:720}}:{})});
+ const context=await demoContext('handover-employee');
  const staff=await context.newPage();
  await loginUI(staff,'employee_participant',process.env.ISO_ASSESSOR_PASSWORD);
  await staff.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();
@@ -68,7 +70,7 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  expect((await call('GET',company)).devices.find(d=>d.id==='DEVICE-001').returned).toBe(false);
  expect((await control()).human_review_current).toBe(false);
  const wrong=await upload('A.6.5','wrong-device-receipt','MÔ PHỎNG: Biên nhận R-WRONG ghi nhận thiết bị DEVICE-999 do EMP-001 bàn giao.');
- const receivingContext=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL});
+ const receivingContext=await demoContext('handover-receiver');
  const receiver=await receivingContext.newPage();
  await loginUI(receiver,'employee_source_owner',process.env.ISO_ASSESSOR_PASSWORD);
  await receiver.getByRole('button',{name:'Doanh nghiệp',exact:true}).click();
@@ -110,7 +112,7 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  await move('close');
  expect(finding.document.baseline).toEqual(baseline);
  expect(finding.document.actions[0].verifications.map(v=>v.outcome)).toEqual(['more_information','accepted']);
- const exportContext=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL});
+ const exportContext=await demoContext('handover-consultant');
  const consultant=await exportContext.newPage();
  await loginUI(consultant,'release_admin',process.env.INITIAL_ADMIN_PASSWORD);
  await consultant.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();
