@@ -1,0 +1,49 @@
+# Hồ sơ bảo vệ · AI Agent đánh giá tuân thủ ISO/IEC 27001:2022
+
+**Dùng khi trình bày** · [Một trang kết quả A.8](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) · [216 lượt trước–sau](a8-results/replay-2811-before-after.csv) · [Manifest](a8-results/replay-2811-manifest.json) · [Video tuần 7](../work/bao-cao-giang-vien-video/Bao-cao-tuan-7-ISO27001.mp4). Video là tư liệu minh họa từ tuần 7. Các mã phát hiện bên dưới lấy từ đúng hai biên nhận Edge của ca thử mới hơn.
+
+**Gửi người chấm** · Chỉ gửi [ZIP chấm mù 4 ca A.8.8](../work/Goi-cham-mu-4-ca-A88-2811.zip) và tin nhắn cuối tài liệu này. Mở `Mo-cac-ca-cham.html`, đối chiếu mã ca, hash nguồn và rubric trong `manifest-review.json`, rồi điền `phieu-cham.csv`. Gói bao gồm bốn ca ABC-C01 đến ABC-C04.
+
+## Kịch bản demo 6 phút
+
+| Thời gian | Thao tác và câu nói |
+| --- | --- |
+| 0:00–0:40 | Mở **Doanh nghiệp** rồi **Tư vấn & khắc phục**. Giới thiệu ABC Lab, ứng dụng `iso-demo-inventory` trên Linux, rubric `a88-sample-version-v1` yêu cầu 1.1.0. Đây là tiêu chí đại diện của A.8.8. |
+| 0:40–2:30 | Theo phát hiện **`639e994f-53a9-4478-a35f-d5cc967bbd66`**. Chỉ nguồn đầu `WEB-ae7fcf599660b8fb6f95842d92f2ffe6` đo 1.0.0, đề xuất `PROPOSE_UPDATE`, người duyệt và biên nhận công cụ. Với vai trò người thực hiện, chỉ bước đã đánh dấu xong nhưng chưa gắn nguồn đo lại. Nút gửi xác minh bị khóa, API trả 409. Sau đó gắn nguồn `WEB-0cc7ed7413d52065b5b37411a72d007b` đo 1.1.0 trên cùng đích. Agent đề nghị chuyển chuyên viên xác minh. Chuyên viên đã ghi cải thiện một phần và lưu rõ giới hạn về bằng chứng bản vá hệ điều hành. |
+| 2:30–3:45 | Đổi sang phát hiện đối chứng **`f28194ec-a967-4475-b642-5295053b69d6`**. Chỉ nguồn đầu `WEB-6becac5457c83a9e18e735454dc01e9a`, đề xuất và bước duyệt trong cùng hồ sơ. Công cụ thử báo thành công, nhưng nguồn đo lại `WEB-6be0ee5419f0d6e939878ca363d5c7e1` vẫn ghi 1.0.0. Agent giữ việc mở, API từ chối chuyển xác minh. Đây là ca lab cố ý giữ nguyên gói để thử nhánh này. |
+| 3:45–4:30 | Mở trang số liệu. Nêu 214/216 lượt khớp đáp án thiết kế của 108 ca. Cổng nguồn xử lý 108 lượt, 108 lượt qua Qwen với tổng 110 lần gọi. Mốc 206/216 thiếu định danh bản model. Bộ bốn ca mới đồng thuận luật–pipeline 4/4 và còn chờ chấm độc lập cả bốn. |
+| 4:30–6:00 | Kết bằng câu hỏi **“Biết Agent sai bằng cách nào?”** Hai lượt `A.8.16-nonconforming@3` và `@7` là cùng một ca. Qwen đọc đúng ngưỡng 0, log `delivery=failed` và mã nguồn, nhưng đề xuất Chưa đủ bằng chứng. Rubric `a8-raw-v2` yêu cầu ngưỡng 1–5 và log chuyển thành công. Hai tiêu chí đủ dữ liệu và đều sai, nên kết luận tham chiếu là Không tuân thủ cho phạm vi thử. Sau lần thử lại, hệ thống chặn phản hồi, giữ `status=null`, lưu `RubricConclusionMismatch` để rà. |
+
+[Biên nhận Edge thiếu nguồn và sau đó đo 1.1.0](../work/a88-thieu-nguon-va-xac-minh-final.json) · [Biên nhận Edge đo lại 1.0.0](../work/a88-thieu-nguon-va-giu-mo-final.json) · [Phản hồi Qwen A.8.16](../work/a816-truy-vet-2911.json)
+
+## Chuẩn bị chạy lại
+
+- Chuẩn bị [môi trường cục bộ](../CHAY_LOCAL.md), PostgreSQL, Docker Desktop với ảnh Linux lab đã có, Ollama cục bộ có `qwen2.5:7b`, Edge và dependency frontend. Runner tạo `release_admin` cho chuyên viên và `remediation_operator` cho người thực hiện. Tài khoản bổ sung `remediation_helper` dùng kiểm quyền. Mật khẩu thử do runner sinh. Database và các tài khoản này được dọn sau mỗi lượt, nên UUID lưu ở trên dùng để tra **biên nhận**, còn lượt chạy mới có UUID mới.
+- Từ thư mục gốc, dùng lệnh dưới đây để thấy Edge thao tác. Hai lượt có mã phát hiện riêng. Trong mỗi lượt, giữ cùng mã từ nguồn đầu đến quyết định sau đo. Chỉ chạy trên lab cô lập.
+
+```powershell
+npm --prefix frontend-react run build
+$env:ISO_TEST_LINUX_LAB='1'
+Remove-Item Env:ISO_TEST_A88_NOOP -ErrorAction SilentlyContinue
+$run="from dotenv import load_dotenv; load_dotenv('.env'); from run_isolated_acceptance import main; main()"
+.venv\Scripts\python.exe -c $run --execute --headed --remediation --remediation-only --output work/a88-bao-ve-xac-minh-moi.json
+$env:ISO_TEST_A88_NOOP='1'
+.venv\Scripts\python.exe -c $run --execute --headed --remediation --remediation-only --output work/a88-bao-ve-giu-mo-moi.json
+Remove-Item Env:ISO_TEST_A88_NOOP
+```
+
+Đợt này kiểm lại đường dẫn, nội dung các biên nhận, tính toàn vẹn gói chấm và tham số runner. Ba tình huống A.8.8 và kiểm thử nộp nhãn được trích từ biên nhận Edge/API đã lưu. [Biên nhận nộp nhãn thử](../work/a8-cham-mu-nop-2911.json)
+
+## Khi nhận phiếu chấm
+
+1. Lưu nguyên phiếu và xác nhận người chấm đủ chuyên môn, tự chấm và chưa xem kết quả trước khi nộp. Chạy lệnh kiểm phiếu bên dưới. Chỉ đối chiếu khi đủ bốn mã ca, đúng hash gói, hợp lệ về kết luận, nguồn viện dẫn và căn cứ.
+2. Giữ bản gốc riêng. Nối từng mã ca với hai kết quả trong [báo cáo luật](../work/a8-doi-chieu-guard-2811/candidate-rules.json) và [báo cáo pipeline](../work/a8-doi-chieu-guard-2811/candidate-llm.json), kiểm hash nguồn từng ca và rubric trong ZIP trước khi tính số khớp. Lưu bảng mới riêng theo ngày. Với ca bất đồng, lưu căn cứ nguyên văn trong phạm vi được phép.
+3. Điền riêng số khớp của luật và pipeline trên số ca có nhãn hợp lệ. Hiện có **0/4 nhãn hợp lệ**, **4 ca chờ**, ô tỷ lệ độc lập để trống.
+
+```powershell
+.venv\Scripts\python.exe prepare_a8_blind_handoff.py validate-return work/a8-giao-cham-final-2811/candidate-blind.json "duong-dan\phieu-da-dien.csv"
+```
+
+## Tin nhắn mời chấm
+
+> Em gửi thầy/anh chị gói chấm độc lập gồm 4 ca A.8.8 trên dữ liệu lab giả lập. Nhờ thầy/anh chị mở trang HTML trong gói, đọc nguồn và rubric từng ca rồi điền kết luận, tên nguồn viện dẫn và căn cứ vào phiếu CSV. Mong thầy/anh chị gửi lại cả bốn ca trước khi xem kết quả hệ thống để nhóm đối chiếu. Em cảm ơn ạ.
