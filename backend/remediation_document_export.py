@@ -175,6 +175,8 @@ def pdf_report(report):
         doc=row['document'];baseline=doc['baseline']
         paragraph(doc['control_id']+' — '+doc['description'],'heading')
         paragraph('Mã phát hiện: '+text(row.get('record_id') or doc.get('finding_id')),'small')
+        if decision:=doc.get('agent_before'):
+            paragraph('Agent ban đầu: '+decision['reason']+' | '+decision['rubric']+' | '+text(decision['evidence_id']))
         if capture:=doc.get('a8_capture'):
             paragraph('Bản thu A.8: '+text(capture['run_id'])+' | '+text(capture['asset_id'])+' | '+text(capture['evidence_id']),'small')
             paragraph('Hash báo cáo A.8: '+text(capture['report_sha256']),'small')
@@ -201,6 +203,10 @@ def pdf_report(report):
                 paragraph('Biên nhận MFA lab: '+json.dumps(a['mfa_lab_receipt'],ensure_ascii=False),'small')
             if a.get('software_lab_receipt'):
                 paragraph('Biên nhận cập nhật lab: '+json.dumps(a['software_lab_receipt'],ensure_ascii=False),'small')
+            if proposal:=a.get('agent_proposal'):
+                paragraph('Đề xuất gốc của Agent: '+proposal['steps']+' | '+proposal['acceptance'])
+            if decision:=a.get('agent_after'):
+                paragraph('Agent sau đo lại: '+decision['reason']+' | '+text(decision['evidence_id']))
             paragraph(a['steps']);paragraph('Điều kiện nghiệm thu: '+a['acceptance'])
             paragraph('Nguồn lực: '+text(a.get('resources')))
             for key,label in [('objective','Mục tiêu'),('rationale','Vì sao'),('possible_causes','Nguyên nhân có thể, cần xác minh'),('target_location','Vị trí'),('estimated_effort','Ước lượng cần chuyên viên xem xét'),('required_evidence','Bằng chứng cần nộp'),('recheck_method','Cách kiểm tra lại')]:

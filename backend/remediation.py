@@ -107,6 +107,8 @@ def transition(document,action_id,command,payload,actor,role,control):
         if due<datetime.now(ZoneInfo('Asia/Bangkok')).date():raise ValueError('Hạn giao mới không được ở quá khứ.')
         if not item['tasks']:raise ValueError('Cần ít nhất một công việc.')
         item.update(state='NOT_STARTED',assignee=payload['assignee'],collaborator_ids=payload.get('collaborator_ids',[]),due_date=due.isoformat(),approved_by=actor)
+        if item.get('agent_proposal'):
+            item['approved_plan']={key:deepcopy(item[key]) for key in ('title','steps','acceptance','tasks','approved_by','assignee','due_date')}
     elif command=='edit':
         if role!='consultant' or before!='PENDING_APPROVAL':raise PermissionError('Chỉ sửa đề xuất chưa phê duyệt.')
         for key in ('title','steps','acceptance','resources','department','priority','problem','possible_causes','clarification_questions','objective','rationale','target_location','estimated_effort','required_evidence','recheck_method'):
@@ -141,6 +143,8 @@ def transition(document,action_id,command,payload,actor,role,control):
             ref=dict(evidence_id=evidence['evidence_id'],sha256_hash=evidence['sha256_hash'])
             if ref not in item['evidence']:item['evidence'].append(ref)
         if command=='submit':
+            if item.get('agent_proposal') and (item.get('agent_after') or {}).get('decision')!='REQUEST_REVIEW':
+                raise ValueError('Agent cần nguồn đo sau đáp ứng rubric trước khi chuyển chuyên viên xác minh.')
             if str(item.get('assignee'))!=str(actor):raise PermissionError('Người chịu trách nhiệm chính gửi hồ sơ xác minh.')
             if not all(t['done'] for t in item['tasks']) or not item['evidence']:raise ValueError('Hoàn tất công việc và đính kèm nguồn sau thực hiện trước khi gửi.')
             item.update(state='AWAITING_VERIFICATION',submitted_token=control['review_token'])

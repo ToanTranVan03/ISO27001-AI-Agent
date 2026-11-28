@@ -128,13 +128,14 @@ def matches_baseline(binding, before, target=TARGET):
                  or before.get("sha256") == binding["baseline_artifact_sha256"]))
 
 
-def run_linux_demo(approve, expected=None):
+def run_linux_demo(approve, expected=None, *, fixture_noop=False):
     """Run the fixed synthetic application in a disposable local Linux container."""
     lab_path = Path(__file__).resolve().parent
     program = (
         'import json,sys; from lab_a8.software_update_demo import run_demo,matches_baseline; '
         'req=json.load(sys.stdin); print(json.dumps(run_demo(lambda p,b: req["actor"] '
-        'if not req["expected"] or matches_baseline(req["expected"],b,p["target"]) else None)))'
+        'if not req["expected"] or matches_baseline(req["expected"],b,p["target"]) else None, '
+        '**({"change":lambda *_:None} if req["fixture_noop"] else {}))))'
     )
     args = [
         'docker', 'run', '--rm', '-i', '--pull=never', '--network=none',
@@ -144,9 +145,11 @@ def run_linux_demo(approve, expected=None):
         '--workdir', '/demo', 'iso-a8-live-lab:v2', 'python', '-B', '-c', program,
     ]
     actor = approve(None, None)
-    result = subprocess.run(args, input=json.dumps(dict(actor=actor,expected=expected)), capture_output=True,
+    result = subprocess.run(args, input=json.dumps(dict(actor=actor,expected=expected,fixture_noop=fixture_noop)), capture_output=True,
                             text=True, check=True, timeout=25)
     receipt = json.loads(result.stdout)
+    if fixture_noop:
+        receipt['fixture']='SYNTHETIC_NOOP_TEST'
     if receipt['platform_inventory']['system'] != 'Linux':
         raise ValueError('Expected Linux lab inventory')
     return receipt

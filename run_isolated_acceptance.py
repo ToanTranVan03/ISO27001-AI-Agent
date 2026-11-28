@@ -57,6 +57,10 @@ def serve():
     a8_api.STORE=directory/'a8-study'
     source_intake.ORIGINALS=directory/'evidence-originals'
     control_packages.ROOT=directory/'evidence-packages'
+    if os.environ.get('ISO_TEST_A88_NOOP')=='1':
+        from functools import partial
+        from lab_a8 import software_update_demo
+        software_update_demo.run_linux_demo=partial(software_update_demo.run_linux_demo,fixture_noop=True)
     from backend.main import app
     import uvicorn
     uvicorn.run(app,host='127.0.0.1',port=int(os.environ['ISO_ISOLATED_PORT']),access_log=False)

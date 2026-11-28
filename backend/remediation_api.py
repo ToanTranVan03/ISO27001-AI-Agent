@@ -80,6 +80,7 @@ class Context(Input):
     risks:str=Field(max_length=4000)
     contact:str=Field(max_length=1000)
 class Finding(Input):
+    agent_sample_draft:bool=False
     software_baseline_id:str|None=Field(default=None,max_length=64)
     a8_capture_id:str|None=Field(default=None,max_length=64)
     criterion_index:int|None=Field(default=None,ge=0)
@@ -253,6 +254,10 @@ def context(assessment_id:UUID,req:Context,user=Depends(require_user)):
 @router.post('/findings',status_code=201)
 def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
     role=membership(assessment_id,user);require_consultant(role)
+    if req.agent_sample_draft:
+        require_mfa_lab(assessment_id,user)
+        if req.control_id!='A.8.8' or not req.software_baseline_id:
+            raise HTTPException(422,'Chọn nguồn đầu của ứng dụng mẫu A.8.8.')
     control,scope=scope_control(assessment_id,req.control_id,user)
     if req.expected_review_token!=control['review_token']:raise HTTPException(409,'Snapshot đã đổi; tải lại.')
     try:doc=engine.finding(control,req.description,req.location,req.root_cause,req.risk,req.criterion_index)
@@ -280,6 +285,31 @@ def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
                 if not all(binding.get(field) and binding[field]==sample.get(field) for field in fields):
                     raise HTTPException(422,'Bản thu A.8 không khớp đích, ứng dụng, phiên bản hoặc hash của nguồn đầu đã chọn.')
             doc['software_target']={**observation['binding'],'baseline_evidence_id':req.software_baseline_id}
+        if req.agent_sample_draft:
+            from agent_core.a88_lab_decision import decide
+            binding=doc['software_target']
+            if binding['platform_target']!='linux_lab':
+                raise HTTPException(422,'Nháp Agent này chỉ dùng đích Linux lab.')
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',
+                        (f'a88-agent:{assessment_id}:{req.software_baseline_id}',))
+            cur.execute("""SELECT record_id,version,document FROM remediation_records
+                WHERE assessment_id=%s AND kind='finding' AND document->'agent_before'->>'evidence_id'=%s""",
+                        (assessment_id,req.software_baseline_id))
+            prior=cur.fetchone()
+            if prior:return dict(record_id=str(prior[0]),version=prior[1],document=prior[2])
+            decision=decide(binding,observation.get('observation'),stage='before',
+                            evidence_id=req.software_baseline_id,expected_hash=binding.get('baseline_artifact_sha256'))
+            doc.update(agent_before=decision,description=decision['reason'],
+                       location=binding['environment_id'],root_cause='Phiên bản quan sát từ ứng dụng mẫu.')
+            if decision['operation']:
+                proposal=dict(title='Cập nhật ứng dụng mẫu Linux theo rubric lab',department='Vận hành lab',
+                    steps='Chạy công cụ cập nhật gói ứng dụng mẫu trên đích Linux đã duyệt.',
+                    acceptance='Đọc lại ứng dụng và kiểm phiên bản, tình trạng chạy cùng SHA-256.',
+                    resources='Container Linux cô lập và gói mẫu của repo.',priority='medium',
+                    tasks=['Đối chiếu mã nguồn đo sau và gửi chuyên viên xác minh'])
+                item=engine.action(proposal,'AGENT_RULE_DRAFT_REQUIRES_REVIEW')
+                item['agent_proposal']={**proposal,'operation':decision['operation']}
+                doc['actions'].append(item)
         doc['context_snapshot']=dict(version=context[0],document=context[1])
         cur.execute('INSERT INTO remediation_records VALUES(%s,%s,%s,1,%s)',(assessment_id,doc['finding_id'],'finding',Jsonb(doc)))
     return dict(record_id=doc['finding_id'],version=1,document=doc)
@@ -366,6 +396,14 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
         try:updated=engine.transition(doc,str(action_id),req.command,payload,user['user_id'],role,control)
         except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
         except ValueError as exc:raise HTTPException(409,str(exc)) from exc
+        if req.command=='attach' and doc.get('agent_before'):
+            item=next(a for a in updated['actions'] if a['action_id']==str(action_id))
+            if item.get('agent_proposal'):
+                from agent_core.a88_lab_decision import decide
+                execution=(observed.get('execution') or {}).get('status')
+                item['agent_after']=decide(doc['software_target'],observed.get('after'),stage='after',
+                    evidence_id=req.evidence_id,execution=execution,
+                    expected_hash=observed.get('plan',{}).get('candidate_sha256') if observed.get('status')=='VERIFIED_MET' else None)
         from backend.remediation_notifications import notify_event
         notify_event(cur,assessment_id,updated,str(action_id),req.command,user['user_id'],version+1)
         return save(cur,assessment_id,finding_id,version,updated)
@@ -547,6 +585,9 @@ def execute_fixed_lab(assessment_id,finding_id,action_id,req,user,control_id,rec
             receipt['binding']=binding
         receipt['workflow_approval']={'actor':str(approval['actor']),'at':approval['at']}
         item[receipt_field]=receipt
+        if control_id=='A.8.8' and item.get('agent_proposal'):
+            from agent_core.a88_lab_decision import decide
+            item['agent_after']=decide(binding,None,stage='after',execution=(receipt.get('execution') or {}).get('status'))
         doc['history'].append(dict(command='mfa_lab' if control_id=='A.8.5' else 'software_lab',actor=user['user_id'],at=engine.now(),
                                    action_id=str(action_id),note=receipt['status']))
         return save(cur,assessment_id,finding_id,version,doc)

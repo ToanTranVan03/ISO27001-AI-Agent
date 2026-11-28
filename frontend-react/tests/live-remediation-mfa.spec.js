@@ -23,7 +23,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  await call('PUT',path+'/roles',{user_id:person.user_id,role:'operator'});
  await call('PUT',path+'/roles',{user_id:helperPerson.user_id,role:'operator'});
  await call('GET',`/api/assessments/${randomUUID()}/remediation`,undefined,operator,403);
- await call('PUT',path+'/context',{expected_version:0,name:'SYNTHETIC acceptance company',sector:'Software test only',isms_scope:'MÔ PHỎNG: chỉ đánh giá việc bắt buộc MFA đối với labadmin-mfa-demo theo chính sách LAB-ADMIN-MFA trong IAM-LAB.',locations:'Test location',departments:'Test IT',assets_systems:'IAM-LAB / labadmin-mfa-demo / LAB-ADMIN-MFA',obligations:'Not assessed; synthetic test only',risks:'Unverified sample risk',contact:'Synthetic test owner'});
+ await call('PUT',path+'/context',{expected_version:0,name:'ABC Lab — doanh nghiệp giả lập',sector:'Dịch vụ phần mềm · doanh nghiệp nhỏ giả lập',isms_scope:'MÔ PHỎNG: phạm vi một đích Linux với iso-demo-inventory, yêu cầu phiên bản 1.1.0, và một tài khoản thử theo chính sách MFA LAB-ADMIN-MFA.',locations:'Test location',departments:'Test IT',assets_systems:'Linux Debian / iso-demo-inventory và IAM-LAB / labadmin-mfa-demo / LAB-ADMIN-MFA',obligations:'Not assessed; synthetic test only',risks:'Unverified sample risk',contact:'Synthetic test owner'});
  await call('PUT',path+'/context',{expected_version:0,name:'test',sector:'test',isms_scope:'Stale edit should fail',locations:'',departments:'',assets_systems:'',obligations:'',risks:'',contact:''},admin,409);
  const initial=(await call('GET',scopePath)).controls.find(c=>c.control_id==='A.8.5');
  const criterionIndex=initial.pass_criteria.findIndex(text=>/MFA|đa yếu tố|đa nhân tố|2FA/i.test(text));
@@ -179,6 +179,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  }
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
  const linuxLab=process.env.ISO_TEST_LINUX_LAB==='1';
+ const noOp=linuxLab&&process.env.ISO_TEST_A88_NOOP==='1';
  chapter('a88-start');
  let studyRunId;
  if(linuxLab){
@@ -202,7 +203,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  expect(baselineSource).toBeTruthy();
  const studySource=linuxLab?a88.evidence.find(e=>e.a8_capture?.run_id===studyRunId):null;
  if(linuxLab)expect(studySource?.a8_capture.sample_application?.baseline_artifact_sha256).toBe(baselineSource.software_lab.binding.baseline_artifact_sha256);
- const description='MÔ PHỎNG: ứng dụng mẫu đang chạy phiên bản 1.0.0';
+ const description=linuxLab?'Ứng dụng mẫu đang ở 1.0.0. Rubric lab yêu cầu đúng phiên bản 1.1.0.':'MÔ PHỎNG: ứng dụng mẫu đang chạy phiên bản 1.0.0';
  const softwareForm=page.locator('details').filter({has:page.locator('summary').filter({hasText:'Ghi nhận phát hiện trên snapshot hiện tại'})}).last();
  await softwareForm.getByRole('combobox',{name:'Control',exact:true}).selectOption('A.8.8');
  await softwareForm.getByRole('combobox',{name:'Nguồn đầu ứng dụng mẫu',exact:true}).selectOption(softwareBaseline);
@@ -211,11 +212,11 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  await softwareForm.getByRole('textbox',{name:'Địa điểm, tài sản hoặc quy trình',exact:true}).fill('Kho ứng dụng thử');
  await softwareForm.getByRole('textbox',{name:'Giả thuyết nguyên nhân — cần xác nhận',exact:true}).fill('Ứng dụng mẫu được cấu hình phiên bản ban đầu');
  const createSoftware=page.waitForResponse(r=>r.url().endsWith('/remediation/findings')&&r.request().method()==='POST');
- await softwareForm.getByRole('button',{name:'Lưu phát hiện và baseline'}).click();
+ await softwareForm.getByRole('button',{name:linuxLab?'Agent đánh giá và tạo nháp từ nguồn Linux':'Lưu phát hiện và baseline'}).click();
  const softwareCreated=await createSoftware;
  expect(softwareCreated.status(),await softwareCreated.text()).toBe(201);
  let software=await softwareCreated.json();
- if(linuxLab)expect(software.document.a8_capture).toEqual(studySource.a8_capture);
+ if(linuxLab){expect(software.document.a8_capture).toEqual(studySource.a8_capture);expect(software.document.agent_before.decision).toBe('PROPOSE_UPDATE');}
  const trackedId=software.record_id;
  const other=await call('POST',path+'/findings',{
   control_id:'A.8.8',expected_review_token:a88.review_token,software_baseline_id:softwareBaseline,
@@ -224,7 +225,8 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  },admin,201);
  const softwarePath=path+'/findings/'+software.record_id+'/actions';
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
- const updateFinding=page.locator('article').filter({has:page.getByRole('heading',{name:'MÔ PHỎNG: ứng dụng mẫu đang chạy phiên bản 1.0.0',exact:true})}).last();
+ const updateFinding=page.locator('article').filter({has:page.getByRole('heading',{name:description,exact:true})}).last();
+ if(!linuxLab){
  await updateFinding.getByText('Đề xuất kế hoạch cho phát hiện này',{exact:true}).click();
  await updateFinding.getByRole('button',{name:'Điền mẫu khắc phục theo control',exact:true}).click();
  const draftSaved=page.waitForResponse(r=>r.url().endsWith('/findings/'+software.record_id+'/actions')&&r.request().method()==='POST');
@@ -233,12 +235,14 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  expect(savedDraft.status(),await savedDraft.text()).toBe(200);
  software=await savedDraft.json();
  expect(software.document.actions[0].title).toContain('Kiểm kê phiên bản');
+ }
+ const softwareTitle=software.document.actions[0].title;
  expect(software.document.actions[0].state).toBe('PENDING_APPROVAL');
  const appAction=software.document.actions[0].action_id;
  const updatePath=softwarePath+'/'+appAction+'/software-lab';
  const updateBody=()=>({expected_version:software.version,operation:'replace_disposable_application'});
  await call('POST',updatePath,updateBody(),admin,409);
- const approvalCard=updateFinding.locator('article').filter({has:page.getByRole('heading',{name:/Kiểm kê phiên bản và lập kế hoạch/})}).last();
+ const approvalCard=updateFinding.locator('article').filter({has:page.getByRole('heading',{name:softwareTitle,exact:true})}).last();
  await approvalCard.getByLabel(/Ghi chú thao tác/).fill('Duyệt cập nhật duy nhất ứng dụng mẫu trong thư mục tạm.');
  await approvalCard.getByRole('combobox',{name:'Người thực hiện',exact:true}).selectOption(person.user_id);
  await approvalCard.getByLabel('Hạn hoàn thành',{exact:true}).fill('2099-12-31');
@@ -276,13 +280,14 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  expect(updated.status(),await updated.text()).toBe(200);
  software=await updated.json();
  const softwareReceipt=software.document.actions[0].software_lab_receipt;
- expect(softwareReceipt.status).toBe('VERIFIED_MET');
+ expect(softwareReceipt.status).toBe(noOp?'VERIFIED_NOT_MET':'VERIFIED_MET');
+ if(noOp)expect(softwareReceipt.fixture).toBe('SYNTHETIC_NOOP_TEST');
  if(linuxLab){expect(softwareReceipt.platform_target).toBe('linux_lab');expect(softwareReceipt.platform_inventory.system).toBe('Linux');}
  expect(softwareReceipt.binding.baseline_evidence_id).toBe(softwareBaseline);
  expect(softwareReceipt.before.version).toBe('1.0.0');
  expect(softwareReceipt.before.sha256).toBe(softwareReceipt.binding.baseline_artifact_sha256);
- expect(softwareReceipt.after.version).toBe('1.1.0');
- expect(softwareReceipt.after.sha256).toBe(softwareReceipt.plan.candidate_sha256);
+ expect(softwareReceipt.after.version).toBe(noOp?'1.0.0':'1.1.0');
+ expect(softwareReceipt.after.sha256).toBe(noOp?softwareReceipt.before.sha256:softwareReceipt.plan.candidate_sha256);
  expect((await call('GET',scopePath)).controls.find(row=>row.control_id==='A.8.8').human_review_current).toBe(false);
  await call('POST',updatePath,updateBody(),admin,409);
  const softwareSourceResponse=page.waitForResponse(r=>r.url().endsWith('/software-lab/source')&&r.request().method()==='POST');
@@ -307,7 +312,7 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   await worker.getByLabel('Mật khẩu',{exact:true}).fill(process.env.ISO_ASSESSOR_PASSWORD);
   await worker.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
   await worker.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();
-  const card=worker.locator('article').filter({has:worker.getByRole('heading',{name:/Kiểm kê phiên bản và lập kế hoạch/,exact:false})}).last();
+  const card=worker.locator('article').filter({has:worker.getByRole('heading',{name:softwareTitle,exact:true})}).last();
   await card.getByLabel(/Ghi chú thao tác/).fill('Tôi đã đọc biên nhận quan sát đúng đích và chuyển chuyên viên xác minh.');
   await card.getByRole('button',{name:'Bắt đầu / tiếp tục',exact:true}).click();
   const tasks=card.getByRole('checkbox');
@@ -321,23 +326,27 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   await card.getByRole('button',{name:'Gắn nguồn vào hành động',exact:true}).click();
   const submission=worker.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST'&&r.request().postDataJSON().command==='submit');
   await card.getByRole('button',{name:'Gửi xác minh — chưa kết luận đạt',exact:true}).click();
-  const submitted=await submission;expect(submitted.status(),await submitted.text()).toBe(200);
-  software=await submitted.json();
+  const submitted=await submission;expect(submitted.status(),await submitted.text()).toBe(noOp?409:200);
+  software=noOp?(await call('GET',path)).records.find(row=>row.record_id===trackedId):await submitted.json();
+  if(linuxLab)expect(software.document.actions[0].agent_after.decision).toBe(noOp?'KEEP_OPEN':'REQUEST_REVIEW');
+  if(noOp)expect(software.document.actions[0].state).toBe('IN_PROGRESS');
  }finally{await workContext.close();}
  chapter('a88-employee-end');
  await call('POST',softwareEvents,{command:'verify',expected_version:software.version,note:'Thử chặn người thực hiện tự xác minh.',outcome:'partial'},operator,403);
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
- const softwareCard=page.locator('article').filter({has:page.getByRole('heading',{name:/Kiểm kê phiên bản và lập kế hoạch/})}).last();
- await softwareCard.getByLabel(/Ghi chú thao tác/).fill('Đã đối chiếu phiên bản ứng dụng mẫu. Phạm vi bản vá hệ điều hành còn thiếu bằng chứng.');
- const decision=page.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST');
- await softwareCard.getByRole('button',{name:'Cải thiện một phần',exact:true}).click();
- expect((await decision).status()).toBe(200);
+ const softwareCard=page.locator('article').filter({has:page.getByRole('heading',{name:softwareTitle,exact:true})}).last();
+ if(!noOp){
+  await softwareCard.getByLabel(/Ghi chú thao tác/).fill('Đã đối chiếu phiên bản ứng dụng mẫu. Phạm vi bản vá hệ điều hành còn thiếu bằng chứng.');
+  const decision=page.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST');
+  await softwareCard.getByRole('button',{name:'Cải thiện một phần',exact:true}).click();
+  expect((await decision).status()).toBe(200);
+ }else await expect(softwareCard.getByText(/Phiên bản chưa khớp rubric lab/)).toBeVisible();
 
  await marker.getByRole('button',{name:'Thực nghiệm A.8 · phát hiện',exact:true}).click();
  const measurement=page.getByRole('region',{name:'Phép đo ứng dụng mẫu A.8.8'});
  await expect(measurement.getByText(new RegExp(softwareReceipt.plan.id))).toBeVisible();
- await expect(measurement.getByText(new RegExp(softwareReceipt.after.sha256))).toBeVisible();
- await expect(measurement.getByText(/Cải thiện một phần/)).toBeVisible();
+ await expect(measurement.getByText(new RegExp('^Sau: .*'+softwareReceipt.after.sha256))).toBeVisible();
+ await expect(measurement.getByText(noOp?/Chưa xác minh xong/:/Cải thiện một phần/)).toBeVisible();
  await page.reload();
  await expect(measurement.getByText(new RegExp(softwareReceipt.plan.id))).toBeVisible();
  await marker.getByRole('button',{name:'Tổng quan 56 control · phát hiện',exact:true}).click();
