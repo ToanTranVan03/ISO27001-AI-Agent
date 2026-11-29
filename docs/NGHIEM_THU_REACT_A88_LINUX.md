@@ -30,6 +30,8 @@ CLI đọc biên nhận này và gọi Qwen2.5:7b hai lần. Qwen viện dẫn �
 
 ### Bàn giao xác minh nghiệp vụ
 
+[Hai yêu cầu bổ sung và đường dẫn nộp lại](A88_REWORK_YEU_CAU_NGUON.md)
+
 **Kết quả cập nhật lúc 18:30:08 ngày 29/11/2026 (UTC+7).** Lê Đoàn Văn Tú (vai trò `verifier`, ID `c9ccb219-e097-49e7-b746-0ad63a8c0e36`) ghi **Cải thiện một phần** (`partial`). Tú khác người thực hiện Trần Văn Toàn và viện dẫn `WEB-2c408716b50408e37e611a04b666634a`. Biên bản xác nhận mẫu `iso-demo-inventory` từ **1.0.0 lên 1.1.0 trên cùng đích Linux**. Lịch sử chuyển `AWAITING_VERIFICATION → REWORK`. Người thực hiện phối hợp với IT/ATTT bổ sung báo cáo quét lỗ hổng định kỳ và hồ sơ bản vá hệ điều hành; chuyên viên kiểm lại sau khi có nguồn. Kết quả xác minh này áp dụng cho phiên bản ứng dụng mẫu; chưa có thẩm định toàn control.
 
 [PDF sau xác minh](../work/a88-bao-cao-sau-xac-minh-2911.pdf) · [Excel sau xác minh](../work/a88-bao-cao-sau-xac-minh-2911.xlsx). Hai bản xuất ghi mã phát hiện, đích Linux, phiên bản trước–sau, nguồn, ID người xác minh và nội dung xác minh.
