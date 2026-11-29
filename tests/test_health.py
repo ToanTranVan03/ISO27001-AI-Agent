@@ -6,6 +6,7 @@ from compliance_ai.config import auth_secret
 
 
 def test_health(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "")
     monkeypatch.setenv("EXECUTION_MODE", "SIMULATION")
     monkeypatch.setenv("LAB_ENABLED", "false")
     with TestClient(create_app()) as client:
