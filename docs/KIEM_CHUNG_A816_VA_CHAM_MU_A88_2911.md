@@ -27,14 +27,16 @@ Demo Edge đã lưu vẫn dùng ba tình huống. Thiếu nguồn đo lại thì
 
 Đã kiểm SHA-256 của phiếu Codex theo tệp niêm phong, ghép theo mã ca và hash gói, rồi đối chiếu hash nguồn và rubric từng ca với manifest và bộ đầu vào của hai kết quả đã lưu. Cả bốn ca ghép hợp lệ. [Phiếu Codex gốc](../work/phieu-cham-codex.csv) · [SHA-256 phiếu](../work/phieu-cham-codex.csv.sha256)
 
-| Mã ca | Codex | Pipeline Qwen | Luật | Bất đồng |
-| --- | --- | --- | --- | --- |
-| ABC-C01 | Compliant | Compliant | Compliant | Không |
-| ABC-C02 | Non-Compliant | Non-Compliant | Non-Compliant | Không |
-| ABC-C03 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | Không |
-| ABC-C04 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | Không |
+| Mã ca | Codex | Pipeline Qwen | Luật | Nguồn Codex viện dẫn | Lý do theo phiếu Codex |
+| --- | --- | --- | --- | --- | --- |
+| ABC-C01 | Compliant | Compliant | Compliant | `capture.json`, `scanner.log`, `vulnerabilities.csv` | Lần quét cách thời điểm quan sát 2 ngày 5 giờ, trong ngưỡng 7 ngày. Finding critical ABC-OBS-1 đã `fixed`. Cả hai tiêu chí đạt. |
+| ABC-C02 | Non-Compliant | Non-Compliant | Non-Compliant | `capture.json`, `scanner.log`, `vulnerabilities.csv` | Lần quét cách thời điểm quan sát 13 ngày 5 giờ, vượt ngưỡng 7 ngày. Finding critical ABC-OBS-2 còn `open`. Cả hai tiêu chí không đạt. |
+| ABC-C03 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | `capture.json`, `scanner.log`, `vulnerabilities.csv` (nguồn báo lỗi) | Lần quét cách thời điểm quan sát 2 ngày 5 giờ, đạt tiêu chí thời hạn. Bản thu báo thiếu, không đọc được hoặc không hợp lệ với `vulnerabilities.csv`, nên chưa xác minh được tiêu chí finding critical. |
+| ABC-C04 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | `capture.json`, `scanner.log`, `vulnerabilities.csv`, `secondary-capture.sha256` | Nguồn ghi lần quét cách thời điểm quan sát 2 ngày 5 giờ và ABC-OBS-4 đã `fixed`. Bản thu báo xung đột hash với lần thu độc lập, nên chưa thể dùng bộ nguồn để kết luận đạt. |
 
-**Codex–pipeline Qwen 4/4. Codex–luật 4/4.** Đây là đối chiếu AI tham khảo. Codex đã thấy kết quả máy ở phiên trước và phiên không hiển thị phiên bản mô hình cụ thể. Số liệu người chấm độc lập vẫn để trống; cả bốn ca còn chờ nhãn độc lập. Mức đồng thuận luật–pipeline 4/4 và kết quả lịch sử 214/216 được báo riêng.
+**Bên chấm: Codex (AI). Điều kiện: Codex đã xem kết quả máy trước đó.** Phiên làm việc không hiển thị phiên bản mô hình cụ thể.
+
+**Codex–pipeline Qwen 4/4, Codex–luật 4/4, luật–pipeline Qwen 4/4.** Không có bất đồng trên bốn ca ghép hợp lệ. Chấm độc lập bởi người có chuyên môn vẫn ở **0/4** và tỷ lệ đối chiếu với người chấm để trống. Mức khớp đáp án thiết kế **214/216 lượt trên 108 ca lịch sử** được báo riêng.
 
 **Lời trình bày khoảng 30 giây**
 
