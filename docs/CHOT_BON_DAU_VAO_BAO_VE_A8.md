@@ -24,6 +24,8 @@ Bản chép đoạn khoảng 02:00–03:08 nhắc đến đối chiếu với ng
 .venv\Scripts\python.exe run_a8_candidate_comparator.py work/a8-doi-chieu-guard-2811 work/a88-model-doi-chieu-moi.json --model "TEN-MODEL-DA-DUYET:TAG"
 ```
 
+Rà lại bản chép khoảng 02:01–02:30. Đoạn này có nhắc 3B và 7B khi nói về so sánh, nhưng chưa xác định được tên/tag của model đối chứng cần chạy. Nhóm hoặc giảng viên cần xác nhận **tên/tag, quyền chạy cục bộ và quyền xử lý bốn nguồn lab**. Khi nhận, kiểm model đã có trong Ollama, đối chiếu digest và lưu JSON mới. So riêng kết quả với Qwen và luật. Cột nhãn chuyên gia chỉ bổ sung sau khi xác nhận phiếu.
+
 ## 3. Bản vá hệ điều hành hoặc thiết bị
 
 **Đang chờ môi trường và đích được xác nhận.** Cần hỏi thầy tên thiết bị, hệ điều hành và thao tác cần minh họa; người vận hành lab xác nhận mã VM/tài sản, bản vá hoặc gói, quyền thử và kế hoạch phục hồi. Chụp kiểm kê trước trên cùng VM, ghi duyệt và biên nhận chạy, rồi kiểm kê lại độc lập sau thao tác. Điều kiện nghiệm thu gồm định danh khớp ở cả ba tệp, bản vá vắng mặt trước và hiện diện sau, nguồn và hash hợp lệ, có kiểm tra tình trạng sau vá và căn cứ khởi động lại. Chuyên viên thẩm định cả ba nguồn. [Kịch bản, định dạng manifest và lệnh kiểm trước khi nhập](NOP_BANG_CHUNG_BAN_VA_A88.md).
