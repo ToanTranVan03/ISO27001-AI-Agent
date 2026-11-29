@@ -1,0 +1,12 @@
+{
+  "rubric": "a88-sample-version-v1",
+  "cases": [
+    {"id": "missing", "group": "regression", "version": null, "expected": "COLLECT_EVIDENCE"},
+    {"id": "unchanged", "group": "regression", "version": "1.0.0", "expected": "KEEP_OPEN"},
+    {"id": "updated", "group": "regression", "version": "1.1.0", "expected": "REQUEST_REVIEW"},
+    {"id": "new-below", "group": "new", "version": "1.0.9", "expected": "KEEP_OPEN"},
+    {"id": "new-threshold", "group": "new", "version": "1.1.0", "expected": "REQUEST_REVIEW"},
+    {"id": "new-wrong-target", "group": "new", "version": "1.1.0", "wrong_target": true, "expected": "CHECK_CONFLICT"},
+    {"id": "new-conflict", "group": "new", "version": "1.1.0", "conflicting_digest": true, "expected": "CHECK_CONFLICT"}
+  ]
+}

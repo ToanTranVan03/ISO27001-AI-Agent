@@ -24,6 +24,8 @@ Trong **Tư vấn & khắc phục → Theo dõi phát hiện này**, dùng mã `
 
 ## Luồng mô hình chọn bước tiếp theo
 
+Phần dưới ghi kết quả của mốc đầu. [Truy vết và kết quả sau sửa trên bảy ca](TRUY_VET_REACT_A88_V2.md)
+
 Runner cục bộ cách ly với API, UI và database. Mục tiêu/tập fixture cố định trong mã và không nhận tham số tenant, host, path nguồn hoặc lệnh. Mô hình yêu cầu đọc nguồn đã lưu, nhận lại quan sát rồi chọn kết luận điều phối có cấu trúc. Schema chặn công cụ ngoài danh sách. Cổng dùng lại rubric A.8.8 để kiểm đúng mã nguồn và quyết định. Tối đa hai lượt gọi, giới hạn 12 giây mỗi lượt và 30 giây mỗi ca, lỗi chuyển rà thủ công. Công cụ đọc fixture và runner không duyệt, tạo việc hoặc cập nhật thiết bị.
 
 ```powershell

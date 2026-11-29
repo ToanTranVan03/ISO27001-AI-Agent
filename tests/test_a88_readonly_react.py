@@ -1,8 +1,12 @@
 import json
+from pathlib import Path
 
 import pytest
 
 from agent_core.a88_readonly_react import run
+
+SEALED_CASES = json.loads(
+    Path('docs/a8-results/a88-react-fixtures-v2.json').read_text(encoding='utf-8'))['cases']
 
 
 @pytest.mark.parametrize(('case', 'decision'), [
@@ -43,3 +47,21 @@ def test_false_conclusion_after_read_is_blocked():
     trace = run('unchanged', choose)
     assert trace['decision'] == 'MANUAL_REVIEW'
     assert trace['rejection'] == 'decision_or_citation_denied'
+
+
+@pytest.mark.parametrize('case', SEALED_CASES, ids=lambda case: case['id'])
+def test_versioned_observation_and_guard_agree_with_frozen_expectation(case):
+    def choose(request, _):
+        obs = request['observation']
+        if obs is None:
+            return json.dumps(dict(action='read_saved_measurement', reason='read', evidence_ids=[]))
+        assert obs['available'] == (case['version'] is not None)
+        if obs['available']:
+            assert obs['measurement']['version'] == case['version']
+        action = {'MISSING': 'COLLECT_EVIDENCE', 'PRESENT_VERSION_DIFFERS': 'KEEP_OPEN',
+                  'PRESENT_VERSION_MATCHES': 'REQUEST_REVIEW', 'WRONG_TARGET': 'CHECK_CONFLICT',
+                  'CONFLICTING_SOURCE': 'CHECK_CONFLICT'}[request['comparison']]
+        return json.dumps(dict(action=action, reason='observed version', evidence_ids=[obs['source_id']]))
+
+    trace = run(case['id'], choose, fixture={k: v for k, v in case.items() if k != 'expected'})
+    assert trace['decision'] == case['expected']
