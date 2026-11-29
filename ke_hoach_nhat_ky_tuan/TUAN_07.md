@@ -76,6 +76,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Rà ZIP hai tiêu chí, hash từng tệp, phiếu trả về và khả năng chạy công cụ trên container Edge đã định danh.
 - **Kết quả:** ZIP đủ nguồn để giao chấm. Chưa có nhãn hợp lệ hoặc phép kiểm Lynis/OpenSCAP tương đương. Giữ lượt Edge và cập nhật lời trình bày 5 phút.
 
+- **Đã làm:** Rà ánh xạ Lynis/OpenSCAP cho ba mục A.8.8/A.8.19 và kiểm tra container, VM cùng hash bộ Edge.
+- **Kết quả:** Chưa có tiêu chí tương đương đầy đủ để chạy đối chiếu. Container thiếu công cụ, Hyper-V từ chối truy cập. [Bảng rà](../docs/KE_HOACH_DOI_CHIEU_KY_THUAT_LINUX.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

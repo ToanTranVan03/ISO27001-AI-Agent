@@ -28,6 +28,8 @@ Tổng thời gian trên là thao tác tự động sau đăng nhập. Phần gi
 
 [Ma trận từng phép đọc, mẫu số và mẫu tin nhắn mời chấm](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md).
 
+[Bảng rà tương đương Lynis/OpenSCAP](KE_HOACH_DOI_CHIEU_KY_THUAT_LINUX.md). Trong phần kết quả của demo, trình bày phần kiểm kê gói có thể đối chiếu ở cấp dữ kiện và lý do hai tiêu chí hiện chưa có mẫu số kỹ thuật.
+
 Khóa ba nguồn đã dùng trên tài sản `08b11382ce92`, phép đọc trực tiếp ngày 29/11/2026 khoảng 20:50 giờ Việt Nam và rubric nghiên cứu `a88-collab-rubric-v1` cho hai tiêu chí. Gửi riêng [gói nguồn, rubric và phiếu](../work/Goi-doi-chieu-A88-cung-tai-san-2911.zip) cho người có chuyên môn chưa xem kết quả của lượt này. Gói SHA-256 `55d7de1b650e43d09367192db87255fbd1fd1b21bad6d60f32da80d69988e844`. Nhờ người chấm ghi kết luận từng tiêu chí, viện dẫn, lý do, giờ mở và khóa phiếu, cùng khai báo tiếp xúc kết quả.
 
 | Chỉ số mới | Mẫu số và hiện trạng |
