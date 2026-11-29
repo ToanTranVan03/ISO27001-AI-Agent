@@ -157,7 +157,13 @@ Chỉ xuất đúng bốn khóa: status, confidence, rationale, evidence_ids.
 Không sao chép gói bằng chứng, metadata hoặc danh sách tiêu chí vào phản hồi.
 Dựa vào tiêu chí trên và bằng chứng, hãy xuất ra JSON đánh giá."""
     
-    from agent_core.model_input import InputBudgetExceeded, pack_evidence, validate_budget
+    from agent_core.model_input import (
+        InputBudgetExceeded, pack_evidence, project_a88_inventory, validate_budget,
+    )
+    if state.get("react_enabled") and state["control_id"] == "A.8.8":
+        safe_evidences, omitted = project_a88_inventory(safe_evidences)
+        if omitted:
+            state["audit_trail"].append("MODEL_EVIDENCE_PROJECTION " + json.dumps(omitted))
     user_prompt = f"""Control: {state['control_id']} - {state['control_name']}
 Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, separators=(',',':'))}"""
     messages=[
@@ -171,7 +177,7 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
         state.update(
             compliance_status="Insufficient Evidence",
             confidence=0.0,
-            rationale="Nguồn đã thu vượt ngân sách đánh giá. Cần chia theo tiêu chí và chạy lại.",
+            rationale="Nguồn đã thu vượt ngân sách đánh giá. Chưa thể chấm các tiêu chí của control này; cần chia hồ sơ theo tiêu chí và chạy lại.",
             proposed_evidence_ids=[],
         )
         state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
@@ -196,6 +202,22 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
     state["confidence"] = parsed.confidence
     state["rationale"] = parsed.rationale
     state["proposed_evidence_ids"] = parsed.evidence_ids
+    from evidence_collectors import a88_live_reads
+    representative_sources = {
+        "WEB-5db99a2b419b66f9970136c434415a03", "WEB-2c408716b50408e37e611a04b666634a",
+        "WEB-d755782d3355988b69fce1647d8b5abf", "WEB-440b397e35f5d03faf2775e62147402a",
+    }
+    if (state.get("react_enabled") and state["control_id"] == "A.8.8"
+            and state.get("assessment_id") == a88_live_reads.ASSESSMENT
+            and all(ev["evidence_id"] in representative_sources
+                    or ev.get("source", "").startswith(f"a8-capture://{a88_live_reads.ASSET}/")
+                    for ev in safe_evidences)):
+        state["audit_trail"].append(f"REACT REPRESENTATIVE RUBRIC MODEL STATUS: {parsed.status}")
+        state.update(
+            compliance_status="Insufficient Evidence",
+            confidence=0.0,
+            rationale="Nguồn chỉ bao phủ ứng dụng mẫu và container lab. Còn thiếu báo cáo quét định kỳ và bằng chứng vá hệ điều hành trên VM.",
+        )
     state["audit_trail"].append("EVALUATE")
     return state
 

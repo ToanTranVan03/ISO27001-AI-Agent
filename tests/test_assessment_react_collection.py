@@ -69,6 +69,7 @@ def test_unregistered_tool_never_reaches_collector(monkeypatch):
     result = run("A.8.8")
     assert result["react_observations"] == []
     assert result["compliance_status"] == "Insufficient Evidence"
+    assert any("unregistered_or_repeated_tool" in row for row in result["audit_trail"])
 
 
 def test_graph_stops_when_first_tool_supplies_evidence(monkeypatch):
