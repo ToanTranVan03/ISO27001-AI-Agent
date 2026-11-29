@@ -30,7 +30,13 @@ CLI đọc biên nhận này và gọi Qwen2.5:7b hai lần. Qwen viện dẫn �
 
 ### Bàn giao xác minh nghiệp vụ
 
-Đã dùng lại biên nhận. Kiểm hash bản gốc nguồn sau `WEB-2c408716b50408e37e611a04b666634a` đã gắn vào đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d`. Biên nhận xác nhận cùng ứng dụng mẫu và đích Linux, **1.0.0 → 1.1.0**. ReAct ghi `REQUEST_REVIEW`. Lịch sử đã có `submit` từ `IN_PROGRESS` sang `AWAITING_VERIFICATION` lúc **18:08:59 ngày 29/11/2026 (UTC+7)**. Hồ sơ **chờ xác minh**, chưa có kết luận chuyên viên. [JSON](../work/a88-bao-cao-cho-chuyen-vien.json) · [PDF](../work/a88-bao-cao-cho-chuyen-vien.pdf) · [Excel](../work/a88-bao-cao-cho-chuyen-vien.xlsx)
+**Kết quả cập nhật lúc 18:30:08 ngày 29/11/2026 (UTC+7).** Lê Đoàn Văn Tú (vai trò `verifier`, ID `c9ccb219-e097-49e7-b746-0ad63a8c0e36`) ghi **Cải thiện một phần** (`partial`). Tú khác người thực hiện Trần Văn Toàn và viện dẫn `WEB-2c408716b50408e37e611a04b666634a`. Biên bản xác nhận mẫu `iso-demo-inventory` từ **1.0.0 lên 1.1.0 trên cùng đích Linux**. Lịch sử chuyển `AWAITING_VERIFICATION → REWORK`. Người thực hiện phối hợp với IT/ATTT bổ sung báo cáo quét lỗ hổng định kỳ và hồ sơ bản vá hệ điều hành; chuyên viên kiểm lại sau khi có nguồn. Kết quả xác minh này áp dụng cho phiên bản ứng dụng mẫu; chưa có thẩm định toàn control.
+
+[PDF sau xác minh](../work/a88-bao-cao-sau-xac-minh-2911.pdf) · [Excel sau xác minh](../work/a88-bao-cao-sau-xac-minh-2911.xlsx). Hai bản xuất ghi mã phát hiện, đích Linux, phiên bản trước–sau, nguồn, ID người xác minh và nội dung xác minh.
+
+#### Mốc gửi và cấp quyền trước khi xác minh
+
+Hồ sơ chuyển từ `IN_PROGRESS` sang `AWAITING_VERIFICATION` lúc **18:08:59 ngày 29/11/2026 (UTC+7)**. [Báo cáo lịch sử lúc chờ xác minh](../work/a88-bao-cao-cho-chuyen-vien.json)
 
 1. **Quản trị cấp quyền cho người khác Trần Văn Toàn:** vào **Doanh nghiệp → Khách hàng tư vấn · doanh nghiệp và các đợt riêng → Cấp thành viên đúng đợt** của **ABC Linux Lab - ReAct A88 acceptance 2911**. Chọn đợt mã `781f9732-aab8-46ec-9399-d2f51d201d9e`, điền tên tài khoản và tên hiển thị, chọn vai trò **Xác minh**, bấm **Cấp quyền thành viên**. Tài khoản đã có giữ mật khẩu hiện tại.
 2. **Người xác minh:** mở [đúng phát hiện A.8.8 ở cổng lab](http://127.0.0.1:8001/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e). Trong **Tư vấn & khắc phục**, bấm **Mở tiêu chí và bằng chứng để thẩm định**, đọc nguồn WEB đã gắn và biên nhận cùng đích. Quay lại đầu việc và ghi kết quả theo bằng chứng. Nếu kết quả chỉ xác nhận ứng dụng mẫu đã lên 1.1.0, dùng **Cải thiện một phần** và ghi rõ phạm vi còn chờ. Nút **Xác minh đạt** của phát hiện này yêu cầu thẩm định hiện hành cho toàn control. Xuất báo cáo mới sau khi có kết luận thật.
