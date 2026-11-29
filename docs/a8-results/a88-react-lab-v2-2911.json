@@ -1,0 +1,72 @@
+{
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "control_id": "A.8.8",
+  "compliance_status": "Partially Compliant",
+  "rationale": "Hệ thống có quy trình tự động hóa cập nhật bản vá ứng dụng, nhưng không có bằng chứng về việc cập nhật bản vá hệ điều hành hoặc thực hiện quét lỗ hổng định kỳ. Các bản váCritical mức độCritical được cập nhật chậm hơn 7 ngày.",
+  "validated_evidence_ids": [
+    "WEB-5db99a2b419b66f9970136c434415a03",
+    "WEB-2c408716b50408e37e611a04b666634a",
+    "WEB-d755782d3355988b69fce1647d8b5abf",
+    "WEB-440b397e35f5d03faf2775e62147402a"
+  ],
+  "react_observations": [
+    {
+      "tool": "read_probe_receipts",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:40:25.108294+00:00",
+      "source_kind": "stored_dossier",
+      "status": "new_sources",
+      "evidence_ids": [
+        "WEB-5db99a2b419b66f9970136c434415a03",
+        "WEB-2c408716b50408e37e611a04b666634a",
+        "WEB-d755782d3355988b69fce1647d8b5abf",
+        "WEB-440b397e35f5d03faf2775e62147402a"
+      ],
+      "evidence_types": [
+        "EVID_TECH_VULN_CONFIG"
+      ],
+      "elapsed_seconds": 0.047
+    },
+    {
+      "tool": "read_inventory",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:40:28.189562+00:00",
+      "source_kind": "stored_dossier",
+      "status": "no_new_sources",
+      "evidence_ids": [],
+      "evidence_types": [],
+      "elapsed_seconds": 0.047
+    },
+    {
+      "tool": "read_configuration",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:40:31.868260+00:00",
+      "source_kind": "stored_dossier",
+      "status": "no_new_sources",
+      "evidence_ids": [],
+      "evidence_types": [],
+      "elapsed_seconds": 0.047
+    }
+  ],
+  "audit_trail": [
+    "PLAN USER_EVIDENCE_ONLY",
+    "REACT SELECT read_probe_receipts: Để xác định các lỗ hổng bảo mật qua biên nhận kiểm tra.",
+    "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:40:25.108294+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-5db99a2b419b66f9970136c434415a03\", \"WEB-2c408716b50408e37e611a04b666634a\", \"WEB-d755782d3355988b69fce1647d8b5abf\", \"WEB-440b397e35f5d03faf2775e62147402a\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.047}",
+    "REACT SELECT read_inventory: Cần biết trạng thái cài đặt gói.",
+    "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:40:28.189562+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.047}",
+    "REACT SELECT read_configuration: Cần biết cấu hình hiện tại để phát hiện lỗ hổng.",
+    "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:40:31.868260+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.047}",
+    "REACT STOP: tool_limit",
+    "MODEL_EVIDENCE_PROJECTION [{\"evidence_id\": \"WEB-d755782d3355988b69fce1647d8b5abf\", \"locator\": \"$.raw_probe.observations.inventory\", \"inventory_bytes\": 2437, \"projection\": \"inventory_summary_only\"}, {\"evidence_id\": \"WEB-440b397e35f5d03faf2775e62147402a\", \"locator\": \"$.raw_probe.observations.inventory\", \"inventory_bytes\": 2437, \"projection\": \"inventory_summary_only\"}]",
+    "MODEL_INPUT_BYTES 9035; CONTEXT 16384; NO SILENT TRUNCATION",
+    "EVALUATE",
+    "VERIFY",
+    "REPORT"
+  ],
+  "run_id": "A88-REACT-LAB-2911-V2",
+  "elapsed_seconds": 31.0,
+  "model": "qwen2.5:7b"
+}

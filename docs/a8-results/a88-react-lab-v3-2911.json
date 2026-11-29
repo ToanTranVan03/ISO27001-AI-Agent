@@ -1,0 +1,47 @@
+{
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "control_id": "A.8.8",
+  "compliance_status": "Insufficient Evidence",
+  "rationale": "Nguồn chỉ bao phủ ứng dụng mẫu và container lab. Còn thiếu báo cáo quét định kỳ và bằng chứng vá hệ điều hành trên VM.",
+  "validated_evidence_ids": [
+    "WEB-5db99a2b419b66f9970136c434415a03",
+    "WEB-2c408716b50408e37e611a04b666634a",
+    "WEB-d755782d3355988b69fce1647d8b5abf",
+    "WEB-440b397e35f5d03faf2775e62147402a"
+  ],
+  "react_observations": [
+    {
+      "tool": "read_probe_receipts",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:41:33.755731+00:00",
+      "source_kind": "stored_dossier",
+      "status": "new_sources",
+      "evidence_ids": [
+        "WEB-5db99a2b419b66f9970136c434415a03",
+        "WEB-2c408716b50408e37e611a04b666634a",
+        "WEB-d755782d3355988b69fce1647d8b5abf",
+        "WEB-440b397e35f5d03faf2775e62147402a"
+      ],
+      "evidence_types": [
+        "EVID_TECH_VULN_CONFIG"
+      ],
+      "elapsed_seconds": 0.062
+    }
+  ],
+  "audit_trail": [
+    "PLAN USER_EVIDENCE_ONLY",
+    "REACT SELECT read_probe_receipts: Để xác định các lỗ hổng bảo mật qua biên nhận kiểm tra.",
+    "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:41:33.755731+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-5db99a2b419b66f9970136c434415a03\", \"WEB-2c408716b50408e37e611a04b666634a\", \"WEB-d755782d3355988b69fce1647d8b5abf\", \"WEB-440b397e35f5d03faf2775e62147402a\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.062}",
+    "REACT STOP: unregistered_or_repeated_tool",
+    "MODEL_EVIDENCE_PROJECTION [{\"evidence_id\": \"WEB-d755782d3355988b69fce1647d8b5abf\", \"locator\": \"$.raw_probe.observations.inventory\", \"inventory_bytes\": 2437, \"projection\": \"inventory_summary_only\"}, {\"evidence_id\": \"WEB-440b397e35f5d03faf2775e62147402a\", \"locator\": \"$.raw_probe.observations.inventory\", \"inventory_bytes\": 2437, \"projection\": \"inventory_summary_only\"}]",
+    "MODEL_INPUT_BYTES 9035; CONTEXT 16384; NO SILENT TRUNCATION",
+    "REACT REPRESENTATIVE RUBRIC MODEL STATUS: Partially Compliant",
+    "EVALUATE",
+    "VERIFY",
+    "REPORT"
+  ],
+  "run_id": "A88-REACT-LAB-2911-V3",
+  "elapsed_seconds": 28.187,
+  "model": "qwen2.5:7b"
+}

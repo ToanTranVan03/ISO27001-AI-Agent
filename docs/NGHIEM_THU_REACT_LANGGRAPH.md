@@ -5,7 +5,27 @@
 - Trước: `PLAN → COLLECT → EVALUATE → VERIFY → REPORT`.
 - Sau với hồ sơ đã thu: `PLAN → REACT_DECIDE ⇄ REACT_OBSERVE → EVALUATE → VERIFY → REPORT`. Nhánh preset vẫn qua `COLLECT`.
 - Qwen chọn đọc biên nhận probe, hồ sơ kiểm kê, hồ sơ cấu hình hoặc dừng. Backend chỉ đọc nguồn đã lưu có chất lượng kỹ thuật chấp nhận được của đúng đợt và control. Mã đợt và control lấy từ job, mô hình chỉ chọn tên công cụ. Trace ghi quyết định, lý do, thời điểm, nguồn mới hoặc lỗi. Tối đa ba phép đọc khác nhau và ngân sách điều phối 35 giây. Bước đánh giá cuối dùng timeout riêng của đồ thị hiện hành.
-- Ba công cụ hiện đọc các loại hồ sơ đã lưu. Còn thiếu adapter tự chạy phép kiểm tra hoặc đọc cấu hình/kiểm kê trực tiếp trên tài sản được cấp quyền. Thiếu nguồn thì yêu cầu bổ sung hồ sơ. Các hành động thay đổi hệ thống vẫn đi qua luồng khắc phục đã duyệt.
+- Ba công cụ đọc hồ sơ đã lưu. Hai công cụ bổ sung đọc phiên bản gói Debian định sẵn và `/etc/os-release` trên container đã được định danh. Chúng chỉ xuất hiện sau khi Agent đã đọc một nhóm hồ sơ và được bật bằng `ISO_A88_REACT_LIVE_READS=1`. Mã đợt, control, container và image được khóa trong backend. Thay đổi hệ thống vẫn đi qua luồng khắc phục có phê duyệt.
+
+## Kiểm chứng bổ sung · A88-REACT-LAB-2911-V4
+
+Tài sản `08b11382ce92` thuộc container Debian. Biên nhận cập nhật ứng dụng mẫu và hồ sơ vá trên VM có phạm vi riêng.
+
+| Bước | Kết quả thực tế | Thời gian đọc |
+| --- | --- | ---: |
+| Hồ sơ PostgreSQL | Agent chọn `read_probe_receipts` và đọc bốn nguồn WEB đã lưu. | 0,109 s |
+| Phiên bản gói tại đích | Qwen chọn `live_package_versions`. Nguồn `LIVE-A88-8cfcabb5499c1fd330ad` ghi `base-files 12.4+deb12u15` và `dpkg 1.21.23`. | 0,141 s |
+| Nhận diện hệ điều hành tại đích | Qwen chọn `live_os_configuration`. Nguồn `LIVE-A88-488a620594d35ca17bbd` ghi Debian 12 Bookworm. | 0,125 s |
+
+Tổng thời gian đồ thị **34,485 s**. Tổng thời gian ba phép đọc **0,375 s**. Phần còn lại gồm điều phối, suy luận và xác minh. Nhật ký lần này đo tổng và từng phép đọc, còn thời gian riêng của phân loại cuối, xuất báo cáo UI và buổi demo chưa đo.
+
+Bốn nguồn đi qua bộ gom `pack_evidence` tới bước EVALUATE. Bản cũ dừng ở `validate_budget`: hai tệp kiểm kê chứa lại danh sách gói dài và thuộc loại nguồn biên nhận, nên lần đọc cấu hình không trả nguồn mới. Bản sửa giữ cơ chế gom nguồn đã có, trích dữ kiện cấu trúc của hai bản kiểm kê, giữ mã và hash cùng vị trí `$.raw_probe.observations.inventory`, và ghi phần được lược trong trace. Đầu vào của lượt V4 là **10.862 / 14.336 byte**. Hai phép đo mới đều có trong danh sách viện dẫn.
+
+Trong V2, Qwen nói các bản vá nghiêm trọng chậm hơn 7 ngày. Hồ sơ hiện có chỉ xác nhận cập nhật ứng dụng mẫu và hiện trạng container, thiếu thời điểm phát hành và áp dụng bản vá OS để chứng minh nhận định đó. V3 thêm cổng giới hạn phạm vi và ghi đề xuất công cụ bị chặn. V4 đi tới báo cáo với kết luận **Chưa đủ bằng chứng**, còn thiếu hồ sơ quét định kỳ và hồ sơ vá OS. Đây là lỗi suy luận quan sát được trên ca lab. Chưa có nhãn độc lập để tính sai số.
+
+[Trace và báo cáo V4](a8-results/a88-react-lab-v4-2911.json) · [V2 trước khi thêm cổng giới hạn](a8-results/a88-react-lab-v2-2911.json) · [V3 ghi lỗi chọn công cụ](a8-results/a88-react-lab-v3-2911.json).
+
+Đã chạy **8/8 test PostgreSQL** trên container pgvector dùng một lần, với ba role và database riêng đã migrate. Edge và Playwright có sẵn. Còn chờ dựng đợt React/FastAPI riêng có nguồn được nạp và đích được cấp quyền tương ứng, chạy từ nút UI rồi đối chiếu mã lượt và mã nguồn trong báo cáo xuất. Demo 5 phút hiện có đường dự phòng bằng JSON V4.
 
 ## Kết quả chạy trên đợt Linux lab
 

@@ -62,6 +62,11 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Lưu dấu vết lần đầu và lần chạy lại, soạn kịch bản 5 phút và cách tính chỉ số cùng phạm vi.
 - **Kết quả:** Có hồ sơ dự phòng để trình bày. Còn chờ nghiệm thu giao diện, adapter đo tại đích và dữ liệu đối chiếu. [Biên bản](../docs/NGHIEM_THU_REACT_LANGGRAPH.md)
 
+### Kiểm chứng tiếp theo cho ReAct
+
+- **Đã làm:** Trích dữ kiện kiểm kê A.8.8 có mã nguồn và vị trí, nối hai công cụ đọc trực tiếp trên container lab. **Kết quả:** Qwen đọc 4 nguồn đã lưu rồi thu thêm 2 nguồn trực tiếp trong 34,485 giây. Kết luận phạm vi A.8.8 vẫn thiếu bằng chứng quét định kỳ và vá OS. Commit `5b433b2`.
+- **Đã làm:** Chạy lại tích hợp trên PostgreSQL pgvector riêng. **Kết quả:** 8/8 test đạt. Còn chờ lượt bấm Edge và đối chiếu với người có chuyên môn trên cùng đối tượng. [Trace](../docs/NGHIEM_THU_REACT_LANGGRAPH.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
