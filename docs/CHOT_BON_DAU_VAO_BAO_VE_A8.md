@@ -14,6 +14,8 @@ Mốc triển khai `e240647` trên `ToanTuan7`. [Hồ sơ bảo vệ và demo 6 
 
 > Em gửi thầy/anh chị gói chấm độc lập 4 ca A.8.8. Nhờ thầy/anh chị mở trang HTML, đọc nguồn và rubric từng ca, rồi điền kết luận, tên nguồn viện dẫn và lý do vào CSV. Mong thầy/anh chị gửi lại cả bốn ca trước khi xem kết quả máy. Em cảm ơn ạ.
 
+Rà lại ở mốc `72b73e4`: ZIP đọc được, phiếu đúng bốn mã ABC-C01–ABC-C04, hai tiêu chí mỗi ca, hash gói, hash nguồn và hash rubric khớp manifest. Chỉ thấy phiếu mẫu và bản Codex đã đánh dấu đối chiếu AI. Cả bốn ca chờ người có chuyên môn. Điều phối viên cần giữ bản nộp gốc và xác nhận người chấm, mức hỗ trợ và việc xem kết quả máy trước khi tính đối chiếu. [Phiếu điều phối chờ nhãn](../work/doi-chieu-a88-cho-phieu.csv) · [Đối chiếu Codex đã lưu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88)
+
 ## 2. Mô hình đối chiếu
 
 Bản chép đoạn khoảng 02:00–03:08 nhắc đến đối chiếu với người có chuyên môn hoặc model lớn hơn, phần tên model chưa đủ rõ. Cần giảng viên/nhóm chốt model và chấp nhận sử dụng bốn nguồn lab cho model đó. Runner chỉ kết nối Ollama loopback, dùng model đã cài trên máy, kiểm hash bộ nguồn và hai kết quả gốc, ghi digest model, cấu hình, kết luận, viện dẫn, lần thử và lỗi vào tệp riêng. So sánh theo cùng pipeline và cổng kiểm tra. Báo số ca thực sự tới model để giải thích các ca do cổng xử lý. Đã kiểm thử đường chạy bằng model giả lập, **chưa có kết quả model đối chứng thật**.
