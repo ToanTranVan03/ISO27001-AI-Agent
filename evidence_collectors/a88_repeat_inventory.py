@@ -2,7 +2,7 @@ import argparse
 import hashlib
 import json
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from evidence_collectors.a8_live import _parse, evaluate_extended
@@ -60,6 +60,25 @@ def collect(baseline: dict, purpose: str) -> dict:
     }
 
 
+def save_report(report: dict, directory: Path) -> tuple[Path, str]:
+    probe = report["raw_probe"]
+    timestamp = datetime.fromisoformat(probe["observed_at"]).astimezone(timezone.utc)
+    directory.mkdir(parents=True, exist_ok=True)
+    for previous in directory.glob("a88-inventory-*.json"):
+        prior = json.loads(previous.read_bytes())["raw_probe"]
+        if prior["asset_id"] == probe["asset_id"] and datetime.fromisoformat(prior["observed_at"]) == timestamp:
+            raise ValueError(f"Observation already archived in {previous.name}.")
+    stamp = timestamp.strftime("%Y%m%dT%H%M%S%fZ")
+    output = directory / f"a88-inventory-{probe['asset_id']}-{stamp}.json"
+    payload = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    digest = hashlib.sha256(payload).hexdigest()
+    with output.open("xb") as handle:
+        handle.write(payload)
+    with output.with_suffix(".sha256").open("x", encoding="ascii") as handle:
+        handle.write(f"{digest}  {output.name}\n")
+    return output, digest
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Repeat the read-only A.8.8 Linux container inventory.")
     parser.add_argument("--baseline", required=True, type=Path)
@@ -71,15 +90,7 @@ def main() -> None:
         if hashlib.sha256(baseline).hexdigest() != BASELINE_SHA:
             raise ValueError("The original baseline SHA-256 does not match.")
         report = collect(json.loads(baseline), args.purpose)
-        stamp = datetime.fromisoformat(report["raw_probe"]["observed_at"]).strftime("%Y%m%dT%H%M%S%fZ")
-        args.output_dir.mkdir(parents=True, exist_ok=True)
-        output = args.output_dir / f"a88-inventory-{args.purpose}-{stamp}.json"
-        payload = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-        with output.open("xb") as handle:
-            handle.write(payload)
-        digest = hashlib.sha256(payload).hexdigest()
-        with output.with_suffix(".sha256").open("x", encoding="ascii") as handle:
-            handle.write(f"{digest}  {output.name}\n")
+        output, digest = save_report(report, args.output_dir)
         print(f"{output} SHA-256 {digest}")
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         parser.exit(1, f"Collection failed: {exc}\n")

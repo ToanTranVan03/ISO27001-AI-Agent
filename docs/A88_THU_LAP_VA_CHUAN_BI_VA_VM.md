@@ -39,3 +39,47 @@ Giữ đầu việc ở **REWORK**. Sau khi có lịch sử quét phù hợp và
 - Bản chạy thử: [JSON gốc](../work/a88-repeat-2911/a88-inventory-smoke-20261129T122152503984Z.json) và [SHA-256](../work/a88-repeat-2911/a88-inventory-smoke-20261129T122152503984Z.sha256). Đã tính lại hash và đối chiếu khớp.
 - API của đúng đợt trả về ba nguồn A.8.8: kiểm kê Debian 12, nguồn phiên bản ban đầu và biên nhận cập nhật ứng dụng. Lịch sử đầu việc vẫn có kết luận `partial`.
 - `python -m pytest -q tests/test_a8_live.py tests/test_a8_live_extended.py tests/test_os_patch_preflight.py`: 48 đạt.
+
+## Xác nhận lịch và cấp quyền cho kỳ tiếp theo
+
+Rà cấu hình và hồ sơ đang lưu trên nhánh chưa thấy phê duyệt lịch. Toàn và IT/ATTT xác nhận bằng văn bản: **tài sản và phạm vi**, **công cụ và nguồn cảnh báo**, **Chủ nhật 19:15 giờ Việt Nam hay tần suất khác**, **ngày hiệu lực**, **người phụ trách**, **số kỳ cần có để đối chiếu** và **nơi lưu báo cáo gốc**. Nếu chốt lịch đề xuất và dùng lượt 29/11 làm mốc, kỳ tiếp theo là 06/12/2026. Dùng cùng thư mục đầu ra như lệnh trên để công cụ phát hiện cùng mã tài sản và thời điểm đo đã lưu, kể cả khi đổi mục đích từ smoke sang collection hoặc đổi cách biểu diễn múi giờ. Nội dung gói có thể giống nhau giữa hai phép đo độc lập. Hai kiểm thử hồi quy xác nhận sai định danh bị chặn trước khi gọi probe và nguồn trùng bị từ chối. Tổng cộng 50 test liên quan đạt.
+
+### Phiếu điền cho Toàn hoặc quản lý lab
+
+- Mã VM / mã tài sản / cách đối chiếu định danh lúc đăng nhập: …
+- OS / build / công cụ quản lý gói: …
+- Người vận hành và căn cứ cấp quyền đọc / phạm vi / thời hạn: …
+- Mã bản vá hoặc gói / phiên bản đích / nguồn phát hành: …
+- Mã phiếu duyệt / người duyệt / cửa sổ thao tác / yêu cầu khởi động lại: …
+- Snapshot / phương án phục hồi đã thử / tiêu chí kiểm tra dịch vụ sau vá: …
+
+Cấu hình `configs/lab.example.yaml` đang tắt và chỉ khai báo máy Windows ví dụ. Khi được xác nhận VM **Debian** và cấp quyền đọc, có thể dùng mẫu dưới đây trên console của chính VM. Đối chiếu mã tài sản và hostname với phiếu trước khi chạy. Thay các đối số bằng dữ liệu đã xác nhận, giữ nguyên gói và đích khi đổi `before` thành `after`. Lưu mỗi lượt vào thư mục hồ sơ lab của VM. Nếu VM dùng hệ điều hành khác, dùng công cụ kiểm kê phù hợp với hệ điều hành đã xác nhận.
+
+```sh
+# Arguments: asset ID, expected hostname, package, phase
+sh -s -- '<asset-id>' '<expected-hostname>' '<package>' before <<'SH'
+set -eu
+[ "$(hostname)" = "$2" ] || { printf '%s\n' 'Wrong VM' >&2; exit 1; }
+case "$4" in before|after) ;; *) exit 1;; esac
+stamp=$(date -u +%Y%m%dT%H%M%S%NZ)
+out="a88-${4}-${stamp}.txt"
+set -C
+{
+  printf 'asset=%s\npackage=%s\n' "$1" "$3"
+  date -u +%FT%TZ
+  hostname
+  cat /etc/os-release
+  uname -r
+  cat /proc/sys/kernel/random/boot_id
+  dpkg-query --version
+  if dpkg-query -W -- "$3"; then
+    printf '%s\n' 'package_query=reported'
+  else
+    printf '%s\n' 'package_query=unavailable_or_absent'
+  fi
+} > "$out"
+sha256sum "$out" > "$out.sha256"
+SH
+```
+
+Đối chiếu phiên bản với mã bản vá đã duyệt, rồi ghi tình trạng khởi động lại và kiểm tra dịch vụ riêng. Mẫu lệnh chưa chạy trên VM vì chưa có đích được cấp quyền. Biên nhận thực thi vẫn phải do quy trình cập nhật được duyệt cung cấp.
