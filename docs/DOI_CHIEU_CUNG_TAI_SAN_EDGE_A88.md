@@ -36,6 +36,10 @@ Chưa xác nhận sai lệch trong lượt Edge vì chưa có tham chiếu đủ
 
 ## Gửi người chấm
 
+Rà lại ZIP: sáu tệp gồm ba nguồn, rubric, manifest và mẫu phiếu trống. Hai mã tiêu chí là `periodic_vulnerability_scan` và `os_patch_verification`. Hash từng tệp khớp manifest. ZIP chỉ chứa bộ nguồn giao chấm, chưa có kết luận Agent, trace hoặc bảng kết quả điều phối. Chưa tìm thấy phiếu điền của bộ này trong thư mục làm việc và Downloads. Các phiếu của bộ bốn ca thuộc đợt đối chiếu khác.
+
 > Em gửi gói A.8.8 gồm ba nguồn cùng một tài sản, rubric cho hai tiêu chí và phiếu chấm. Nhờ thầy/anh/chị chấm từng tiêu chí trước khi xem kết quả Agent, ghi kết luận, tên tệp và trường viện dẫn, lý do, giờ bắt đầu và giờ nộp kèm múi giờ. Khi gửi lại, cho em xin mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận đã xem kết quả lượt này hay chưa. Em cảm ơn ạ.
 
 Khi nhận phiếu, giữ bản gốc và kiểm mã gói, hash, rubric, hai mã tiêu chí, viện dẫn hợp lệ, căn cứ, thời gian và điều kiện chấm trước khi ghép. Lượt này chỉ rà tệp và khả năng chạy công cụ, dùng lại minh chứng Edge đã đạt.
+
+Nếu chuẩn bị lượt kỹ thuật mới, cần bản sao lab được phép, phiên bản công cụ và profile có phép kiểm khớp trực tiếp tiêu chí. Chốt ánh xạ trước khi chạy. Với hai tiêu chí hiện tại, muốn có tham chiếu đầy đủ cần lịch sử quét cùng đích và bộ hồ sơ vá trên VM. Cài công cụ chỉ để lấy thêm thông tin cấu hình hoặc phiên bản hiện hành vẫn để mẫu số so sánh hai tiêu chí ở 0.

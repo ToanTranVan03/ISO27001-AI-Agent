@@ -73,6 +73,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Đối chiếu hash ba nguồn của lượt Edge, khóa bảng ánh xạ hai tiêu chí A.8.8 và chuẩn bị tin nhắn giao chấm.
 - **Kết quả:** 0/2 nhãn hợp lệ. Container thiếu Lynis/OpenSCAP và chưa có phép kiểm tương đương để tính chỉ số. [Bảng đối chiếu](../docs/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md)
 
+- **Đã làm:** Rà ZIP hai tiêu chí, hash từng tệp, phiếu trả về và khả năng chạy công cụ trên container Edge đã định danh.
+- **Kết quả:** ZIP đủ nguồn để giao chấm. Chưa có nhãn hợp lệ hoặc phép kiểm Lynis/OpenSCAP tương đương. Giữ lượt Edge và cập nhật lời trình bày 5 phút.
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

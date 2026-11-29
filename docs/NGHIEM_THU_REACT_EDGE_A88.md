@@ -44,7 +44,7 @@ Chưa có bản chạy Lynis/OpenSCAP trên đúng container. Cần công cụ v
 1. **0:00–0:30** — Mở đợt A.8.8 thử nghiệm. Chỉ tài sản Linux đã ràng buộc và một nguồn đầu.
 2. **0:30–2:00** — Bấm **Agent đánh giá hồ sơ đã thu**, nêu mã lượt và mở **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ hai lần thu trực tiếp.
 3. **2:00–3:45** — Bấm **Mở báo cáo lượt này** → **Tải báo cáo lượt JSON**. Dò lại mã lượt, hai mã LIVE và thông tin đối tượng, giờ đo.
-4. **3:45–5:00** — Mở bảng đối chiếu. Chỉ vì sao phiên bản gói và OS chỉ chứng minh hiện trạng, rồi nêu 0/2 nhãn chuyên gia và mẫu số còn thiếu. Giải thích lỗi suy luận 7 ngày ở lượt V2 riêng. Dự phòng bằng báo cáo React đã tải và trace V4.
+4. **3:45–5:00** — Mở bảng đối chiếu. Nêu 19,360 giây chạy đồ thị và 22,711 giây thao tác Edge sau đăng nhập. Chỉ phạm vi hai phép đọc hiện trạng, 0/2 nhãn chuyên gia và 0/1 control đủ căn cứ đối chiếu. Giải thích lỗi suy luận 7 ngày ở lượt V2 riêng nếu được hỏi. Dự phòng bằng báo cáo React đã tải và trace V4.
 
 Chạy lại từ thư mục gốc với Docker lab, Qwen và Edge sẵn sàng:
 
