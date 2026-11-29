@@ -82,6 +82,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Chạy LangGraph/Qwen và bộ so danh mục dùng dpkg-query trên cùng bản sao Debian chỉ đọc cho A.8.19.
 - **Kết quả:** Khớp 3/3 ca ở một phép kiểm gói. Báo thiếu đúng 1/1, thiếu nhầm 0/2. 12 test đạt. [Báo cáo](../docs/DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) · Commit `3d67a49`.
 
+- **Đã làm:** Rà báo cáo gốc A.8.19, xác minh ZIP A.8.8 và chạy hồi quy Edge sau thay đổi LangGraph.
+- **Kết quả:** Xác nhận 3/3 ca cấp gói và 0/2 nhãn chuyên gia. Lượt Edge hồi quy xuất đúng mã và hai nguồn LIVE (`edee52e`). [Trang bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
