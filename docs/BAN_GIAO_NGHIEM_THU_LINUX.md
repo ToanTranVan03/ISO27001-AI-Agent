@@ -1,4 +1,86 @@
-# Bàn giao nghiệm thu khắc phục Linux và hồ sơ 56 control
+Hãy trực tiếp hoàn thiện các phần còn thiếu của dự án ISO27001-AI-Agent trên nhánh ToanTuan7 theo hai ảnh tổng hợp góp ý của giảng viên. Làm trên repo hiện tại, giữ thay đổi đang làm dở của nhóm và tái sử dụng React, FastAPI, PostgreSQL, phân quyền, kho bằng chứng và lịch sử hiện có.
+
+Yêu cầu thực hiện đến khi có kết quả kiểm chứng: đọc repo, chạy lại hiện trạng, sửa mã, kiểm thử lại và bàn giao toàn bộ kết quả. Nếu một hạng mục cần thiết bị, nguồn doanh nghiệp, người chấm hoặc quyết định phê duyệt chưa có, hãy hoàn thành phần kỹ thuật và chuẩn bị hồ sơ để người phụ trách tiếp tục. Ghi đúng đầu vào còn thiếu và tiếp tục các phần độc lập.
+
+## 1. Xác nhận mốc hiện tại và các điểm còn thiếu
+
+Đọc commit mới nhất, hướng dẫn chạy, báo cáo nghiệm thu Linux gần nhất, tài liệu bốn màn hình, báo cáo 17 lượt đối chiếu và SoA dự thảo. Kiểm tra các mốc sau trên dữ liệu và mã nguồn hiện hành:
+
+- Phạm vi 56 control thuộc đồ án và 56 mẫu khắc phục.
+- Đợt chính còn 37/56 control thiếu nguồn ngoài preset. Trong 19 control có nguồn, 18 có nội dung dùng được và 1 cần thay nguồn.
+- Các ca bật MFA và cập nhật ứng dụng mẫu đã chạy trong lab. Bàn giao laptop đã có nhân viên thực hiện và người khác xác minh.
+- Ca Linux đã giữ đúng môi trường và ứng dụng từ lúc thu nguồn ban đầu đến phép đo lại, có biên nhận và PDF/Excel. Bước tạo phát hiện và duyệt giao A.8.8 trong lượt đã ghi nhận vẫn đi qua API. Nhân viên đã từng thao tác cập nhật tiến độ, gắn nguồn và gửi xác minh trên Edge.
+- Excel và JSON đã tra được mã phát hiện. PDF chưa hiện mã đó ở mốc trong ảnh.
+- Bốn màn hình đã có liên kết theo đợt, control và nguồn. Màn Thực nghiệm A.8 vẫn chưa dẫn trực tiếp đến mã phát hiện khắc phục Linux tương ứng. Hồ sơ thực nghiệm và khắc phục hiện là hai hồ sơ riêng.
+- Đã thử cùng ứng dụng mẫu trên Windows và Linux Debian trong container. Thiết bị thầy nêu ở đoạn ghi âm 08:43–09:35 chưa xác định chắc tên.
+- Đã có báo cáo 17 lượt thử và SoA dự thảo 56 dòng. Tại mốc trong ảnh, chưa có người chấm đủ điều kiện để tính kết quả đối chiếu độc lập, đợt chính chưa ghi quyết định áp dụng hoặc thẩm định hiện hành đủ để trình duyệt SoA.
+
+Nếu dữ liệu mới hơn ảnh, ghi số liệu mới kèm commit, đợt, ngày kiểm tra và nguồn. Ưu tiên xử lý những chỗ còn thiếu theo repo hiện hành.
+
+## 2. Chốt một lượt demo A.8.8 qua bốn màn hình, cùng một mã phát hiện
+
+Đây là hạng mục ưu tiên cao nhất. Tái sử dụng ca Linux giữ đúng đích đã tạo trước đó hoặc tạo một đợt nghiệm thu cô lập có cùng điều kiện. Dùng trình duyệt với React kết nối FastAPI và PostgreSQL thật. Dùng Edge nếu môi trường có Edge và ghi đúng trình duyệt thực tế.
+
+1. Xác định đúng tên, đường dẫn và luồng chuyển tiếp của bốn màn hình hiện có, trong đó có màn Thực nghiệm A.8. Hiển thị mã phát hiện và một đường dẫn trực tiếp tới hồ sơ khắc phục ở nơi người xem cần truy vết. Khi cần, cung cấp đường quay lại lượt thực nghiệm hoặc nguồn liên quan.
+2. Lưu liên kết rõ ràng giữa lượt Thực nghiệm A.8, kết quả hoặc nguồn quan sát và phát hiện khắc phục A.8.8 tương ứng. Kiểm tra cùng đợt, control, mục tiêu và quyền truy cập trước khi tạo liên kết. Cùng đợt và control vẫn có thể có nhiều phát hiện, nên cần đối chiếu theo mã phát hiện hoặc quan hệ đã lưu.
+3. Chạy một lượt bằng thao tác thật trên giao diện. Có thể chuẩn bị trước tài khoản, đợt và dữ liệu lab. Các thao tác cần trình diễn gồm thu và xem nguồn ban đầu, tạo phát hiện A.8.8, lập hoặc mở đề xuất, duyệt giao, người thực hiện mở việc, xử lý và cập nhật tiến độ, thu kết quả sau, gắn bằng chứng, gửi xác minh, chuyên viên thẩm định và xuất báo cáo.
+4. Đặc biệt chuyển hai bước từng chỉ được kiểm qua API sang nghiệm thu bằng thao tác trình duyệt: **tạo phát hiện A.8.8 và duyệt giao**. Dùng tài khoản chuyên viên và nhân viên riêng. Khi cần xác minh độc lập, dùng tài khoản đúng quyền và khác người thực hiện.
+5. Từ màn đầu đến báo cáo cuối, ghi lại cùng mã phát hiện, đợt, tiêu chí, mã môi trường đích, ứng dụng và ID nguồn trước–sau. Kiểm tra điều hướng, tải lại trang và mở liên kết trực tiếp. Thử một phát hiện khác cùng control để xác nhận giao diện mở đúng hồ sơ.
+6. Nếu giao diện thiếu nút, mất ngữ cảnh khi chuyển trang hoặc yêu cầu người dùng nhập lại thông tin đã có, sửa điểm đó bằng luồng và API hiện hành. Ghi riêng bước chạy trên UI thật, qua API, dùng mock hoặc chưa chạy. Chỉ đánh dấu demo xuyên suốt đạt khi các bước người dùng chính đã đi qua giao diện.
+
+## 3. Bổ sung mã phát hiện vào PDF và làm rõ kết quả trước–sau
+
+- Sửa trình xuất PDF để hiện mã phát hiện dễ đọc ở phần chi tiết của từng phát hiện. Nếu báo cáo chứa nhiều phát hiện, mỗi mục phải hiện đúng mã của mình.
+- Xuất lại PDF, Excel và JSON cho cùng ca A.8.8. Mở file và đối chiếu mã phát hiện, mã đợt, control, tiêu chí, mục tiêu Linux, ứng dụng, phiên bản trước–sau, ID bằng chứng, biên nhận, người thực hiện, người xác minh và kết luận.
+- Kiểm tra người xem có thể dùng riêng PDF để tra lại phát hiện trên giao diện. Kiểm tra tiếng Việt và trường hợp mã dài bị xuống dòng hoặc cắt mất.
+- Giữ kết luận theo đúng phạm vi quan sát. Nếu bằng chứng chỉ xác minh phiên bản ứng dụng mẫu đã thay đổi, ghi đúng nội dung đó và các phần còn thiếu. Trạng thái “cải thiện một phần” chỉ được cập nhật khi có căn cứ mới và thẩm định phù hợp.
+
+## 4. Phân biệt thao tác của công cụ và thao tác của con người
+
+- Đối chiếu 56 mẫu khắc phục với catalog. Mỗi mẫu cần có tiêu chí liên quan, đích áp dụng, bước thực hiện, vai trò phụ trách, bằng chứng cần nộp và cách đo hoặc kiểm tra lại.
+- Trên từng đầu việc, hiển thị rõ bước nào công cụ chạy trong lab, bước nào nhân viên thực hiện, bước nào chuyên viên duyệt hoặc thẩm định. Với bước dùng công cụ, hiện đích, người duyệt, kết quả thực thi và biên nhận. Với bước thủ công, dẫn đến đúng chỗ thao tác và nộp nguồn.
+- Ghi riêng các thao tác đã có công cụ thực hiện và các mẫu hỗ trợ giao việc, thu bằng chứng, xác minh. Giữ đúng phạm vi góp ý: 56 mẫu khắc phục phục vụ quy trình xử lý theo control. Hai ảnh không đặt yêu cầu triển khai 56 công cụ tự sửa.
+- Kiểm tra việc hoàn thành công việc, công cụ báo thành công hoặc nhân viên tải tệp chỉ cập nhật tiến độ tương ứng. Kết luận tiêu chí dựa vào bằng chứng và bước thẩm định có thẩm quyền.
+
+## 5. Xác minh thiết bị thầy nêu và bổ sung ca bản vá hệ điều hành
+
+1. Tìm bản ghi âm hoặc bản chép trong tài liệu được cung cấp, tập trung vào đoạn 08:43–09:35. Ghi tên thiết bị nghe rõ, mốc thời gian và phần còn mơ hồ. Nếu thiếu bản ghi hoặc chưa xác định chắc, ghi câu hỏi cụ thể cần nhóm hoặc giảng viên xác nhận trước khi chọn thiết bị đích.
+2. Lập bảng từng thiết bị hoặc môi trường đã xác định, gồm loại thiết bị, hệ điều hành, định danh tài sản, cách kiểm kê, nguồn đo phiên bản, loại cập nhật được hỗ trợ, quyền thực thi cần có và ca kiểm thử tương ứng. Phân biệt máy vật lý, máy ảo và container.
+3. Chạy hồi quy ca cập nhật ứng dụng mẫu trên Windows và Debian. Mỗi ca giữ đúng môi trường, ứng dụng, phép đo và biên nhận trước–sau. Ghi rõ Debian chạy trong container khi đó là môi trường thực tế.
+4. Với bản vá hệ điều hành, tìm môi trường thử nghiệm phù hợp, có quyền rõ ràng và đã được cấu hình cho đợt thử. Nếu có đủ điều kiện, triển khai hoặc tích hợp phép kiểm kê và đo trước–sau cho một ca bản vá cụ thể. Dùng công cụ cập nhật được hỗ trợ và phê duyệt trên môi trường thử. Ghi đúng định danh đích, bản vá hoặc gói đã áp dụng, phiên bản/build trước–sau, trạng thái khởi động lại nếu liên quan, biên nhận và kết quả thẩm định.
+5. Nếu chưa có môi trường hoặc quyền thực thi, hoàn thiện phần nhập nguồn, giao việc, ghi nhận kết quả và thẩm định. Chuẩn bị dữ liệu, điều kiện và kịch bản để chạy ngay khi có môi trường. Ghi kết quả cập nhật ứng dụng mẫu và kết quả bản vá hệ điều hành thành hai ca riêng.
+6. Thao tác thay đổi hệ thống chỉ dùng môi trường thử đã được cấp quyền. Với thiết bị doanh nghiệp, chuẩn bị đầu việc và hướng dẫn để người có thẩm quyền thực hiện, nộp bằng chứng rồi chuyển chuyên viên xác minh.
+
+## 6. Hoàn thiện nguồn và quyết định áp dụng cho phạm vi 56 control
+
+- Lập ma trận 56 dòng từ dữ liệu đợt chính, gồm mã control, tiêu chí, phạm vi, trạng thái áp dụng, nguồn hiện tại, loại nguồn, khả năng sử dụng, khoảng trống và người hoặc bộ phận cần cung cấp.
+- Đối chiếu danh sách 37 control thiếu nguồn ngoài preset và khoanh đúng 1 control cần thay nguồn ở mốc trong ảnh. Rà các tài liệu hợp lệ nhóm đã cung cấp, gắn vào đúng control khi đủ căn cứ và kiểm tra lại nội dung sau nhập.
+- Với từng nguồn còn thiếu, ghi cụ thể cần tài liệu, bản trích xuất hay phép đo gì, cần từ hệ thống hoặc bộ phận nào, thuộc thời điểm nào và tiêu chí nào dùng để nhận nguồn.
+- Phân biệt nguồn doanh nghiệp, nguồn lab và preset. Chỉ tính nguồn phù hợp với phạm vi và mục đích của đợt. Trường hợp cần quyết định áp dụng, lưu lý do, căn cứ, người có thẩm quyền và trạng thái chờ nếu chưa có quyết định.
+- Xuất số liệu trước–sau của đợt bổ sung nguồn để nhóm biết chính xác control nào đã có căn cứ và control nào còn chờ.
+
+## 7. Hoàn thiện đối chiếu Agent với người đánh giá và trình duyệt SoA
+
+- Đọc và kiểm tra lại báo cáo 17 lượt thử. Ghi số lượt đủ điều kiện, đã chấm độc lập, đang chờ chấm, thiếu nguồn, lỗi và bất đồng. Nêu mẫu số, nguồn nhãn và rubric. Chỉ tính kết quả đối chiếu độc lập từ các lượt có nhãn hợp lệ của người đủ điều kiện.
+- Dùng cùng phạm vi, rubric và bộ nguồn đã chốt cho Agent và người đánh giá. Giữ lịch sử từng bên. Nếu có người chấm thật, đưa hồ sơ qua đúng luồng chấm độc lập và xuất kết quả từ dữ liệu ghi nhận. Nếu chưa có, tạo bộ hồ sơ sẵn để giao chấm, cùng hướng dẫn, danh sách ca và số lượng đang chờ.
+- Xuất SoA dự thảo đủ 56 dòng theo dữ liệu hiện tại. Mỗi dòng có trạng thái quyết định áp dụng, lý do, tình trạng triển khai, nguồn và trạng thái thẩm định. Kiểm tra màn hình chỉ rõ điều kiện còn thiếu để trình duyệt.
+- Kiểm tra cổng trình duyệt và phê duyệt trên đợt cô lập. Trên đợt chính, chỉ ghi quyết định, thẩm định hoặc phê duyệt thật khi có đủ đầu vào và người có thẩm quyền. Bàn giao danh sách chính xác các dòng đang chờ và ai cần xử lý.
+
+## 8. Hồi quy và bàn giao
+
+- Chạy lại MFA, cập nhật ứng dụng Windows/Linux và bàn giao laptop. Với MFA xác minh riêng đăng ký và bắt buộc sử dụng. Với bàn giao kiểm tra đúng nhân viên, mã thiết bị và biên nhận.
+- Kiểm thử quyền xem, sửa, duyệt và tải báo cáo. Kiểm tra chặn tự xác minh, chặn gắn nguồn sai mục tiêu, xử lý nguồn thay đổi sau xác minh và khả năng truy lại hồ sơ sau tải lại trang hoặc khởi động lại API.
+- Chạy test backend, frontend, lint, build và các ca trình duyệt phù hợp. Sửa lỗi phát hiện được rồi chạy lại các phần liên quan.
+
+Bàn giao:
+1. Bảng đối chiếu từng ý trong hai ảnh, ghi trạng thái đạt, một phần, chưa đạt hoặc chờ đầu vào, kèm căn cứ.
+2. Một mã phát hiện A.8.8 truy được qua cả bốn màn hình, cùng đường dẫn/thứ tự thao tác, bằng chứng trước–sau, PDF có mã phát hiện, Excel và JSON đối chiếu.
+3. Kịch bản demo 7–10 phút ghi rõ màn hình, tài khoản theo vai trò, thao tác và kết quả cần nhìn thấy. Chỉ rõ bằng chứng chứng minh tạo phát hiện và duyệt giao đã chạy qua trình duyệt.
+4. Bảng thiết bị và hệ điều hành, kết quả hồi quy, kết quả ca bản vá nếu có và các mục cần xác nhận từ đoạn 08:43–09:35.
+5. Ma trận nguồn 56 control, danh sách nguồn còn cần, báo cáo đối chiếu Agent–người đánh giá và SoA dự thảo hoặc kết quả trình duyệt nếu đủ điều kiện.
+6. Danh sách file thay đổi, migration nếu có, môi trường, test, kết quả, lệnh chạy lại và các phần còn chờ người phụ trách.
+
+Thứ tự làm: hoàn thiện liên kết bốn màn hình và mã phát hiện trên PDF, chạy một lượt Linux trên giao diện từ đầu đến cuối, rồi chạy hồi quy và hoàn thiện các hạng mục về thiết bị, nguồn, đối chiếu và SoA. Ưu tiên chứng minh rõ cùng một phát hiện trả lời được ba câu hỏi của thầy: phát hiện gì, ai hoặc công cụ đã làm gì và bằng chứng nào cho thấy kết quả sau khắc phục.# Bàn giao nghiệm thu khắc phục Linux và hồ sơ 56 control
 
 | Góp ý | Kết quả |
 |---|---|

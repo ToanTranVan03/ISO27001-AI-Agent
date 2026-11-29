@@ -1,0 +1,2673 @@
+{
+  "protocol": "isolated-real-write-acceptance-v1",
+  "checked_at": "2026-11-27T06:27:45.364427+07:00",
+  "database": "iso_acceptance_5da691cb8890",
+  "test_data_only": true,
+  "human_assessment": false,
+  "professional_approval": false,
+  "api_mocked": false,
+  "passed": true,
+  "database_dropped": true,
+  "main_table_counts_unchanged": true,
+  "browser_exit_code": 0,
+  "remediation_restart_persistence": true,
+  "remediation_receipt": {
+    "origin": "SYNTHETIC_DISPOSABLE_DATABASE_ONLY",
+    "records": {
+      "remediation": [
+        {
+          "record_id": "408a7dee-4ce4-449a-9d07-a9b03b29fc95",
+          "kind": "finding",
+          "version": 12,
+          "document": {
+            "risk": "unconfirmed",
+            "actions": [
+              {
+                "state": "CLOSED",
+                "steps": "Request responsible owner records, inspect scope, upload and independently review.",
+                "tasks": [
+                  {
+                    "done": true,
+                    "title": "Collect test records",
+                    "task_id": "56c9e2d8-ea1f-4486-8fd4-d833bfbe04d1"
+                  },
+                  {
+                    "done": true,
+                    "title": "Review and submit test records",
+                    "task_id": "db8c1730-5753-4b09-b80d-caaac7a9f254"
+                  }
+                ],
+                "title": "Obtain and verify a synthetic HR record",
+                "problem": "",
+                "assignee": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "due_date": "2099-12-31",
+                "evidence": [
+                  {
+                    "evidence_id": "WEB-661ee09c32f7616a4fef111a250032e5",
+                    "sha256_hash": "3bc9b391084658129438ff307cd0d8801f54884878ce6b9ba3c2cd42a7c56642"
+                  }
+                ],
+                "priority": "medium",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76",
+                "objective": "",
+                "rationale": "",
+                "resources": "Test owner and isolated record",
+                "acceptance": "Reviewer inspects each criterion and cites the new test artifact",
+                "department": "Test HR",
+                "approved_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "verifications": [
+                  {
+                    "at": "2026-11-26T23:29:03.047414+00:00",
+                    "note": "SYNTHETIC acceptance test, not professional verification",
+                    "outcome": "partial",
+                    "conclusion": null,
+                    "reviewer_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "review_token": "24fc990b3254da45c89ab414a10f4b97034d6190283076459ba6199df51e275b",
+                    "human_reviewed_at": null,
+                    "human_review_signature": "2c4c224fa1e1dda8ca67473a37217a4c079d25d249b1f5db86f6ffcb6fceaa37"
+                  },
+                  {
+                    "at": "2026-11-26T23:29:03.747634+00:00",
+                    "note": "SYNTHETIC acceptance test, not professional verification",
+                    "outcome": "accepted",
+                    "conclusion": "Compliant",
+                    "reviewer_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "review_token": "24fc990b3254da45c89ab414a10f4b97034d6190283076459ba6199df51e275b",
+                    "human_reviewed_at": "2026-11-26T23:29:03.573561+00:00",
+                    "human_review_signature": "b19bc3a8d57568e307e4ffbb2648f67ed477b54bf70e43835efd9721bfd79ebd"
+                  }
+                ],
+                "recheck_method": "",
+                "possible_causes": "",
+                "proposal_origin": "CONSULTANT_DRAFT",
+                "submitted_token": "24fc990b3254da45c89ab414a10f4b97034d6190283076459ba6199df51e275b",
+                "target_location": "",
+                "collaborator_ids": [
+                  "4fd4b4e5-1b6d-4c19-948b-8dff2cc672ba"
+                ],
+                "estimated_effort": "",
+                "required_evidence": "",
+                "clarification_questions": []
+              }
+            ],
+            "history": [
+              {
+                "at": "2026-11-26T23:29:00.662954+00:00",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "command": "propose"
+              },
+              {
+                "at": "2026-11-26T23:29:00.907443+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "consultant",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "after": "NOT_STARTED",
+                "before": "PENDING_APPROVAL",
+                "command": "approve",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:01.206910+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "4fd4b4e5-1b6d-4c19-948b-8dff2cc672ba",
+                "after": "IN_PROGRESS",
+                "before": "NOT_STARTED",
+                "command": "start",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:01.774278+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "after": "IN_PROGRESS",
+                "before": "IN_PROGRESS",
+                "command": "task",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:02.040159+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "after": "IN_PROGRESS",
+                "before": "IN_PROGRESS",
+                "command": "task",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:02.341205+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "after": "IN_PROGRESS",
+                "before": "IN_PROGRESS",
+                "command": "attach",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:02.553182+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "after": "AWAITING_VERIFICATION",
+                "before": "IN_PROGRESS",
+                "command": "submit",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:03.047414+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "consultant",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "after": "REWORK",
+                "before": "AWAITING_VERIFICATION",
+                "command": "verify",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:03.240198+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "operator",
+                "actor": "19044ec2-a515-4d89-aac8-7abd4e9d6599",
+                "after": "AWAITING_VERIFICATION",
+                "before": "REWORK",
+                "command": "submit",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:03.747634+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "consultant",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "after": "VERIFIED",
+                "before": "AWAITING_VERIFICATION",
+                "command": "verify",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              },
+              {
+                "at": "2026-11-26T23:29:03.973469+00:00",
+                "note": "SYNTHETIC acceptance test, not professional verification",
+                "role": "consultant",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "after": "CLOSED",
+                "before": "VERIFIED",
+                "command": "close",
+                "action_id": "4411f30d-2374-446b-91ff-356d05d45e76"
+              }
+            ],
+            "baseline": {
+              "criteria": [
+                "Tồn tại hồ sơ kiểm tra lý lịch",
+                "Có xác nhận từ bộ phận nhân sự (HR)"
+              ],
+              "evidence": [
+                {
+                  "source": "upload-source://A.6.1/changed-record.txt",
+                  "evidence_id": "WEB-99b99fbabc8b41505cd90632974336e5",
+                  "sha256_hash": "56e4e5efec8adcdb0dd785078ec02585f6a21665592079ce24249a6b6a87a3e3",
+                  "evidence_type": "EVID_PPL_HR_RECORD"
+                },
+                {
+                  "source": "upload-source://A.6.1/synthetic-record.txt",
+                  "evidence_id": "WEB-26fa6843a4f7c7a1418caa400f178eee",
+                  "sha256_hash": "182e887273c84f7937927ef601d61d23fa99382ffa905a7762b3a522ed8ed2e4",
+                  "evidence_type": "EVID_PPL_HR_RECORD"
+                }
+              ],
+              "conclusion": "Chưa đánh giá",
+              "human_review": null,
+              "review_token": "10bc89df7d48ef22ca41143e2c9157024fc3392c5f9d10d771337a5400cfc3eb"
+            },
+            "location": "Test HR service",
+            "control_id": "A.6.1",
+            "created_at": "2026-11-26T23:29:00.473539+00:00",
+            "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+            "finding_id": "408a7dee-4ce4-449a-9d07-a9b03b29fc95",
+            "root_cause": "Unconfirmed, requires investigation",
+            "description": "SYNTHETIC test: recorded HR evidence needs further verification",
+            "rubric_sha256": "dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c",
+            "context_snapshot": {
+              "version": 1,
+              "document": {
+                "name": "SYNTHETIC acceptance company",
+                "risks": "Unverified sample risk",
+                "sector": "Software test only",
+                "contact": "Synthetic test owner",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:29:00.063980+00:00",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "before": null
+                  }
+                ],
+                "locations": "Test location",
+                "isms_scope": "Disposable test records for one isolated service",
+                "departments": "Test IT",
+                "obligations": "Not assessed; synthetic test only",
+                "assets_systems": "Test file system",
+                "standard_reference": "ISO/IEC 27001:2022; Amd 1:2024 — cần xác nhận tài liệu được cấp phép/phạm vi"
+              }
+            },
+            "certification_claim": false,
+            "root_cause_confirmed": false
+          }
+        },
+        {
+          "record_id": "7f7c009b-bdcd-5b33-934e-15251ad2c976",
+          "kind": "context",
+          "version": 1,
+          "document": {
+            "name": "SYNTHETIC acceptance company",
+            "risks": "Unverified sample risk",
+            "sector": "Software test only",
+            "contact": "Synthetic test owner",
+            "history": [
+              {
+                "at": "2026-11-26T23:29:00.063980+00:00",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "before": null
+              }
+            ],
+            "locations": "Test location",
+            "isms_scope": "Disposable test records for one isolated service",
+            "departments": "Test IT",
+            "obligations": "Not assessed; synthetic test only",
+            "assets_systems": "Test file system",
+            "standard_reference": "ISO/IEC 27001:2022; Amd 1:2024 — cần xác nhận tài liệu được cấp phép/phạm vi"
+          }
+        },
+        {
+          "record_id": "81b3857f-1d6a-4bf6-bb3d-f2d151331fb9",
+          "kind": "finding",
+          "version": 2,
+          "document": {
+            "risk": "unconfirmed",
+            "actions": [
+              {
+                "model": "qwen2.5:7b",
+                "state": "PENDING_APPROVAL",
+                "steps": "1. Thu thập hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR. 2. Xác minh hồ sơ kiểm tra lý lịch được lưu trữ. 3. So sánh và xác định bất đồng. 4. Cải thiện quy trình lưu trữ.",
+                "tasks": [
+                  {
+                    "done": false,
+                    "title": "Thu thập hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR.",
+                    "task_id": "84d2d7bf-a270-40dc-a3c9-81e6bd9ad2b0"
+                  },
+                  {
+                    "done": false,
+                    "title": "Xác minh hồ sơ kiểm tra lý lịch được lưu trữ.",
+                    "task_id": "b6b5d96a-338a-4d9a-af76-2442c4892d1b"
+                  },
+                  {
+                    "done": false,
+                    "title": "So sánh và xác định bất đồng.",
+                    "task_id": "7d7a42ec-4658-4639-aaf6-be82359b0096"
+                  },
+                  {
+                    "done": false,
+                    "title": "Cải thiện quy trình lưu trữ.",
+                    "task_id": "d4d826d2-d69f-4495-a44c-a25960b686c0"
+                  }
+                ],
+                "title": "Đánh giá quy trình lưu trữ hồ sơ kiểm tra lý lịch",
+                "problem": "Hồ sơ kiểm tra lý lịch được tạo giả trong quá trình kiểm thử.",
+                "assignee": null,
+                "due_date": null,
+                "evidence": [],
+                "priority": "medium",
+                "action_id": "d8044df1-9e0e-4d87-b65c-1c3b1673b8bd",
+                "objective": "Xác minh và cải thiện quy trình lưu trữ hồ sơ kiểm tra lý lịch.",
+                "rationale": "Để đảm bảo quy trình lưu trữ hồ sơ kiểm tra lý lịch tuân thủ đúng quy định.",
+                "resources": "Cần xác định",
+                "acceptance": "Quy trình lưu trữ hồ sơ kiểm tra lý lịch tuân thủ đúng quy định.",
+                "department": "Test IT",
+                "raw_proposal": "{\n  \"problem\": \"Hồ sơ kiểm tra lý lịch được tạo giả trong quá trình kiểm thử.\",\n  \"possible_causes\": \"Cần kiểm chứng nguyên nhân chính xác.\",\n  \"objective\": \"Xác minh và cải thiện quy trình lưu trữ hồ sơ kiểm tra lý lịch.\",\n  \"rationale\": \"Để đảm bảo quy trình lưu trữ hồ sơ kiểm tra lý lịch tuân thủ đúng quy định.\",\n  \"target_location\": \"Test HR\",\n  \"estimated_effort\": \"Cần xác định\",\n  \"required_evidence\": \"Hồ sơ kiểm tra lý lịch thực tế từ bộ phận nhân sự (HR).\",\n  \"recheck_method\": \"Kiểm tra lại bằng cách so sánh hồ sơ kiểm tra lý lịch thực tế với hồ sơ được lưu trữ.\",\n  \"title\": \"Đánh giá quy trình lưu trữ hồ sơ kiểm tra lý lịch\",\n  \"steps\": \"1. Thu thập hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR. 2. Xác minh hồ sơ kiểm tra lý lịch được lưu trữ. 3. So sánh và xác định bất đồng. 4. Cải thiện quy trình lưu trữ.\",\n  \"acceptance\": \"Quy trình lưu trữ hồ sơ kiểm tra lý lịch tuân thủ đúng quy định.\",\n  \"department\": \"Test IT\",\n  \"resources\": \"Cần xác định\",\n  \"tasks\": [\n    \"Thu thập hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR.\",\n    \"Xác minh hồ sơ kiểm tra lý lịch được lưu trữ.\",\n    \"So sánh và xác định bất đồng.\",\n    \"Cải thiện quy trình lưu trữ.\"\n  ],\n  \"clarification_questions\": [\n    \"Hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR đã được thu thập chưa?\",\n    \"Quy trình lưu trữ hồ sơ kiểm tra lý lịch hiện tại là gì?\",\n    \"Cần bao nhiêu thời gian để hoàn thành việc đánh giá?\",\n    \"Có nguồn lực nào sẵn có để hỗ trợ công việc này không?\"\n  ]\n}",
+                "verifications": [],
+                "recheck_method": "Kiểm tra lại bằng cách so sánh hồ sơ kiểm tra lý lịch thực tế với hồ sơ được lưu trữ.",
+                "possible_causes": "Cần kiểm chứng nguyên nhân chính xác.",
+                "proposal_origin": "OLLAMA_DRAFT_REQUIRES_REVIEW",
+                "target_location": "Test HR",
+                "estimated_effort": "Cần xác định",
+                "required_evidence": "Hồ sơ kiểm tra lý lịch thực tế từ bộ phận nhân sự (HR).",
+                "clarification_questions": [
+                  "Hồ sơ kiểm tra lý lịch thực tế từ bộ phận HR đã được thu thập chưa?",
+                  "Quy trình lưu trữ hồ sơ kiểm tra lý lịch hiện tại là gì?",
+                  "Cần bao nhiêu thời gian để hoàn thành việc đánh giá?",
+                  "Có nguồn lực nào sẵn có để hỗ trợ công việc này không?"
+                ]
+              }
+            ],
+            "history": [
+              {
+                "at": "2026-11-26T23:29:18.198931+00:00",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "command": "ai_proposal",
+                "action_id": "d8044df1-9e0e-4d87-b65c-1c3b1673b8bd"
+              }
+            ],
+            "baseline": {
+              "criteria": [
+                "Tồn tại hồ sơ kiểm tra lý lịch",
+                "Có xác nhận từ bộ phận nhân sự (HR)"
+              ],
+              "evidence": [
+                {
+                  "source": "upload-source://A.6.1/after-remediation.txt",
+                  "evidence_id": "WEB-661ee09c32f7616a4fef111a250032e5",
+                  "sha256_hash": "3bc9b391084658129438ff307cd0d8801f54884878ce6b9ba3c2cd42a7c56642",
+                  "evidence_type": "EVID_PPL_HR_RECORD"
+                },
+                {
+                  "source": "upload-source://A.6.1/changed-record.txt",
+                  "evidence_id": "WEB-99b99fbabc8b41505cd90632974336e5",
+                  "sha256_hash": "56e4e5efec8adcdb0dd785078ec02585f6a21665592079ce24249a6b6a87a3e3",
+                  "evidence_type": "EVID_PPL_HR_RECORD"
+                },
+                {
+                  "source": "upload-source://A.6.1/synthetic-record.txt",
+                  "evidence_id": "WEB-26fa6843a4f7c7a1418caa400f178eee",
+                  "sha256_hash": "182e887273c84f7937927ef601d61d23fa99382ffa905a7762b3a522ed8ed2e4",
+                  "evidence_type": "EVID_PPL_HR_RECORD"
+                }
+              ],
+              "conclusion": "Chưa đánh giá",
+              "human_review": {
+                "protocol": "human-criteria-review-v2",
+                "rationale": "SYNTHETIC test confirms validator wiring only; not an actual human assessment.",
+                "conclusion": "Compliant",
+                "control_id": "A.6.1",
+                "reviewed_at": "2026-11-26T23:29:03.573561+00:00",
+                "reviewed_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "evidence_ids": [
+                  "WEB-661ee09c32f7616a4fef111a250032e5"
+                ],
+                "review_token": "24fc990b3254da45c89ab414a10f4b97034d6190283076459ba6199df51e275b",
+                "criteria_reviews": [
+                  {
+                    "verdict": "met",
+                    "rationale": "Synthetic fixture satisfies this test criterion only, not an actual audit judgment.",
+                    "evidence_ids": [
+                      "WEB-661ee09c32f7616a4fef111a250032e5"
+                    ],
+                    "criterion_index": 0
+                  },
+                  {
+                    "verdict": "met",
+                    "rationale": "Synthetic fixture satisfies this test criterion only, not an actual audit judgment.",
+                    "evidence_ids": [
+                      "WEB-661ee09c32f7616a4fef111a250032e5"
+                    ],
+                    "criterion_index": 1
+                  }
+                ],
+                "machine_conclusion": "Chưa đánh giá"
+              },
+              "review_token": "24fc990b3254da45c89ab414a10f4b97034d6190283076459ba6199df51e275b"
+            },
+            "location": "Test HR",
+            "control_id": "A.6.1",
+            "created_at": "2026-11-26T23:29:05.890313+00:00",
+            "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+            "finding_id": "81b3857f-1d6a-4bf6-bb3d-f2d151331fb9",
+            "root_cause": "Not confirmed, requires review",
+            "description": "SYNTHETIC test: review future record retention workflow",
+            "rubric_sha256": "dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c",
+            "context_snapshot": {
+              "version": 1,
+              "document": {
+                "name": "SYNTHETIC acceptance company",
+                "risks": "Unverified sample risk",
+                "sector": "Software test only",
+                "contact": "Synthetic test owner",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:29:00.063980+00:00",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "before": null
+                  }
+                ],
+                "locations": "Test location",
+                "isms_scope": "Disposable test records for one isolated service",
+                "departments": "Test IT",
+                "obligations": "Not assessed; synthetic test only",
+                "assets_systems": "Test file system",
+                "standard_reference": "ISO/IEC 27001:2022; Amd 1:2024 — cần xác nhận tài liệu được cấp phép/phạm vi"
+              }
+            },
+            "certification_claim": false,
+            "root_cause_confirmed": false
+          }
+        }
+      ],
+      "governance": [
+        {
+          "record_id": "03ed0acd-8d09-41b2-abe3-eece56b37265",
+          "kind": "requirement",
+          "version": 3,
+          "document": {
+            "title": "SYNTHETIC internal review requirement",
+            "status": "DRAFT",
+            "history": [
+              {
+                "at": "2026-11-26T23:29:19.948677+00:00",
+                "note": "Synthetic requirement fixture, not licensed standard content",
+                "actor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                "event": "create",
+                "before": null
+              },
+              {
+                "at": "2026-11-26T23:29:20.040091+00:00",
+                "note": "Synthetic second-person source review, no factual compliance assertion.",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "event": "acknowledge"
+              },
+              {
+                "at": "2026-11-26T23:29:20.140020+00:00",
+                "note": "Synthetic source version update must invalidate old acknowledgment",
+                "actor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                "event": "edit",
+                "before": {
+                  "title": "SYNTHETIC internal review requirement",
+                  "status": "ACKNOWLEDGED",
+                  "category": "internal",
+                  "reference": "TEST-INTERNAL-01",
+                  "control_ids": [
+                    "A.6.1"
+                  ],
+                  "description": "Synthetic source-backed requirement for software acceptance only.",
+                  "last_editor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                  "rights_basis": "Synthetic test content authored solely for software acceptance",
+                  "source_version": "test-v1",
+                  "context_version": 1,
+                  "source_reference": "SYNTHETIC fixture document reference; not a legal or ISO claim",
+                  "applicability_scope": "Disposable database and test service only",
+                  "independently_verified": false,
+                  "affects_soa_automatically": false
+                }
+              }
+            ],
+            "category": "internal",
+            "reference": "TEST-INTERNAL-01",
+            "control_ids": [
+              "A.6.1"
+            ],
+            "description": "Synthetic source-backed requirement for software acceptance only.",
+            "last_editor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+            "rights_basis": "Synthetic test content authored solely for software acceptance",
+            "source_version": "test-v2",
+            "context_version": 1,
+            "source_reference": "SYNTHETIC fixture document reference; not a legal or ISO claim",
+            "applicability_scope": "Disposable database and test service only",
+            "independently_verified": false,
+            "affects_soa_automatically": false
+          }
+        },
+        {
+          "record_id": "a8097ff1-ba23-4930-9ec3-6ae6edc97b11",
+          "kind": "risk",
+          "version": 3,
+          "document": {
+            "asset": "Isolated test service",
+            "title": "SYNTHETIC service availability risk",
+            "impact": 4,
+            "status": "ACKNOWLEDGED",
+            "history": [
+              {
+                "at": "2026-11-26T23:29:19.400654+00:00",
+                "note": "Synthetic risk fixture only, no professional estimate",
+                "actor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                "event": "create",
+                "before": null
+              },
+              {
+                "at": "2026-11-26T23:29:19.675541+00:00",
+                "note": "Synthetic residual values for validation wiring only",
+                "actor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                "event": "edit",
+                "before": {
+                  "asset": "Isolated test service",
+                  "title": "SYNTHETIC service availability risk",
+                  "impact": 4,
+                  "status": "DRAFT",
+                  "due_date": "2099-12-31",
+                  "owner_id": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                  "scenario": "Synthetic test scenario, not an actual threat assessment",
+                  "rationale": "Synthetic fixture: review actual scope before scoring",
+                  "treatment": "mitigate",
+                  "likelihood": 3,
+                  "control_ids": [
+                    "A.6.1"
+                  ],
+                  "finding_ids": [],
+                  "last_editor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+                  "treatment_plan": "Synthetic plan: collect records, act and verify results",
+                  "context_version": 1,
+                  "residual_impact": null,
+                  "residual_likelihood": null,
+                  "independently_verified": false,
+                  "affects_soa_automatically": false
+                }
+              },
+              {
+                "at": "2026-11-26T23:29:19.838824+00:00",
+                "note": "Synthetic separate review, not acceptance of any actual enterprise risk.",
+                "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "event": "acknowledge"
+              }
+            ],
+            "due_date": "2099-12-31",
+            "owner_id": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+            "scenario": "Synthetic test scenario, not an actual threat assessment",
+            "rationale": "Synthetic fixture: review actual scope before scoring",
+            "treatment": "mitigate",
+            "likelihood": 3,
+            "control_ids": [
+              "A.6.1"
+            ],
+            "finding_ids": [],
+            "last_editor": "46bdff90-b07a-44b8-bd85-de1b886590f8",
+            "treatment_plan": "Synthetic plan: collect records, act and verify results",
+            "context_version": 1,
+            "residual_impact": 2,
+            "residual_likelihood": 2,
+            "independently_verified": false,
+            "affects_soa_automatically": false,
+            "inherent_score": 12,
+            "residual_score": 4,
+            "scoring_method": "PROJECT_5x5_NOT_AN_ISO_MANDATE"
+          }
+        }
+      ],
+      "clients": {
+        "clients": [
+          {
+            "client_id": "6744b781-acb4-406e-9184-d3ce4627f20f",
+            "name": "SYNTHETIC Client A",
+            "profile": {
+              "name": "SYNTHETIC Client A",
+              "sector": "SYNTHETIC test sector",
+              "contact": "SYNTHETIC revised contact",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:02.264158+00:00",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "before": {
+                    "name": "SYNTHETIC Client A",
+                    "sector": "SYNTHETIC test sector",
+                    "contact": "SYNTHETIC fixture owner",
+                    "locations": "Disposable test only",
+                    "data_classification": "user_supplied"
+                  }
+                }
+              ],
+              "locations": "Disposable test only",
+              "data_classification": "user_supplied"
+            },
+            "version": 2,
+            "campaigns": [
+              {
+                "assessment_id": "9a7a01b7-fee3-49d1-814e-b7b54d206088",
+                "name": "SYNTHETIC Client A assessment",
+                "period": {
+                  "period_end": null,
+                  "period_start": null,
+                  "assessment_kind": "ad_hoc"
+                }
+              },
+              {
+                "assessment_id": "51f42d22-ca55-4ccb-b8ab-d8dbb296247b",
+                "name": "SYNTHETIC Client A followup",
+                "period": {
+                  "period_end": null,
+                  "period_start": null,
+                  "assessment_kind": "ad_hoc"
+                }
+              }
+            ]
+          },
+          {
+            "client_id": "d2c280bc-916d-4199-9c86-0e50372fd66a",
+            "name": "SYNTHETIC Client B",
+            "profile": {
+              "name": "SYNTHETIC Client B",
+              "sector": "SYNTHETIC test sector",
+              "contact": "SYNTHETIC fixture owner",
+              "locations": "Disposable test only",
+              "data_classification": "user_supplied"
+            },
+            "version": 1,
+            "campaigns": [
+              {
+                "assessment_id": "69162cdf-9ed3-486f-bff9-6a5f0cec592e",
+                "name": "SYNTHETIC Client B assessment",
+                "period": {
+                  "period_end": null,
+                  "period_start": null,
+                  "assessment_kind": "ad_hoc"
+                }
+              }
+            ]
+          },
+          {
+            "client_id": "c9c34410-e972-420c-857d-b43cbefd1e0c",
+            "name": "SYNTHETIC employee participation",
+            "profile": {
+              "name": "SYNTHETIC employee participation",
+              "sector": "Acceptance only",
+              "contact": "Synthetic fixture owner",
+              "locations": "",
+              "data_classification": "user_supplied"
+            },
+            "version": 1,
+            "campaigns": [
+              {
+                "assessment_id": "c907cd05-0dd6-45b5-82cc-63df4a42dfda",
+                "name": "Employee participation test",
+                "period": {
+                  "period_end": null,
+                  "period_start": null,
+                  "assessment_kind": "ad_hoc"
+                }
+              }
+            ]
+          },
+          {
+            "client_id": "be5fde6d-c36a-4cbf-afc1-9db7c001c382",
+            "name": "SYNTHETIC SYNTH-001",
+            "profile": {
+              "name": "SYNTHETIC SYNTH-001",
+              "sector": "Synthetic development only",
+              "contact": "Generated fixture — no real person",
+              "locations": "Isolated demonstration",
+              "data_classification": "synthetic_development"
+            },
+            "version": 1,
+            "campaigns": [
+              {
+                "assessment_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+                "name": "SYNTHETIC 2024-01",
+                "period": {
+                  "period_end": "2024-01-31",
+                  "period_start": "2024-01-01",
+                  "assessment_kind": "monthly"
+                }
+              },
+              {
+                "assessment_id": "db25319f-3c7e-4fe3-8108-37d15f618228",
+                "name": "SYNTHETIC 2024-02",
+                "period": {
+                  "period_end": "2024-02-29",
+                  "period_start": "2024-02-01",
+                  "assessment_kind": "monthly"
+                }
+              }
+            ]
+          }
+        ],
+        "can_manage": true,
+        "note": "Chỉ đợt được cấp quyền; doanh nghiệp mới bắt đầu rỗng, không tự nạp preset."
+      },
+      "client_inventory": {
+        "9a7a01b7-fee3-49d1-814e-b7b54d206088": {
+          "name": "SYNTHETIC Client A",
+          "assessment_id": "9a7a01b7-fee3-49d1-814e-b7b54d206088",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001",
+              "employee_id": "EMP-001",
+              "legacy_id": "HF-001",
+              "name": "SYNTHETIC declared person A",
+              "department": "Test IT",
+              "role": "Test engineer",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            }
+          ],
+          "accounts": [
+            {
+              "mfa": null,
+              "active": null,
+              "origin": "user_declared_not_verified",
+              "id": "ACCOUNT-001",
+              "person_id": "EMP-001",
+              "system": "Synthetic test system"
+            }
+          ],
+          "devices": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-001",
+              "person_id": "EMP-001",
+              "type": "Synthetic test endpoint",
+              "encrypted": null,
+              "returned": false
+            }
+          ],
+          "assets": [
+            {
+              "asset_id": "DEVICE-001",
+              "asset_type": "hardware",
+              "asset_name": "Synthetic test endpoint",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-001",
+              "relationships": [
+                {
+                  "employee_id": "EMP-001",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "SOFTWARE-001",
+              "asset_type": "software",
+              "asset_name": "Tài khoản service test",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-001",
+              "relationships": [
+                {
+                  "employee_id": "EMP-001",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            }
+          ],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "3b9eeaf20629362f9449167778d0658f901652c8a056781c48c98ca0985c4ac1",
+          "actions": [],
+          "synthetic_dataset": false,
+          "can_manage_inventory": true
+        },
+        "51f42d22-ca55-4ccb-b8ab-d8dbb296247b": {
+          "name": "SYNTHETIC Client A",
+          "assessment_id": "51f42d22-ca55-4ccb-b8ab-d8dbb296247b",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [],
+          "accounts": [],
+          "devices": [],
+          "assets": [],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "fcc820603173c04d93a198375b458b8458b37b7beada838fcc8184c636387a22",
+          "actions": [],
+          "synthetic_dataset": false,
+          "can_manage_inventory": true
+        },
+        "69162cdf-9ed3-486f-bff9-6a5f0cec592e": {
+          "name": "SYNTHETIC Client B",
+          "assessment_id": "69162cdf-9ed3-486f-bff9-6a5f0cec592e",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [],
+          "accounts": [],
+          "devices": [],
+          "assets": [],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "39b5f4c33674958898ee00db348d636567c45cc4584c950a4888fc8cf75ebda9",
+          "actions": [],
+          "synthetic_dataset": false,
+          "can_manage_inventory": true
+        },
+        "c907cd05-0dd6-45b5-82cc-63df4a42dfda": {
+          "name": "SYNTHETIC employee participation",
+          "assessment_id": "c907cd05-0dd6-45b5-82cc-63df4a42dfda",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001",
+              "employee_id": "EMP-001",
+              "legacy_id": "HF-001",
+              "name": "Synthetic participating person",
+              "department": "Test IT",
+              "role": "Test role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-002",
+              "employee_id": "EMP-002",
+              "legacy_id": "HF-002",
+              "name": "Synthetic other person",
+              "department": "Test IT",
+              "role": "Test role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            }
+          ],
+          "accounts": [
+            {
+              "mfa": null,
+              "active": null,
+              "origin": "user_declared_not_verified",
+              "id": "ACCOUNT-001",
+              "person_id": "EMP-001",
+              "system": "Test IAM account"
+            }
+          ],
+          "devices": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-001",
+              "person_id": "EMP-001",
+              "type": "Test laptop",
+              "encrypted": null,
+              "returned": false
+            }
+          ],
+          "assets": [
+            {
+              "asset_id": "DEVICE-001",
+              "asset_type": "hardware",
+              "asset_name": "Test laptop",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-001",
+              "relationships": [
+                {
+                  "employee_id": "EMP-001",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            }
+          ],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "302997ea68899afd7aefa0d74ab147a628a256e8d2f525628ff5f8bb18ca1e33",
+          "actions": [],
+          "synthetic_dataset": false,
+          "can_manage_inventory": true
+        },
+        "39b00754-199b-49f7-8159-75924d1c4fec": {
+          "name": "SYNTHETIC SYNTH-001",
+          "assessment_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001",
+              "employee_id": "EMP-001",
+              "legacy_id": "HF-001",
+              "name": "SYNTHETIC person 1",
+              "department": "DEP-02",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-002",
+              "employee_id": "EMP-002",
+              "legacy_id": "HF-002",
+              "name": "SYNTHETIC person 2",
+              "department": "DEP-03",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-003",
+              "employee_id": "EMP-003",
+              "legacy_id": "HF-003",
+              "name": "SYNTHETIC person 3",
+              "department": "DEP-01",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-004",
+              "employee_id": "EMP-004",
+              "legacy_id": "HF-004",
+              "name": "SYNTHETIC person 4",
+              "department": "DEP-02",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-005",
+              "employee_id": "EMP-005",
+              "legacy_id": "HF-005",
+              "name": "SYNTHETIC person 5",
+              "department": "DEP-03",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-006",
+              "employee_id": "EMP-006",
+              "legacy_id": "HF-006",
+              "name": "SYNTHETIC person 6",
+              "department": "DEP-01",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            }
+          ],
+          "accounts": [
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001-EMAIL",
+              "person_id": "EMP-001",
+              "system": "SYNTHETIC EMP-001-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-002-EMAIL",
+              "person_id": "EMP-002",
+              "system": "SYNTHETIC EMP-002-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-003-EMAIL",
+              "person_id": "EMP-003",
+              "system": "SYNTHETIC EMP-003-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-004-EMAIL",
+              "person_id": "EMP-004",
+              "system": "SYNTHETIC EMP-004-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-005-EMAIL",
+              "person_id": "EMP-005",
+              "system": "SYNTHETIC EMP-005-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-006-EMAIL",
+              "person_id": "EMP-006",
+              "system": "SYNTHETIC EMP-006-EMAIL"
+            }
+          ],
+          "devices": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-1",
+              "person_id": "EMP-001",
+              "type": "SYNTHETIC DEVICE-1",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-2",
+              "person_id": "EMP-002",
+              "type": "SYNTHETIC DEVICE-2",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-3",
+              "person_id": "EMP-003",
+              "type": "SYNTHETIC DEVICE-3",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-4",
+              "person_id": "EMP-004",
+              "type": "SYNTHETIC DEVICE-4",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-5",
+              "person_id": "EMP-005",
+              "type": "SYNTHETIC DEVICE-5",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-6",
+              "person_id": "EMP-006",
+              "type": "SYNTHETIC DEVICE-6",
+              "encrypted": null,
+              "returned": false
+            }
+          ],
+          "assets": [
+            {
+              "asset_id": "DEVICE-1",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-1",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-001",
+              "relationships": [
+                {
+                  "employee_id": "EMP-001",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-2",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-2",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-002",
+              "relationships": [
+                {
+                  "employee_id": "EMP-002",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-3",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-3",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-003",
+              "relationships": [
+                {
+                  "employee_id": "EMP-003",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-4",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-4",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-004",
+              "relationships": [
+                {
+                  "employee_id": "EMP-004",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-5",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-5",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-005",
+              "relationships": [
+                {
+                  "employee_id": "EMP-005",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-6",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-6",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-006",
+              "relationships": [
+                {
+                  "employee_id": "EMP-006",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            }
+          ],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "1e6500ba25669de6bc850b9bafa64924d99d62c1fc20f503c522c0e5dd996d5e",
+          "actions": [],
+          "synthetic_dataset": true,
+          "can_manage_inventory": true
+        },
+        "db25319f-3c7e-4fe3-8108-37d15f618228": {
+          "name": "SYNTHETIC SYNTH-001",
+          "assessment_id": "db25319f-3c7e-4fe3-8108-37d15f618228",
+          "synthetic": false,
+          "source": "postgresql://assessment/company",
+          "schema_version": 1,
+          "assessment_date": "2026-11-27",
+          "policies": {},
+          "lab_config": {},
+          "people": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001",
+              "employee_id": "EMP-001",
+              "legacy_id": "HF-001",
+              "name": "SYNTHETIC person 1",
+              "department": "DEP-02",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-002",
+              "employee_id": "EMP-002",
+              "legacy_id": "HF-002",
+              "name": "SYNTHETIC person 2",
+              "department": "DEP-03",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-003",
+              "employee_id": "EMP-003",
+              "legacy_id": "HF-003",
+              "name": "SYNTHETIC person 3",
+              "department": "DEP-01",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-004",
+              "employee_id": "EMP-004",
+              "legacy_id": "HF-004",
+              "name": "SYNTHETIC person 4",
+              "department": "DEP-02",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-005",
+              "employee_id": "EMP-005",
+              "legacy_id": "HF-005",
+              "name": "SYNTHETIC person 5",
+              "department": "DEP-03",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "EMP-006",
+              "employee_id": "EMP-006",
+              "legacy_id": "HF-006",
+              "name": "SYNTHETIC person 6",
+              "department": "DEP-01",
+              "role": "Synthetic fixture role",
+              "status": "active",
+              "account_status": "active",
+              "remote": null
+            }
+          ],
+          "accounts": [
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-001-EMAIL",
+              "person_id": "EMP-001",
+              "system": "SYNTHETIC EMP-001-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-002-EMAIL",
+              "person_id": "EMP-002",
+              "system": "SYNTHETIC EMP-002-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-003-EMAIL",
+              "person_id": "EMP-003",
+              "system": "SYNTHETIC EMP-003-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-004-EMAIL",
+              "person_id": "EMP-004",
+              "system": "SYNTHETIC EMP-004-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-005-EMAIL",
+              "person_id": "EMP-005",
+              "system": "SYNTHETIC EMP-005-EMAIL"
+            },
+            {
+              "mfa": null,
+              "active": true,
+              "origin": "user_declared_not_verified",
+              "id": "EMP-006-EMAIL",
+              "person_id": "EMP-006",
+              "system": "SYNTHETIC EMP-006-EMAIL"
+            }
+          ],
+          "devices": [
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-1",
+              "person_id": "EMP-001",
+              "type": "SYNTHETIC DEVICE-1",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-2",
+              "person_id": "EMP-002",
+              "type": "SYNTHETIC DEVICE-2",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-3",
+              "person_id": "EMP-003",
+              "type": "SYNTHETIC DEVICE-3",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-4",
+              "person_id": "EMP-004",
+              "type": "SYNTHETIC DEVICE-4",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-5",
+              "person_id": "EMP-005",
+              "type": "SYNTHETIC DEVICE-5",
+              "encrypted": null,
+              "returned": false
+            },
+            {
+              "origin": "user_declared_not_verified",
+              "id": "DEVICE-6",
+              "person_id": "EMP-006",
+              "type": "SYNTHETIC DEVICE-6",
+              "encrypted": null,
+              "returned": false
+            }
+          ],
+          "assets": [
+            {
+              "asset_id": "DEVICE-1",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-1",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-001",
+              "relationships": [
+                {
+                  "employee_id": "EMP-001",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-2",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-2",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-002",
+              "relationships": [
+                {
+                  "employee_id": "EMP-002",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-3",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-3",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-003",
+              "relationships": [
+                {
+                  "employee_id": "EMP-003",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-4",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-4",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-004",
+              "relationships": [
+                {
+                  "employee_id": "EMP-004",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-5",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-5",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-005",
+              "relationships": [
+                {
+                  "employee_id": "EMP-005",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            },
+            {
+              "asset_id": "DEVICE-6",
+              "asset_type": "hardware",
+              "asset_name": "SYNTHETIC DEVICE-6",
+              "state": {
+                "origin": "user_declared_not_verified"
+              },
+              "employee_id": "EMP-006",
+              "relationships": [
+                {
+                  "employee_id": "EMP-006",
+                  "relationship": "responsible_employee"
+                }
+              ]
+            }
+          ],
+          "policy_note": "Chính sách lab, không phải kết luận chứng nhận ISO.",
+          "snapshot_hash": "ec2921724f8f49a76d54953d493db7655584d07cd1df1003a1052a6566427da1",
+          "actions": [],
+          "synthetic_dataset": true,
+          "can_manage_inventory": true
+        }
+      },
+      "client_remediation": {
+        "9a7a01b7-fee3-49d1-814e-b7b54d206088": [
+          {
+            "record_id": "1c27ae16-ae21-4b8b-bd0a-44ac4c25192e",
+            "kind": "finding",
+            "version": 11,
+            "document": {
+              "risk": "high",
+              "actions": [
+                {
+                  "model": "qwen2.5:7b",
+                  "state": "CLOSED",
+                  "steps": "1. Kiểm tra log hệ thống ghi nhận sao lưu thành công gần nhất. 2. Thực hiện và ghi nhận biên bản test khôi phục dữ liệu.",
+                  "tasks": [
+                    {
+                      "done": true,
+                      "title": "Review log records for the most recent backup",
+                      "task_id": "719c67da-5853-4585-b313-395074ff02cb",
+                      "assignee": "f11b4a00-b90a-4835-a319-8482ab4bd5bc"
+                    },
+                    {
+                      "done": true,
+                      "title": "Conduct and document a restore test",
+                      "task_id": "f6fff00e-588b-4d27-8ffd-da2d0e7ab8a4"
+                    },
+                    {
+                      "done": true,
+                      "title": "Verify the results with the fixture owner",
+                      "task_id": "25503619-29bb-4715-bfea-8b4d8c3d03e1"
+                    }
+                  ],
+                  "title": "Kiểm chứng sao lưu và khôi phục dữ liệu",
+                  "problem": "Biên bản sao lưu (backup) và quá trình khôi phục (restore test) chưa được kiểm chứng.",
+                  "assignee": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "due_date": "2099-12-31",
+                  "evidence": [
+                    {
+                      "evidence_id": "WEB-dc6983e0f28120342589a5ee056add79",
+                      "sha256_hash": "47af0832a6b8d95200e80d77bfaff8bf884faf8a3f4facbe1dea7fde4d231192"
+                    }
+                  ],
+                  "priority": "medium",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d",
+                  "objective": "Xác nhận và đảm bảo rằng quá trình sao lưu và khôi phục được thực hiện đúng theo quy định.",
+                  "rationale": "Việc sao lưu và khôi phục dữ liệu là một phần quan trọng của quản lý rủi ro hệ thống. Nếu không được kiểm chứng, có thể dẫn đến rủi ro mất dữ liệu hoặc khôi phục không thành công.",
+                  "resources": "IT staff, backup and recovery test tools",
+                  "acceptance": "Log hệ thống và biên bản khôi phục dữ liệu đều được kiểm chứng và xác nhận.",
+                  "department": "IT Department",
+                  "approved_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "raw_proposal": "{\n  \"problem\": \"Biên bản sao lưu (backup) và quá trình khôi phục (restore test) chưa được kiểm chứng.\",\n  \"possible_causes\": \"Nguyên nhân chưa rõ, cần kiểm chứng từ nguồn gốc và chủ sở hữu.\",\n  \"objective\": \"Xác nhận và đảm bảo rằng quá trình sao lưu và khôi phục được thực hiện đúng theo quy định.\",\n  \"rationale\": \"Việc sao lưu và khôi phục dữ liệu là một phần quan trọng của quản lý rủi ro hệ thống. Nếu không được kiểm chứng, có thể dẫn đến rủi ro mất dữ liệu hoặc khôi phục không thành công.\",\n  \"target_location\": \"Synthetic isolated backup target\",\n  \"estimated_effort\": \"1-2 ngày\",\n  \"required_evidence\": \"Log hệ thống ghi nhận sao lưu thành công gần nhất, Biên bản test khôi phục dữ liệu (restore test)\",\n  \"recheck_method\": \"Kiểm tra log hệ thống và biên bản khôi phục dữ liệu\",\n  \"title\": \"Kiểm chứng sao lưu và khôi phục dữ liệu\",\n  \"steps\": \"1. Kiểm tra log hệ thống ghi nhận sao lưu thành công gần nhất. 2. Thực hiện và ghi nhận biên bản test khôi phục dữ liệu.\",\n  \"acceptance\": \"Log hệ thống và biên bản khôi phục dữ liệu đều được kiểm chứng và xác nhận.\",\n  \"department\": \"IT Department\",\n  \"resources\": \"IT staff, backup and recovery test tools\",\n  \"tasks\": [\n    \"Review log records for the most recent backup\",\n    \"Conduct and document a restore test\",\n    \"Verify the results with the fixture owner\"\n  ],\n  \"clarification_questions\": [\n    \"Who is the owner of the synthetic backup target?\",\n    \"What are the retention settings for the synthetic backup?\",\n    \"Have there been any previous restore tests conducted on this synthetic backup target?\"\n  ]\n}",
+                  "verifications": [
+                    {
+                      "at": "2026-11-26T23:28:37.075598+00:00",
+                      "note": "SYNTHETIC workflow check, not actual professional signoff",
+                      "outcome": "accepted",
+                      "conclusion": "Compliant",
+                      "reviewer_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                      "review_token": "75c5d34aab94a1be05ccc87f03bc2588d286130b94393d455490745f3f1bcf5b",
+                      "human_reviewed_at": "2026-11-26T23:28:36.805981+00:00",
+                      "human_review_signature": "814257142fe566354954087410b1727bf7f9ed8db2c440d1fc1946cfe9da7729"
+                    }
+                  ],
+                  "recheck_method": "Kiểm tra log hệ thống và biên bản khôi phục dữ liệu",
+                  "possible_causes": "Nguyên nhân chưa rõ, cần kiểm chứng từ nguồn gốc và chủ sở hữu.",
+                  "proposal_origin": "OLLAMA_DRAFT_REQUIRES_REVIEW",
+                  "submitted_token": "75c5d34aab94a1be05ccc87f03bc2588d286130b94393d455490745f3f1bcf5b",
+                  "target_location": "Synthetic isolated backup target",
+                  "collaborator_ids": [
+                    "f11b4a00-b90a-4835-a319-8482ab4bd5bc"
+                  ],
+                  "estimated_effort": "1-2 ngày",
+                  "required_evidence": "Log hệ thống ghi nhận sao lưu thành công gần nhất, Biên bản test khôi phục dữ liệu (restore test)",
+                  "clarification_questions": [
+                    "Who is the owner of the synthetic backup target?",
+                    "What are the retention settings for the synthetic backup?",
+                    "Have there been any previous restore tests conducted on this synthetic backup target?"
+                  ]
+                }
+              ],
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:26.412500+00:00",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "ai_proposal",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:26.705802+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "consultant",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "after": "NOT_STARTED",
+                  "before": "PENDING_APPROVAL",
+                  "command": "approve",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:27.007058+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "consultant",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "after": "NOT_STARTED",
+                  "before": "NOT_STARTED",
+                  "command": "assign_task",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:27.273844+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "operator",
+                  "actor": "f11b4a00-b90a-4835-a319-8482ab4bd5bc",
+                  "after": "IN_PROGRESS",
+                  "before": "NOT_STARTED",
+                  "command": "task",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:27.565646+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "business_admin",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "after": "IN_PROGRESS",
+                  "before": "IN_PROGRESS",
+                  "command": "task",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:27.826935+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "business_admin",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "after": "IN_PROGRESS",
+                  "before": "IN_PROGRESS",
+                  "command": "task",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:35.537632+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "business_admin",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "after": "IN_PROGRESS",
+                  "before": "IN_PROGRESS",
+                  "command": "attach",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:36.002679+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "business_admin",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "after": "AWAITING_VERIFICATION",
+                  "before": "IN_PROGRESS",
+                  "command": "submit",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:37.075598+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "consultant",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "after": "VERIFIED",
+                  "before": "AWAITING_VERIFICATION",
+                  "command": "verify",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                },
+                {
+                  "at": "2026-11-26T23:28:37.394335+00:00",
+                  "note": "SYNTHETIC workflow check, not actual professional signoff",
+                  "role": "consultant",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "after": "CLOSED",
+                  "before": "VERIFIED",
+                  "command": "close",
+                  "action_id": "e06b4d3b-237f-481f-b1e9-714ce0b4564d"
+                }
+              ],
+              "baseline": {
+                "criteria": [
+                  "Log hệ thống ghi nhận sao lưu thành công gần nhất",
+                  "Biên bản test khôi phục dữ liệu (restore test)"
+                ],
+                "evidence": [
+                  {
+                    "source": "upload-source://A.8.13/before.txt",
+                    "evidence_id": "WEB-d9c37b96dded2e3083018e50dd646528",
+                    "sha256_hash": "6da5a782b00cf8d501c4ae60a19a5700a87dff0195379d84eb75dfd3891ca9cc",
+                    "evidence_type": "EVID_TECH_BACKUP_LOG"
+                  }
+                ],
+                "conclusion": "Partially Compliant",
+                "human_review": null,
+                "review_token": "420f3b7323bf18a19c45f5e7de9ab9a8223327915bbd3cdbde7186f2ff17a669"
+              },
+              "location": "Synthetic isolated backup target",
+              "control_id": "A.8.13",
+              "created_at": "2026-11-26T23:28:14.472203+00:00",
+              "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+              "finding_id": "1c27ae16-ae21-4b8b-bd0a-44ac4c25192e",
+              "root_cause": "Unconfirmed: source and owner review required",
+              "description": "SYNTHETIC backup test finding: recovery evidence needs verification",
+              "rubric_sha256": "dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c",
+              "context_snapshot": {
+                "version": 1,
+                "document": {
+                  "name": "SYNTHETIC Client A",
+                  "risks": "",
+                  "sector": "SYNTHETIC test sector",
+                  "contact": "SYNTHETIC fixture owner",
+                  "history": [
+                    {
+                      "at": "2026-11-26T23:28:01.367644+00:00",
+                      "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                      "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                      "command": "client_campaign_created"
+                    }
+                  ],
+                  "locations": "Disposable test only",
+                  "isms_scope": "SYNTHETIC isolated service for software acceptance, not an actual ISMS scope",
+                  "departments": "",
+                  "obligations": "",
+                  "assets_systems": ""
+                }
+              },
+              "certification_claim": false,
+              "root_cause_confirmed": false
+            }
+          },
+          {
+            "record_id": "9a7a01b7-fee3-49d1-814e-b7b54d206088",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC Client A",
+              "risks": "",
+              "sector": "SYNTHETIC test sector",
+              "contact": "SYNTHETIC fixture owner",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:01.367644+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "Disposable test only",
+              "isms_scope": "SYNTHETIC isolated service for software acceptance, not an actual ISMS scope",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ],
+        "51f42d22-ca55-4ccb-b8ab-d8dbb296247b": [
+          {
+            "record_id": "51f42d22-ca55-4ccb-b8ab-d8dbb296247b",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC Client A",
+              "risks": "",
+              "sector": "SYNTHETIC test sector",
+              "contact": "SYNTHETIC revised contact",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:02.400995+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "Disposable test only",
+              "isms_scope": "A separate frozen scope for another synthetic assessment",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ],
+        "69162cdf-9ed3-486f-bff9-6a5f0cec592e": [
+          {
+            "record_id": "69162cdf-9ed3-486f-bff9-6a5f0cec592e",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC Client B",
+              "risks": "",
+              "sector": "SYNTHETIC test sector",
+              "contact": "SYNTHETIC fixture owner",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:01.436476+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "Disposable test only",
+              "isms_scope": "SYNTHETIC isolated service for software acceptance, not an actual ISMS scope",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ],
+        "c907cd05-0dd6-45b5-82cc-63df4a42dfda": [
+          {
+            "record_id": "c907cd05-0dd6-45b5-82cc-63df4a42dfda",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC employee participation",
+              "risks": "",
+              "sector": "Acceptance only",
+              "contact": "Synthetic fixture owner",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:47.834298+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "",
+              "isms_scope": "Isolated employee participation fixture, no actual expert signoff",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ],
+        "39b00754-199b-49f7-8159-75924d1c4fec": [
+          {
+            "record_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC SYNTH-001",
+              "risks": "",
+              "sector": "Synthetic development only",
+              "contact": "Generated fixture — no real person",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:40.740479+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "Isolated demonstration",
+              "isms_scope": "Generated development dataset; not an actual enterprise audit or independent evaluation",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ],
+        "db25319f-3c7e-4fe3-8108-37d15f618228": [
+          {
+            "record_id": "db25319f-3c7e-4fe3-8108-37d15f618228",
+            "kind": "context",
+            "version": 1,
+            "document": {
+              "name": "SYNTHETIC SYNTH-001",
+              "risks": "",
+              "sector": "Synthetic development only",
+              "contact": "Generated fixture — no real person",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:43.032108+00:00",
+                  "note": "Phạm vi do người dùng khai, chưa xác nhận chuyên môn.",
+                  "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                  "command": "client_campaign_created"
+                }
+              ],
+              "locations": "Isolated demonstration",
+              "isms_scope": "Generated development dataset; not an actual enterprise audit or independent evaluation",
+              "departments": "",
+              "obligations": "",
+              "assets_systems": ""
+            }
+          }
+        ]
+      },
+      "client_timelines": {
+        "6744b781-acb4-406e-9184-d3ce4627f20f": {
+          "client_id": "6744b781-acb4-406e-9184-d3ce4627f20f",
+          "periods": [
+            {
+              "assessment_id": "9a7a01b7-fee3-49d1-814e-b7b54d206088",
+              "name": "SYNTHETIC Client A assessment",
+              "created_at": "2026-11-26T23:28:01.363675+00:00",
+              "period": {
+                "period_end": null,
+                "period_start": null,
+                "assessment_kind": "ad_hoc"
+              },
+              "source_sha256": "54955328b400ff4e7588ff81e5797129393d5108bd45dc88fd38de5110fbf93f",
+              "counts": {
+                "Not Evaluated": 54,
+                "Needs Reassessment": 1,
+                "Insufficient Evidence": 1
+              },
+              "total": 56,
+              "assessed": 1,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 1.79,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [],
+              "human_reviews_current": 1
+            },
+            {
+              "assessment_id": "51f42d22-ca55-4ccb-b8ab-d8dbb296247b",
+              "name": "SYNTHETIC Client A followup",
+              "created_at": "2026-11-26T23:28:02.396639+00:00",
+              "period": {
+                "period_end": null,
+                "period_start": null,
+                "assessment_kind": "ad_hoc"
+              },
+              "source_sha256": "5b7405342b8be38f3a3c3ff486c48a0f73e29fffc012f10cb52d20f47a468bf0",
+              "counts": {
+                "Not Evaluated": 56
+              },
+              "total": 56,
+              "assessed": 0,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 0.0,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [
+                {
+                  "control_id": "A.6.2",
+                  "before": "Needs Reassessment",
+                  "after": "Not Evaluated",
+                  "interpretation": "Status changed; verify scope, rubric and sources before attributing improvement"
+                },
+                {
+                  "control_id": "A.8.13",
+                  "before": "Insufficient Evidence",
+                  "after": "Not Evaluated",
+                  "interpretation": "Status changed; verify scope, rubric and sources before attributing improvement"
+                }
+              ],
+              "human_reviews_current": 0
+            }
+          ],
+          "certification_claim": false,
+          "note": "Visible saved assessments only. Machine result share is not certification, model confidence or independently measured accuracy. Missing evidence is not automatically a violation.",
+          "sealed_snapshots": []
+        },
+        "d2c280bc-916d-4199-9c86-0e50372fd66a": {
+          "client_id": "d2c280bc-916d-4199-9c86-0e50372fd66a",
+          "periods": [
+            {
+              "assessment_id": "69162cdf-9ed3-486f-bff9-6a5f0cec592e",
+              "name": "SYNTHETIC Client B assessment",
+              "created_at": "2026-11-26T23:28:01.431606+00:00",
+              "period": {
+                "period_end": null,
+                "period_start": null,
+                "assessment_kind": "ad_hoc"
+              },
+              "source_sha256": "8500f6d08e4b06870d91ec11b50e263e57fae9bcd4bb906e86ad566e210b1fa5",
+              "counts": {
+                "Not Evaluated": 56
+              },
+              "total": 56,
+              "assessed": 0,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 0.0,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [],
+              "human_reviews_current": 0
+            }
+          ],
+          "certification_claim": false,
+          "note": "Visible saved assessments only. Machine result share is not certification, model confidence or independently measured accuracy. Missing evidence is not automatically a violation.",
+          "sealed_snapshots": []
+        },
+        "c9c34410-e972-420c-857d-b43cbefd1e0c": {
+          "client_id": "c9c34410-e972-420c-857d-b43cbefd1e0c",
+          "periods": [
+            {
+              "assessment_id": "c907cd05-0dd6-45b5-82cc-63df4a42dfda",
+              "name": "Employee participation test",
+              "created_at": "2026-11-26T23:28:47.830728+00:00",
+              "period": {
+                "period_end": null,
+                "period_start": null,
+                "assessment_kind": "ad_hoc"
+              },
+              "source_sha256": "6cc93b95efa18d216c6b12f60fcfadaa4f0347ca60d6366c7f6d92c8aa250d9c",
+              "counts": {
+                "Not Evaluated": 56
+              },
+              "total": 56,
+              "assessed": 0,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 0.0,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [],
+              "human_reviews_current": 0
+            }
+          ],
+          "certification_claim": false,
+          "note": "Visible saved assessments only. Machine result share is not certification, model confidence or independently measured accuracy. Missing evidence is not automatically a violation.",
+          "sealed_snapshots": []
+        },
+        "be5fde6d-c36a-4cbf-afc1-9db7c001c382": {
+          "client_id": "be5fde6d-c36a-4cbf-afc1-9db7c001c382",
+          "periods": [
+            {
+              "assessment_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+              "name": "SYNTHETIC 2024-01",
+              "created_at": "2026-11-26T23:28:40.734704+00:00",
+              "period": {
+                "period_end": "2024-01-31",
+                "period_start": "2024-01-01",
+                "assessment_kind": "monthly"
+              },
+              "source_sha256": "493830c0e77d936a3d2e49276ad0a4cac21b09da1c3c2aabba9ca2030b12b969",
+              "counts": {
+                "Not Evaluated": 56
+              },
+              "total": 56,
+              "assessed": 0,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 0.0,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [],
+              "human_reviews_current": 0
+            },
+            {
+              "assessment_id": "db25319f-3c7e-4fe3-8108-37d15f618228",
+              "name": "SYNTHETIC 2024-02",
+              "created_at": "2026-11-26T23:28:43.031294+00:00",
+              "period": {
+                "period_end": "2024-02-29",
+                "period_start": "2024-02-01",
+                "assessment_kind": "monthly"
+              },
+              "source_sha256": "45858f1ca2da75b83fe881a4874c90cf502873e96247e0089f8a7dee71ac4074",
+              "counts": {
+                "Not Evaluated": 56
+              },
+              "total": 56,
+              "assessed": 0,
+              "compliant_share_percent": 0.0,
+              "coverage_percent": 0.0,
+              "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+              "changes": [],
+              "human_reviews_current": 0
+            }
+          ],
+          "certification_claim": false,
+          "note": "Visible saved assessments only. Machine result share is not certification, model confidence or independently measured accuracy. Missing evidence is not automatically a violation.",
+          "sealed_snapshots": [
+            {
+              "snapshot_id": "01d1bb7a-950e-4f3a-976d-26a35f9b975f",
+              "assessment_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+              "sealed_at": "2026-11-26T23:28:46.880434+00:00",
+              "source_sha256": "493830c0e77d936a3d2e49276ad0a4cac21b09da1c3c2aabba9ca2030b12b969",
+              "summary": {
+                "name": "Sealed period",
+                "total": 56,
+                "counts": {
+                  "Not Evaluated": 56
+                },
+                "period": {},
+                "changes": [],
+                "formula": "Compliant / (scope controls - recorded exclusions) * 100; coverage = assessed / same denominator",
+                "assessed": 0,
+                "created_at": "",
+                "assessment_id": "39b00754-199b-49f7-8159-75924d1c4fec",
+                "source_sha256": "493830c0e77d936a3d2e49276ad0a4cac21b09da1c3c2aabba9ca2030b12b969",
+                "coverage_percent": 0.0,
+                "human_reviews_current": 0,
+                "compliant_share_percent": 0.0
+              }
+            }
+          ]
+        }
+      },
+      "client_assessment_requests": {
+        "9a7a01b7-fee3-49d1-814e-b7b54d206088": [
+          {
+            "request_id": "bba38696-9950-4293-9cbc-6a826fd6ff5a",
+            "created_by": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+            "version": 2,
+            "document": {
+              "note": "Synthetic acceptance only, not human approval",
+              "title": "SYNTHETIC request for evidence review",
+              "status": "CANCELLED",
+              "history": [
+                {
+                  "at": "2026-11-26T23:28:03.223992+00:00",
+                  "note": "Synthetic acceptance only, not human approval",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "event": "requested"
+                },
+                {
+                  "at": "2026-11-26T23:28:03.564345+00:00",
+                  "note": "Synthetic cancellation keeps initial request history",
+                  "actor": "ba8c2d2b-813e-4649-b928-21928e2a30fd",
+                  "event": "cancelled"
+                }
+              ],
+              "baseline": [
+                {
+                  "conclusion": "Chưa đánh giá",
+                  "control_id": "A.6.1",
+                  "review_token": "fba6c34b7177034e604bd533b286a6e4812d561ebe6e7fb5e332e417b7fc0a11"
+                },
+                {
+                  "conclusion": "Chưa đánh giá",
+                  "control_id": "A.8.13",
+                  "review_token": "1cd1b13daaa49267e0040c7859e7238cb43e0ef4a1b40d469e417f0cda4bd608"
+                }
+              ],
+              "objective": "Test persisted assessment scope without automatic execution",
+              "control_ids": [
+                "A.6.1",
+                "A.8.13"
+              ],
+              "rubric_sha256": "dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c",
+              "professional_approval": false
+            },
+            "created_at": "2026-11-26T23:28:03.246535+00:00"
+          }
+        ],
+        "51f42d22-ca55-4ccb-b8ab-d8dbb296247b": [],
+        "69162cdf-9ed3-486f-bff9-6a5f0cec592e": [],
+        "c907cd05-0dd6-45b5-82cc-63df4a42dfda": [],
+        "39b00754-199b-49f7-8159-75924d1c4fec": [],
+        "db25319f-3c7e-4fe3-8108-37d15f618228": []
+      },
+      "employee_workflows": {
+        "9a7a01b7-fee3-49d1-814e-b7b54d206088": {
+          "bindings": [],
+          "requests": [],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        },
+        "51f42d22-ca55-4ccb-b8ab-d8dbb296247b": {
+          "bindings": [],
+          "requests": [],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        },
+        "69162cdf-9ed3-486f-bff9-6a5f0cec592e": {
+          "bindings": [],
+          "requests": [],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        },
+        "c907cd05-0dd6-45b5-82cc-63df4a42dfda": {
+          "bindings": [
+            {
+              "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+              "employee_id": "EMP-001"
+            },
+            {
+              "user_id": "e3d34dca-0f81-45e1-a32f-f3a1c2d54199",
+              "employee_id": "EMP-002"
+            }
+          ],
+          "requests": [
+            {
+              "request_id": "d6f1fb9f-0a63-43d0-a1fc-110e2e2f3569",
+              "version": 2,
+              "document": {
+                "kind": "nda",
+                "state": "AWAITING_REVIEW",
+                "title": "SYNTHETIC nda request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:57.976069+00:00",
+                    "note": "Synthetic UI response only, not a legal signature",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  }
+                ],
+                "reviews": [],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:57.976069+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "Tôi tự đọc phiên bản test-v3 trong giao diện kiểm thử"
+                  }
+                ],
+                "target_id": "",
+                "control_id": "A.6.6",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [],
+                "policy_version": "test-v3",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": false
+            },
+            {
+              "request_id": "75c43aa0-7048-44ce-8d2d-56d1f414d2b4",
+              "version": 4,
+              "document": {
+                "kind": "asset_return",
+                "state": "REVIEWED",
+                "title": "SYNTHETIC asset_return request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:53.706907+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:54.206820+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "command": "observe"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:54.436262+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": "2026-11-26T23:28:54.436262+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "accepted",
+                    "evidence": [
+                      {
+                        "sha256": "31bdbdc53459e59b14b7e687047d61c820266fea3fa13015dbe34ef38cbeb7e1",
+                        "evidence_id": "WEB-fdfc7884de937251febd5d437f551d65"
+                      }
+                    ],
+                    "source_token": "93e1143f8f9c0d351ffb64774936a543aaa4e66eb6d9f6c6da25ad973dc5326c"
+                  }
+                ],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:53.706907+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "I prepared the laptop; actual receipt must be checked"
+                  }
+                ],
+                "target_id": "DEVICE-001",
+                "control_id": "A.6.5",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [
+                  {
+                    "at": "2026-11-26T23:28:54.206820+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "asset_id": "DEVICE-001",
+                    "evidence": [
+                      {
+                        "sha256": "31bdbdc53459e59b14b7e687047d61c820266fea3fa13015dbe34ef38cbeb7e1",
+                        "evidence_id": "WEB-fdfc7884de937251febd5d437f551d65"
+                      }
+                    ],
+                    "source_token": "93e1143f8f9c0d351ffb64774936a543aaa4e66eb6d9f6c6da25ad973dc5326c",
+                    "receipt_reference": "SYNTHETIC-R-001"
+                  }
+                ],
+                "policy_version": "test-v1",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": true
+            },
+            {
+              "request_id": "d43051c4-074b-4231-8b39-ba94336c32f5",
+              "version": 9,
+              "document": {
+                "kind": "mfa",
+                "state": "REVIEWED",
+                "title": "SYNTHETIC mfa request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:52.073602+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:52.573377+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "command": "observe"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:53.030808+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:53.273615+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "command": "observe"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:53.540253+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:55.127363+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "reopen"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:55.366652+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "command": "observe"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:55.739105+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": "2026-11-26T23:28:53.030808+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "rework",
+                    "evidence": [],
+                    "source_token": null
+                  },
+                  {
+                    "at": "2026-11-26T23:28:53.540253+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "accepted",
+                    "evidence": [
+                      {
+                        "sha256": "8b9126ed12cd46f5e7315dda31d74959e0e9ca19ad0e44e08a66cd9b13f329d1",
+                        "evidence_id": "WEB-3b8c6ae474d764825f24bb301c56f12a"
+                      }
+                    ],
+                    "source_token": "afca7f626a2fad071fa8e21a30a20f70e5eae15962b05d28b992471a69e1446d"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:55.739105+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "accepted",
+                    "evidence": [
+                      {
+                        "sha256": "268d79720a836ea5a3632890e0b916ee55ad40b629bddd24172bf50a560ec7a5",
+                        "evidence_id": "WEB-42910bd1f5c7d66fb1e0bb54d9589b1f"
+                      }
+                    ],
+                    "source_token": "61b64d357ea55c8903281c9ca641d57ebcc6a69a7e2ca917344d39f3dd09b759"
+                  }
+                ],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:52.073602+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "I will enroll via the approved IAM workflow"
+                  }
+                ],
+                "target_id": "ACCOUNT-001",
+                "control_id": "A.8.5",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [
+                  {
+                    "at": "2026-11-26T23:28:52.573377+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "enforced": false,
+                    "enrolled": true,
+                    "evidence": [
+                      {
+                        "sha256": "cf42287811d5e091825843375ddfe5cd773cdbecd62899539483a437e60ae4fc",
+                        "evidence_id": "WEB-8154b6cd1e3389d88f7d3477bd2610ee"
+                      }
+                    ],
+                    "source_token": "9b67b8c920b6fd8d5cdda9d1e3970f3ff93b435b026303cbd9786c4ddb4f9114"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:53.273615+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "enforced": true,
+                    "enrolled": true,
+                    "evidence": [
+                      {
+                        "sha256": "8b9126ed12cd46f5e7315dda31d74959e0e9ca19ad0e44e08a66cd9b13f329d1",
+                        "evidence_id": "WEB-3b8c6ae474d764825f24bb301c56f12a"
+                      }
+                    ],
+                    "source_token": "afca7f626a2fad071fa8e21a30a20f70e5eae15962b05d28b992471a69e1446d"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:55.366652+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "0804b06e-271f-477f-9d1d-0bd4677dcb5b",
+                    "enforced": true,
+                    "enrolled": true,
+                    "evidence": [
+                      {
+                        "sha256": "268d79720a836ea5a3632890e0b916ee55ad40b629bddd24172bf50a560ec7a5",
+                        "evidence_id": "WEB-42910bd1f5c7d66fb1e0bb54d9589b1f"
+                      }
+                    ],
+                    "source_token": "61b64d357ea55c8903281c9ca641d57ebcc6a69a7e2ca917344d39f3dd09b759"
+                  }
+                ],
+                "policy_version": "test-v1",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": true
+            },
+            {
+              "request_id": "d727626f-75cd-464e-9874-d235b3fe0a36",
+              "version": 4,
+              "document": {
+                "kind": "nda",
+                "state": "SUPERSEDED",
+                "title": "SYNTHETIC nda request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:51.638111+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:51.859256+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:56.006863+00:00",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "superseded",
+                    "previous_state": "REVIEWED"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": "2026-11-26T23:28:51.859256+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "accepted",
+                    "evidence": [
+                      {
+                        "sha256": "9c221a58af3132e58873bc2bfe5cbabbf6665ea5a1c1ad445468c7451c9d4f57",
+                        "evidence_id": "WEB-c246415d92c744b53f438638cd846cd8"
+                      }
+                    ],
+                    "source_token": "931300119740064b6e712f70d08c849198bcc1cf708fc39e569f071147acb42d"
+                  }
+                ],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:51.638111+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "Tôi đọc đúng nội dung phiên bản mới"
+                  }
+                ],
+                "target_id": "",
+                "control_id": "A.6.6",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [],
+                "superseded_by": "d6f1fb9f-0a63-43d0-a1fc-110e2e2f3569",
+                "policy_version": "test-v2",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": false
+            },
+            {
+              "request_id": "7c337ff0-2bd5-4fd5-8fff-6916ce275d5e",
+              "version": 3,
+              "document": {
+                "kind": "nda",
+                "state": "SUPERSEDED",
+                "title": "SYNTHETIC nda request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:51.057087+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:51.126464+00:00",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "superseded",
+                    "previous_state": "AWAITING_REVIEW"
+                  }
+                ],
+                "reviews": [],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:51.057087+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "Tôi đọc nội dung phiên bản được giao"
+                  }
+                ],
+                "target_id": "",
+                "control_id": "A.6.6",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [],
+                "superseded_by": "d727626f-75cd-464e-9874-d235b3fe0a36",
+                "policy_version": "test-v1",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": false
+            },
+            {
+              "request_id": "93767d08-1620-4c56-ac91-d297045c255c",
+              "version": 5,
+              "document": {
+                "kind": "training",
+                "state": "REVIEWED",
+                "title": "SYNTHETIC training request",
+                "content": "Synthetic authorized test material. A suspicious request asks for credentials. Explain recognition, safe action and approved reporting channel.",
+                "history": [
+                  {
+                    "at": "2026-11-26T23:28:50.263075+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:50.357968+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:50.457143+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "command": "respond"
+                  },
+                  {
+                    "at": "2026-11-26T23:28:50.698773+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "command": "review"
+                  }
+                ],
+                "reviews": [
+                  {
+                    "at": "2026-11-26T23:28:50.357968+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "rework",
+                    "evidence": [],
+                    "source_token": null
+                  },
+                  {
+                    "at": "2026-11-26T23:28:50.698773+00:00",
+                    "note": "SYNTHETIC test, not real professional confirmation",
+                    "actor": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                    "outcome": "accepted",
+                    "evidence": [
+                      {
+                        "sha256": "baab1de1099d21a186a6b82845342cd081e28b38a6dbeff5e39af9b5e02d2504",
+                        "evidence_id": "WEB-53010fdbdb078d5d3b75578ed71a26e8"
+                      }
+                    ],
+                    "source_token": "16ee407efd075a9471058a778b75408e664e1e7c06860b727149f15ed39647fa"
+                  }
+                ],
+                "user_id": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                "responses": [
+                  {
+                    "at": "2026-11-26T23:28:50.263075+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "Tôi chưa biết cách xử lý tình huống này",
+                    "feedback": {
+                      "note": "Từ khóa chỉ gợi ý phỏng vấn/đào tạo, không chấm năng lực nhân viên hoặc tự xác nhận control đạt.",
+                      "checks": {
+                        "report": false,
+                        "recognize": false,
+                        "safe_response": false
+                      },
+                      "rubric": "project-phishing-awareness-v1",
+                      "followup": [
+                        "Dấu hiệu nào khiến bạn nghi ngờ yêu cầu đó?",
+                        "Bạn tránh thao tác nào để không lộ thông tin?",
+                        "Bạn báo cho ai qua kênh nội bộ nào?"
+                      ],
+                      "human_review_required": true
+                    }
+                  },
+                  {
+                    "at": "2026-11-26T23:28:50.457143+00:00",
+                    "actor": "9a789181-8d34-48c6-9b1a-f307e6a385a0",
+                    "answer": "Nhận ra email giả mạo đáng ngờ, không bấm liên kết và báo cáo SOC qua kênh nội bộ",
+                    "feedback": {
+                      "note": "Từ khóa chỉ gợi ý phỏng vấn/đào tạo, không chấm năng lực nhân viên hoặc tự xác nhận control đạt.",
+                      "checks": {
+                        "report": true,
+                        "recognize": true,
+                        "safe_response": true
+                      },
+                      "rubric": "project-phishing-awareness-v1",
+                      "followup": [],
+                      "human_review_required": true
+                    }
+                  }
+                ],
+                "target_id": "",
+                "control_id": "A.6.3",
+                "created_by": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+                "employee_id": "EMP-001",
+                "observations": [],
+                "policy_version": "test-v1",
+                "document_sha256": "1c0009e4d0e935205f1aec0cc30bbeeb71ebb3bdc1f640386c647627c93a8ec0",
+                "compliance_claim": false
+              },
+              "verification_current": true
+            }
+          ],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        },
+        "39b00754-199b-49f7-8159-75924d1c4fec": {
+          "bindings": [],
+          "requests": [],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        },
+        "db25319f-3c7e-4fe3-8108-37d15f618228": {
+          "bindings": [],
+          "requests": [],
+          "role": "consultant",
+          "user_id": "34f0fa6b-95c5-422e-8cbc-2df53d0056dd",
+          "can_bind": true,
+          "can_create": true,
+          "note": "Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA."
+        }
+      },
+      "client_owner_campaigns": [
+        {
+          "assessment_id": "9a7a01b7-fee3-49d1-814e-b7b54d206088",
+          "name": "SYNTHETIC Client A assessment"
+        }
+      ]
+    },
+    "human_assessment": false,
+    "professional_approval": false
+  },
+  "synthetic_database_counts": {
+    "evidence": 24,
+    "evaluations": 3,
+    "team_users": 11
+  },
+  "note": "Synthetic integration test only. Real requests on a disposable database; no member grades, source validation or professional SoA approval."
+}
