@@ -23,6 +23,8 @@ Luật và pipeline **đồng thuận 4/4**. Nhãn độc lập **0/4**, còn ch
 
 Demo Edge đã lưu vẫn dùng ba tình huống. Thiếu nguồn đo lại thì khóa gửi. Phiên bản 1.0.0 giữ việc mở. Phiên bản 1.1.0 đề nghị chuyên viên xác minh. [Biên bản demo](DEMO_AGENT_A88_BAO_CAO_CHIEU_2811.md)
 
+Thử nghiệm ReAct bằng Qwen trên fixture A.8.8 có báo cáo riêng. Kết quả này dùng để minh họa công cụ đọc và quyết định theo quan sát. [Phạm vi, biên nhận và giới hạn](DOI_CHIEU_REACT_GOP_Y_2811.md)
+
 ### Đối chiếu AI tham khảo trên 4 ca A.8.8
 
 Đã kiểm SHA-256 của phiếu Codex theo tệp niêm phong, ghép theo mã ca và hash gói, rồi đối chiếu hash nguồn và rubric từng ca với manifest và bộ đầu vào của hai kết quả đã lưu. Cả bốn ca ghép hợp lệ. [Phiếu Codex gốc](../work/phieu-cham-codex.csv) · [SHA-256 phiếu](../work/phieu-cham-codex.csv.sha256)

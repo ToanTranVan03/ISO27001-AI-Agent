@@ -4,6 +4,8 @@
 
 **Gửi người chấm** · Chỉ gửi [ZIP chấm mù 4 ca A.8.8](../work/Goi-cham-mu-4-ca-A88-2811.zip) và tin nhắn cuối tài liệu này. Mở `Mo-cac-ca-cham.html`, đối chiếu mã ca, hash nguồn và rubric trong `manifest-review.json`, rồi điền `phieu-cham.csv`. Gói bao gồm bốn ca ABC-C01 đến ABC-C04.
 
+**Khi thầy hỏi về “React/ReAct”** · Trên giao diện React, ca khắc phục A.8.8 chọn bước tiếp theo theo rubric và phép đo. Chuyên viên duyệt thực thi và xác minh. Phần thử nghiệm ReAct chạy riêng, cho Qwen yêu cầu một công cụ đọc rồi chọn bước sau khi nhận quan sát. Trình bày kèm minh chứng và giới hạn của hai luồng. [Đối chiếu góp ý và nhật ký chạy](DOI_CHIEU_REACT_GOP_Y_2811.md)
+
 ## Kịch bản demo 6 phút
 
 | Thời gian | Thao tác và câu nói |
