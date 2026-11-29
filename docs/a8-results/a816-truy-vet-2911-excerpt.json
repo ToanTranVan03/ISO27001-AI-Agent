@@ -1,0 +1,308 @@
+{
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "implementation_sha256": "2c4775e5e05e47b753ef632da28a96bf4b2d65ba91e930f719c86582a1dc7b64",
+  "cases": [
+    {
+      "case": {
+        "case_id": "A.8.16-nonconforming@3",
+        "original_case": "A.8.16-nonconforming",
+        "control": {
+          "control_id": "A.8.16",
+          "name": "Monitoring activities",
+          "checks": [
+            "alerts_enabled",
+            "alert_response_test_passed"
+          ],
+          "criteria": [
+            {
+              "check": "alerts_enabled",
+              "raw_source": "alerts.conf",
+              "pass_condition": "Ngưỡng cảnh báo failed login trong 1–5",
+              "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+              "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+              "verification_kind": "raw configuration/log fixture interpretation"
+            },
+            {
+              "check": "alert_response_test_passed",
+              "raw_source": "alert-delivery.log",
+              "pass_condition": "Log có bằng chứng delivery received",
+              "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+              "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+              "verification_kind": "raw configuration/log fixture interpretation"
+            }
+          ]
+        },
+        "evidence": {
+          "evidence_id": "A8RAW-0c112dbbf7156e00e7d64ac9",
+          "source": "raw-lab://A.8.16",
+          "source_sha256": "0c112dbbf7156e00e7d64ac99abbda62f21f9d58d26bb60a362e23c6100ae71f",
+          "collected_at": "2026-11-10T02:51:28.450572+00:00",
+          "observed_at": "2026-11-10T00:00:00+00:00",
+          "is_synthetic": true,
+          "control_id": "A.8.16",
+          "asset_id": "LAB-SYSTEM-16",
+          "facts": {
+            "alerts_enabled": false,
+            "alert_response_test_passed": false
+          },
+          "artifacts": [
+            {
+              "artifact": "capture.json",
+              "sha256": "d4d753074e88c871eb5893b1eb0d87f028431c1e08abd9dd2dda9dc6b55e079f",
+              "content": "{\"observed_at\": \"2026-11-10T00:00:00+00:00\", \"asset_id\": \"LAB-SYSTEM-16\", \"source_kind\": \"controlled-raw-config-and-log-fixture\"}"
+            },
+            {
+              "artifact": "alerts.conf",
+              "sha256": "4a527f1acf8ab9d19a7b5720c21ec60f18c9da842b93f3c4cbb85b397c6fae1f",
+              "content": "failed_login_threshold=0\r\n"
+            },
+            {
+              "artifact": "alert-delivery.log",
+              "sha256": "ac37dada5f5328aaf4c8d23816c7b458dbc56d8e7f5ec375513bfb45e185e6c6",
+              "content": "event=FAILED_LOGIN recipient=soc delivery=failed\r\n"
+            }
+          ],
+          "collection_errors": [],
+          "transport": "docker",
+          "source_kind": "isolated-container-raw-lab",
+          "freshness_note": "Replay at capture time, not assertion of current production state."
+        },
+        "rubric": "a8-raw-v2",
+        "previous_status": "Non-Compliant",
+        "previous_error": null,
+        "historical_report_sha256": "1f8b2a411fdcfa2c84e3e96d6a964d559783881626264829560e9a7e728b02e4",
+        "reference": "Non-Compliant"
+      },
+      "result": {
+        "case_id": "A.8.16-nonconforming@3",
+        "control_id": "A.8.16",
+        "evidence": {
+          "evidence_id": "A8RAW-0c112dbbf7156e00e7d64ac9",
+          "source": "raw-lab://A.8.16",
+          "source_sha256": "0c112dbbf7156e00e7d64ac99abbda62f21f9d58d26bb60a362e23c6100ae71f",
+          "collected_at": "2026-11-10T02:51:28.450572+00:00",
+          "observed_at": "2026-11-10T00:00:00+00:00",
+          "is_synthetic": true,
+          "control_id": "A.8.16",
+          "asset_id": "LAB-SYSTEM-16",
+          "facts": {
+            "alerts_enabled": false,
+            "alert_response_test_passed": false
+          },
+          "artifacts": [
+            {
+              "artifact": "capture.json",
+              "sha256": "d4d753074e88c871eb5893b1eb0d87f028431c1e08abd9dd2dda9dc6b55e079f",
+              "content": "{\"observed_at\": \"2026-11-10T00:00:00+00:00\", \"asset_id\": \"LAB-SYSTEM-16\", \"source_kind\": \"controlled-raw-config-and-log-fixture\"}"
+            },
+            {
+              "artifact": "alerts.conf",
+              "sha256": "4a527f1acf8ab9d19a7b5720c21ec60f18c9da842b93f3c4cbb85b397c6fae1f",
+              "content": "failed_login_threshold=0\r\n"
+            },
+            {
+              "artifact": "alert-delivery.log",
+              "sha256": "ac37dada5f5328aaf4c8d23816c7b458dbc56d8e7f5ec375513bfb45e185e6c6",
+              "content": "event=FAILED_LOGIN recipient=soc delivery=failed\r\n"
+            }
+          ],
+          "collection_errors": [],
+          "transport": "docker",
+          "source_kind": "isolated-container-raw-lab",
+          "freshness_note": "Replay at capture time, not assertion of current production state."
+        },
+        "status": null,
+        "error": "RubricConclusionMismatch",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": null,
+            "error": "RubricConclusionMismatch",
+            "diagnostic": {
+              "code": "conclusion_contradicts_rubric",
+              "proposed_status": "Insufficient Evidence",
+              "rubric_status": "Non-Compliant",
+              "response_sha256": "cc002423b871d56ad731880f4e795f3d84d8a168a4e895f47fb2691edc7cca65"
+            },
+            "duration_ms": 4332.77
+          },
+          {
+            "attempt": 2,
+            "status": null,
+            "error": "RubricConclusionMismatch",
+            "diagnostic": {
+              "code": "conclusion_contradicts_rubric",
+              "proposed_status": "Insufficient Evidence",
+              "rubric_status": "Non-Compliant",
+              "response_sha256": "ee930b58e4879662526a418894608472b13a57e213948afc98abe8030b77a230"
+            },
+            "duration_ms": 3597.38
+          }
+        ],
+        "diagnostic": {
+          "code": "conclusion_contradicts_rubric",
+          "proposed_status": "Insufficient Evidence",
+          "rubric_status": "Non-Compliant",
+          "response_sha256": "ee930b58e4879662526a418894608472b13a57e213948afc98abe8030b77a230"
+        },
+        "duration_ms": 7930.2
+      },
+      "raw_responses": [
+        "{\n  \"status\": \"Insufficient Evidence\",\n  \"rationale\": \"Tiêu chí kiểm tra 'Monitoring activities' không đủ bằng chứng để đánh giá. Trong bằng chứng, cả 'alerts_enabled' và 'alert_response_test_passed' đều là false, nhưng không có thông tin đủ để xác định liệu các điều kiện pass_condition đã được thỏa mãn hay không. Do đó, không có đủ bằng chứng để xác định trạng thái tuân thủ.\",\n  \"evidence_ids\": [\"A8RAW-0c112dbbf7156e00e7d64ac9\"]\n}",
+        "{\n  \"status\": \"Insufficient Evidence\",\n  \"rationale\": \"Các bằng chứng cung cấp không đủ để xác nhận rằng ngưỡng cảnh báo failed login đã được thiết lập trong khoảng 1-5 và log có bằng chứng delivery received. Bằng chứng chỉ ra rằng ngưỡng cảnh báo failed login đã được thiết lập là 0, và log chỉ có một sự kiện delivery failed mà không có bằng chứng delivery received.\",\n  \"evidence_ids\": [\"A8RAW-0c112dbbf7156e00e7d64ac9\"]\n}"
+      ]
+    },
+    {
+      "case": {
+        "case_id": "A.8.16-nonconforming@7",
+        "original_case": "A.8.16-nonconforming",
+        "control": {
+          "control_id": "A.8.16",
+          "name": "Monitoring activities",
+          "checks": [
+            "alerts_enabled",
+            "alert_response_test_passed"
+          ],
+          "criteria": [
+            {
+              "check": "alerts_enabled",
+              "raw_source": "alerts.conf",
+              "pass_condition": "Ngưỡng cảnh báo failed login trong 1–5",
+              "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+              "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+              "verification_kind": "raw configuration/log fixture interpretation"
+            },
+            {
+              "check": "alert_response_test_passed",
+              "raw_source": "alert-delivery.log",
+              "pass_condition": "Log có bằng chứng delivery received",
+              "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+              "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+              "verification_kind": "raw configuration/log fixture interpretation"
+            }
+          ]
+        },
+        "evidence": {
+          "evidence_id": "A8RAW-0c112dbbf7156e00e7d64ac9",
+          "source": "raw-lab://A.8.16",
+          "source_sha256": "0c112dbbf7156e00e7d64ac99abbda62f21f9d58d26bb60a362e23c6100ae71f",
+          "collected_at": "2026-11-10T03:00:13.165794+00:00",
+          "observed_at": "2026-11-10T00:00:00+00:00",
+          "is_synthetic": true,
+          "control_id": "A.8.16",
+          "asset_id": "LAB-SYSTEM-16",
+          "facts": {
+            "alerts_enabled": false,
+            "alert_response_test_passed": false
+          },
+          "artifacts": [
+            {
+              "artifact": "capture.json",
+              "sha256": "d4d753074e88c871eb5893b1eb0d87f028431c1e08abd9dd2dda9dc6b55e079f",
+              "content": "{\"observed_at\": \"2026-11-10T00:00:00+00:00\", \"asset_id\": \"LAB-SYSTEM-16\", \"source_kind\": \"controlled-raw-config-and-log-fixture\"}"
+            },
+            {
+              "artifact": "alerts.conf",
+              "sha256": "4a527f1acf8ab9d19a7b5720c21ec60f18c9da842b93f3c4cbb85b397c6fae1f",
+              "content": "failed_login_threshold=0\r\n"
+            },
+            {
+              "artifact": "alert-delivery.log",
+              "sha256": "ac37dada5f5328aaf4c8d23816c7b458dbc56d8e7f5ec375513bfb45e185e6c6",
+              "content": "event=FAILED_LOGIN recipient=soc delivery=failed\r\n"
+            }
+          ],
+          "collection_errors": [],
+          "transport": "docker",
+          "source_kind": "isolated-container-raw-lab",
+          "freshness_note": "Replay at capture time, not assertion of current production state."
+        },
+        "rubric": "a8-raw-v2",
+        "previous_status": "Non-Compliant",
+        "previous_error": null,
+        "historical_report_sha256": "b76b7b91cdeda9760c37206e7192501856acc4fe4fae6f0c605b20d51c74ce42",
+        "reference": "Non-Compliant"
+      },
+      "result": {
+        "case_id": "A.8.16-nonconforming@7",
+        "control_id": "A.8.16",
+        "evidence": {
+          "evidence_id": "A8RAW-0c112dbbf7156e00e7d64ac9",
+          "source": "raw-lab://A.8.16",
+          "source_sha256": "0c112dbbf7156e00e7d64ac99abbda62f21f9d58d26bb60a362e23c6100ae71f",
+          "collected_at": "2026-11-10T03:00:13.165794+00:00",
+          "observed_at": "2026-11-10T00:00:00+00:00",
+          "is_synthetic": true,
+          "control_id": "A.8.16",
+          "asset_id": "LAB-SYSTEM-16",
+          "facts": {
+            "alerts_enabled": false,
+            "alert_response_test_passed": false
+          },
+          "artifacts": [
+            {
+              "artifact": "capture.json",
+              "sha256": "d4d753074e88c871eb5893b1eb0d87f028431c1e08abd9dd2dda9dc6b55e079f",
+              "content": "{\"observed_at\": \"2026-11-10T00:00:00+00:00\", \"asset_id\": \"LAB-SYSTEM-16\", \"source_kind\": \"controlled-raw-config-and-log-fixture\"}"
+            },
+            {
+              "artifact": "alerts.conf",
+              "sha256": "4a527f1acf8ab9d19a7b5720c21ec60f18c9da842b93f3c4cbb85b397c6fae1f",
+              "content": "failed_login_threshold=0\r\n"
+            },
+            {
+              "artifact": "alert-delivery.log",
+              "sha256": "ac37dada5f5328aaf4c8d23816c7b458dbc56d8e7f5ec375513bfb45e185e6c6",
+              "content": "event=FAILED_LOGIN recipient=soc delivery=failed\r\n"
+            }
+          ],
+          "collection_errors": [],
+          "transport": "docker",
+          "source_kind": "isolated-container-raw-lab",
+          "freshness_note": "Replay at capture time, not assertion of current production state."
+        },
+        "status": null,
+        "error": "RubricConclusionMismatch",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": null,
+            "error": "RubricConclusionMismatch",
+            "diagnostic": {
+              "code": "conclusion_contradicts_rubric",
+              "proposed_status": "Insufficient Evidence",
+              "rubric_status": "Non-Compliant",
+              "response_sha256": "76b4ee704b950be5a49cec4c2a8f0011e121c5dc18d1b1166cb4f626fc9e518c"
+            },
+            "duration_ms": 4166.94
+          },
+          {
+            "attempt": 2,
+            "status": null,
+            "error": "RubricConclusionMismatch",
+            "diagnostic": {
+              "code": "conclusion_contradicts_rubric",
+              "proposed_status": "Insufficient Evidence",
+              "rubric_status": "Non-Compliant",
+              "response_sha256": "ee930b58e4879662526a418894608472b13a57e213948afc98abe8030b77a230"
+            },
+            "duration_ms": 3798.81
+          }
+        ],
+        "diagnostic": {
+          "code": "conclusion_contradicts_rubric",
+          "proposed_status": "Insufficient Evidence",
+          "rubric_status": "Non-Compliant",
+          "response_sha256": "ee930b58e4879662526a418894608472b13a57e213948afc98abe8030b77a230"
+        },
+        "duration_ms": 7965.79
+      },
+      "raw_responses": [
+        "{\n  \"status\": \"Insufficient Evidence\",\n  \"rationale\": \"Tiêu chí kiểm tra 'alerts_enabled' và 'alert_response_test_passed' đều không đạt. Tệp 'alerts.conf' chỉ định ngưỡng cảnh báo failed login là 0, không thỏa điều kiện pass_condition 'Ngưỡng cảnh báo failed login trong 1–5'. Tệp 'alert-delivery.log' chỉ ghi nhận một sự kiện failed login nhưng không có bằng chứng delivery received, không thỏa pass_condition 'Log có bằng chứng delivery received'.\",\n  \"evidence_ids\": [\"A8RAW-0c112dbbf7156e00e7d64ac9\"]\n}",
+        "{\n  \"status\": \"Insufficient Evidence\",\n  \"rationale\": \"Các bằng chứng cung cấp không đủ để xác nhận rằng ngưỡng cảnh báo failed login đã được thiết lập trong khoảng 1-5 và log có bằng chứng delivery received. Bằng chứng chỉ ra rằng ngưỡng cảnh báo failed login đã được thiết lập là 0, và log chỉ có một sự kiện delivery failed mà không có bằng chứng delivery received.\",\n  \"evidence_ids\": [\"A8RAW-0c112dbbf7156e00e7d64ac9\"]\n}"
+      ]
+    }
+  ],
+  "original_sha256": "2df4cadf236c8782780832637d1dc7a83d6846d279b0fd7ac29ef7fe86ec6d34"
+}

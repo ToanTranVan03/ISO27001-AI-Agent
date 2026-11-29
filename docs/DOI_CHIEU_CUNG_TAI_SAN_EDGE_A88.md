@@ -1,6 +1,6 @@
 # Đối chiếu cùng tài sản · A.8.8
 
-Giữ [báo cáo Edge gốc](a8-results/a88-react-ui-acceptance-2911.json), lượt `032917c6-262d-4d02-af28-88ed8adfa387`, và [gói chấm riêng](../work/Goi-doi-chieu-A88-cung-tai-san-2911.zip), mã `A88-SAME-ASSET-EDGE-2911`. Rubric nghiên cứu `a88-collab-rubric-v1` chỉ bao phủ hai tiêu chí đại diện. ZIP SHA-256 `55d7de1b650e43d09367192db87255fbd1fd1b21bad6d60f32da80d69988e844`. Đã tính lại hash các tệp trong manifest và khớp byte hai nguồn LIVE với trace.
+Giữ [báo cáo Edge gốc](a8-results/a88-react-ui-acceptance-2911.json), lượt `032917c6-262d-4d02-af28-88ed8adfa387`, và `Goi-doi-chieu-A88-cung-tai-san-2911.zip` (file local), mã `A88-SAME-ASSET-EDGE-2911`. Rubric nghiên cứu `a88-collab-rubric-v1` chỉ bao phủ hai tiêu chí đại diện. ZIP SHA-256 `55d7de1b650e43d09367192db87255fbd1fd1b21bad6d60f32da80d69988e844`. Đã tính lại hash các tệp trong manifest và khớp byte hai nguồn LIVE với trace.
 
 ## Tài sản và ánh xạ khóa trước khi tính
 
