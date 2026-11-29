@@ -22,8 +22,9 @@ class Choice(BaseModel):
     reason: str = Field(min_length=1, max_length=500)
 
 
-def run(case, choose, *, fixture=None, collect=None):
+def run(case, choose, *, fixture=None, collect=None, binding=None):
     """Run within the local CLI trust boundary, without accepting tenant, path or host inputs."""
+    target = TARGET if binding is None else binding
     version = (CASE_VERSIONS[case] if fixture is None else fixture['version']) if collect is None else None
     wrong_target = bool(fixture and fixture.get('wrong_target'))
     conflicting_digest = bool(fixture and fixture.get('conflicting_digest'))
@@ -32,7 +33,7 @@ def run(case, choose, *, fixture=None, collect=None):
                     'environment_id': 'other-synthetic-target' if wrong_target else TARGET['environment_id'],
                     'platform': TARGET['system'], 'health': 'ok',
                     'sha256': '1' * 64 if version == '1.0.0' else '2' * 64} if version else None)
-    facts = {'rubric': RUBRIC, 'target': TARGET.copy(), 'required_version': REQUIRED_VERSION,
+    facts = {'rubric': RUBRIC, 'target': target.copy(), 'required_version': REQUIRED_VERSION,
              'available_tool': TOOL, 'observation': None}
     policy = None
     steps = []
@@ -61,9 +62,9 @@ def run(case, choose, *, fixture=None, collect=None):
                 step['tool_result'] = facts['observation']
                 if receipt is not None:
                     step['collector_receipt'] = receipt
-                policy = decide(TARGET, observation, stage='after', evidence_id=source if observation else None,
+                policy = decide(target, observation, stage='after', evidence_id=source if observation else None,
                                 expected_hash=facts['observation']['reference_sha256'])
-                target_mismatch = bool(observation and observation['environment_id'] != TARGET['environment_id'])
+                target_mismatch = bool(observation and observation['environment_id'] != target['environment_id'])
                 if target_mismatch:
                     policy.update(decision='CHECK_CONFLICT', reason='Mã môi trường đo khác đích đã khóa.')
                 elif collect and observation and not fresh(observation.get('observed_at')):

@@ -1,10 +1,12 @@
 import json
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 
 from agent_core.a88_readonly_react import TARGET, run
+import run_a88_readonly_react as cli
 
 SEALED_CASES = json.loads(
     Path('docs/a8-results/a88-react-fixtures-v2.json').read_text(encoding='utf-8'))['cases']
@@ -94,3 +96,38 @@ def test_live_adapter_routes_invalid_measurement_to_review(stale, wrong_target, 
     assert 'Chuyển rà thủ công' in trace['display_explanation']
     expected_reason = 'hết hạn' if stale else 'khác đích'
     assert expected_reason in trace['display_explanation']
+
+
+@pytest.mark.parametrize('approved', [True, False])
+def test_cli_receipt_requires_matching_workflow_approval(monkeypatch, approved):
+    ids = ['00000000-0000-0000-0000-00000000000' + str(i) for i in range(1, 4)]
+    assessment, finding, action = ids
+    binding = {**TARGET, 'environment_id': assessment + ':linux_lab',
+               'baseline_artifact_sha256': '1' * 64}
+    approval = dict(actor='consultant', at='2026-11-29T00:00:00+00:00')
+    before = dict(application=TARGET['application'], platform='Linux', version='1.0.0', sha256='1' * 64)
+    after = {**before, 'version': '1.1.0', 'sha256': '2' * 64}
+    receipt = dict(before=before, after=after, binding=binding, workflow_approval=approval,
+                   plan=dict(target=TARGET['application']), execution=dict(status='SUCCEEDED'))
+    document = dict(control_id='A.8.8', software_target=binding,
+                    history=[{**approval, 'action_id': action, 'command': 'approve'}] if approved else [],
+                    actions=[dict(action_id=action, software_lab_receipt=receipt)])
+    responses = iter([{'access_token': 'test'}, {'records': [
+        dict(kind='finding', record_id=finding, document=document)]}])
+    requests = []
+
+    def urlopen(request, timeout):
+        requests.append(request.get_method())
+        return BytesIO(json.dumps(next(responses)).encode())
+
+    monkeypatch.setattr(cli, 'urlopen', urlopen)
+    monkeypatch.setattr(cli, 'dotenv_values', lambda _: dict(INITIAL_ADMIN_USERNAME='fixture',
+                                                            INITIAL_ADMIN_PASSWORD='fixture'))
+    draft = dict(assessment_id=assessment, finding_id=finding, action_id=action, target=binding)
+    if approved:
+        _, measure, stored_receipt = cli.approved_measurement(draft)
+        assert measure['version'] == '1.1.0' and stored_receipt == receipt
+    else:
+        with pytest.raises(ValueError, match='Missing approved Linux receipt'):
+            cli.approved_measurement(draft)
+    assert requests == ['POST', 'GET']

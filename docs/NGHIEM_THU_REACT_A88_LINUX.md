@@ -26,7 +26,16 @@ Qwen2.5:7b thật có **1/1** quyết định và viện dẫn đúng trên phé
 
 Rà chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976` ở mốc `5c50746`. Có một phát hiện A.8.8, không có đầu việc trong phát hiện và có 0 nguồn A.8.8 thuộc loại `SERVER_SOFTWARE_LAB` trong đợt. Ảnh `iso-a8-live-lab:v2` có sẵn. Chưa có lượt cập nhật mới đủ căn cứ phê duyệt hoặc biên nhận sau cập nhật để chạy CLI. Phép đo 1.0.0 trực tiếp ở trên, bảy ca fixture và biên nhận 1.1.0 trên Edge vẫn được báo riêng.
 
-Đầu vào còn chờ là **một lượt trong đợt lab cô lập**. Chuyên viên cần mở phát hiện A.8.8 từ nguồn đầu Linux mới, rà đúng `iso-demo-inventory`, duyệt đầu việc, rồi chạy công cụ cập nhật mẫu trong luồng đã có. Lưu biên nhận và nguồn đo sau ngay khi chạy xong, gồm mã đợt/phát hiện/đầu việc, liên kết phê duyệt, mã môi trường, thời điểm, phiên bản và hash trước–sau. Lượt Linux tạo container tạm riêng mỗi lần. Đối chiếu 1.0.0 và 1.1.0 cùng đích phải dựa trên **cặp `before`/`after` của cùng biên nhận**, cùng binding đã duyệt. Lệnh `--linux-baseline` luôn tạo và đọc 1.0.0; đọc lại bằng lệnh này không lấy được phiên bản đã cập nhật. Khi nhận được biên nhận hợp lệ, cần nối nguồn đo sau đã lưu vào CLI chỉ đọc và kiểm tra tuổi nguồn trước khi gọi Qwen.
+Đã thu nguồn Linux 1.0.0 và tạo nháp qua API ở một đợt lab riêng. [Mở đúng phát hiện trên giao diện lab](http://127.0.0.1:8001/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e) · [Biên nhận tạo nháp](../work/a88-draft-awaiting-approval-2911.json)
+
+Trong **Tư vấn & khắc phục**, tìm phát hiện `5b87815a-fe78-40bd-9a95-cbdc395f302e`, đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d`. Chuyên viên chọn người thực hiện, hạn và ghi chú, rồi bấm **Duyệt và giao thực hiện**. Sau khi duyệt, bấm **Chạy cập nhật ứng dụng mẫu**, rồi **Tải biên nhận cập nhật JSON** và **Lưu biên nhận cập nhật vào nguồn A.8.8**. Hai phép đo phải nằm trong cùng cặp `before`/`after` của biên nhận, cùng binding đã duyệt. Lệnh `--linux-baseline` tạo container mới ở 1.0.0 mỗi lần.
+
+Sau khi có biên nhận, chạy trong vòng 5 phút kể từ phép đo sau để cổng kiểm tra độ mới. CLI lấy biên nhận đã lưu qua API cục bộ, kiểm lịch sử phê duyệt và đích trước khi gọi Qwen. Kiểm tra ngay trên đầu việc hiện tại đã xác nhận CLI từ chối vì chưa có phê duyệt/biên nhận. 22 test liên quan đạt, gồm ca mẫu nhận đúng biên nhận và ca từ chối thiếu phê duyệt.
+
+```powershell
+$env:PYTHONIOENCODING='utf-8'
+.venv\Scripts\python.exe run_a88_readonly_react.py work/a88-approved-after-2911.json --approved-after work/a88-draft-awaiting-approval-2911.json
+```
 
 ## Chất lượng lý do
 

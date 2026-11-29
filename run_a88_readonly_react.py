@@ -3,11 +3,14 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from urllib.request import Request, urlopen
+from uuid import UUID
 
 import ollama
+from dotenv import dotenv_values
 
 from agent_core.a88_readonly_react import RUBRIC, TARGET, run
-from lab_a8.software_update_demo import run_linux_demo
+from lab_a8.software_update_demo import REQUIRED_VERSION, matches_baseline, run_linux_demo
 
 FIXTURES = Path(__file__).resolve().parent / 'docs/a8-results/a88-react-fixtures-v2.json'
 
@@ -22,12 +25,51 @@ def collect_linux_baseline():
             {**receipt['before'], 'environment_id': TARGET['environment_id']}, receipt)
 
 
+def approved_measurement(draft):
+    """Fetch an existing receipt from the authenticated lab API, using no update endpoint."""
+    endpoint = 'http://127.0.0.1:8001'
+    assessment, finding, action = (str(UUID(draft[key])) for key in
+                                   ('assessment_id', 'finding_id', 'action_id'))
+    credentials = dotenv_values(Path(__file__).resolve().parent / '.env')
+    login = json.dumps(dict(username=credentials['INITIAL_ADMIN_USERNAME'],
+                            password=credentials['INITIAL_ADMIN_PASSWORD'])).encode()
+    with urlopen(Request(endpoint + '/api/auth/login', data=login,
+                         headers={'Content-Type': 'application/json'}), timeout=5) as response:
+        token = json.load(response)['access_token']
+    with urlopen(Request(f'{endpoint}/api/assessments/{assessment}/remediation',
+                         headers={'Authorization': 'Bearer ' + token}), timeout=5) as response:
+        board = json.load(response)
+    document = next(row['document'] for row in board['records']
+                    if row['kind'] == 'finding' and row['record_id'] == finding)
+    item = next(row for row in document['actions'] if row['action_id'] == action)
+    approval = next((e for e in reversed(document['history'])
+                     if e.get('action_id') == action and e.get('command') == 'approve'), None)
+    receipt = item.get('software_lab_receipt') or {}
+    binding = draft['target']
+    if (not approval or document['control_id'] != 'A.8.8'
+            or document.get('software_target') != binding or receipt.get('binding') != binding
+            or binding['environment_id'] != f'{assessment}:linux_lab'
+            or binding['application'] != TARGET['application']
+            or receipt.get('workflow_approval') != {'actor': approval['actor'], 'at': approval['at']}
+            or (receipt.get('execution') or {}).get('status') != 'SUCCEEDED'
+            or not receipt.get('after')):
+        raise ValueError('Missing approved Linux receipt or target mismatch')
+    before, after = receipt['before'], receipt['after']
+    if (not matches_baseline(binding, before, receipt['plan']['target'])
+            or after['application'] != binding['application'] or after['platform'] != binding['system']):
+        raise ValueError('Before and after observations do not match the approved target')
+    source_hash = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest()
+    return ('LIVE-A88-' + source_hash[:16],
+            {**after, 'environment_id': binding['environment_id']}, receipt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--case', help='Run one case from the frozen fixture suite')
     mode.add_argument('--linux-baseline', action='store_true', help='Read a new baseline from the disposable Linux lab')
+    mode.add_argument('--approved-after', type=Path, help='Read the persisted measurement of a specific approved lab action')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Choose a new output to preserve history')
@@ -38,6 +80,15 @@ def main():
     cases = [case for case in suite['cases'] if args.case is None or args.case == case['id']]
     if args.linux_baseline:
         cases = [dict(id='linux-baseline', group='live', expected='KEEP_OPEN')]
+    if args.approved_after:
+        draft = json.loads(args.approved_after.read_text(encoding='utf-8'))
+        try:
+            measurement = approved_measurement(draft)
+        except (KeyError, StopIteration, ValueError, OSError) as error:
+            parser.error(f'Approved receipt unavailable ({type(error).__name__}): check approval, execution and target')
+        version = measurement[1]['version']
+        cases = [dict(id='linux-approved-after', group='live',
+                      expected='REQUEST_REVIEW' if version == REQUIRED_VERSION else 'KEEP_OPEN')]
     if not cases:
         parser.error('Unknown case')
     host = 'http://127.0.0.1:11434'
@@ -85,7 +136,9 @@ def main():
             calls.clear()
             fixture = {key: value for key, value in case.items() if key != 'expected'}
             result = run(case['id'], choose, fixture=fixture,
-                         collect=collect_linux_baseline if args.linux_baseline else None)
+                         binding=draft['target'] if args.approved_after else None,
+                         collect=(lambda: measurement) if args.approved_after else
+                         collect_linux_baseline if args.linux_baseline else None)
             steps = result['steps']
             proposal = steps[1]['choice'] if len(steps) == 2 else None
             source_id = steps[0].get('tool_result', {}).get('source_id') if steps else None
@@ -97,7 +150,8 @@ def main():
                           citation_correct=bool(proposal and source_id and proposal['evidence_ids'] == [source_id]))
             results.append(result)
         json.dump(dict(model=model, model_digest=selected.digest, options=options,
-                       fixture_sha256=None if args.linux_baseline else hashlib.sha256(sealed).hexdigest(), results=results),
+                       fixture_sha256=None if args.linux_baseline or args.approved_after
+                       else hashlib.sha256(sealed).hexdigest(), results=results),
                   stream, ensure_ascii=False, indent=2)
     for result in results:
         print(result['case'], result['decision'], result['display_explanation'])
