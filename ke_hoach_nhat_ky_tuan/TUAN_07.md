@@ -1,8 +1,8 @@
 # Tuần 7 — Từ đánh giá đến khắc phục và xác minh
 
 - **Thời gian:** 23/11/2026–29/11/2026 (thứ Hai–Chủ nhật).
-- **Trạng thái:** Đang thực hiện. Đã nghiệm thu các ca kỹ thuật chính trên môi trường thử.
-- **Cập nhật:** 28/11/2026.
+- **Trạng thái:** Đã tổng kết tuần. Các hạng mục còn chờ được chuyển sang tuần 8.
+- **Cập nhật:** 29/11/2026.
 
 ## Mục tiêu và kế hoạch
 
@@ -27,22 +27,31 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 | 28/11 | Tích hợp chọn lọc từ `KhoaTuan7`: ba mẫu luyện tập theo vai trò và cách đăng ký công cụ đích cố định cho ca MFA, cập nhật ứng dụng. [Phạm vi tích hợp](../docs/TICH_HOP_KHOA_TUAN7.md) |
 | 28/11 | **Nghiệm thu Linux và truy vết A.8.8:** tạo phát hiện, duyệt giao, chạy công cụ, gắn nguồn và xác minh qua Edge. Giữ cùng mã phát hiện qua bốn màn hình, tải lại và mở từ báo cáo. Lượt live A.8 thu thêm phiên bản và hash của ứng dụng mẫu; backend kiểm tra khớp đợt, cấu hình đích, ứng dụng, phiên bản và hash trước khi gắn lượt với phát hiện. Đối chiếu PDF, Excel và JSON. [Biên bản và báo cáo](../docs/NGHIEM_THU_LIEN_KET_BAN_THU_A8.md) |
 | 28/11 | **Chuẩn bị ca vá hệ điều hành:** bổ sung kiểm gói nguồn đo trước, biên nhận và đo lại; tạo manifest nhập hồ sơ A.8.8 và kiểm lại SHA-256 khi nhập. Hướng dẫn nộp nguồn trên A.8.8 và kiểm nội dung trích xuất của bản thay thế A.6.2. [Hướng dẫn tiếp nhận](../docs/NOP_BANG_CHUNG_BAN_VA_A88.md) |
+| 28/11 | **Kiểm chứng kết luận A.8:** sau buổi báo cáo, bổ sung cổng xử lý nguồn thiếu hoặc mâu thuẫn. Chạy lại 216 lượt trên 108 ca lịch sử, khớp đáp án thiết kế 214/216 lượt so với 206/216 ở mốc cũ. Khóa nguồn, rubric và hash của 4 ca A.8.8 để giao chấm mù. [Bảng kiểm chứng](../docs/BAO_CAO_CHOT_KIEM_CHUNG_A8.md) |
+| 29/11 | **Truy vết và kiểm thử chấm mù:** tái hiện hai lượt sai của cùng một ca A.8.16, xác nhận cổng rubric chặn phản hồi Qwen và lưu lỗi. Kiểm tra nộp nhãn đúng gói, từ chối sai hash và khóa nộp lại bằng tài khoản thử. Codex đồng thuận 4/4 với luật và pipeline Qwen, dùng làm đối chiếu AI tham khảo. Chấm độc lập của người có chuyên môn vẫn 0/4. [Trang kết quả](../docs/KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
+| 29/11 | **Thử nghiệm ReAct chỉ đọc A.8.8:** dùng Qwen2.5:7b chọn bước tiếp theo sau khi đọc nguồn. Truy vết ca Qwen nhầm phép đo 1.0.0 là thiếu nguồn, chuẩn hóa dữ liệu gửi model và giữ cổng rubric. Hồi quy 7/7 fixture đúng hành động và viện dẫn. CLI giải thích bằng tiếng Việt từ dữ kiện đã kiểm tra và lưu phản hồi model nguyên văn. [Truy vết trước–sau](../docs/TRUY_VET_REACT_A88_V2.md) |
+| 29/11 | **Nghiệm thu ReAct trên Linux lab:** đo thật 1.0.0, CLI đề nghị giữ việc mở. Trong đợt lab riêng, chuyên viên duyệt đầu việc rồi công cụ ghi phép đo 1.0.0 → 1.1.0 trên cùng đích trong một biên nhận. CLI chỉ đọc nguồn sau, Qwen viện dẫn đúng và cổng chấp nhận đề nghị chuyên viên xác minh tiêu chí phiên bản ứng dụng mẫu. [Biên bản Linux và nhật ký CLI](../docs/NGHIEM_THU_REACT_A88_LINUX.md) |
+| 29/11 | **Hồ sơ bảo vệ và bàn giao:** cập nhật kịch bản Edge + CLI 6 phút, rà đợt chính ở chế độ chỉ đọc, xuất ma trận nguồn và SoA dự thảo đủ 56 control. Chuẩn bị lệnh chạy mô hình đối chứng trên cùng 4 ca đã khóa. [Kịch bản](../docs/HO_SO_BAO_VE_A8.md) · [Ma trận nguồn và SoA](../docs/CHOT_BON_DAU_VAO_BAO_VE_A8.md) |
 
 ## Kết quả và minh chứng
 
 **Mốc kiểm chứng ngày 28/11:** 496 test Python thuộc nhánh, 16 test JavaScript đạt. Lint và build đạt ở lượt kiểm giao diện gần nhất. Ca Edge sử dụng FastAPI và PostgreSQL thử riêng; hồi quy Linux, Windows, MFA và bàn giao laptop có biên nhận kiểm thử. Liên kết lượt A.8 với phát hiện vẫn đọc được sau khi khởi động lại API.
+
+**Mốc kiểm chứng ngày 29/11:** 521 test Python thuộc nhánh và lint frontend đạt ở mốc ReAct Linux. Sau khi bổ sung CLI đọc biên nhận đã duyệt, 22 test liên quan đạt. Ca đo sau cập nhật 1.1.0 đã chạy với Qwen thật và lưu riêng nhật ký.
 
 ## Vướng mắc và giới hạn
 
 - Trong ca nối A.8.8, bước khởi chạy lượt nghiên cứu và nhập bản thu được kiểm qua API. Các bước tạo phát hiện, duyệt giao, cập nhật và xác minh được kiểm qua Edge.
 - Ca cập nhật ứng dụng mẫu ghi **cải thiện một phần**. Ca vá hệ điều hành chờ xác nhận thiết bị trong ghi âm, máy thử cô lập được cấp quyền, mã bản vá, phê duyệt và phương án phục hồi.
 - Đợt chính còn 37 control thiếu nguồn ngoài preset và A.6.2 cần bản đọc được thay thế. Rà thư mục gói ngày 28/11 có 56 manifest trống và chưa có tệp nguồn mới. Độ đúng đối chiếu độc lập và phê duyệt SoA còn chờ.
+- Mô hình đối chứng thật còn chờ xác nhận mô hình và quyền dùng nguồn. Mốc 206/216 thiếu định danh bản model, nên chưa thể quy toàn bộ chênh lệch với 214/216 cho bản sửa.
 
 ## Việc chuyển tiếp sang tuần 8
 
 - [ ] Chạy diễn tập bảo vệ bằng giao diện và bộ dữ liệu riêng; chốt minh chứng, ảnh giao diện, slide và báo cáo theo kịch bản đã cập nhật.
 - [ ] Thu hồ sơ còn thiếu và rà lại mức bao phủ trên đợt chính.
 - [ ] Xác nhận rubric, phạm vi và nguồn được chấp nhận; chốt tập kiểm định mới và thu nhãn của người đánh giá đủ điều kiện.
+- [ ] Xác nhận mô hình đối chứng và chạy trên bộ 4 ca A.8.8 đã khóa.
 - [ ] Hoàn thiện quyết định áp dụng, thẩm định và trình người phụ trách duyệt SoA. [Điều kiện duyệt SoA](../docs/DIEU_KIEN_DUYET_SOA_56.md)
 - [ ] Chốt thiết bị và quyền thử, thực hiện ca vá đã duyệt, nộp ba nguồn trước–thực thi–sau và thẩm định riêng tiêu chí vá hệ điều hành.
 
