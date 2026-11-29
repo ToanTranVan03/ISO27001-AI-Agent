@@ -28,6 +28,13 @@ Qwen2.5:7b thật có **1/1** quyết định và viện dẫn đúng trên phé
 
 CLI đọc biên nhận này và gọi Qwen2.5:7b hai lần. Qwen viện dẫn đúng **`LIVE-A88-fa662b3148dbe656`**, đề xuất **`REQUEST_REVIEW`** và cổng chấp nhận. Lời giải thích tiếng Việt nêu phiên bản 1.1.0, nguồn, đích và rubric yêu cầu đúng 1.1.0. Trạng thái này đề nghị chuyên viên xác minh tiêu chí phiên bản ứng dụng mẫu. [Biên nhận trước–sau](../work/a88-approved-receipt-2911.json) · [Nhật ký CLI đọc nguồn sau](../work/a88-approved-after-2911.json)
 
+### Bàn giao xác minh nghiệp vụ
+
+Đã dùng lại biên nhận và lưu nguồn sau vào A.8.8 của đúng đợt Linux lab qua API. Nguồn `WEB-2c408716b50408e37e611a04b666634a` liên kết đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d`, khớp đích, qua kiểm tra nội dung và hash bản gốc `2f380d509a56c5fac8df2ff29c64f4e63fb4b16913cfc4061b231cc0f2120bdc`. Kết quả công cụ đã có và ReAct đề nghị xác minh; hồ sơ hiện **chưa gửi xác minh và chưa có kết luận chuyên viên**. [Báo cáo trước–sau ở trạng thái chờ](../work/a88-bao-cao-truoc-sau-cho-xac-minh.json)
+
+1. **Trần Văn Toàn (`admin`), người được giao thực hiện:** mở [đúng phát hiện A.8.8 ở cổng lab](http://127.0.0.1:8001/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e). Trong **Tư vấn & khắc phục**, ghi căn cứ thực tế, chọn nguồn WEB ở trên, bấm **Gắn nguồn vào hành động**, hoàn tất bước đối chiếu sau khi đọc nguồn rồi bấm **Gửi xác minh — chưa kết luận đạt**. Hồ sơ hiện chưa gắn nguồn và ô đối chiếu còn trống.
+2. **Người xác minh được phân quyền, khác người thực hiện:** quản trị cần cấp quyền vào **đúng đợt lab** vì hiện chỉ có Trần Văn Toàn là thành viên. Khi đã gửi, người xác minh bấm **Mở tiêu chí và bằng chứng để thẩm định**. Kiểm đúng đích và 1.0.0 → 1.1.0, ghi nhận định trong phạm vi ứng dụng mẫu. Nút **Xác minh đạt** của phát hiện này yêu cầu có thẩm định hiện hành cho toàn control. Với bằng chứng phiên bản mẫu, dùng **Cải thiện một phần** nếu đúng kết quả chuyên viên và ghi rõ các tiêu chí ngoài phạm vi còn chờ. Sau đó xuất JSON/PDF/Excel trước–sau từ **Tư vấn & khắc phục**.
+
 #### Kiểm tra và chuẩn bị trước khi duyệt
 
 Rà chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976` ở mốc `5c50746`. Có một phát hiện A.8.8, không có đầu việc trong phát hiện và có 0 nguồn A.8.8 thuộc loại `SERVER_SOFTWARE_LAB` trong đợt. Ảnh `iso-a8-live-lab:v2` có sẵn. Chưa có lượt cập nhật mới đủ căn cứ phê duyệt hoặc biên nhận sau cập nhật để chạy CLI. Phép đo 1.0.0 trực tiếp ở trên, bảy ca fixture và biên nhận 1.1.0 trên Edge vẫn được báo riêng.
