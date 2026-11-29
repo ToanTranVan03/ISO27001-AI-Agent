@@ -67,6 +67,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Trích dữ kiện kiểm kê A.8.8 có mã nguồn và vị trí, nối hai công cụ đọc trực tiếp trên container lab. **Kết quả:** Qwen đọc 4 nguồn đã lưu rồi thu thêm 2 nguồn trực tiếp trong 34,485 giây. Kết luận phạm vi A.8.8 vẫn thiếu bằng chứng quét định kỳ và vá OS. Commit `5b433b2`.
 - **Đã làm:** Chạy lại tích hợp trên PostgreSQL pgvector riêng. **Kết quả:** 8/8 test đạt. Còn chờ lượt bấm Edge và đối chiếu với người có chuyên môn trên cùng đối tượng. [Trace](../docs/NGHIEM_THU_REACT_LANGGRAPH.md)
 
+- **Đã làm:** Chạy A.8.8 từ React trên Edge với FastAPI, PostgreSQL riêng và Qwen thật. Thêm mở/tải báo cáo theo mã job.
+- **Kết quả:** Lượt `032917c6…` thu hai nguồn LIVE và xuất đúng báo cáo. Đo 22,711 giây thao tác. Đã khóa gói chấm cùng tài sản, chờ nhãn độc lập. Commit `4acaa51`. [Biên bản](../docs/NGHIEM_THU_REACT_EDGE_A88.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

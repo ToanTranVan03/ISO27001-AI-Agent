@@ -1,5 +1,7 @@
 # Nhóm 11 · ReAct trong đồ thị đánh giá chính
 
+Lượt React chạy qua Edge đã hoàn tất ở mốc mới. [Mã lượt, báo cáo, thời gian và gói chấm](NGHIEM_THU_REACT_EDGE_A88.md).
+
 **Đường chạy:** Tổng quan 56 control → chọn control → **Agent đánh giá hồ sơ đã thu (không dùng preset)**. API tạo job sau khi kiểm tra thành viên của đợt. Worker dùng `build_iso_agent_graph()` và lưu trace vào lịch sử đánh giá.
 
 - Trước: `PLAN → COLLECT → EVALUATE → VERIFY → REPORT`.
