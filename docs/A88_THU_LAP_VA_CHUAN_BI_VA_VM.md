@@ -18,7 +18,7 @@ python -m evidence_collectors.a88_repeat_inventory --baseline work/a88-container
 
 Tệp JSON và sidecar SHA-256 được đặt theo múi giờ UTC và thời điểm quan sát. Công cụ kiểm tra hash nguồn gốc trước khi đọc, dùng ID container đầy đủ để gọi probe, đối chiếu asset, image, phiên bản công cụ và hash danh mục. Đổi container hoặc danh mục cần lập mốc mới. Mỗi báo cáo vẫn cần đối chiếu với lịch độc lập để xác định tính định kỳ.
 
-**Lịch đề xuất để Toàn và IT/ATTT xác nhận** — mỗi Chủ nhật lúc 19:15 UTC+7. Nếu công nhận lượt 29/11 làm mốc của bài thử container, lượt kế tiếp đề xuất **06/12/2026 lúc 19:15 UTC+7**. Chưa có chính sách xác nhận nên đây là ngày đề xuất. Muốn chứng minh tiêu chí quét định kỳ trên phạm vi đánh giá, cung cấp chính sách và lịch thực thi cùng báo cáo gốc qua các kỳ từ công cụ quét và nguồn cảnh báo phù hợp với phạm vi.
+**Lịch Toàn xác nhận ngày 29/11/2026** — Toàn phụ trách kiểm kê gói trên tài sản Docker Debian 12 `08b11382ce92`, profile `mixed`, theo đúng phạm vi và nguồn cảnh báo trong baseline `work/a88-container-inventory-initial-2911.json`. Nguồn cảnh báo là dữ liệu mô phỏng của lab (`LAB-ADVISORY-001-NOT-A-CVE`). Lịch là mỗi Chủ nhật lúc **19:15 giờ Việt Nam (UTC+7)**. Kỳ tiếp theo là **06/12/2026 lúc 19:15**.
 
 ## Phiếu đề nghị Toàn xác nhận ca vá hệ điều hành
 
@@ -42,7 +42,7 @@ Giữ đầu việc ở **REWORK**. Sau khi có lịch sử quét phù hợp và
 
 ## Xác nhận lịch và cấp quyền cho kỳ tiếp theo
 
-Rà cấu hình và hồ sơ đang lưu trên nhánh chưa thấy phê duyệt lịch. Toàn và IT/ATTT xác nhận bằng văn bản: **tài sản và phạm vi**, **công cụ và nguồn cảnh báo**, **Chủ nhật 19:15 giờ Việt Nam hay tần suất khác**, **ngày hiệu lực**, **người phụ trách**, **số kỳ cần có để đối chiếu** và **nơi lưu báo cáo gốc**. Nếu chốt lịch đề xuất và dùng lượt 29/11 làm mốc, kỳ tiếp theo là 06/12/2026. Dùng cùng thư mục đầu ra như lệnh trên để công cụ phát hiện cùng mã tài sản và thời điểm đo đã lưu, kể cả khi đổi mục đích từ smoke sang collection hoặc đổi cách biểu diễn múi giờ. Nội dung gói có thể giống nhau giữa hai phép đo độc lập. Hai kiểm thử hồi quy xác nhận sai định danh bị chặn trước khi gọi probe và nguồn trùng bị từ chối. Tổng cộng 50 test liên quan đạt.
+Lượt cách mốc đầu khoảng 5 phút vẫn là kiểm thử chạy lại. Chỉ ghi minh chứng của kỳ sau khi có báo cáo thực tế theo lịch và đã đối chiếu thời điểm, tài sản, phạm vi cùng SHA-256. Dùng cùng thư mục đầu ra để phát hiện lượt trùng theo mã tài sản và thời điểm đo. Hồ sơ vá OS vẫn chờ xác nhận VM, mã bản vá và phê duyệt. Đầu việc giữ **REWORK** và kết luận của Tú vẫn là **Cải thiện một phần**.
 
 ### Phiếu điền cho Toàn hoặc quản lý lab
 
