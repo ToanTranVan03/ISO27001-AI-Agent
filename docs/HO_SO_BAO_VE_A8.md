@@ -22,16 +22,30 @@ Số liệu bảo vệ giữ ba nhóm riêng. **214/216 lượt trên 108 ca** k
 
 ## Kịch bản demo 6 phút
 
-| Thời gian | Thao tác và câu nói |
-| --- | --- |
-| 0:00–0:40 | Mở **Doanh nghiệp** rồi **Tư vấn & khắc phục**. Giới thiệu ABC Lab, ứng dụng `iso-demo-inventory` trên Linux, rubric `a88-sample-version-v1` yêu cầu 1.1.0. Đây là tiêu chí đại diện của A.8.8. |
-| 0:40–2:30 | Theo phát hiện **`639e994f-53a9-4478-a35f-d5cc967bbd66`**. Chỉ nguồn đầu `WEB-ae7fcf599660b8fb6f95842d92f2ffe6` đo 1.0.0, đề xuất `PROPOSE_UPDATE`, người duyệt và biên nhận công cụ. Với vai trò người thực hiện, chỉ bước đã đánh dấu xong nhưng chưa gắn nguồn đo lại. Nút gửi xác minh bị khóa, API trả 409. Sau đó gắn nguồn `WEB-0cc7ed7413d52065b5b37411a72d007b` đo 1.1.0 trên cùng đích. Agent đề nghị chuyển chuyên viên xác minh. Chuyên viên đã ghi cải thiện một phần và lưu rõ giới hạn về bằng chứng bản vá hệ điều hành. |
-| 2:30–3:45 | Đổi sang phát hiện đối chứng **`f28194ec-a967-4475-b642-5295053b69d6`**. Chỉ nguồn đầu `WEB-6becac5457c83a9e18e735454dc01e9a`, đề xuất và bước duyệt trong cùng hồ sơ. Công cụ thử báo thành công, nhưng nguồn đo lại `WEB-6be0ee5419f0d6e939878ca363d5c7e1` vẫn ghi 1.0.0. Agent giữ việc mở, API từ chối chuyển xác minh. Đây là ca lab cố ý giữ nguyên gói để thử nhánh này. |
-| 3:45–4:30 | Mở đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d`. Chỉ lịch sử duyệt, biên nhận đo 1.0.0 → 1.1.0 cùng đích và nhật ký ReAct `REQUEST_REVIEW`. Mở PDF hoặc Excel để chỉ bước Lê Đoàn Văn Tú ghi **Cải thiện một phần**, xác nhận tiêu chí phiên bản ứng dụng mẫu. Nêu hai hồ sơ còn cần bổ sung là quét định kỳ và vá hệ điều hành. [Biên nhận và báo cáo đã xuất](NGHIEM_THU_REACT_A88_LINUX.md#bàn-giao-xác-minh-nghiệp-vụ) |
-| 4:30–5:20 | Trả lời **“Biết Agent sai bằng cách nào?”** Hai lượt `A.8.16-nonconforming@3` và `@7` cùng một ca. Qwen đọc ngưỡng 0 và log `delivery=failed` nhưng đề xuất Chưa đủ bằng chứng. Rubric yêu cầu ngưỡng 1–5 và log chuyển thành công. Cổng chặn và ghi `RubricConclusionMismatch`, để trống kết luận. |
-| 5:20–6:00 | Mở [trang số liệu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md). Nêu **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Mốc 206/216 thiếu định danh bản model. Luật–Qwen và đối chiếu AI Codex cùng **4/4** trên bộ A.8.8 riêng. Codex đã xem kết quả máy. Chấm độc lập vẫn **0/4**, tỷ lệ để trống. |
+Dùng đợt **ABC Linux Lab – ReAct A88 acceptance 2911**, mã `781f9732-aab8-46ec-9399-d2f51d201d9e`. Mở [phát hiện A.8.8](http://127.0.0.1:8001/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e) rồi vào **Tư vấn & khắc phục** và tìm đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d`.
 
-[Biên nhận Edge thiếu nguồn và sau đó đo 1.1.0](../work/a88-thieu-nguon-va-xac-minh-final.json) · [Biên nhận Edge đo lại 1.0.0](../work/a88-thieu-nguon-va-giu-mo-final.json) · [Phản hồi Qwen A.8.16](../work/a816-truy-vet-2911.json)
+| Thời gian | Màn hình, vai trò và thao tác |
+| --- | --- |
+| 0:00–0:45 | **Trần Văn Toàn · chuyên viên tư vấn**. Chỉ mã phát hiện, nguồn ban đầu `WEB-5db99a2b419b66f9970136c434415a03`, ứng dụng `iso-demo-inventory` phiên bản 1.0.0 và rubric lab yêu cầu 1.1.0. |
+| 0:45–2:15 | **Toàn · người duyệt và thực hiện trong lab**. Mở lịch sử duyệt và [biên nhận đã lưu](../work/a88-approved-receipt-2911.json). Chỉ `binding.environment_id`, `before.version`, `after.version` và trạng thái chạy. Cùng đích Linux, phiên bản 1.0.0 → 1.1.0. |
+| 2:15–3:15 | **CLI · nhật ký lần chạy thật đã lưu**. Mở [phép đo 1.0.0](../work/a88-react-v3-live-2911.json) và [phép đo 1.1.0](../work/a88-approved-after-2911.json). Chỉ `display_explanation`, `model_proposal` và `decision`: lần dưới ngưỡng chọn `KEEP_OPEN`, lần dùng biên nhận sau chọn `REQUEST_REVIEW`. CLI chỉ đọc và đề xuất. |
+| 3:15–4:30 | **Lê Đoàn Văn Tú · người xác minh**. Chỉ lịch sử xác minh hoặc mở [PDF](../work/a88-bao-cao-sau-xac-minh-2911.pdf) và [Excel](../work/a88-bao-cao-sau-xac-minh-2911.xlsx). Nguồn sau `WEB-2c408716b50408e37e611a04b666634a`. Tú ghi **Cải thiện một phần**. Đầu việc về **REWORK** vì còn thiếu hồ sơ quét định kỳ và vá OS. |
+| 4:30–5:20 | Mở [truy vết A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md). Chỉ hai lượt 03 và 07 của cùng một ca. Qwen đọc ngưỡng 0 và `delivery=failed` nhưng kết luận thiếu bằng chứng. Cổng ghi `RubricConclusionMismatch` và để trống kết luận. |
+| 5:20–6:00 | Mở [một trang trình bày](TOM_TAT_BAO_VE_A88_REWORK.md). Đọc riêng ba nhóm số liệu và hai đầu vào còn chờ. |
+
+[Hai nhánh kiểm thử Edge đã lưu](NGHIEM_THU_LIEN_KET_BAN_THU_A8.md) dùng khi được hỏi về nguồn thiếu hoặc phiên bản đo lại vẫn 1.0.0. Các ca Edge dùng mã phát hiện riêng.
+
+### Khởi động và phương án dự phòng
+
+Từ thư mục gốc, nếu API trên cổng 8001 chưa chạy, mở Docker Desktop rồi chạy các lệnh dưới đây. Dùng cấu hình kết nối PostgreSQL hiện có trong `.env`. [Hướng dẫn môi trường](../CHAY_LOCAL.md).
+
+```powershell
+docker compose -f docker-compose.enterprise-lab.yml up -d postgres
+docker compose -f docker-compose.a8.yml up -d
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
+```
+
+Nếu thiếu Docker, Ollama hoặc quyền vào màn hình, trình bày theo thứ tự từ tệp đã lưu: **biên nhận JSON → hai nhật ký CLI → PDF/Excel → truy vết A.8.16 → trang tóm tắt**. Mở sẵn các tệp trong các tab. Nhánh dự phòng dùng số liệu từ lần chạy gốc và có thể trình bày khi API tắt.
 
 ## Chuẩn bị chạy lại
 
