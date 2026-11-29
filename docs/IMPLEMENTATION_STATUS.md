@@ -159,3 +159,8 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 
 - Phase 09 / IN_PROGRESS. Qwen thật đạt 1/1 trên phép đo Linux mới 1.0.0 và 7/7 trên fixture. Ca 1.1.0 mới cần chuyên viên phê duyệt, giữ biên nhận Edge cũ. Lý do hiển thị lấy từ dữ liệu và cổng, giữ nguyên lời đáp model để truy vết.
 - Phase 13 / PASS cho kiểm tra CLI và kịch bản bàn giao, dùng lại minh chứng Edge. 521 test Python được theo dõi trên nhánh và lint frontend đạt. [Kết quả, lệnh và nhật ký](NGHIEM_THU_REACT_A88_LINUX.md).
+
+## A.8.8 REWORK — 2026-11-29
+
+- Phase 07 / IN_PROGRESS. Đã chạy CLI kiểm kê chỉ đọc trên đúng container và lưu JSON kèm SHA-256. Danh mục cảnh báo mô phỏng, lượt mới là smoke. [Lệnh và bàn giao](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
+- Phase 12 / BLOCKED cho ca vá OS. Docker có container Debian 12, WSL chỉ liệt kê docker-desktop. Cần VM đúng phạm vi, mã bản vá và phê duyệt. Mốc đối chiếu 16db49b.
