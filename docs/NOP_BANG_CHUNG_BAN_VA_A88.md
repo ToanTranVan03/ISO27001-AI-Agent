@@ -2,6 +2,8 @@
 
 Ca vá hệ điều hành đang chờ xác nhận tên thiết bị và hệ điều hành ở đoạn 08:43–09:35 của ghi âm, một máy thử cô lập có quyền thao tác, mã bản vá, phiếu phê duyệt và phương án phục hồi. Ca ứng dụng mẫu có hồ sơ riêng.
 
+**Hỏi khi bàn giao ca thử:** Thầy muốn minh họa thiết bị hoặc hệ điều hành nào? Người vận hành lab cần cung cấp mã VM/tài sản, hệ điều hành và build hiện tại, mã bản vá hoặc gói, người được phép thực hiện, mã phiếu duyệt và snapshot phục hồi. Giữ trạng thái chờ cho tới khi xác nhận được các đầu vào này. Khi có đủ, dùng cùng mã VM và mã bản vá xuyên suốt kiểm kê trước, biên nhận thực thi và phép đo mới sau. [Minh chứng riêng của ứng dụng mẫu 1.0.0 → 1.1.0](NGHIEM_THU_REACT_A88_LINUX.md)
+
 ## Kiểm tra gói nhận từ người vận hành
 
 Đặt tệp JSON và ba bản gốc trong cùng một thư mục. Người vận hành khai metadata dựa trên các bản gốc thực tế.
