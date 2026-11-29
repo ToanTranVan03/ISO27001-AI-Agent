@@ -22,6 +22,12 @@ Qwen2.5:7b thật có **1/1** quyết định và viện dẫn đúng trên phé
 
 [Nhật ký phép đo Linux mới](../work/a88-react-v3-live-2911.json) · [Nhật ký Qwen trên bảy fixture](../work/a88-react-v3-fixtures-2911.json) · [Biên nhận Edge 1.1.0 đã lưu](../work/a88-thieu-nguon-va-xac-minh-final.json)
 
+### Phép đo mới 1.1.0 qua CLI · chờ phê duyệt
+
+Rà chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976` ở mốc `5c50746`. Có một phát hiện A.8.8, không có đầu việc trong phát hiện và có 0 nguồn A.8.8 thuộc loại `SERVER_SOFTWARE_LAB` trong đợt. Ảnh `iso-a8-live-lab:v2` có sẵn. Chưa có lượt cập nhật mới đủ căn cứ phê duyệt hoặc biên nhận sau cập nhật để chạy CLI. Phép đo 1.0.0 trực tiếp ở trên, bảy ca fixture và biên nhận 1.1.0 trên Edge vẫn được báo riêng.
+
+Đầu vào còn chờ là **một lượt trong đợt lab cô lập**. Chuyên viên cần mở phát hiện A.8.8 từ nguồn đầu Linux mới, rà đúng `iso-demo-inventory`, duyệt đầu việc, rồi chạy công cụ cập nhật mẫu trong luồng đã có. Lưu biên nhận và nguồn đo sau ngay khi chạy xong, gồm mã đợt/phát hiện/đầu việc, liên kết phê duyệt, mã môi trường, thời điểm, phiên bản và hash trước–sau. Lượt Linux tạo container tạm riêng mỗi lần. Đối chiếu 1.0.0 và 1.1.0 cùng đích phải dựa trên **cặp `before`/`after` của cùng biên nhận**, cùng binding đã duyệt. Lệnh `--linux-baseline` luôn tạo và đọc 1.0.0; đọc lại bằng lệnh này không lấy được phiên bản đã cập nhật. Khi nhận được biên nhận hợp lệ, cần nối nguồn đo sau đã lưu vào CLI chỉ đọc và kiểm tra tuổi nguồn trước khi gọi Qwen.
+
 ## Chất lượng lý do
 
 Nhật ký bảy ca v2 có sáu lý do bằng tiếng Trung. Lý do ở ca `updated` nói sai rằng đích không khớp, còn `new-below` nói thiếu phiên bản yêu cầu dù payload nêu 1.1.0. Các lỗi lý do được ghi riêng với hành động và viện dẫn. Ở lần chạy mới model vẫn có lý do tiếng Trung.
