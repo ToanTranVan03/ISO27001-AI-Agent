@@ -373,7 +373,11 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
             'compliance_status':'UNKNOWN','confidence':0.0,
             'rationale':'','audit_trail':[], 'validated_evidence_ids':[]
         }
+        import time
+        started = time.monotonic()
         result_state = build_iso_agent_graph().invoke(initial)
+        if evidence_only:
+            result_state["audit_trail"].append(f"GRAPH_ELAPSED_SECONDS {time.monotonic()-started:.3f}")
         result = {
             'status':result_state['compliance_status'],
             'confidence':result_state['confidence'],
@@ -417,6 +421,15 @@ def job(job_id: UUID, user: dict = Depends(require_user)):
     if not data:raise HTTPException(404,detail='Không tìm thấy tác vụ.')
     require_campaign(UUID(data['assessment_id']),user)
     return data
+
+
+@router.get('/jobs/{job_id}/report')
+def job_report(job_id: UUID, user: dict = Depends(require_user)):
+    data = job(job_id, user)
+    evaluation = teamwork.get_job_evaluation(str(job_id))
+    if not evaluation:
+        raise HTTPException(409, detail='Lượt đánh giá chưa có báo cáo.')
+    return {**data, **evaluation, 'report_scope': 'ISO/IEC 27001:2022 assessment evidence'}
 
 
 @router.get('/assessments/{assessment_id}/controls/{control_id}/history')

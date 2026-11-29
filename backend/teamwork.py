@@ -388,6 +388,16 @@ def get_job(job_id: str) -> dict | None:
             'finished_at':row[6].isoformat() if row[6] else None}
 
 
+def get_job_evaluation(job_id: str) -> dict | None:
+    with get_connection() as con, con.cursor() as cur:
+        cur.execute('''SELECT evaluation_id,status,confidence,rationale,evidence_ids,audit_trail
+                       FROM evaluations WHERE agent_job_id=%s''', (job_id,))
+        row = cur.fetchone()
+    if not row:
+        return None
+    return dict(zip(('evaluation_id','conclusion','confidence','rationale','evidence_ids','audit_trail'),row))
+
+
 def list_history(assessment_id: str, control_id: str) -> list[dict]:
     with get_connection() as con:
         with con.cursor() as cur:

@@ -106,3 +106,23 @@ def test_shared_routes_check_membership_before_read_or_claim(monkeypatch,method,
             assert response.status_code==403
     finally:
         app.dependency_overrides.pop(require_user,None)
+
+
+def test_job_report_checks_membership_before_reading_evaluation(monkeypatch):
+    from uuid import UUID
+
+    from fastapi import HTTPException
+
+    from backend import team_api
+
+    job_id = UUID("574f8a61-2535-423c-b1a9-a0aaa1d1df18")
+    monkeypatch.setattr(team_api.teamwork, "get_job", lambda _: {"assessment_id": str(job_id)})
+    def deny(*_):
+        raise HTTPException(403)
+
+    monkeypatch.setattr(team_api, "require_campaign", deny)
+    monkeypatch.setattr(team_api.teamwork, "get_job_evaluation",
+                        lambda *_: pytest.fail("Cannot read evaluation before membership check"))
+    with pytest.raises(HTTPException) as denied:
+        team_api.job_report(job_id, {"user_id": "other-campaign"})
+    assert denied.value.status_code == 403

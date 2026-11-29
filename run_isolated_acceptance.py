@@ -127,6 +127,34 @@ def verify_restart(env,restart):
         session.close()
 
 
+def seed_a88_react(source_connection, isolated_url, directory):
+    from evidence_collectors.a88_live_reads import ASSESSMENT
+    from hashlib import sha256
+
+    evidence_id='WEB-d755782d3355988b69fce1647d8b5abf'
+    with source_connection.cursor() as cur:
+        cur.execute("""SELECT evidence_type,source,extracted_text,sha256_hash
+                       FROM evidence WHERE assessment_id=%s AND control_id='A.8.8'
+                       AND evidence_id=%s AND is_sample=false""",(ASSESSMENT,evidence_id))
+        row=cur.fetchone()
+    raw=(ROOT/'work/a88-container-inventory-initial-2911.json').read_bytes()
+    if not row or sha256(raw).hexdigest()!=row[3]:
+        raise ValueError('The designated lab baseline is missing or changed.')
+    with psycopg.connect(isolated_url) as con, con.cursor() as cur:
+        cur.execute('INSERT INTO assessment_campaigns(assessment_id,name) VALUES (%s,%s)',
+                    (ASSESSMENT,'A.8.8 · nghiệm thu ReAct cô lập'))
+        cur.execute("""INSERT INTO assessment_members(assessment_id,user_id)
+                       SELECT %s,user_id FROM team_users WHERE username='release_admin'""",(ASSESSMENT,))
+        cur.execute("""INSERT INTO control_progress(assessment_id,control_id)
+                       SELECT %s,control_id FROM controls""",(ASSESSMENT,))
+        cur.execute("""INSERT INTO evidence(evidence_id,assessment_id,control_id,evidence_type,
+                       source,extracted_text,sha256_hash,is_sample,is_synthetic)
+                       VALUES (%s,%s,'A.8.8',%s,%s,%s,%s,false,false)""",(evidence_id,ASSESSMENT,*row))
+    archive=directory/'evidence-originals'/ASSESSMENT
+    archive.mkdir(parents=True,exist_ok=True)
+    (archive/(row[3]+'.bin')).write_bytes(raw)
+
+
 def main():
     from dotenv import load_dotenv
     load_dotenv(ROOT/'.env')
@@ -134,6 +162,7 @@ def main():
     parser.add_argument('--execute',action='store_true',help='Create, test and drop only a disposable database')
     parser.add_argument('--output',required=True)
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
+    parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--handover-only',action='store_true',help='Run the employee and asset handover scenario only')
     parser.add_argument('--blind-handoff-only',action='store_true',help='Verify the four sealed cases with real isolated accounts')
     parser.add_argument('--remediation-only',action='store_true',help='Run only the remediation browser scenario')
@@ -172,6 +201,10 @@ def main():
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
     if args.remediation_only:
         env['ISO_MFA_DEMO_ENABLED']='1'
+    if args.a88_react_only:
+        env['ISO_A88_REACT_LIVE_READS']='1'
+        env['OLLAMA_MODEL']='qwen2.5:7b'
+        env['OLLAMA_HOST']='http://127.0.0.1:11434'
     if args.extended:
         env['ISO_ISOLATED_CANDIDATE_PATH']=str(prepare_regression_candidate(directory))
         env['ISO_ISOLATED_ORCHESTRATION_RECEIPT']=str(directory/'orchestration-receipt.json')
@@ -210,6 +243,10 @@ def main():
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
+                if args.a88_react_only:
+                    seed_a88_react(admin,env['DATABASE_URL'],directory)
+                    restart()
+                    specs=['tests/live-a88-react.spec.js']
                 result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
                     cwd=ROOT/'frontend-react',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240)
                 (directory/'browser.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
