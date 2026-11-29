@@ -22,6 +22,22 @@ Tệp JSON và sidecar SHA-256 được đặt theo múi giờ UTC và thời đ
 
 ## Phiếu đề nghị Toàn xác nhận ca vá hệ điều hành
 
+**Chuẩn bị VM Debian riêng:** Toàn đã cho phép tạo VM thử nghiệm. Dịch vụ Hyper-V `vmms` đang chạy, nhưng `Get-VM` bị từ chối với tài khoản Windows hiện tại. Quản trị viên Windows có thể mở Hyper-V Manager bằng quyền quản trị để tạo VM hoặc cấp quyền qua nhóm cục bộ **Hyper-V Administrators**, sau đó đăng xuất và đăng nhập lại để cập nhật quyền. Tên và mã tài sản đề xuất là `A88-DEBIAN-VM-01`. Lưu GUID do Hyper-V cấp, mã tài sản, nguồn ISO Debian chính thức đã đối chiếu checksum có chữ ký và tên checkpoint trước vá. Dùng VM riêng trong mạng lab được phép.
+
+Sau khi VM khởi động, ghi phiên bản Debian và gói đang cài, đối chiếu ứng viên từ kho bảo mật chính thức bằng `apt-cache policy <gói>` sau khi làm mới chỉ mục. Bàn giao mã VM, tên gói, phiên bản trước và phiên bản đích cùng căn cứ từ Debian để Toàn duyệt. Quyền tạo VM áp dụng cho khâu chuẩn bị. Bước cài bản cập nhật chờ phê duyệt riêng cho đúng VM và gói.
+
+### Cấu hình bàn giao cho quản trị viên Windows
+
+- Hyper-V Manager chạy với quyền quản trị → **New → Virtual Machine**. Cấu hình đề xuất: tên và mã tài sản `A88-DEBIAN-VM-01`, thế hệ 2, 2 vCPU, RAM 2 GiB, đĩa VHDX mới dung lượng động 20 GiB. Dùng switch lab đã được quản trị viên phê duyệt, cho phép VM đọc kho Debian. Dùng mẫu Secure Boot **Microsoft UEFI Certificate Authority** cho Linux.
+- Dùng Debian stable amd64 netinst [từ Debian](https://www.debian.org/download). Lưu tên ISO, nguồn tải, kết quả xác minh chữ ký tệp checksum và SHA-512 của ISO trước khi gắn ảnh. [Hướng dẫn xác minh](https://www.debian.org/CD/verify).
+- Sau khi cài và khởi động thành công, tạo checkpoint `A88-before-os-patch` và ghi GUID của VM cùng ID checkpoint. Quản trị viên mở console của đúng VM hoặc cấp đường truy cập chỉ đọc đã được phê duyệt cho VM đó.
+- Phiên hiện tại đã kiểm lại: `vmms` chạy, `Get-VM` vẫn bị từ chối ngay cả ngoài sandbox. Không tìm thấy VirtualBox, VMware, QEMU hoặc Multipass trong PATH và các vị trí cài đặt chuẩn đã rà. WSL chỉ có `docker-desktop`. Chưa tạo VM, chưa có checkpoint hay tệp kiểm kê trên VM.
+- Dòng chờ duyệt sau phép đo: **VM GUID / mã tài sản · tên gói · phiên bản đích**. Chỉ điền sau khi đối chiếu phiên bản đang cài với kho bảo mật chính thức trên đúng VM.
+
+**Rà lại môi trường ngày 29/11/2026:** WSL chỉ liệt kê `docker-desktop`, Hyper-V từ chối quyền liệt kê VM và cấu hình repo chỉ có đích Windows minh họa đang tắt. Chưa xác minh được VM Linux được cấp quyền, mã gói hay phiếu duyệt. Bộ kiểm tra hồ sơ vá đạt 4 test. Chưa có bản kiểm kê trên VM để nộp.
+
+Nguồn `WEB-440b397e35f5d03faf2775e62147402a` là kiểm kê ngoài lịch lúc 19:38:38 trên container Debian 12, dùng danh mục cảnh báo mô phỏng. Lưu riêng với hồ sơ vá OS. Kỳ kiểm kê theo lịch vẫn là **06/12/2026 lúc 19:15 giờ Việt Nam**. Kết luận **Cải thiện một phần** của Tú tiếp tục được lưu trong lịch sử đầu việc **REWORK**.
+
 | Nội dung | Cần cung cấp |
 | --- | --- |
 | Đích lab | Mã VM và mã tài sản, OS/build, người vận hành, cách truy cập đọc đã cấp quyền và phạm vi thử. Docker hiện có chỉ cung cấp phép đo cấp container. |
