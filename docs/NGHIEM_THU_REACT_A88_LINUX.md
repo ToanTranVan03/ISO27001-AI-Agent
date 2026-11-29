@@ -22,7 +22,13 @@ Qwen2.5:7b thật có **1/1** quyết định và viện dẫn đúng trên phé
 
 [Nhật ký phép đo Linux mới](../work/a88-react-v3-live-2911.json) · [Nhật ký Qwen trên bảy fixture](../work/a88-react-v3-fixtures-2911.json) · [Biên nhận Edge 1.1.0 đã lưu](../work/a88-thieu-nguon-va-xac-minh-final.json)
 
-### Phép đo mới 1.1.0 qua CLI · chờ phê duyệt
+### Phép đo mới 1.1.0 qua CLI · đã kiểm chứng
+
+Đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d` đã có phê duyệt thực từ chuyên viên. Khi kiểm tra lần đầu, hồ sơ vẫn ở `NOT_STARTED` và chưa có biên nhận, nên đã chạy công cụ cập nhật đã duyệt một lần qua API lab. Biên nhận `VERIFIED_MET` lưu **1.0.0 → 1.1.0** trên cùng đích `781f9732-aab8-46ec-9399-d2f51d201d9e:linux_lab`, cùng ứng dụng `iso-demo-inventory`, lúc 10:24:05 ngày 29/11/2026 (+07). Hash trước khớp nguồn đầu đã khóa. Hash sau là `c2939c9e434fa154afdd3c7a492dd70bf6b5c539eb3c07f13b67e192b46a3ad2`.
+
+CLI đọc biên nhận này và gọi Qwen2.5:7b hai lần. Qwen viện dẫn đúng **`LIVE-A88-fa662b3148dbe656`**, đề xuất **`REQUEST_REVIEW`** và cổng chấp nhận. Lời giải thích tiếng Việt nêu phiên bản 1.1.0, nguồn, đích và rubric yêu cầu đúng 1.1.0. Trạng thái này đề nghị chuyên viên xác minh tiêu chí phiên bản ứng dụng mẫu. [Biên nhận trước–sau](../work/a88-approved-receipt-2911.json) · [Nhật ký CLI đọc nguồn sau](../work/a88-approved-after-2911.json)
+
+#### Kiểm tra và chuẩn bị trước khi duyệt
 
 Rà chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976` ở mốc `5c50746`. Có một phát hiện A.8.8, không có đầu việc trong phát hiện và có 0 nguồn A.8.8 thuộc loại `SERVER_SOFTWARE_LAB` trong đợt. Ảnh `iso-a8-live-lab:v2` có sẵn. Chưa có lượt cập nhật mới đủ căn cứ phê duyệt hoặc biên nhận sau cập nhật để chạy CLI. Phép đo 1.0.0 trực tiếp ở trên, bảy ca fixture và biên nhận 1.1.0 trên Edge vẫn được báo riêng.
 
