@@ -43,6 +43,8 @@ Chưa có bản chạy Lynis/OpenSCAP trên đúng container. Cần công cụ v
 
 ## Demo 5 phút
 
+Trong phần kết quả, mở [ba ca đối chiếu Debian A.8.19](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) và nêu 3/3 ca khớp ở một phép kiểm gói. Giữ riêng trạng thái 0/2 nhãn chuyên gia A.8.8.
+
 1. **0:00–0:30** — Mở đợt A.8.8 thử nghiệm. Chỉ tài sản Linux đã ràng buộc và một nguồn đầu.
 2. **0:30–2:00** — Bấm **Agent đánh giá hồ sơ đã thu**, nêu mã lượt và mở **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ hai lần thu trực tiếp.
 3. **2:00–3:45** — Bấm **Mở báo cáo lượt này** → **Tải báo cáo lượt JSON**. Dò lại mã lượt, hai mã LIVE và thông tin đối tượng, giờ đo.

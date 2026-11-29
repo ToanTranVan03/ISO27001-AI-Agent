@@ -1,0 +1,125 @@
+{
+  "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+  "image": "sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db",
+  "snapshot": "f1154a853596ef6aa71541f76929d9f5eb88ce07e295a97a0cadc7770bc26eb3  /var/lib/dpkg/status\n59a77b5f2666d9c85c489bd1911a6eebbd91ef22fe48b90a3b75f1b21f3844d4  /etc/os-release",
+  "reference_version": "Debian dpkg-query package management program query tool version 1.21.23 (amd64).",
+  "profile": "dpkg-query exact package selection: base-files",
+  "optional_tools": "lynis_absent\noscap_absent",
+  "snapshot_unchanged": true,
+  "cases": [
+    {
+      "case": "approved",
+      "expected": "Compliant",
+      "agent": {
+        "compliance_status": "Compliant",
+        "rationale": "Phiên bản của gói base-files đã được cài đặt là 12.4+deb12u15, trùng khớp với phiên bản đã được phê duyệt.",
+        "proposed_evidence_ids": [
+          "LAB-72cf7d3ce3491d5f9a8b"
+        ],
+        "validated_evidence_ids": [
+          "LAB-72cf7d3ce3491d5f9a8b"
+        ],
+        "audit_trail": [
+          "PLAN → SELECT TOOL: uploaded-document-evidence",
+          "COLLECT dpkg --status; evidence=LAB-72cf7d3ce3491d5f9a8b; sha256=72cf7d3ce3491d5f9a8b995d6b25822e149765730c7676bc91594e86a986e1f6",
+          "MODEL_INPUT_BYTES 3301; CONTEXT 16384; NO SILENT TRUNCATION",
+          "EVALUATE",
+          "VERIFY",
+          "REPORT"
+        ],
+        "started_at": "2026-11-29T14:07:06.690031+00:00",
+        "finished_at": "2026-11-29T14:07:14.569399+00:00",
+        "elapsed_seconds": 7.875,
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "run_id": "9ba9bb4b1851-approved",
+        "model": "qwen2.5:7b",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e"
+      },
+      "reference": {
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "raw": "base-files\tinstalled\t12.4+deb12u15",
+        "decision": "Compliant",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e",
+        "started_at": "2026-11-29T14:07:14.569399+00:00",
+        "finished_at": "2026-11-29T14:07:14.673810+00:00",
+        "elapsed_seconds": 0.109
+      }
+    },
+    {
+      "case": "outside-list",
+      "expected": "Non-Compliant",
+      "agent": {
+        "compliance_status": "Non-Compliant",
+        "rationale": "Phiên bản đã cài đặt là 12.4+deb12u15, không nằm trong danh sách được phê duyệt (12.4+deb12u14).",
+        "proposed_evidence_ids": [
+          "LAB-e4ffeac3ace59931ccae"
+        ],
+        "validated_evidence_ids": [
+          "LAB-e4ffeac3ace59931ccae"
+        ],
+        "audit_trail": [
+          "PLAN → SELECT TOOL: uploaded-document-evidence",
+          "COLLECT dpkg --status; evidence=LAB-e4ffeac3ace59931ccae; sha256=e4ffeac3ace59931ccae629621200cd2cd24e61fcd505833ab990170d5689ff2",
+          "MODEL_INPUT_BYTES 3301; CONTEXT 16384; NO SILENT TRUNCATION",
+          "EVALUATE",
+          "VERIFY",
+          "REPORT"
+        ],
+        "started_at": "2026-11-29T14:07:14.676452+00:00",
+        "finished_at": "2026-11-29T14:07:17.775604+00:00",
+        "elapsed_seconds": 3.094,
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "run_id": "9ba9bb4b1851-outside-list",
+        "model": "qwen2.5:7b",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e"
+      },
+      "reference": {
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "raw": "base-files\tinstalled\t12.4+deb12u15",
+        "decision": "Non-Compliant",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e",
+        "started_at": "2026-11-29T14:07:17.775604+00:00",
+        "finished_at": "2026-11-29T14:07:17.868787+00:00",
+        "elapsed_seconds": 0.094
+      }
+    },
+    {
+      "case": "missing-policy",
+      "expected": "Insufficient Evidence",
+      "agent": {
+        "compliance_status": "Insufficient Evidence",
+        "rationale": "Dữ liệu bằng chứng không cung cấp thông tin về phiên bản được phê duyệt cho gói base-files, do đó không đủ bằng chứng để xác định trạng thái tuân thủ.",
+        "proposed_evidence_ids": [
+          "LAB-3e8becd21ea523732457"
+        ],
+        "validated_evidence_ids": [
+          "LAB-3e8becd21ea523732457"
+        ],
+        "audit_trail": [
+          "PLAN → SELECT TOOL: uploaded-document-evidence",
+          "COLLECT dpkg --status; evidence=LAB-3e8becd21ea523732457; sha256=3e8becd21ea5237324571c98ba4db29bf3adc18b6aa6c2e763413895f092d104",
+          "MODEL_INPUT_BYTES 3288; CONTEXT 16384; NO SILENT TRUNCATION",
+          "EVALUATE",
+          "VERIFY",
+          "REPORT"
+        ],
+        "started_at": "2026-11-29T14:07:17.897810+00:00",
+        "finished_at": "2026-11-29T14:07:20.967094+00:00",
+        "elapsed_seconds": 3.078,
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "run_id": "9ba9bb4b1851-missing-policy",
+        "model": "qwen2.5:7b",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e"
+      },
+      "reference": {
+        "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+        "raw": "base-files\tinstalled\t12.4+deb12u15",
+        "decision": "Insufficient Evidence",
+        "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e",
+        "started_at": "2026-11-29T14:07:20.967094+00:00",
+        "finished_at": "2026-11-29T14:07:21.041080+00:00",
+        "elapsed_seconds": 0.063
+      }
+    }
+  ]
+}

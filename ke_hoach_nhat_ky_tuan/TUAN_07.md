@@ -79,6 +79,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Rà ánh xạ Lynis/OpenSCAP cho ba mục A.8.8/A.8.19 và kiểm tra container, VM cùng hash bộ Edge.
 - **Kết quả:** Chưa có tiêu chí tương đương đầy đủ để chạy đối chiếu. Container thiếu công cụ, Hyper-V từ chối truy cập. [Bảng rà](../docs/KE_HOACH_DOI_CHIEU_KY_THUAT_LINUX.md)
 
+- **Đã làm:** Chạy LangGraph/Qwen và bộ so danh mục dùng dpkg-query trên cùng bản sao Debian chỉ đọc cho A.8.19.
+- **Kết quả:** Khớp 3/3 ca ở một phép kiểm gói. Báo thiếu đúng 1/1, thiếu nhầm 0/2. 12 test đạt. [Báo cáo](../docs/DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) · Commit `3d67a49`.
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

@@ -1,0 +1,28 @@
+{
+  "version": "a819-package-admission-lab-v1",
+  "criterion": "installed_software_approved",
+  "package": "base-files",
+  "rubric": {
+    "Compliant": "Projected single-package lab criterion: installed package and exact version match the approved list.",
+    "Partially Compliant": "Not used in this single-package test.",
+    "Non-Compliant": "Package is installed but its version is not in the supplied approved list.",
+    "Insufficient Evidence": "Inventory is unavailable or the approved list is missing."
+  },
+  "cases": [
+    {
+      "case": "approved",
+      "approved_version": "12.4+deb12u15",
+      "expected": "Compliant"
+    },
+    {
+      "case": "outside-list",
+      "approved_version": "12.4+deb12u14",
+      "expected": "Non-Compliant"
+    },
+    {
+      "case": "missing-policy",
+      "approved_version": null,
+      "expected": "Insufficient Evidence"
+    }
+  ]
+}

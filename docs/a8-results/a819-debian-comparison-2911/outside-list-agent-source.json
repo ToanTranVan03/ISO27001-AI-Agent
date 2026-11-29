@@ -1,0 +1,8 @@
+{
+  "asset_id": "9ba9bb4b1851ce59283f1041c40993a7caa989cfdcfebfcd5d16da9a74fcba0d",
+  "package": "base-files",
+  "raw_dpkg_status": "Package: base-files\nEssential: yes\nStatus: install ok installed\nPriority: required\nSection: admin\nInstalled-Size: 341\nMaintainer: Santiago Vila <sanvila@debian.org>\nArchitecture: amd64\nMulti-Arch: foreign\nVersion: 12.4+deb12u15\nReplaces: base, dpkg (<= 1.15.0), miscutils\nProvides: base\nPre-Depends: awk\nBreaks: debian-security-support (<< 2019.04.25), initscripts (<< 2.88dsf-13.3), sendfile (<< 2.1b.20080616-5.2~)\nConffiles:\n /etc/debian_version da9f3e5a56d6162ea9d5feed57fbf349\n /etc/dpkg/origins/debian c47b6815f67ad1aeccb0d4529bd0b990\n /etc/host.conf 4eb63731c9f5e30903ac4fc07a7fe3d6\n /etc/issue 349d61a0e072d678e3e94923f0c3ce0e\n /etc/issue.net 3ae9b9ff69a78d614864f1957778fecb\n /etc/update-motd.d/10-uname 9e1b832b7b06f566156e7c9e0548247b\nDescription: Debian base system miscellaneous files\n This package contains the basic filesystem hierarchy of a Debian system, and\n several important miscellaneous files, such as /etc/debian_version,\n /etc/host.conf, /etc/issue, /etc/motd, /etc/profile, and others,\n and the text of several common licenses in use on Debian systems.",
+  "approved_version": "12.4+deb12u14",
+  "policy_sha256": "239bfdef8122b60bc073eac37f2fa9ab12ea59cbc58ec5da778bbaeca1496c7e",
+  "observed_at": "2026-11-29T14:07:14.743075+00:00"
+}
