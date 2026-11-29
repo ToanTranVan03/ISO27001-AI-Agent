@@ -6,6 +6,20 @@
 
 **Khi thầy hỏi về “React/ReAct”** · Trên giao diện React, ca khắc phục A.8.8 chọn bước tiếp theo theo rubric và phép đo. Chuyên viên duyệt thực thi và xác minh. Phần thử nghiệm ReAct chạy riêng, cho Qwen yêu cầu một công cụ đọc rồi chọn bước sau khi nhận quan sát. Trình bày kèm minh chứng và giới hạn của hai luồng. [Đối chiếu góp ý và nhật ký chạy](DOI_CHIEU_REACT_GOP_Y_2811.md)
 
+## Trạng thái bàn giao ngày 29/11
+
+| Hạng mục | Minh chứng đã có và việc còn chờ |
+| --- | --- |
+| Chấm độc lập | Gói nguồn đã kiểm đủ bốn ca. **0/4** có nhãn hợp lệ, tỷ lệ để trống. Điều phối viên gửi ZIP trước khi người chấm xem kết quả và xác nhận tư cách, mức hỗ trợ, hash và viện dẫn khi nhận lại. [Gói chấm và điều kiện](CHOT_BON_DAU_VAO_BAO_VE_A8.md#1-chấm-độc-lập) |
+| Xác minh A.8.8 | Công cụ ghi ứng dụng mẫu 1.0.0 → 1.1.0, ReAct chọn `REQUEST_REVIEW`, đầu việc đã gắn nguồn sau. Người được giao cần đối chiếu và gửi, người được cấp quyền riêng lập xác minh trong phạm vi mẫu. [Đầu việc, biên nhận và báo cáo trước–sau](NGHIEM_THU_REACT_A88_LINUX.md#bàn-giao-xác-minh-nghiệp-vụ) |
+| Model đối chứng | Runner có sẵn. Nhóm hoặc giảng viên cần xác nhận tên/tag và quyền dùng bốn nguồn đã khóa. Sau đó ghi digest và so từng ca. [Lệnh](CHOT_BON_DAU_VAO_BAO_VE_A8.md#2-mô-hình-đối-chiếu) |
+| Ca vá hệ điều hành | Chờ xác định thiết bị, mã bản vá, VM cô lập và quyền thực thi. Người vận hành bàn giao nguồn trước, biên nhận và phép đo mới sau; chuyên viên kiểm theo cùng đối tượng. [Checklist](NOP_BANG_CHUNG_BAN_VA_A88.md) |
+| Phạm vi 56 control | Rà trực tiếp đợt chính. 37 thiếu nguồn, A.6.2 cần thay, 56 dòng chờ quyết định áp dụng và chưa thẩm định hiện hành. Người phụ trách thu theo từng dòng rồi tái đánh giá trên nguồn mới và trình duyệt SoA. [Ma trận và phiếu thu](PHIEU_THU_NGUON_38_2911.md) |
+
+Số liệu bảo vệ giữ ba nhóm riêng. **214/216 lượt trên 108 ca** khớp đáp án thiết kế. **Luật–Qwen 4/4, Codex–luật 4/4 và Codex–Qwen 4/4** trên bốn ca A.8.8. Codex đã xem kết quả máy và được ghi nhận là đối chiếu AI tham khảo. Chỉ số chấm độc lập vẫn để trống. [Bảng từng ca và lỗi A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
+
+Đồ thị đánh giá chung chạy tuần tự. Khi trình bày cần phân biệt luồng đó với ReAct chỉ đọc qua CLI của A.8.8. Ví dụ bổ sung có thể mở [MFA A.8.5](DEMO_MFA_LAB.md) hoặc [bàn giao laptop A.6.5](NGHIEM_THU_BAN_GIAO_A65.md).
+
 ## Kịch bản demo 6 phút
 
 | Thời gian | Thao tác và câu nói |
