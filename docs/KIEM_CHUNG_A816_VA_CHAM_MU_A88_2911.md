@@ -23,9 +23,22 @@ Luật và pipeline **đồng thuận 4/4**. Nhãn độc lập **0/4**, còn ch
 
 Demo Edge đã lưu vẫn dùng ba tình huống. Thiếu nguồn đo lại thì khóa gửi. Phiên bản 1.0.0 giữ việc mở. Phiên bản 1.1.0 đề nghị chuyên viên xác minh. [Biên bản demo](DEMO_AGENT_A88_BAO_CAO_CHIEU_2811.md)
 
+### Đối chiếu AI tham khảo trên 4 ca A.8.8
+
+Đã kiểm SHA-256 của phiếu Codex theo tệp niêm phong, ghép theo mã ca và hash gói, rồi đối chiếu hash nguồn và rubric từng ca với manifest và bộ đầu vào của hai kết quả đã lưu. Cả bốn ca ghép hợp lệ. [Phiếu Codex gốc](../work/phieu-cham-codex.csv) · [SHA-256 phiếu](../work/phieu-cham-codex.csv.sha256)
+
+| Mã ca | Codex | Pipeline Qwen | Luật | Bất đồng |
+| --- | --- | --- | --- | --- |
+| ABC-C01 | Compliant | Compliant | Compliant | Không |
+| ABC-C02 | Non-Compliant | Non-Compliant | Non-Compliant | Không |
+| ABC-C03 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | Không |
+| ABC-C04 | Insufficient Evidence | Insufficient Evidence | Insufficient Evidence | Không |
+
+**Codex–pipeline Qwen 4/4. Codex–luật 4/4.** Đây là đối chiếu AI tham khảo. Codex đã thấy kết quả máy ở phiên trước và phiên không hiển thị phiên bản mô hình cụ thể. Số liệu người chấm độc lập vẫn để trống; cả bốn ca còn chờ nhãn độc lập. Mức đồng thuận luật–pipeline 4/4 và kết quả lịch sử 214/216 được báo riêng.
+
 **Lời trình bày khoảng 30 giây**
 
-> Trên 108 ca lịch sử chạy hai lượt mỗi ca, pipeline khớp đáp án thiết kế 214 trên 216 lượt. Hai lượt sai của cùng ca A.8.16 đều bị chặn vì kết luận trái rubric. Trên bộ A.8.8 mới, luật và pipeline đồng thuận cả bốn ca. Nhóm đang chờ phiếu chấm độc lập hợp lệ cho bốn ca này, vì vậy chỉ số đối chiếu với chuyên gia vẫn để trống.
+> Trên 108 ca lịch sử, pipeline khớp đáp án thiết kế 214 trên 216 lượt. Hai lượt sai của cùng ca A.8.16 đều bị chặn vì trái rubric. Trên bốn ca A.8.8 mới, luật và pipeline đồng thuận cả bốn; Codex cũng khớp 4/4 với từng bên. Kết quả Codex chỉ để tham khảo vì đã thấy kết quả máy trước đó. Nhóm vẫn chờ bốn nhãn chấm độc lập.
 
 ## Chạy lại và bàn giao
 
