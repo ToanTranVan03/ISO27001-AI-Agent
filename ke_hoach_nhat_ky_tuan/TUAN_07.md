@@ -55,6 +55,13 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - [ ] Hoàn thiện quyết định áp dụng, thẩm định và trình người phụ trách duyệt SoA. [Điều kiện duyệt SoA](../docs/DIEU_KIEN_DUYET_SOA_56.md)
 - [ ] Chốt thiết bị và quyền thử, thực hiện ca vá đã duyệt, nộp ba nguồn trước–thực thi–sau và thẩm định riêng tiêu chí vá hệ điều hành.
 
+## Phản hồi mới của giảng viên
+
+- **Đã làm:** Đưa vòng lặp chọn công cụ đọc nguồn vào LangGraph chính và kiểm thử A.8.5/A.8.8.
+- **Kết quả:** Qwen2.5:7b chạy A.8.8 với hai lượt đọc nguồn, đi tới báo cáo. Phân loại cuối bị chặn vì vượt ngân sách đầu vào. 562 test đạt. Commit `28c2a48`.
+- **Đã làm:** Lưu dấu vết lần đầu và lần chạy lại, soạn kịch bản 5 phút và cách tính chỉ số cùng phạm vi.
+- **Kết quả:** Có hồ sơ dự phòng để trình bày. Còn chờ nghiệm thu giao diện, adapter đo tại đích và dữ liệu đối chiếu. [Biên bản](../docs/NGHIEM_THU_REACT_LANGGRAPH.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

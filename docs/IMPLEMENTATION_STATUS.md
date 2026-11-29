@@ -162,5 +162,7 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 
 ## A.8.8 REWORK — 2026-11-29
 
+- Phase 09 / IN_PROGRESS. Đồ thị chính có vòng lặp ReAct đọc nguồn đã lưu cho đánh giá hồ sơ. Commit `28c2a48`. Lượt Qwen2.5:7b A.8.8 gọi hai công cụ, báo thiếu vì vượt ngân sách đánh giá. 562 test đạt, 8 bỏ qua vì cần DB thử nghiệm. Còn chờ adapter đo tại đích, đối chiếu độc lập và nghiệm thu UI. [Biên bản và trace](NGHIEM_THU_REACT_LANGGRAPH.md).
+
 - Phase 07 / IN_PROGRESS. Đã chạy CLI kiểm kê chỉ đọc trên đúng container và lưu JSON kèm SHA-256. Danh mục cảnh báo mô phỏng, lượt mới là smoke. [Lệnh và bàn giao](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
 - Phase 12 / BLOCKED cho ca vá OS. Docker có container Debian 12, WSL chỉ liệt kê docker-desktop. Cần VM đúng phạm vi, mã bản vá và phê duyệt. Mốc đối chiếu 16db49b.

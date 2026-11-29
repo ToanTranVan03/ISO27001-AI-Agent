@@ -1,0 +1,16 @@
+{
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "control_id": "A.8.8",
+  "compliance_status": "Insufficient Evidence",
+  "confidence": 0.0,
+  "validated_evidence_ids": [],
+  "react_observations": [],
+  "audit_trail": [
+    "PLAN USER_EVIDENCE_ONLY",
+    "REACT STOP: planner_error: ValidationError",
+    "EVALUATE NO USER EVIDENCE; NO MODEL CALL",
+    "VERIFY",
+    "REPORT"
+  ],
+  "elapsed_seconds": 10.078
+}

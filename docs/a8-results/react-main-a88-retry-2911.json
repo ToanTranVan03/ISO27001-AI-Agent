@@ -1,0 +1,50 @@
+{
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "control_id": "A.8.8",
+  "compliance_status": "Insufficient Evidence",
+  "confidence": 0.0,
+  "rationale": "Nguồn đã thu vượt ngân sách đánh giá. Cần chia theo tiêu chí và chạy lại.",
+  "validated_evidence_ids": [],
+  "react_observations": [
+    {
+      "tool": "read_probe_receipts",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:34:04.546881+00:00",
+      "status": "new_sources",
+      "evidence_ids": [
+        "WEB-5db99a2b419b66f9970136c434415a03",
+        "WEB-2c408716b50408e37e611a04b666634a",
+        "WEB-d755782d3355988b69fce1647d8b5abf",
+        "WEB-440b397e35f5d03faf2775e62147402a"
+      ],
+      "evidence_types": [
+        "EVID_TECH_VULN_CONFIG"
+      ],
+      "elapsed_seconds": 0.094
+    },
+    {
+      "tool": "read_configuration",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-11-29T13:34:07.823780+00:00",
+      "status": "no_new_sources",
+      "evidence_ids": [],
+      "evidence_types": [],
+      "elapsed_seconds": 0.031
+    }
+  ],
+  "audit_trail": [
+    "PLAN USER_EVIDENCE_ONLY",
+    "REACT SELECT read_probe_receipts: Để xác định các lỗ hổng qua biên nhận kiểm tra.",
+    "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:34:04.546881+00:00\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-5db99a2b419b66f9970136c434415a03\", \"WEB-2c408716b50408e37e611a04b666634a\", \"WEB-d755782d3355988b69fce1647d8b5abf\", \"WEB-440b397e35f5d03faf2775e62147402a\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.094}",
+    "REACT SELECT read_configuration: Cần biết cấu hình hiện tại để xác định lỗ hổng.",
+    "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-29T13:34:07.823780+00:00\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.031}",
+    "REACT STOP: unregistered_or_repeated_tool",
+    "EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION",
+    "VERIFY",
+    "REPORT"
+  ],
+  "elapsed_seconds": 9.703,
+  "model": "qwen2.5:7b"
+}
