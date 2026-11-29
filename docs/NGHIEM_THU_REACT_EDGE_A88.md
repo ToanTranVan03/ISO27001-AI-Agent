@@ -26,6 +26,8 @@ Tổng thời gian trên là thao tác tự động sau đăng nhập. Phần gi
 
 ## Đối chiếu cùng tài sản và phạm vi
 
+[Ma trận từng phép đọc, mẫu số và mẫu tin nhắn mời chấm](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md).
+
 Khóa ba nguồn đã dùng trên tài sản `08b11382ce92`, phép đọc trực tiếp ngày 29/11/2026 khoảng 20:50 giờ Việt Nam và rubric nghiên cứu `a88-collab-rubric-v1` cho hai tiêu chí. Gửi riêng [gói nguồn, rubric và phiếu](../work/Goi-doi-chieu-A88-cung-tai-san-2911.zip) cho người có chuyên môn chưa xem kết quả của lượt này. Gói SHA-256 `55d7de1b650e43d09367192db87255fbd1fd1b21bad6d60f32da80d69988e844`. Nhờ người chấm ghi kết luận từng tiêu chí, viện dẫn, lý do, giờ mở và khóa phiếu, cùng khai báo tiếp xúc kết quả.
 
 | Chỉ số mới | Mẫu số và hiện trạng |
@@ -42,7 +44,7 @@ Chưa có bản chạy Lynis/OpenSCAP trên đúng container. Cần công cụ v
 1. **0:00–0:30** — Mở đợt A.8.8 thử nghiệm. Chỉ tài sản Linux đã ràng buộc và một nguồn đầu.
 2. **0:30–2:00** — Bấm **Agent đánh giá hồ sơ đã thu**, nêu mã lượt và mở **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ hai lần thu trực tiếp.
 3. **2:00–3:45** — Bấm **Mở báo cáo lượt này** → **Tải báo cáo lượt JSON**. Dò lại mã lượt, hai mã LIVE và thông tin đối tượng, giờ đo.
-4. **3:45–5:00** — Nêu phần còn thiếu của A.8.8, giải thích lỗi suy luận cũ và trạng thái đối chiếu. Dự phòng bằng báo cáo React đã tải, sau đó dùng trace V4 để giải thích LangGraph nếu cần.
+4. **3:45–5:00** — Mở bảng đối chiếu. Chỉ vì sao phiên bản gói và OS chỉ chứng minh hiện trạng, rồi nêu 0/2 nhãn chuyên gia và mẫu số còn thiếu. Giải thích lỗi suy luận 7 ngày ở lượt V2 riêng. Dự phòng bằng báo cáo React đã tải và trace V4.
 
 Chạy lại từ thư mục gốc với Docker lab, Qwen và Edge sẵn sàng:
 

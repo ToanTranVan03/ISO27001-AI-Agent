@@ -70,6 +70,9 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Chạy A.8.8 từ React trên Edge với FastAPI, PostgreSQL riêng và Qwen thật. Thêm mở/tải báo cáo theo mã job.
 - **Kết quả:** Lượt `032917c6…` thu hai nguồn LIVE và xuất đúng báo cáo. Đo 22,711 giây thao tác. Đã khóa gói chấm cùng tài sản, chờ nhãn độc lập. Commit `4acaa51`. [Biên bản](../docs/NGHIEM_THU_REACT_EDGE_A88.md)
 
+- **Đã làm:** Đối chiếu hash ba nguồn của lượt Edge, khóa bảng ánh xạ hai tiêu chí A.8.8 và chuẩn bị tin nhắn giao chấm.
+- **Kết quả:** 0/2 nhãn hợp lệ. Container thiếu Lynis/OpenSCAP và chưa có phép kiểm tương đương để tính chỉ số. [Bảng đối chiếu](../docs/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

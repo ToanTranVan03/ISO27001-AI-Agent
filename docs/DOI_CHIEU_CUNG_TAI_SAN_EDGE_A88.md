@@ -1,0 +1,41 @@
+# Đối chiếu cùng tài sản · A.8.8
+
+Giữ [báo cáo Edge gốc](a8-results/a88-react-ui-acceptance-2911.json), lượt `032917c6-262d-4d02-af28-88ed8adfa387`, và [gói chấm riêng](../work/Goi-doi-chieu-A88-cung-tai-san-2911.zip), mã `A88-SAME-ASSET-EDGE-2911`. Rubric nghiên cứu `a88-collab-rubric-v1` chỉ bao phủ hai tiêu chí đại diện. ZIP SHA-256 `55d7de1b650e43d09367192db87255fbd1fd1b21bad6d60f32da80d69988e844`. Đã tính lại hash các tệp trong manifest và khớp byte hai nguồn LIVE với trace.
+
+## Tài sản và ánh xạ khóa trước khi tính
+
+Container Debian 12 Bookworm `08b11382ce92`, image `sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db`. Metadata Docker lúc rà ghi container đang chạy, bắt đầu lúc 17:28:57 ngày 29/11/2026 (UTC+7). Mốc so sánh lấy trạng thái đã ghi trong bộ nguồn đông lạnh sau đây. Container trùng ID/image khi rà lại chưa đủ để xác nhận nội dung hệ thống vẫn y hệt thời điểm đo.
+
+| Nguồn và thời điểm UTC+7 ngày 29/11/2026 | Dữ kiện và phạm vi tương đương | Ngoài phạm vi phép đọc |
+| --- | --- | --- |
+| `WEB-d755782d3355988b69fce1647d8b5abf`, 19:16:49 | Đọc kiểm kê đã lưu và danh mục cảnh báo mô phỏng. Thể hiện khả năng thu gói cho tiêu chí quét. | Tần suất, lịch sử nhiều kỳ, nguồn cảnh báo thực và kết quả quét toàn phạm vi. |
+| `LIVE-A88-b9a1e48809249f38de5f`, 20:50:24 | `dpkg-query` ghi `base-files 12.4+deb12u15` và `dpkg 1.21.23`. Đây là phiên bản hiện trạng trên container. | Phiên bản trước và sau cùng VM, mã bản vá, biên nhận và trạng thái khởi động lại. |
+| `LIVE-A88-8603d879ae3fe24b2790`, 20:50:26 | `/etc/os-release` xác nhận Debian 12 Bookworm cho cả hai phép đối chiếu. | Mức đáp ứng tiêu chí quét định kỳ hoặc quy trình vá OS. |
+
+Hash từng nguồn, rubric và mẫu phiếu nằm trong `manifest.json` của ZIP. Nếu trạng thái nguồn thay đổi, lập lượt mới và khóa lại nguồn cho cả hai bên. Không ghép lần thu mới vào kết quả Edge gốc.
+
+## Kết quả đối chiếu
+
+| Tiêu chí | Agent và nguồn đã đọc | Tham chiếu | Khớp/lệch |
+| --- | --- | --- | --- |
+| Quét lỗ hổng định kỳ | Báo thiếu lịch sử quét trong lý do cấp control. Căn cứ là bản kiểm kê WEB, hai nguồn LIVE chỉ bổ sung hiện trạng và định danh. | Chờ phiếu độc lập. Rubric yêu cầu chính sách và báo cáo gốc qua các kỳ đúng đích/phạm vi. | Chưa tính. |
+| Vá hệ điều hành | Báo thiếu hồ sơ vá OS trên VM trong lý do cấp control. Hai nguồn LIVE chỉ cho biết phiên bản gói và OS hiện hành. | Chờ phiếu độc lập. Rubric yêu cầu gói trước–thực thi–sau cùng VM và phiếu duyệt. | Chưa tính. |
+
+Agent trả một kết luận cấp control, **Chưa đủ bằng chứng**. Hai dòng trên diễn giải lý do đã xuất. Chỉ ghép control khi cả hai tiêu chí có nhãn hợp lệ cùng bộ nguồn. Theo rubric, thiếu một tiêu chí bắt buộc thì kết luận thiếu bằng chứng. Khi đủ cả hai, hai đạt là tuân thủ, một đạt là tuân thủ một phần, hai không đạt là không tuân thủ.
+
+| Chỉ số | Số đếm và mẫu số hiện có |
+| --- | --- |
+| Khớp chuyên gia | **0/2** tiêu chí có nhãn hợp lệ. Chưa có mẫu số để tính số khớp hoặc tỷ lệ. |
+| Control đúng/sai | **0/1** control đủ điều kiện đối chiếu. Chưa tính đúng/sai. |
+| Báo thiếu đúng lúc và báo thiếu nhầm | **0** ca tham chiếu xác nhận thiếu và **0** ca tham chiếu xác nhận đủ. Agent báo thiếu một lượt, chưa phân loại đúng hay nhầm. |
+| Thời gian từng bên | **19,360 giây** từ gọi đến hoàn tất đồ thị. **22,711 giây** từ mở đúng đợt sau đăng nhập đến kiểm tra báo cáo Edge. Chấm tay đo từ lúc mở gói đến khóa phiếu. Chưa có phép đo tương đương để so tốc độ. |
+
+Đã kiểm tra tại container: thiếu cả `lynis` và `oscap`, cache APT chưa có kết quả cho hai gói. Chưa có bản chạy hay báo cáo gốc. Kể cả khi có công cụ, phép kiểm phiên bản/cấu hình hiện trạng chỉ chia sẻ dữ kiện thành phần, chưa có mục tương đương để chấm hai tiêu chí này. Nếu thử công cụ trên trạng thái mới, cần môi trường cô lập, quyền và profile chỉ đọc đã xác nhận. Khóa lại nguồn hai bên trên cùng trạng thái rồi chỉ tính mục ánh xạ được.
+
+Chưa xác nhận sai lệch trong lượt Edge vì chưa có tham chiếu đủ điều kiện. [Lượt V2 trước đó](a8-results/a88-react-lab-v2-2911.json) là ví dụ lỗi suy luận riêng: Qwen đọc kiểm kê container và biên nhận cập nhật ứng dụng nhưng suy ra vá OS chậm hơn 7 ngày. Nguồn thiếu mốc phát hành và áp dụng bản vá OS. Lượt Edge gốc giữ nguyên. **214/216 lượt khớp đáp án thiết kế** và **AI tham khảo 4/4** thuộc các bộ lịch sử riêng.
+
+## Gửi người chấm
+
+> Em gửi gói A.8.8 gồm ba nguồn cùng một tài sản, rubric cho hai tiêu chí và phiếu chấm. Nhờ thầy/anh/chị chấm từng tiêu chí trước khi xem kết quả Agent, ghi kết luận, tên tệp và trường viện dẫn, lý do, giờ bắt đầu và giờ nộp kèm múi giờ. Khi gửi lại, cho em xin mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận đã xem kết quả lượt này hay chưa. Em cảm ơn ạ.
+
+Khi nhận phiếu, giữ bản gốc và kiểm mã gói, hash, rubric, hai mã tiêu chí, viện dẫn hợp lệ, căn cứ, thời gian và điều kiện chấm trước khi ghép. Lượt này chỉ rà tệp và khả năng chạy công cụ, dùng lại minh chứng Edge đã đạt.
