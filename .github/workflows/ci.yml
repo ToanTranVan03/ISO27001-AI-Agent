@@ -1,4 +1,4 @@
-name: Kiá»ƒm thá»­ Python
+name: Kiểm thử Python
 on: [push, pull_request]
 jobs:
   checks:
@@ -23,4 +23,13 @@ jobs:
       - name: Ruff style checks for the typed prototype
         run: python -m ruff check src migrations ui
       - run: python -m mypy src migrations ui
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend-react/package-lock.json
+      - run: npm ci
+        working-directory: frontend-react
+      - run: npm run build
+        working-directory: frontend-react
       - run: python -m pytest -q
