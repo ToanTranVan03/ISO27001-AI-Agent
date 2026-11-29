@@ -103,7 +103,7 @@ def node_collect(state: AgentState):
     state["audit_trail"].append("COLLECT")
     return state
 
-def node_evaluate(state: AgentState):
+def node_evaluate(state: AgentState, rubric_override=None):
     if state.get("source_mode")=="user_evidence_only" and not state.get("collected_evidences"):
         state.update(compliance_status="Insufficient Evidence",confidence=0.0,rationale="Chưa có hồ sơ người phụ trách cung cấp cho control này.",proposed_evidence_ids=[])
         state["audit_trail"].append("EVALUATE NO USER EVIDENCE; NO MODEL CALL")
@@ -134,7 +134,7 @@ def node_evaluate(state: AgentState):
         safe_evidences.append(ev_copy)
 
     rubric_text = "Không có tiêu chí chấm điểm cụ thể cho Control này."
-    rubric = get_rubric(state["control_id"])
+    rubric = rubric_override if rubric_override is not None else get_rubric(state["control_id"])
     if rubric:
         rubric_text = (
             f"- Compliant: {rubric['Compliant']}\n"
@@ -252,13 +252,24 @@ def node_report(state: AgentState):
 # ==========================================
 # 3. BUILD GRAPH
 # ==========================================
-def build_iso_agent_graph():
+def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
     from agent_core.react_collection import react_decide, react_observe
 
     builder = StateGraph(AgentState)
-    for node_name, node_func in [("PLAN", node_plan), ("COLLECT", node_collect), 
-                                 ("EVALUATE", node_evaluate), ("VERIFY", node_verify), 
-                                 ("REPORT", node_report)]:
+    if (lab_collector is None) != (lab_rubric is None):
+        raise ValueError("An isolated lab collector and rubric must be supplied together")
+
+    def evaluate_lab(state):
+        return node_evaluate(state, rubric_override=lab_rubric)
+
+    nodes = {
+        "PLAN": node_plan,
+        "COLLECT": lab_collector or node_collect,
+        "EVALUATE": evaluate_lab if lab_rubric is not None else node_evaluate,
+        "VERIFY": node_verify,
+        "REPORT": node_report,
+    }
+    for node_name, node_func in nodes.items():
         builder.add_node(node_name, node_func)
     
     builder.add_edge(START, "PLAN")
