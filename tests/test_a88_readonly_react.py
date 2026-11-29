@@ -1,9 +1,10 @@
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-from agent_core.a88_readonly_react import run
+from agent_core.a88_readonly_react import TARGET, run
 
 SEALED_CASES = json.loads(
     Path('docs/a8-results/a88-react-fixtures-v2.json').read_text(encoding='utf-8'))['cases']
@@ -65,3 +66,31 @@ def test_versioned_observation_and_guard_agree_with_frozen_expectation(case):
 
     trace = run(case['id'], choose, fixture={k: v for k, v in case.items() if k != 'expected'})
     assert trace['decision'] == case['expected']
+    assert 'yêu cầu đúng phiên bản 1.1.0' in trace['display_explanation']
+    assert f'FIXTURE-A88-{case["id"]}' in trace['display_explanation']
+    assert 'observed version' not in trace['display_explanation']
+
+
+@pytest.mark.parametrize(('stale', 'wrong_target', 'comparison'), [
+    (True, False, 'STALE_SOURCE'), (False, True, 'WRONG_TARGET'),
+])
+def test_live_adapter_routes_invalid_measurement_to_review(stale, wrong_target, comparison):
+    def collect():
+        timestamp = datetime.now(timezone.utc) - timedelta(minutes=6 if stale else 0)
+        return 'LIVE-TEST', dict(version='1.1.0', platform='Linux', health='ok',
+                                application=TARGET['application'], sha256='1' * 64,
+                                environment_id='other' if wrong_target else TARGET['environment_id'],
+                                observed_at=timestamp.isoformat()), {'execution': None}
+
+    def choose(request, _):
+        if request['observation'] is None:
+            return json.dumps(dict(action='read_saved_measurement', reason='read', evidence_ids=[]))
+        assert request['comparison'] == comparison
+        return json.dumps(dict(action='REQUEST_REVIEW', reason='incorrect', evidence_ids=['LIVE-TEST']))
+
+    trace = run('live-test', choose, collect=collect)
+    assert trace['decision'] == 'MANUAL_REVIEW'
+    assert trace['rubric_expected'] == 'CHECK_CONFLICT'
+    assert 'Chuyển rà thủ công' in trace['display_explanation']
+    expected_reason = 'hết hạn' if stale else 'khác đích'
+    assert expected_reason in trace['display_explanation']
