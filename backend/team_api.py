@@ -365,6 +365,7 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
         initial = {
             'assessment_id':assessment_id,
             'source_mode':'user_evidence_only' if evidence_only else 'shared_lab',
+            'react_enabled':evidence_only,
             'control_id':control['control_id'],
             'control_name':control['name'],
             'objective':control['objective'],

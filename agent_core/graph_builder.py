@@ -4,7 +4,7 @@ import json
 import math
 import ollama
 from typing import List, Dict, Any, Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from langgraph.graph import StateGraph, START, END
 
@@ -51,6 +51,10 @@ class AgentState(TypedDict):
     assessment_id: str
     validated_evidence_ids: List[str]
     proposed_evidence_ids: List[str]
+    react_enabled: NotRequired[bool]
+    react_tool: NotRequired[str]
+    react_deadline: NotRequired[float]
+    react_observations: NotRequired[list[dict[str, Any]]]
 
 # ==========================================
 # 2. ĐỊNH NGHĨA CÁC NODE
@@ -153,13 +157,25 @@ Chỉ xuất đúng bốn khóa: status, confidence, rationale, evidence_ids.
 Không sao chép gói bằng chứng, metadata hoặc danh sách tiêu chí vào phản hồi.
 Dựa vào tiêu chí trên và bằng chứng, hãy xuất ra JSON đánh giá."""
     
-    from agent_core.model_input import pack_evidence,validate_budget
+    from agent_core.model_input import InputBudgetExceeded, pack_evidence, validate_budget
     user_prompt = f"""Control: {state['control_id']} - {state['control_name']}
 Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, separators=(',',':'))}"""
     messages=[
         {"role":"system","content":sys_prompt+"\nJSON schema: "+json.dumps(ControlEvaluationOutput.model_json_schema())},
         {"role":"user","content":user_prompt}]
-    input_size=validate_budget(messages)
+    try:
+        input_size = validate_budget(messages)
+    except InputBudgetExceeded:
+        if not state.get("react_enabled"):
+            raise
+        state.update(
+            compliance_status="Insufficient Evidence",
+            confidence=0.0,
+            rationale="Nguồn đã thu vượt ngân sách đánh giá. Cần chia theo tiêu chí và chạy lại.",
+            proposed_evidence_ids=[],
+        )
+        state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
+        return state
     state['audit_trail'].append(f'MODEL_INPUT_BYTES {input_size}; CONTEXT 16384; NO SILENT TRUNCATION')
 
     # Gọi mô hình Ollama (Phần này giữ nguyên như cũ)
@@ -215,6 +231,8 @@ def node_report(state: AgentState):
 # 3. BUILD GRAPH
 # ==========================================
 def build_iso_agent_graph():
+    from agent_core.react_collection import react_decide, react_observe
+
     builder = StateGraph(AgentState)
     for node_name, node_func in [("PLAN", node_plan), ("COLLECT", node_collect), 
                                  ("EVALUATE", node_evaluate), ("VERIFY", node_verify), 
@@ -222,7 +240,16 @@ def build_iso_agent_graph():
         builder.add_node(node_name, node_func)
     
     builder.add_edge(START, "PLAN")
-    builder.add_edge("PLAN", "COLLECT")
+    builder.add_node("REACT_DECIDE", react_decide)
+    builder.add_node("REACT_OBSERVE", react_observe)
+    builder.add_conditional_edges("PLAN", lambda state: (
+        "react" if state.get("react_enabled") and state.get("assessment_id")
+        and state.get("source_mode") == "user_evidence_only" else "legacy"
+    ), {"react": "REACT_DECIDE", "legacy": "COLLECT"})
+    builder.add_conditional_edges("REACT_DECIDE", lambda state: (
+        "observe" if state.get("react_tool") else "evaluate"
+    ), {"observe": "REACT_OBSERVE", "evaluate": "EVALUATE"})
+    builder.add_edge("REACT_OBSERVE", "REACT_DECIDE")
     builder.add_edge("COLLECT", "EVALUATE")
     builder.add_edge("EVALUATE", "VERIFY")
     builder.add_edge("VERIFY", "REPORT")
