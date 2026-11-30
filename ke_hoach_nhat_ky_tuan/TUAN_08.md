@@ -14,8 +14,9 @@
 | 30/11 | Hoàn thiện kịch bản 5 phút, kiểm ZIP chấm mù và rà hồ sơ nguồn A.6.2. | Kịch bản có lời nói, thao tác, phương án dự phòng và ô ghi thời lượng. ZIP khớp SHA-256. Lượt Edge A.8.8 có **0/2 tiêu chí có nhãn chuyên gia hợp lệ**, tỷ lệ để trống. A.6.2 chờ hợp đồng hoặc phụ lục đã ký từ Nhân sự. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md) |
 | 30/11 | Rà và công khai minh chứng lab cần cho buổi bảo vệ. | PDF, Excel và biên nhận tải từ GitHub khớp SHA-256. Lượt kiểm thử cục bộ mặc định đạt **587 test Python**, bỏ qua 8 test cần DB riêng. **CI Ubuntu và Windows đều đạt.** [Kết quả CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/46447304424) |
 
-## Việc còn chờ trong tuần 8
+## Theo dõi công việc tuần 8
 
+- [x] Nghiệm thu luồng phê duyệt, cập nhật, đo lại và xác minh trên cùng hồ sơ ReAct A.8.8 trong đợt Linux lab. Kết luận **Cải thiện một phần**, đầu việc chuyển về **REWORK** để bổ sung bằng chứng. [Kết quả và báo cáo trước–sau](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 - [ ] Thu nguồn cho 37 control còn thiếu, thay nguồn A.6.2 và hoàn thiện thẩm định, quyết định áp dụng, phê duyệt SoA. [Điều kiện duyệt](../docs/DIEU_KIEN_DUYET_SOA_56.md)
 - [ ] Chốt rubric và thu phiếu chấm độc lập cho hai bộ A.8.8. Xác nhận mô hình đối chứng và quyền sử dụng bộ bốn ca trước khi chạy.
 - [ ] Thu kiểm kê kỳ **06/12/2026 lúc 19:15 giờ Việt Nam**. Ca vá OS chờ VM được cấp quyền, mã bản vá và phiếu duyệt. Khi đủ bằng chứng, gửi xác minh lại đầu việc A.8.8 đang REWORK. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
