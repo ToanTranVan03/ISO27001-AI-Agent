@@ -155,6 +155,69 @@ def seed_a88_react(source_connection, isolated_url, directory):
     (archive/(row[3]+'.bin')).write_bytes(raw)
 
 
+def prepare_a88_handoff_accounts(env):
+    from backend.teamwork import hash_password
+    from evidence_collectors.a88_live_reads import ASSESSMENT
+
+    accounts = {'release_admin': env['INITIAL_ADMIN_PASSWORD']}
+    with psycopg.connect(env['DATABASE_URL']) as con, con.cursor() as cur:
+        for role in ('operator', 'verifier'):
+            username = f'a88_{role}'
+            password = secrets.token_urlsafe(24)
+            user_id = uuid4()
+            accounts[username] = password
+            cur.execute("""INSERT INTO team_users(user_id,username,password_hash,display_name,role)
+                VALUES (%s,%s,%s,%s,'assessor')""",
+                (user_id, username, hash_password(password), f'ABC Lab - {role}'))
+            cur.execute('INSERT INTO assessment_members VALUES(%s,%s)', (ASSESSMENT, user_id))
+            cur.execute('INSERT INTO remediation_roles VALUES(%s,%s,%s)', (ASSESSMENT, user_id, role))
+    return accounts
+
+
+def seal_a88_handoff_access(path, accounts):
+    encrypted = subprocess.check_output([
+        'powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
+        '[Console]::In.ReadToEnd() | ConvertTo-SecureString -AsPlainText -Force | ConvertFrom-SecureString',
+    ], input=json.dumps(accounts), text=True, timeout=15)
+    if not encrypted.strip() or not all(c in '0123456789abcdefABCDEF' for c in encrypted.strip()):
+        raise ValueError('The local Windows account vault did not return a valid record.')
+    with path.open('x', encoding='ascii') as stream:
+        stream.write(encrypted.strip())
+
+
+def resume_a88_handoff(path):
+    path = Path(path).resolve()
+    root = (ROOT/'work').resolve()
+    if not path.is_relative_to(root):
+        raise ValueError('Retained receipts must be stored in work/')
+    receipt = json.loads(path.read_text(encoding='utf-8'))
+    if not (receipt.get('test_data_only') and receipt.get('retained_a88_draft') and receipt.get('passed')):
+        raise ValueError('Receipt does not describe a retained A.8.8 draft')
+    source = conninfo_to_dict(os.environ['DATABASE_URL'])
+    if source.get('host') not in ('localhost', '127.0.0.1', '::1'):
+        raise ValueError('Local PostgreSQL only')
+    name = receipt['database']
+    validate_database(name, source['dbname'])
+    directory = root/name
+    port = receipt['retained_a88_draft']['port']
+    if type(port) is not int or not 1024 <= port <= 65535 or not directory.is_dir():
+        raise ValueError('Retained storage or port is invalid')
+    database_url = make_conninfo(**{**source, 'dbname':name})
+    with psycopg.connect(database_url, options='-c default_transaction_read_only=on') as con:
+        draft = receipt['retained_a88_draft']
+        exists = con.execute("""SELECT 1 FROM remediation_records
+            WHERE assessment_id=%s AND record_id=%s AND document->'react_run'->>'job_id'=%s""",
+            (draft['assessment_id'], draft['finding_id'], draft['job_id'])).fetchone()
+        if not exists:
+            raise ValueError('Retained draft identity does not match the receipt')
+    os.environ.update(DATABASE_URL=database_url, ISO_SOURCE_DBNAME=source['dbname'],
+        ISO_ISOLATED_DIRECTORY=str(directory), ISO_ISOLATED_PORT=str(port),
+        ISO_MFA_DEMO_ENABLED='1', ISO_A88_REACT_LIVE_READS='1', ISO_A819_REACT_LIVE_READS='0',
+        ISO_TEST_A88_NOOP='0', OLLAMA_MODEL='qwen2.5:7b', OLLAMA_HOST='http://127.0.0.1:11434')
+    serve()
+    return 0
+
+
 def seed_a819_react(isolated_url, directory):
     import json
     from evidence_collectors.a819_live_reads import ASSESSMENT, POLICY
@@ -185,7 +248,9 @@ def main():
     load_dotenv(ROOT/'.env')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute',action='store_true',help='Create, test and drop only a disposable database')
-    parser.add_argument('--output',required=True)
+    parser.add_argument('--output')
+    parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
+    parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
@@ -201,6 +266,12 @@ def main():
     parser.add_argument('--clients',action='store_true',help='Also verify client isolation and real UI on disposable records')
     parser.add_argument('--employee-workflows',action='store_true',help='Verify employee participation on disposable clients')
     args=parser.parse_args()
+    if args.resume_a88_draft:
+        return resume_a88_handoff(args.resume_a88_draft)
+    if not args.output:
+        parser.error('--output is required')
+    if args.keep_a88_draft and (not args.a88_react_remediation or os.name!='nt'):
+        parser.error('--keep-a88-draft requires --a88-react-remediation and Windows DPAPI')
     if args.a88_react_remediation and not args.a88_react_only:
         parser.error('--a88-react-remediation requires --a88-react-only')
     if args.blind_handoff_only and not os.environ.get('ISO_A8_HANDOFF_DIR'):
@@ -213,6 +284,8 @@ def main():
     if not args.execute:parser.error('--execute is required')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
+    if args.keep_a88_draft and not output.resolve().is_relative_to((ROOT/'work').resolve()):
+        parser.error('Store the retained draft receipt under work/')
     if output.exists():parser.error('Output exists; preserve prior reports')
     source=conninfo_to_dict(os.environ['DATABASE_URL'])
     if source.get('host') not in ('localhost','127.0.0.1','::1'):parser.error('Local PostgreSQL only')
@@ -277,6 +350,8 @@ def main():
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:
                     seed_a88_react(admin,env['DATABASE_URL'],directory)
+                    if args.keep_a88_draft:
+                        handoff_accounts=prepare_a88_handoff_accounts(env)
                     restart()
                     specs=['tests/live-a88-react.spec.js']
                 if args.a819_react_only:
@@ -341,17 +416,28 @@ def main():
                     report['orchestration_receipt']=json.loads((directory/'orchestration-receipt.json').read_text(encoding='utf-8'))
                 if args.verify_restart and result.returncode==0:report['restart_recovery']=verify_restart(env,restart)
                 with psycopg.connect(env['DATABASE_URL']) as con:report['synthetic_database_counts']=counts(con)
+                if args.keep_a88_draft and report['passed']:
+                    from evidence_collectors.a88_live_reads import ASSESSMENT
+                    link=json.loads((directory/'a88-react-remediation-link.json').read_text(encoding='utf-8'))
+                    if link['status']!='PENDING_APPROVAL':
+                        raise ValueError('Expected a draft awaiting professional approval')
+                    seal_a88_handoff_access(directory/'a88-access.dpapi',handoff_accounts)
+                    report['retained_a88_draft']={key:link[key] for key in ('job_id','finding_id','action_id','baseline_id','status')}
+                    report['retained_a88_draft'].update(assessment_id=ASSESSMENT,port=port)
         except Exception as exc:
             report['passed']=False
             report['error']=type(exc).__name__+': '+str(exc)
         finally:
-            stop_backend(child)
-            if created:
+            report['main_table_counts_unchanged']=counts(admin)==before
+            keep=report['passed'] and report['main_table_counts_unchanged'] and bool(report.get('retained_a88_draft'))
+            if not keep:
+                report.pop('retained_a88_draft',None)
+                stop_backend(child)
+            if created and not keep:
                 validate_database(name,source['dbname'])
                 admin.execute(sql.SQL('DROP DATABASE {} WITH (FORCE)').format(sql.Identifier(name)))
                 report['database_dropped']=True
-            report['main_table_counts_unchanged']=counts(admin)==before
-    report['passed']=report['passed'] and report['database_dropped'] and report['main_table_counts_unchanged']
+    report['passed']=report['passed'] and (report['database_dropped'] or keep) and report['main_table_counts_unchanged']
     report['note']='Synthetic integration test only. Real requests on a disposable database; no member grades, source validation or professional SoA approval.'
     output.parent.mkdir(parents=True,exist_ok=True)
     with output.open('x',encoding='utf-8') as stream:json.dump(report,stream,ensure_ascii=False,indent=2)
