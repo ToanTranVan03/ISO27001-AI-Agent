@@ -152,12 +152,12 @@ $vault = (Get-Content -Raw 'work/iso_acceptance_602f085ec06d/a88-access.dpapi') 
 ([PSCredential]::new('lab', $vault)).GetNetworkCredential().Password | ConvertFrom-Json
 ```
 
-1. Chuyên viên kiểm tra nguồn 1.0.0 và đích Linux, chọn `a88_operator`, nhập hạn và căn cứ rồi bấm **Duyệt và giao thực hiện**.
+1. Đăng nhập bằng tài khoản chuyên viên `release_admin` và mở đúng phát hiện. Trong **Tư vấn & khắc phục**, tìm đầu việc **Cập nhật ứng dụng mẫu Linux theo rubric lab**. Kiểm tra nguồn 1.0.0 và đích Linux, nhập **Ghi chú thao tác / căn cứ xác minh** (ít nhất 10 ký tự), chọn **ABC Lab - operator** (`a88_operator`) ở **Người thực hiện**, chọn **Hạn hoàn thành** rồi bấm **Duyệt và giao thực hiện** ngay dưới các ô này.
 2. Sau khi được duyệt, người có quyền chạy **Chạy cập nhật ứng dụng mẫu** trên đúng đích. Đọc hai phép đo trong biên nhận rồi dùng **Lưu biên nhận cập nhật vào nguồn A.8.8** nếu khớp đích và ứng dụng.
 3. Người thực hiện mở đầu việc, gắn nguồn đo sau, đánh dấu bước đối chiếu, nhập ghi chú và bấm **Gửi xác minh — chưa kết luận đạt** nếu đủ nguồn.
 4. Người xác minh mở **Mở tiêu chí và bằng chứng để thẩm định**, đọc biên nhận rồi ghi kết luận của mình. Chỉ ghi phạm vi phiên bản ứng dụng mẫu nếu đó là phần duy nhất được chứng minh. Sau đó xuất lại PDF và Excel.
 
-Bản PDF và Excel của nháp lưu tại `work/iso_acceptance_602f085ec06d/a88-react-remediation-draft.pdf` và `work/iso_acceptance_602f085ec06d/a88-react-remediation-draft.xlsx`. Biên nhận mới trước–sau chỉ xuất hiện sau khi chạy công cụ được duyệt trên hồ sơ này.
+Bản PDF và Excel mới nhất của nháp lưu trong `work/iso_acceptance_602f085ec06d/verification-20261130-142504/` với tên `a88-before-after.pdf` và `a88-before-after.xlsx`. Lúc 21:25 ngày 30/11 (UTC+7), API trả hồ sơ phiên bản 1, trạng thái **Chờ duyệt** và chưa có sự kiện phê duyệt, nguồn đo sau hay xác minh. Đã mở lại PDF (3 trang) và Excel (8 trang tính) để đối chiếu ba mã, nguồn 1.0.0 và đề xuất cập nhật. Giá trị 1.1.0 trên hai tệp là phiên bản mà rubric yêu cầu. Trên Edge, đã kiểm tra vị trí nút duyệt, mục **ABC Lab - operator** và hai chiều báo cáo ↔ phát hiện sau khi tải lại.
 
 Hồi quy A.8.19 qua Edge đạt với chế độ tự dọn DB mặc định. Kết quả ở `work/a819-retained-runner-regression-1130.json`. Kiểm tra số dòng các bảng chính cho kết quả trước và sau bằng nhau ở cả hai lượt.
 
