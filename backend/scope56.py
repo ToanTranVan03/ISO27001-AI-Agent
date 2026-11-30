@@ -10,10 +10,14 @@ from backend.soa_readiness import build_readiness,PROTOCOL as APPROVAL_PROTOCOL
 CATALOG=Path(__file__).resolve().parents[1]/'docs'/'56_controls_scope.json'
 
 
+def scope_rubric_hash(controls):
+    rubric_file=CATALOG.parent/'compliance_rubrics.json'
+    return digest({'controls':controls,'rubrics':json.loads(rubric_file.read_text(encoding='utf-8'))})
+
+
 def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,approvals=None,rubric_approvals=None):
     controls=json.loads(CATALOG.read_text(encoding='utf-8'))
-    rubric_file=CATALOG.parent/'compliance_rubrics.json'
-    rubric_hash=digest({'controls':controls,'rubrics':json.loads(rubric_file.read_text(encoding='utf-8'))})
+    rubric_hash=scope_rubric_hash(controls)
     rubric_approval=next((r for r in reversed(rubric_approvals or []) if r['rubric_sha256']==rubric_hash),None)
     priority={c['control_id'] for c in a8_catalog()}
     actual={c['control_id']:c for c in dossier['controls']}

@@ -3,21 +3,47 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {performance} from 'node:perf_hooks';
+import {randomUUID} from 'node:crypto';
 
 const packageLab=process.env.ISO_A819_REACT_LIVE_READS==='1';
+const remediation=process.env.ISO_TEST_A88_REACT_LINK==='1';
 const control=packageLab?'A.8.19':'A.8.8';
 const assessment=packageLab?'c84866ac-69b2-46ba-8859-b86789b81901':'781f9732-aab8-46ec-9399-d2f51d201d9e';
 const hash=content=>createHash('sha256').update(content).digest('hex');
 test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',headless:true,actionTimeout:12000});
 test.setTimeout(180000);
 
-test('React starts the real ReAct job and exports the same report',async({page})=>{
+test('React starts the real ReAct job and exports the same report',async({page,request})=>{
   test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''));
-  await page.goto('/');
+  await page.goto(remediation?`/#view=scope56&control=${control}&assessment=${assessment}`:'/');
   await page.getByLabel('Tên đăng nhập').fill(process.env.INITIAL_ADMIN_USERNAME);
   await page.getByLabel('Mật khẩu').fill(process.env.INITIAL_ADMIN_PASSWORD);
   await page.getByRole('button',{name:/đăng nhập hệ thống/i}).click();
   await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
+  const base=`/api/assessments/${assessment}/remediation`;
+  let baselineId,headers;
+  if(remediation){
+    const login=await request.post('/api/auth/login',{data:{username:process.env.INITIAL_ADMIN_USERNAME,password:process.env.INITIAL_ADMIN_PASSWORD}});
+    expect(login.ok()).toBe(true);
+    headers={Authorization:`Bearer ${(await login.json()).access_token}`};
+    const context=await request.put(base+'/context',{headers,data:{
+      expected_version:0,name:'ABC Lab',sector:'Dịch vụ phần mềm quy mô nhỏ giả lập',
+      isms_scope:'Lab cô lập, một đích Linux và ứng dụng mẫu iso-demo-inventory.',
+      locations:'Linux lab',departments:'Vận hành lab',assets_systems:'iso-demo-inventory',
+      obligations:'Phạm vi minh họa',risks:'Phiên bản ứng dụng mẫu',contact:'Vai trò thử nghiệm',
+    }});
+    expect(context.ok(),await context.text()).toBe(true);
+    await page.goto(`/#view=scope56&control=${control}&assessment=${assessment}`);
+    await page.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();
+    await page.getByRole('combobox',{name:'Môi trường thu nguồn đầu',exact:true}).selectOption('linux_lab');
+    const measured=page.waitForResponse(r=>r.url().endsWith(base+'/software-lab/baseline')&&r.request().method()==='POST');
+    await page.getByRole('button',{name:'Thu phiên bản ứng dụng mẫu từ lab',exact:true}).click();
+    const response=await measured;
+    expect(response.status(),await response.text()).toBe(201);
+    const measuredSource=await response.json();
+    baselineId=measuredSource.evidence_id;
+    expect(measuredSource.software_target.environment_id).toBe(assessment+':linux_lab');
+  }
   const started=performance.now();
   await page.goto(`/#view=scope56&control=${control}&assessment=${assessment}`);
   const claimed=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith(`/controls/${control}/run?evidence_only=true`));
@@ -64,5 +90,49 @@ test('React starts the real ReAct job and exports the same report',async({page})
       assessment_id:assessment, package:'base-files', installed_version:'12.4+deb12u15',
       catalog_version:'a819-package-admission-lab-v1',
     });
+  }
+  if(remediation){
+    const path=base+'/react-runs/'+job_id;
+    const before=await request.get(path,{headers});
+    expect(before.ok(),await before.text()).toBe(true);
+    const proof=(await before.json()).baseline;
+    expect(proof).toMatchObject({evidence_id:baselineId,decision:{observed_version:'1.0.0',decision:'PROPOSE_UPDATE'}});
+    expect((await request.post(base+'/react-runs/'+randomUUID()+'/finding',{headers})).status()).toBe(404);
+    const campaigns=await (await request.get('/api/assessments',{headers})).json();
+    const other=campaigns.find(row=>row.assessment_id!==assessment);
+    if(other){
+      const crossed=await request.post(`/api/assessments/${other.assessment_id}/remediation/react-runs/${job_id}/finding`,{headers});
+      expect(crossed.status()).toBe(404);
+    }
+    const created=page.waitForResponse(r=>r.url().endsWith(path+'/finding')&&r.request().method()==='POST');
+    await section.getByRole('button',{name:'Tạo nháp khắc phục từ lượt này'}).click();
+    const response=await created;
+    expect(response.status(),await response.text()).toBe(201);
+    const record=await response.json();
+    const findingId=record.record_id;
+    const action=record.document.actions[0];
+    expect(record.document.react_run.job_id).toBe(job_id);
+    expect(action.state).toBe('PENDING_APPROVAL');
+    const repeat=await request.post(path+'/finding',{headers});
+    expect((await repeat.json()).record_id).toBe(findingId);
+    const blocked=await request.post(base+`/findings/${findingId}/actions/${action.action_id}/software-lab`,{headers,data:{
+      expected_version:record.version,operation:'replace_disposable_application',platform_target:'linux_lab',
+    }});
+    expect(blocked.status()).toBe(409);
+    await expect(page).toHaveURL(new RegExp('finding='+findingId));
+    await page.reload();
+    await page.getByRole('link',{name:'Mở lượt ReAct '+job_id}).click();
+    await expect(page).toHaveURL(new RegExp('job='+job_id));
+    await page.getByRole('button',{name:'Mở báo cáo lượt này'}).click();
+    await expect(page.getByRole('button',{name:'Mở phát hiện của lượt này'})).toBeVisible();
+    for(const format of ['pdf','xlsx']){
+      const exported=await request.get(base+'/report.'+format,{headers});
+      expect(exported.ok(),await exported.text()).toBe(true);
+      await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,'a88-react-remediation-draft.'+format),await exported.body());
+    }
+    await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,'a88-react-remediation-link.json'),JSON.stringify({
+      job_id,finding_id:findingId,action_id:action.action_id,baseline_id:baselineId,
+      status:action.state,unauthorized_execution_status:blocked.status(),report_receipt:receipt,
+    },null,2));
   }
 });

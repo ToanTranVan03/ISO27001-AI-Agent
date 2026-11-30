@@ -253,6 +253,10 @@ def context(assessment_id:UUID,req:Context,user=Depends(require_user)):
 
 @router.post('/findings',status_code=201)
 def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
+    return create_finding_record(assessment_id,req,user)
+
+
+def create_finding_record(assessment_id,req,user,react_run=None):
     role=membership(assessment_id,user);require_consultant(role)
     if req.agent_sample_draft:
         require_mfa_lab(assessment_id,user)
@@ -269,6 +273,19 @@ def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
             raise HTTPException(422,'Bản thu A.8 không khớp đợt, control hoặc không có định danh đối tượng.')
         doc['a8_capture']=capture
     with get_connection() as con,con.cursor() as cur:
+        if react_run:
+            from backend.react_remediation import baseline
+
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',
+                        (f'react-remediation:{assessment_id}:{react_run["job_id"]}',))
+            prior=linked_react_finding(cur,assessment_id,react_run['job_id'])
+            if prior:
+                return dict(record_id=prior)
+            current=baseline(cur,assessment_id,req.software_baseline_id)
+            if (current is None or any(current[key]!=react_run[key] for key in current)
+                    or scope['rubric_sha256']!=react_run['rubric_sha256']):
+                raise HTTPException(409,'Nguồn đo ứng dụng hoặc rubric đã đổi; cần đánh giá lại.')
+            doc['react_run']=react_run
         cur.execute('SELECT version,document FROM remediation_records WHERE assessment_id=%s AND kind=%s',(assessment_id,'context'))
         context=cur.fetchone()
         if not context:raise HTTPException(409,'Lưu hồ sơ doanh nghiệp và phạm vi ISMS trước khi tạo phát hiện.')
@@ -296,7 +313,9 @@ def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
                 WHERE assessment_id=%s AND kind='finding' AND document->'agent_before'->>'evidence_id'=%s""",
                         (assessment_id,req.software_baseline_id))
             prior=cur.fetchone()
-            if prior:return dict(record_id=str(prior[0]),version=prior[1],document=prior[2])
+            if prior:
+                if react_run:raise HTTPException(409,'Nguồn đo đã có phát hiện khác. Thu nguồn mới trước khi chạy lại.')
+                return dict(record_id=str(prior[0]),version=prior[1],document=prior[2])
             decision=decide(binding,observation.get('observation'),stage='before',
                             evidence_id=req.software_baseline_id,expected_hash=binding.get('baseline_artifact_sha256'))
             doc.update(agent_before=decision,description=decision['reason'],
@@ -313,6 +332,60 @@ def create_finding(assessment_id:UUID,req:Finding,user=Depends(require_user)):
         doc['context_snapshot']=dict(version=context[0],document=context[1])
         cur.execute('INSERT INTO remediation_records VALUES(%s,%s,%s,1,%s)',(assessment_id,doc['finding_id'],'finding',Jsonb(doc)))
     return dict(record_id=doc['finding_id'],version=1,document=doc)
+
+
+def linked_react_finding(cur,assessment_id,job_id,operator_id=None):
+    cur.execute("""SELECT record_id FROM remediation_records WHERE assessment_id=%s
+        AND kind='finding' AND document->'react_run'->>'job_id'=%s
+        AND (%s::text IS NULL OR EXISTS (SELECT 1
+          FROM jsonb_array_elements(document->'actions') AS action
+          WHERE action->>'assignee'=%s OR COALESCE(action->'collaborator_ids','[]'::jsonb) ? %s))""",
+        (assessment_id,str(job_id),operator_id,operator_id,operator_id))
+    row=cur.fetchone()
+    return str(row[0]) if row else None
+
+
+def scoped_react_report(assessment_id,job_id):
+    from backend.teamwork import get_job,get_job_evaluation
+    job=get_job(str(job_id))
+    if not job or job['assessment_id']!=str(assessment_id) or job['control_id']!='A.8.8':
+        raise HTTPException(404,'Không tìm thấy lượt A.8.8 trong đợt này.')
+    report=get_job_evaluation(str(job_id))
+    if job['status']!='SUCCEEDED' or not report:
+        raise HTTPException(409,'Lượt đánh giá chưa có báo cáo.')
+    return report
+
+
+@router.get('/react-runs/{job_id}')
+def react_run_link(assessment_id:UUID,job_id:UUID,user=Depends(require_user)):
+    from backend.react_remediation import enabled,saved_baseline
+    role=membership(assessment_id,user)
+    report=scoped_react_report(assessment_id,job_id)
+    with get_connection() as con,con.cursor() as cur:
+        finding=linked_react_finding(cur,assessment_id,job_id,str(user['user_id']) if role=='operator' else None)
+    return {'finding_id':finding,'can_create':role=='consultant' and enabled(assessment_id),
+            'baseline':None if role=='operator' and not finding else saved_baseline(report)}
+
+
+@router.post('/react-runs/{job_id}/finding',status_code=201)
+def create_react_finding(assessment_id:UUID,job_id:UUID,user=Depends(require_user)):
+    from backend.react_remediation import enabled,saved_baseline
+    require_mfa_lab(assessment_id,user)
+    report=scoped_react_report(assessment_id,job_id)
+    with get_connection() as con,con.cursor() as cur:
+        finding=linked_react_finding(cur,assessment_id,job_id)
+        if finding:
+            return {'record_id':finding}
+    proof=saved_baseline(report)
+    if not enabled(assessment_id) or not proof:
+        raise HTTPException(409,'Lượt này chưa có nguồn đo ứng dụng mẫu đủ điều kiện.')
+    control,_=scope_control(assessment_id,'A.8.8',user)
+    req=Finding(control_id='A.8.8',expected_review_token=control['review_token'],
+                agent_sample_draft=True,software_baseline_id=proof['evidence_id'],
+                description=proof['decision']['reason'],location=proof['binding']['environment_id'],
+                root_cause='Phiên bản quan sát từ ứng dụng mẫu.')
+    return create_finding_record(assessment_id,req,user,{**proof,'job_id':str(job_id),
+        'evaluation_id':report['evaluation_id'],'model_evidence_ids':report['evidence_ids']})
 
 
 @router.post('/discover')

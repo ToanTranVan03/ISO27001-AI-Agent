@@ -65,6 +65,17 @@ def test_exports_trace_the_selected_a8_capture():
         assert value in row
 
 
+def test_exports_preserve_react_job_and_finding_action_identity():
+    report=fixture()
+    report['records'][0]['document']['react_run']=dict(job_id='react-job-1',evidence_id='before-1')
+    pdf='\n'.join(page.extract_text() for page in PdfReader(BytesIO(pdf_report(report))).pages)
+    workbook=load_workbook(BytesIO(xlsx_report(report)))
+    assert 'Mã lượt ReAct: react-job-1' in pdf
+    assert 'Mã đầu việc: action-1' in pdf
+    assert 'react-job-1' in [cell.value for cell in workbook['Findings'][2]]
+    assert workbook['Verification']['B2'].value=='action-1'
+
+
 def test_pdf_handles_escaped_markup_and_long_fields_across_pages():
     report=fixture();doc=report['records'][0]['document']
     doc['description']='<script>test & evidence</script>'

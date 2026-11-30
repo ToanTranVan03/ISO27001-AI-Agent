@@ -188,6 +188,7 @@ def main():
     parser.add_argument('--output',required=True)
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
+    parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
     parser.add_argument('--handover-only',action='store_true',help='Run the employee and asset handover scenario only')
     parser.add_argument('--blind-handoff-only',action='store_true',help='Verify the four sealed cases with real isolated accounts')
@@ -200,6 +201,8 @@ def main():
     parser.add_argument('--clients',action='store_true',help='Also verify client isolation and real UI on disposable records')
     parser.add_argument('--employee-workflows',action='store_true',help='Verify employee participation on disposable clients')
     args=parser.parse_args()
+    if args.a88_react_remediation and not args.a88_react_only:
+        parser.error('--a88-react-remediation requires --a88-react-only')
     if args.blind_handoff_only and not os.environ.get('ISO_A8_HANDOFF_DIR'):
         parser.error('Set ISO_A8_HANDOFF_DIR to the sealed source and engine result directory')
     if args.governance and not args.remediation:parser.error('Use --remediation with --governance')
@@ -225,8 +228,10 @@ def main():
     report=dict(protocol='isolated-real-write-acceptance-v1',checked_at=datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(),
         database=name,test_data_only=True,human_assessment=False,professional_approval=False,
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
-    if args.remediation_only:
+    if args.remediation_only or args.a88_react_remediation:
         env['ISO_MFA_DEMO_ENABLED']='1'
+    if args.a88_react_remediation:
+        env['ISO_TEST_A88_REACT_LINK']='1'
     if args.a88_react_only or args.a819_react_only:
         env['ISO_A88_REACT_LIVE_READS']='1' if args.a88_react_only else '0'
         env['ISO_A819_REACT_LIVE_READS']='1' if args.a819_react_only else '0'

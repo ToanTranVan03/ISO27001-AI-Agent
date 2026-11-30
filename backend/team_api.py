@@ -1,5 +1,6 @@
 """Shared enterprise assessment HTTP API. All state is persisted in PostgreSQL."""
 import hashlib
+import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -362,6 +363,12 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
         control = database.get_control(control_id)
         if not control:
             raise ValueError('Control not found')
+        application_rubric_hash = None
+        if evidence_only and control_id == 'A.8.8':
+            from backend.react_remediation import enabled
+            if enabled(assessment_id):
+                from backend.scope56 import CATALOG, scope_rubric_hash
+                application_rubric_hash = scope_rubric_hash(json.loads(CATALOG.read_text(encoding='utf-8')))
         initial = {
             'assessment_id':assessment_id,
             'source_mode':'user_evidence_only' if evidence_only else 'shared_lab',
@@ -376,6 +383,9 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
         import time
         started = time.monotonic()
         result_state = build_iso_agent_graph().invoke(initial)
+        if application_rubric_hash:
+            from backend.react_remediation import seal_application_baseline
+            seal_application_baseline(result_state, application_rubric_hash)
         if evidence_only:
             result_state["audit_trail"].append(f"GRAPH_ELAPSED_SECONDS {time.monotonic()-started:.3f}")
         result = {

@@ -72,7 +72,8 @@ def xlsx_report(report):
             '\n'.join(baseline.get('criteria',[])),
             baseline['criteria'][doc['criterion_index']] if doc.get('criterion_index') is not None else '',
             (baseline.get('human_review') or {}).get('rationale'),
-            capture.get('run_id'),capture.get('report_sha256'),capture.get('asset_id'),capture.get('evidence_id')])
+            capture.get('run_id'),capture.get('report_sha256'),capture.get('asset_id'),capture.get('evidence_id'),
+            (doc.get('react_run') or {}).get('job_id')])
         for a in doc['actions']:
             aid=a['action_id']
             actions.append([fid,doc['control_id'],aid,a['title'],a['state'],a.get('department'),a.get('assignee'),
@@ -81,7 +82,7 @@ def xlsx_report(report):
             for index,task in enumerate(a['tasks'],1):tasks.append([fid,aid,index,task['task_id'],task['title'],task['done'],task.get('assignee')])
             for v in a['verifications']:verifications.append([fid,aid,v.get('at'),v.get('reviewer_id'),v['outcome'],
                 v['note'],v.get('review_token'),v.get('conclusion'),v.get('human_review_signature'),v.get('criterion')])
-    sheet('Findings',['Finding ID','Control','Finding','Location','Reported cause','Risk proposed','Initial result','Current machine','Current human','Baseline token','Current token','Verification stale','Initial evidence ID / hash','Criteria','Tiêu chí cần khắc phục','Căn cứ thẩm định ban đầu','Lượt A.8','Hash báo cáo A.8','Đối tượng bản thu A.8','Mã nguồn A.8'],findings)
+    sheet('Findings',['Finding ID','Control','Finding','Location','Reported cause','Risk proposed','Initial result','Current machine','Current human','Baseline token','Current token','Verification stale','Initial evidence ID / hash','Criteria','Tiêu chí cần khắc phục','Căn cứ thẩm định ban đầu','Lượt A.8','Hash báo cáo A.8','Đối tượng bản thu A.8','Mã nguồn A.8','Mã lượt ReAct'],findings)
     sheet('Actions',['Finding ID','Control','Action ID','Action','Workflow state','Department','Assignee ID','Due date','Priority','Instructions','Acceptance evidence','Resources','Proposal origin','After evidence ID / hash','Collaborators','Objective','Possible causes - unconfirmed','Why','Where','Estimated effort - proposed','Required evidence','Recheck method','Clarification questions'],actions)
     sheet('Tasks',['Finding ID','Action ID','Sequence','Task ID','Task','Done by executor','Assigned step owner'],tasks)
     lab_rows=[]
@@ -175,6 +176,8 @@ def pdf_report(report):
         doc=row['document'];baseline=doc['baseline']
         paragraph(doc['control_id']+' — '+doc['description'],'heading')
         paragraph('Mã phát hiện: '+text(row.get('record_id') or doc.get('finding_id')),'small')
+        if react_run:=doc.get('react_run'):
+            paragraph('Mã lượt ReAct: '+text(react_run['job_id'])+' | '+text(react_run['evidence_id']),'small')
         if decision:=doc.get('agent_before'):
             paragraph('Agent ban đầu: '+decision['reason']+' | '+decision['rubric']+' | '+text(decision['evidence_id']))
         if capture:=doc.get('a8_capture'):
@@ -196,6 +199,8 @@ def pdf_report(report):
         if row.get('verification_stale'):paragraph('CẢNH BÁO: xác minh đã cũ, cần rà trên nguồn và thẩm định hiện hành.')
         for a in doc['actions']:
             paragraph(a['title']+' — '+a['state'],'heading')
+            if doc.get('react_run'):
+                paragraph('Mã đầu việc: '+text(a['action_id']),'small')
             paragraph('Bộ phận: '+text(a.get('department'))+' | Người thực hiện: '+text(a.get('assignee') or 'Chưa giao')+
                 ' | Hạn: '+text(a.get('due_date') or 'Chưa ghi')+' | Ưu tiên: '+text(a.get('priority')))
             if a.get('collaborator_ids'):paragraph('Người phối hợp: '+', '.join(a['collaborator_ids']))
