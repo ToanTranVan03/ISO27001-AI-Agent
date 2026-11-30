@@ -37,7 +37,7 @@ Mở sẵn đợt ABC Lab giả lập dịch vụ phần mềm quy mô nhỏ. Ch
 
 **Thao tác** — Trong lúc chờ, chỉ mã lượt. Khi có kết quả, bấm **Mở báo cáo lượt này**, bung **Nguồn viện dẫn và dấu vết gọi công cụ**, chỉ `live_package_versions`, `live_os_configuration` và một mã nguồn LIVE. Đối chiếu mã lượt trên báo cáo. Nếu đến **1:20** lượt vẫn chưa xong, chuyển ngay sang báo cáo Edge đã lưu và nêu mã của báo cáo đó.
 
-**Hồ sơ nối tiếp** — Mở [lượt giữ lại](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt), chỉ cùng mã lượt ở báo cáo và phát hiện, rồi chỉ đầu việc **Chờ duyệt** và nguồn 1.0.0. Nếu dùng biên nhận 1.0.0 → 1.1.0 để minh họa, nói rõ đó là ca đã duyệt riêng.
+**Hồ sơ nối tiếp** — Mở [lượt giữ lại](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt) và chỉ cùng mã lượt ở báo cáo và phát hiện. Mở biên nhận cùng đầu việc, chỉ phép đo 1.0.0 → 1.1.0, đề xuất `REQUEST_REVIEW` và kết luận **Cải thiện một phần** của người xác minh. Phần chưa đủ là bằng chứng quét định kỳ và hồ sơ vá hệ điều hành.
 
 **Nói** — “LangGraph đọc biên nhận đã lưu trước. Từ quan sát đó, Qwen chọn đo phiên bản gói. Sau khi nhận kết quả, mô hình chọn tiếp phép đọc nhận diện hệ điều hành. Danh sách công cụ được backend giới hạn ở mỗi bước. Hai nguồn LIVE cho biết phiên bản hiện tại và tài sản Debian đã đo. Hồ sơ vẫn thiếu lịch sử quét định kỳ và bằng chứng trước–sau của bản vá hệ điều hành trên VM. Vì vậy báo cáo giữ kết luận chưa đủ bằng chứng.”
 
@@ -119,6 +119,10 @@ Hai lượt sau sửa chạy tuần tự qua cùng nút React. Mỗi bước ch�
 ## Nối lượt ReAct với nháp khắc phục A.8.8
 
 ### Hồ sơ giữ lại để chuyên viên duyệt
+
+**Kết quả sau xác minh, 30/11 lúc 22:04 (UTC+7).** Trên cùng đầu việc bên dưới, chuyên viên `release_admin` duyệt trên Edge. Công cụ Linux chạy qua API, lưu biên nhận `073681892d3809ed` đo `iso-demo-inventory` từ **1.0.0 lên 1.1.0** cùng đích. SHA-256 của bản gốc nguồn sau `WEB-92942e62584127e6f50cd206ea21c177` là `dc37c5319a056919767c9a118fdd76ce3d9f73086619e3499a6f55c712ad612c`. Khi `a88_operator` gắn nguồn và gửi qua giao diện, rubric ghi `REQUEST_REVIEW`. Tài khoản riêng `a88_verifier` ghi **Cải thiện một phần**, chuyển đầu việc sang **REWORK**. Chỉ phiên bản ứng dụng mẫu được kiểm chứng. Còn thiếu quét lỗ hổng định kỳ và hồ sơ vá hệ điều hành. Chưa có thẩm định hiện hành cấp control.
+
+PDF và Excel sau xác minh được xuất qua API và đọc lại đủ ba mã, ID người duyệt và người xác minh, nguồn, phiên bản trước–sau, trạng thái và kết quả. Hai tệp nằm trong `work/iso_acceptance_602f085ec06d/final-verification-20261130-150454/`. Các dòng bên dưới ghi mốc tạo nháp và hướng dẫn tái hiện.
 
 DB thử của lượt bên dưới đã được dọn. Ngày 30/11, nhóm chạy lại qua Edge với FastAPI, PostgreSQL cô lập và Qwen2.5:7b, rồi giữ DB của lượt mới để tiếp tục. [Báo cáo và trace đã lưu](a8-results/a88-react-retained-draft-1130.json)
 

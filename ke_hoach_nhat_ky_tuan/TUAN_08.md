@@ -18,7 +18,7 @@
 ## Việc chuyển tiếp từ tuần 7
 
 - [ ] Diễn tập trọn 5 phút và ghi thời lượng thực tế. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
-- [ ] Duyệt, thực hiện, đo lại và xác minh bằng hai vai trò khác nhau trên cùng hồ sơ ReAct A.8.8 trong đợt lab riêng.
+- [x] Duyệt, thực hiện, đo lại và xác minh trên cùng hồ sơ ReAct A.8.8 trong đợt lab riêng. Ứng dụng mẫu lên 1.1.0, người xác minh ghi **Cải thiện một phần** và trả đầu việc về REWORK để bổ sung bằng chứng. [Kết quả và báo cáo trước–sau](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 - [ ] Chốt rubric và thu phiếu chấm độc lập cho hai bộ A.8.8. Xác nhận mô hình đối chứng và quyền sử dụng bộ bốn ca trước khi chạy.
 - [ ] Thu kiểm kê kỳ **06/12/2026 lúc 19:15 giờ Việt Nam**. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
 - [ ] Ca vá OS chờ VM được cấp quyền, mã bản vá và phiếu duyệt. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
