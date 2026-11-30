@@ -42,4 +42,6 @@ Rà lại ZIP: sáu tệp gồm ba nguồn, rubric, manifest và mẫu phiếu t
 
 Khi nhận phiếu, giữ bản gốc và kiểm mã gói, hash, rubric, hai mã tiêu chí, viện dẫn hợp lệ, căn cứ, thời gian và điều kiện chấm trước khi ghép. Lượt này chỉ rà tệp và khả năng chạy công cụ, dùng lại minh chứng Edge đã đạt.
 
+Rà workspace ngày 30/11/2026: SHA-256 của ZIP và các mục trong manifest khớp. Hai nguồn LIVE trong ZIP trùng byte với trace của lượt Edge gốc. Mẫu phiếu có đủ hai mã tiêu chí và chưa điền. Chưa tìm thấy phiếu điền cho gói này. Trạng thái giữ **0/2 tiêu chí có nhãn hợp lệ**. Tỷ lệ khớp chuyên gia để trống.
+
 Nếu chuẩn bị lượt kỹ thuật mới, cần bản sao lab được phép, phiên bản công cụ và profile có phép kiểm khớp trực tiếp tiêu chí. Chốt ánh xạ trước khi chạy. Với hai tiêu chí hiện tại, muốn có tham chiếu đầy đủ cần lịch sử quét cùng đích và bộ hồ sơ vá trên VM. Cài công cụ chỉ để lấy thêm thông tin cấu hình hoặc phiên bản hiện hành vẫn để mẫu số so sánh hai tiêu chí ở 0.

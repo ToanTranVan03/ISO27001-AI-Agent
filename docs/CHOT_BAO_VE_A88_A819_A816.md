@@ -25,17 +25,45 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-Chuẩn bị sẵn màn hình A.8.8, báo cáo A.8.19 và bảng truy vết A.8.16. Bắt đầu đồng hồ khi nói câu mở đầu. Nếu lượt trực tiếp chưa xong ở phút 1:20, mở báo cáo Edge đã lưu và trình bày theo đúng mã lượt của tệp đó.
+Mở sẵn màn hình A.8.8 của đợt lab, báo cáo Edge dự phòng, bảng A.8.19 và bảng truy vết A.8.16. Bấm giờ ở câu mở đầu. Giữ đúng mã lượt của màn hình hoặc tệp đang chiếu. [A.8.8 dự phòng](a8-results/a88-week8-final-ui.json) · [A.8.19](a8-results/a819-week8-final-ui.json) · [A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
 
-| Mốc | Thao tác | Lời nói |
-| --- | --- | --- |
-| 0:00–0:30 | Mở đợt thử A.8.8. Chỉ tài sản Debian trong hồ sơ rồi bấm **Agent đánh giá hồ sơ đã thu**. | “Nhóm em kiểm chứng trên một đích Linux lab cố định. Em sẽ theo cùng mã lượt từ lúc bấm đánh giá đến tệp tải xuống.” |
-| 0:30–2:15 | Chỉ mã lượt. Mở báo cáo, bung dấu vết, chỉ hai phép đọc trực tiếp và một mã LIVE. Tải JSON nếu đang chạy trực tiếp. | “LangGraph gửi cho Qwen các công cụ còn được phép. Sau khi đọc biên nhận, Qwen chọn phép đo phiên bản gói và phép đọc nhận diện hệ điều hành. Mỗi bản thu có thời điểm và SHA-256. Hai nguồn này chưa chứng minh lịch sử quét định kỳ hoặc kết quả vá OS trên VM nên A.8.8 vẫn thiếu bằng chứng.” |
-| 2:15–3:30 | Mở báo cáo A.8.19, chỉ danh mục, bản đo `base-files` và hai mã nguồn. Chỉ bảng ba tình huống. | “Cùng nút đánh giá, hệ thống đọc danh mục đã khóa rồi thu phiên bản gói. Phiên bản khớp cho phép kết luận ở tiêu chí đại diện của một gói. Đối chiếu kỹ thuật khớp 3/3, báo thiếu đúng 1/1 và báo thiếu nhầm 0/2.” |
-| 3:30–4:30 | Mở truy vết A.8.16, chỉ hai dữ kiện và lỗi `RubricConclusionMismatch`. | “Đây là hai lượt của cùng một ca. Qwen đọc ngưỡng 0 và log giao thất bại nhưng đề xuất thiếu bằng chứng. Rubric xác định hai tiêu chí thử đều không đạt. Cổng chặn đề xuất và lưu lỗi để người đánh giá truy vết.” |
-| 4:30–5:00 | Quay lại đầu trang, chỉ ba dòng số liệu và dừng đồng hồ. | “Kết quả lịch sử khớp đáp án thiết kế 214/216 lượt. Đối chiếu kỹ thuật A.8.19 khớp 3/3 ở cấp gói. Chấm chuyên gia A.8.8 vẫn đang chờ hai nhãn.” |
+### 0:00–0:30 · Mở ca A.8.8
 
-**Ghi sau khi diễn tập** — Ngày: ______ · Thời lượng thuyết trình thực tế: ______ · Lượt trực tiếp hay báo cáo đã lưu: ______. Thời lượng thao tác Edge của runner được ghi riêng trong biên nhận.
+**Thao tác** — Chỉ tài sản Debian trong đợt lab rồi bấm **Agent đánh giá hồ sơ đã thu**.
+
+**Nói** — “Em sẽ trình bày ba việc. Đầu tiên là Agent thu thêm nguồn cho A.8.8. Tiếp theo là kết quả kiểm kê phần mềm A.8.19. Cuối cùng là một ví dụ hệ thống chặn kết luận sai. Ở ca đầu, em sẽ dùng cùng mã lượt để nối thao tác trên màn hình, dấu vết thu nguồn và báo cáo.”
+
+### 0:30–2:15 · Chỉ vòng lặp ReAct và bằng chứng A.8.8
+
+**Thao tác** — Trong lúc chờ, chỉ mã lượt. Khi có kết quả, bấm **Mở báo cáo lượt này**, bung **Nguồn viện dẫn và dấu vết gọi công cụ**, chỉ `live_package_versions`, `live_os_configuration` và một mã nguồn LIVE. Đối chiếu mã lượt trên báo cáo. Nếu đến **1:20** lượt vẫn chưa xong, chuyển ngay sang báo cáo Edge đã lưu và nêu mã của báo cáo đó.
+
+**Nói** — “LangGraph đọc biên nhận đã lưu trước. Từ quan sát đó, Qwen chọn đo phiên bản gói. Sau khi nhận kết quả, mô hình chọn tiếp phép đọc nhận diện hệ điều hành. Danh sách công cụ được backend giới hạn ở mỗi bước. Hai nguồn LIVE cho biết phiên bản hiện tại và tài sản Debian đã đo. Hồ sơ vẫn thiếu lịch sử quét định kỳ và bằng chứng trước–sau của bản vá hệ điều hành trên VM. Vì vậy báo cáo giữ kết luận chưa đủ bằng chứng.”
+
+**Có thể lược nếu quá giờ** — Thao tác tải lại JSON và phần chỉ thời điểm, SHA-256 của nguồn. Giữ hai tên công cụ và lý do kết luận thiếu bằng chứng.
+
+### 2:15–3:30 · Nêu kết quả A.8.19 ở cấp gói
+
+**Thao tác** — Chỉ bản đo `base-files`, phiên bản `12.4+deb12u15`, rồi đối chiếu phiên bản trong danh mục đã khóa. Chuyển sang bảng ba tình huống ở trên.
+
+**Nói** — “A.8.19 chạy qua cùng nút đánh giá. Agent đọc danh mục rồi đo trực tiếp phiên bản gói. Ở lượt trên Edge, phiên bản đo khớp phiên bản được duyệt. Trong bộ đối chiếu kỹ thuật riêng, kết quả khớp 3 trên 3 tình huống: phiên bản được duyệt, phiên bản ngoài danh mục và thiếu danh mục. Mẫu số này thuộc một phép kiểm gói. Báo cáo vẫn ghi thiếu bằng chứng ở cấp toàn bộ A.8.19.”
+
+**Có thể lược nếu quá giờ** — Bỏ hai chỉ số phụ báo thiếu đúng 1/1 và báo thiếu nhầm 0/2. Giữ kết quả 3/3 cùng phạm vi một gói.
+
+### 3:30–4:30 · Giải thích cổng rubric ở A.8.16
+
+**Thao tác** — Mở bảng truy vết và chỉ ngưỡng `0`, log `delivery=failed`, rồi chỉ `RubricConclusionMismatch`.
+
+**Nói** — “Đây là hai lượt của cùng một ca. Nguồn cho thấy ngưỡng đang là 0 và sự kiện gửi cảnh báo thất bại. Rubric yêu cầu ngưỡng trong khoảng 1 đến 5 và có log gửi thành công, nên hai tiêu chí được thử đều không đạt. Qwen đề xuất thiếu bằng chứng. Cổng rubric phát hiện đề xuất trái với hai dữ kiện, chặn kết luận và lưu lỗi để người đánh giá truy vết.”
+
+**Có thể lược nếu quá giờ** — Bỏ chi tiết lượt xử lý thứ hai. Giữ dữ kiện, quy tắc và lý do chặn.
+
+### 4:30–5:00 · Chốt số liệu và dừng giờ
+
+**Thao tác** — Quay lại bảng kết quả đầu trang. Dừng đồng hồ sau câu cuối.
+
+**Nói** — “Kết quả lịch sử khớp đáp án thiết kế 214 trên 216 lượt. Đối chiếu kỹ thuật A.8.19 khớp 3 trên 3 ở cấp gói. Hai tiêu chí A.8.8 đang chờ nhãn độc lập nên nhóm để trống tỷ lệ khớp chuyên gia. Em xin hết.”
+
+**Ghi sau khi diễn tập** — Ngày: ______ · Thời lượng nói và thao tác: ______ phút ______ giây · Dùng lượt trực tiếp hay báo cáo đã lưu: ______ · Đoạn đã lược: ______. Thời lượng Edge tự động có biên nhận riêng.
 
 Còn chờ phiếu chấm độc lập, bằng chứng quét định kỳ và hồ sơ vá OS trên VM. Kết quả A.8.19 đã đo kỹ thuật bằng Debian. Lynis/OpenSCAP chưa có lượt đo tương đương.
 

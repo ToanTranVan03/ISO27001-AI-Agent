@@ -4,6 +4,12 @@ Mốc 2026-11-29T17:54:38.574680+07:00 · `72b73e4` · Đợt `7f7c009b-bdcd-5b3
 
 Rà qua API đọc hồ sơ. 37 control thiếu nguồn ngoài preset, A.6.2 cần thay. 18 control có bản thu lab qua kiểm tra kỹ thuật; phạm vi tiêu chí vẫn chờ thẩm định. Trong tổng số 29 control có bản ghi nguồn, có 10 control chỉ có preset. 56 dòng SoA chờ quyết định áp dụng, 0 thẩm định hiện hành, SoA là dự thảo.
 
+### Rà nguồn thay thế A.6.2 ngày 30/11/2026
+
+- Tra cứu chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976`. Hồ sơ `bc.docx` vẫn có lỗi `too_little_extracted_text`. Ba snapshot doanh nghiệp còn lại cho biết bối cảnh danh mục. Manifest nhận nguồn A.6.2 đang trống. Chưa tìm thấy tài liệu thay thế trong workspace.
+- **Cần xin từ chủ hồ sơ Nhân sự** — Bản hợp đồng lao động hoặc phụ lục đã ký, đủ nội dung đọc được về trách nhiệm ATTT, ngày hiệu lực và nhóm áp dụng trong kỳ đánh giá. Nếu giấy tờ được lưu riêng, kèm bản ghi ký hoặc xác nhận điện tử đối chiếu được với mã hợp đồng/phụ lục và phiên bản điều khoản. Dùng bản sao được phép chia sẻ và che dữ liệu cá nhân ngoài phần cần thẩm định.
+- **Người thực hiện** — Toàn liên hệ chủ hồ sơ Nhân sự. Người phụ trách ATTT xác nhận điều khoản trong phạm vi. Khi có nguồn, chuẩn bị hồ sơ `EVID_PPL_CONTRACT_NDA` cho đúng đợt và A.6.2, kiểm tra khả năng trích xuất, lập viện dẫn theo trang hoặc mục trước khi chuyển người đánh giá thẩm định. Trạng thái hiện tại là **Chờ nguồn thay thế**.
+
 Các mục dưới đây là yêu cầu thu tài liệu hoặc phép đo theo rubric nghiên cứu. Nộp bản gốc đọc được, ghi đối tượng, môi trường, thời điểm, xuất xứ và người chịu trách nhiệm, rồi đối chiếu đủ tiêu chí trong hàng. Hồ sơ nhạy cảm dùng bản che thông tin theo quyền được giao. Nguồn thiếu một tiêu chí cần ghi rõ phần chưa bao phủ.
 
 [Ảnh chụp đợt](../work/scope56-recheck-defense-2911/snapshot.json) · [Ma trận 56 dòng](../work/scope56-recheck-defense-2911/controls.csv) · [SoA dự thảo hiện hành](../work/scope56-recheck-defense-2911/soa-draft.json) · [Hồ sơ tiếp nhận](THU_HO_SO_VA_THAM_DINH_56.md)
