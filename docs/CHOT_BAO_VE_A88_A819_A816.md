@@ -5,6 +5,7 @@
 | Minh chứng | Kết quả và phạm vi |
 | --- | --- |
 | **A.8.8 · ReAct qua React** | Lượt Edge `032917c6-262d-4d02-af28-88ed8adfa387` đọc nguồn đã lưu, chọn hai phép đọc trực tiếp trên container Debian `08b11382ce92` và xuất báo cáo cùng mã lượt. Hai nguồn LIVE có thời điểm, mã tài sản và SHA-256. Kết luận **Chưa đủ bằng chứng** vì thiếu lịch sử quét định kỳ và hồ sơ vá OS trên VM. Đồ thị **19,360 s**, thao tác Edge sau đăng nhập **22,711 s**. [Báo cáo gốc](a8-results/a88-react-ui-acceptance-2911.json) |
+| **A.8.8 · Khắc phục và xác minh** | Lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` nối báo cáo với phát hiện và đầu việc. Công cụ đo **1.0.0 → 1.1.0** trên cùng đích Linux. Agent ghi `REQUEST_REVIEW`. Người xác minh ghi **Cải thiện một phần** và chuyển sang **REWORK**. [Hồ sơ và ba mã truy vết](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt) |
 | **A.8.19 · Đối chiếu kỹ thuật** | **3/3** tình huống khớp ở phép kiểm một gói `base-files`. Báo thiếu đúng **1/1**, báo thiếu nhầm **0/2**. Tham chiếu dùng `dpkg-query` kết hợp so danh mục. Chưa tổng hợp cấp control. [Báo cáo hai bên](a8-results/a819-debian-comparison-2911/comparison.json) |
 | **A.8.19 · ReAct qua React** | Lượt Edge `c35d3acc-e41a-42d8-a960-1ab7d1797073`. Qwen2.5:7b chọn đọc danh mục đã khóa rồi chọn đo `base-files` trực tiếp. Phiên bản `12.4+deb12u15` khớp danh mục. Kết quả chỉ áp dụng cho tiêu chí đại diện của một gói. [Báo cáo và trace](a8-results/a819-react-ui-1130.json) |
 | **A.8.16 · Cổng rubric** | Hai lượt của cùng một ca. Qwen đọc ngưỡng 0 và `delivery=failed` nhưng đề xuất thiếu bằng chứng. Rubric xác định hai tiêu chí được thử không đạt. Cổng lưu `RubricConclusionMismatch` và để trống kết luận. [Bảng truy vết](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
@@ -122,7 +123,9 @@ Hai lượt sau sửa chạy tuần tự qua cùng nút React. Mỗi bước ch�
 
 **Kết quả sau xác minh, 30/11 lúc 22:04 (UTC+7).** Trên cùng đầu việc bên dưới, chuyên viên `release_admin` duyệt trên Edge. Công cụ Linux chạy qua API, lưu biên nhận `073681892d3809ed` đo `iso-demo-inventory` từ **1.0.0 lên 1.1.0** cùng đích. SHA-256 của bản gốc nguồn sau `WEB-92942e62584127e6f50cd206ea21c177` là `dc37c5319a056919767c9a118fdd76ce3d9f73086619e3499a6f55c712ad612c`. Khi `a88_operator` gắn nguồn và gửi qua giao diện, rubric ghi `REQUEST_REVIEW`. Tài khoản riêng `a88_verifier` ghi **Cải thiện một phần**, chuyển đầu việc sang **REWORK**. Chỉ phiên bản ứng dụng mẫu được kiểm chứng. Còn thiếu quét lỗ hổng định kỳ và hồ sơ vá hệ điều hành. Chưa có thẩm định hiện hành cấp control.
 
-PDF và Excel sau xác minh được xuất qua API và đọc lại đủ ba mã, ID người duyệt và người xác minh, nguồn, phiên bản trước–sau, trạng thái và kết quả. Hai tệp nằm trong `work/iso_acceptance_602f085ec06d/final-verification-20261130-150454/`. Các dòng bên dưới ghi mốc tạo nháp và hướng dẫn tái hiện.
+PDF và Excel sau xác minh được xuất qua API từ đợt lab giả lập. Hai tệp chứa ba mã truy vết, ID người duyệt và người xác minh, nguồn trước–sau, phiên bản, trạng thái và kết quả xác minh. ID người duyệt `c9fc5cca-780a-4b80-90e0-4a375b38818e` và ID người xác minh `1870001f-99f2-408d-9d2d-3b1bcf2f261e` là định danh vai trò thử nghiệm. [PDF trước–sau](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel trước–sau](a8-results/a88-react-remediation-verified-1130.xlsx) · [Biên nhận JSON gốc](a8-results/a88-react-remediation-receipt-1130.json)
+
+Các dòng bên dưới ghi mốc tạo nháp và hướng dẫn tái hiện.
 
 DB thử của lượt bên dưới đã được dọn. Ngày 30/11, nhóm chạy lại qua Edge với FastAPI, PostgreSQL cô lập và Qwen2.5:7b, rồi giữ DB của lượt mới để tiếp tục. [Báo cáo và trace đã lưu](a8-results/a88-react-retained-draft-1130.json)
 
