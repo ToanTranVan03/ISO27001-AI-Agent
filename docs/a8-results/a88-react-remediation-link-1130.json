@@ -1,0 +1,140 @@
+{
+  "acceptance": {
+    "protocol": "isolated-real-write-acceptance-v1",
+    "checked_at": "2026-11-30T21:10:06.257518+07:00",
+    "database": "iso_acceptance_ec86fa690cc8",
+    "test_data_only": true,
+    "human_assessment": false,
+    "professional_approval": false,
+    "api_mocked": false,
+    "passed": true,
+    "database_dropped": true,
+    "main_table_counts_unchanged": true,
+    "browser_exit_code": 0,
+    "synthetic_database_counts": {
+      "evidence": 2,
+      "evaluations": 1,
+      "team_users": 1
+    },
+    "note": "Synthetic integration test only. Real requests on a disposable database; no member grades, source validation or professional SoA approval."
+  },
+  "job_id": "eda376fd-2f7b-412e-9c7c-39a2d8f89936",
+  "finding_id": "2ed4402d-c2dc-4bd1-babb-554fb5e73b15",
+  "action_id": "4690c51e-73ce-443b-9dfd-a2e47a9af19d",
+  "baseline_id": "WEB-d0d139a6c162f015996e392cbbd2e4f6",
+  "status": "PENDING_APPROVAL",
+  "unauthorized_execution_status": 409,
+  "report_receipt": {
+    "job_id": "eda376fd-2f7b-412e-9c7c-39a2d8f89936",
+    "report": {
+      "job_id": "eda376fd-2f7b-412e-9c7c-39a2d8f89936",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "status": "SUCCEEDED",
+      "error_message": null,
+      "started_at": "2026-11-30T14:10:15.380594+00:00",
+      "finished_at": "2026-11-30T14:10:38.835065+00:00",
+      "evaluation_id": 1,
+      "conclusion": "Insufficient Evidence",
+      "confidence": 0,
+      "rationale": "Nguồn chỉ bao phủ ứng dụng mẫu và container lab. Còn thiếu báo cáo quét định kỳ và bằng chứng vá hệ điều hành trên VM.",
+      "evidence_ids": [
+        "WEB-d755782d3355988b69fce1647d8b5abf",
+        "WEB-d0d139a6c162f015996e392cbbd2e4f6",
+        "LIVE-A88-78197b212fb480254566",
+        "LIVE-A88-e031e0a2d8ed989ffcb6"
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-30T14:10:21.812931+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-d755782d3355988b69fce1647d8b5abf\", \"WEB-d0d139a6c162f015996e392cbbd2e4f6\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.031}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"live_package_versions\", \"live_os_configuration\"], \"returned_tool\": \"live_package_versions\", \"outcome\": \"selected\"}",
+        "REACT SELECT live_package_versions: Đo phiên bản gói Debian để phát hiện lỗ hổng.",
+        "REACT OBSERVE {\"tool\": \"live_package_versions\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-30T14:10:23.089648+00:00\", \"source_kind\": \"live_container\", \"sources\": [{\"evidence_id\": \"LIVE-A88-78197b212fb480254566\", \"sha256_hash\": \"78197b212fb480254566621a2849320c8e9a76aa9b55cb27dcbbf5f91b22311a\", \"evidence_type\": \"LAB_READONLY\", \"source\": \"a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_package_versions\", \"content\": \"{\\\"assessment_id\\\": \\\"781f9732-aab8-46ec-9399-d2f51d201d9e\\\", \\\"asset_id\\\": \\\"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\\\", \\\"image_digest\\\": \\\"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\\\", \\\"observed_at\\\": \\\"2026-11-30T14:10:23.263627+00:00\\\", \\\"output\\\": \\\"base-files\\\\t12.4+deb12u15\\\\ndpkg\\\\t1.21.23\\\\n\\\", \\\"scope\\\": \\\"Disposable Debian container only. No host OS patch or vulnerability history.\\\", \\\"tool\\\": \\\"live_package_versions\\\"}\"}], \"status\": \"new_sources\", \"evidence_ids\": [\"LIVE-A88-78197b212fb480254566\"], \"evidence_types\": [\"LAB_READONLY\"], \"elapsed_seconds\": 0.172}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"live_os_configuration\"], \"returned_tool\": \"live_os_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT live_os_configuration: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"live_os_configuration\", \"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-11-30T14:10:24.798088+00:00\", \"source_kind\": \"live_container\", \"sources\": [{\"evidence_id\": \"LIVE-A88-e031e0a2d8ed989ffcb6\", \"sha256_hash\": \"e031e0a2d8ed989ffcb6ba8291d7bb6cd489c6a59fd56e113e4f2bbd92d9bce7\", \"evidence_type\": \"LAB_READONLY\", \"source\": \"a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_os_configuration\", \"content\": \"{\\\"assessment_id\\\": \\\"781f9732-aab8-46ec-9399-d2f51d201d9e\\\", \\\"asset_id\\\": \\\"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\\\", \\\"image_digest\\\": \\\"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\\\", \\\"observed_at\\\": \\\"2026-11-30T14:10:24.924607+00:00\\\", \\\"output\\\": \\\"PRETTY_NAME=\\\\\\\"Debian GNU/Linux 12 (bookworm)\\\\\\\"\\\\nNAME=\\\\\\\"Debian GNU/Linux\\\\\\\"\\\\nVERSION_ID=\\\\\\\"12\\\\\\\"\\\\nVERSION=\\\\\\\"12 (bookworm)\\\\\\\"\\\\nVERSION_CODENAME=bookworm\\\\nID=debian\\\\nHOME_URL=\\\\\\\"https://www.debian.org/\\\\\\\"\\\\nSUPPORT_URL=\\\\\\\"https://www.debian.org/support\\\\\\\"\\\\nBUG_REPORT_URL=\\\\\\\"https://bugs.debian.org/\\\\\\\"\\\\n\\\", \\\"scope\\\": \\\"Disposable Debian container only. No host OS patch or vulnerability history.\\\", \\\"tool\\\": \\\"live_os_configuration\\\"}\"}], \"status\": \"new_sources\", \"evidence_ids\": [\"LIVE-A88-e031e0a2d8ed989ffcb6\"], \"evidence_types\": [\"LAB_READONLY\"], \"elapsed_seconds\": 0.125}",
+        "REACT STOP: tool_limit",
+        "MODEL_EVIDENCE_PROJECTION [{\"evidence_id\": \"WEB-d755782d3355988b69fce1647d8b5abf\", \"locator\": \"$.raw_probe.observations.inventory\", \"inventory_bytes\": 2437, \"projection\": \"inventory_summary_only\"}]",
+        "MODEL_INPUT_BYTES 6488; CONTEXT 16384; NO SILENT TRUNCATION",
+        "EVALUATE",
+        "VERIFY",
+        "REPORT",
+        "REACT APPLICATION BASELINE {\"evidence_id\": \"WEB-d0d139a6c162f015996e392cbbd2e4f6\", \"source_sha256\": \"46ae913041f0cb437ea923b892eae5b07df1d1c7e40d68704c640b6fa9d5b803\", \"binding\": {\"application\": \"iso-demo-inventory\", \"baseline_artifact_sha256\": \"dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b\", \"baseline_version\": \"1.0.0\", \"environment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e:linux_lab\", \"platform_target\": \"linux_lab\", \"system\": \"Linux\"}, \"decision\": {\"rubric\": \"a88-sample-version-v1\", \"criterion\": \"sample_application_meets_lab_version\", \"required_version\": \"1.1.0\", \"stage\": \"before\", \"evidence_id\": \"WEB-d0d139a6c162f015996e392cbbd2e4f6\", \"target\": \"781f9732-aab8-46ec-9399-d2f51d201d9e:linux_lab\", \"application\": \"iso-demo-inventory\", \"execution\": null, \"observed_version\": \"1.0.0\", \"observed_sha256\": \"dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b\", \"operation\": \"replace_disposable_application\", \"decision\": \"PROPOSE_UPDATE\", \"reason\": \"Ứng dụng mẫu đang ở 1.0.0. Rubric lab yêu cầu đúng phiên bản 1.1.0.\"}, \"rubric_sha256\": \"dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c\", \"tool\": \"read_probe_receipts\"}",
+        "GRAPH_ELAPSED_SECONDS 23.406"
+      ],
+      "report_scope": "ISO/IEC 27001:2022 assessment evidence"
+    },
+    "reads": [
+      {
+        "tool": "read_probe_receipts",
+        "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+        "control_id": "A.8.8",
+        "observed_at": "2026-11-30T14:10:21.812931+00:00",
+        "source_kind": "stored_dossier",
+        "status": "new_sources",
+        "evidence_ids": [
+          "WEB-d755782d3355988b69fce1647d8b5abf",
+          "WEB-d0d139a6c162f015996e392cbbd2e4f6"
+        ],
+        "evidence_types": [
+          "EVID_TECH_VULN_CONFIG"
+        ],
+        "elapsed_seconds": 0.031
+      },
+      {
+        "tool": "live_package_versions",
+        "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+        "control_id": "A.8.8",
+        "observed_at": "2026-11-30T14:10:23.089648+00:00",
+        "source_kind": "live_container",
+        "sources": [
+          {
+            "evidence_id": "LIVE-A88-78197b212fb480254566",
+            "sha256_hash": "78197b212fb480254566621a2849320c8e9a76aa9b55cb27dcbbf5f91b22311a",
+            "evidence_type": "LAB_READONLY",
+            "source": "a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_package_versions",
+            "content": "{\"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"asset_id\": \"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\", \"image_digest\": \"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\", \"observed_at\": \"2026-11-30T14:10:23.263627+00:00\", \"output\": \"base-files\\t12.4+deb12u15\\ndpkg\\t1.21.23\\n\", \"scope\": \"Disposable Debian container only. No host OS patch or vulnerability history.\", \"tool\": \"live_package_versions\"}"
+          }
+        ],
+        "status": "new_sources",
+        "evidence_ids": [
+          "LIVE-A88-78197b212fb480254566"
+        ],
+        "evidence_types": [
+          "LAB_READONLY"
+        ],
+        "elapsed_seconds": 0.172
+      },
+      {
+        "tool": "live_os_configuration",
+        "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+        "control_id": "A.8.8",
+        "observed_at": "2026-11-30T14:10:24.798088+00:00",
+        "source_kind": "live_container",
+        "sources": [
+          {
+            "evidence_id": "LIVE-A88-e031e0a2d8ed989ffcb6",
+            "sha256_hash": "e031e0a2d8ed989ffcb6ba8291d7bb6cd489c6a59fd56e113e4f2bbd92d9bce7",
+            "evidence_type": "LAB_READONLY",
+            "source": "a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_os_configuration",
+            "content": "{\"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"asset_id\": \"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\", \"image_digest\": \"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\", \"observed_at\": \"2026-11-30T14:10:24.924607+00:00\", \"output\": \"PRETTY_NAME=\\\"Debian GNU/Linux 12 (bookworm)\\\"\\nNAME=\\\"Debian GNU/Linux\\\"\\nVERSION_ID=\\\"12\\\"\\nVERSION=\\\"12 (bookworm)\\\"\\nVERSION_CODENAME=bookworm\\nID=debian\\nHOME_URL=\\\"https://www.debian.org/\\\"\\nSUPPORT_URL=\\\"https://www.debian.org/support\\\"\\nBUG_REPORT_URL=\\\"https://bugs.debian.org/\\\"\\n\", \"scope\": \"Disposable Debian container only. No host OS patch or vulnerability history.\", \"tool\": \"live_os_configuration\"}"
+          }
+        ],
+        "status": "new_sources",
+        "evidence_ids": [
+          "LIVE-A88-e031e0a2d8ed989ffcb6"
+        ],
+        "evidence_types": [
+          "LAB_READONLY"
+        ],
+        "elapsed_seconds": 0.125
+      }
+    ],
+    "collect_seconds": 0.32799999999999996,
+    "graph_seconds": 23.406,
+    "export_seconds": 0.3546784999999982,
+    "demo_seconds": 24.8102978
+  }
+}

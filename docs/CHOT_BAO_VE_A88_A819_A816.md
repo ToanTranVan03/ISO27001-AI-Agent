@@ -25,7 +25,7 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-Mở sẵn màn hình A.8.8 của đợt lab, báo cáo Edge dự phòng, bảng A.8.19 và bảng truy vết A.8.16. Bấm giờ ở câu mở đầu. Giữ đúng mã lượt của màn hình hoặc tệp đang chiếu. [A.8.8 dự phòng](a8-results/a88-week8-final-ui.json) · [A.8.19](a8-results/a819-week8-final-ui.json) · [A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
+Mở sẵn đợt ABC Lab giả lập dịch vụ phần mềm quy mô nhỏ. Chuẩn bị nguồn đầu của `iso-demo-inventory` từ Linux lab, báo cáo Edge dự phòng, bảng A.8.19 và bảng truy vết A.8.16. Bấm giờ ở câu mở đầu. Giữ đúng mã lượt của màn hình hoặc tệp đang chiếu. [A.8.8 dự phòng](a8-results/a88-week8-final-ui.json) · [A.8.19](a8-results/a819-week8-final-ui.json) · [A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
 
 ### 0:00–0:30 · Mở ca A.8.8
 
@@ -40,6 +40,8 @@ Mở sẵn màn hình A.8.8 của đợt lab, báo cáo Edge dự phòng, bảng
 **Nói** — “LangGraph đọc biên nhận đã lưu trước. Từ quan sát đó, Qwen chọn đo phiên bản gói. Sau khi nhận kết quả, mô hình chọn tiếp phép đọc nhận diện hệ điều hành. Danh sách công cụ được backend giới hạn ở mỗi bước. Hai nguồn LIVE cho biết phiên bản hiện tại và tài sản Debian đã đo. Hồ sơ vẫn thiếu lịch sử quét định kỳ và bằng chứng trước–sau của bản vá hệ điều hành trên VM. Vì vậy báo cáo giữ kết luận chưa đủ bằng chứng.”
 
 **Có thể lược nếu quá giờ** — Thao tác tải lại JSON và phần chỉ thời điểm, SHA-256 của nguồn. Giữ hai tên công cụ và lý do kết luận thiếu bằng chứng.
+
+**Nối sang khắc phục** — Trong báo cáo, chỉ nguồn đo riêng của ứng dụng mẫu và bấm **Tạo nháp khắc phục từ lượt này** hoặc **Mở phát hiện của lượt này**. Chỉ mã phát hiện, đầu việc chờ duyệt và đường **Mở lượt ReAct**. Nếu cần minh họa hành động đã duyệt, mở biên nhận ca cũ và nêu rõ chuyển sang một hồ sơ khác. Với phiên bản còn 1.0.0, giữ việc mở. Với 1.1.0 đúng đích, đề nghị chuyển người xác minh. Lượt nối mới chỉ được nghiệm thu đến nháp chờ duyệt. [Hồ sơ xác minh ca đã duyệt](NGHIEM_THU_REACT_A88_LINUX.md)
 
 ### 2:15–3:30 · Nêu kết quả A.8.19 ở cấp gói
 
@@ -111,3 +113,26 @@ Hai lượt sau sửa chạy tuần tự qua cùng nút React. Mỗi bước ch�
 **Kiểm thử** — `python -m pytest -q --tb=short` đạt **580**, bỏ qua 8 bài phụ thuộc biến DB ở lượt mặc định. Đã chạy riêng `python -m pytest -q --tb=short tests/test_postgres.py` trên container pgvector dùng một lần, cấu hình ba URL `TEST_*_DATABASE_URL`, chạy `python -m compliance_ai.cli configure-db-roles` và `python -m alembic upgrade head` trước test. **8/8 đạt**, container thử đã được dọn. `npm run lint` và `npm run build` đạt, build báo bundle lớn hơn 500 kB.
 
 **Hai commit gốc** — GitHub `main` được kiểm tra ở `64a5feb`. Dải đến `5d302b4` gồm đúng `11b95bd` và `5d302b4`. `main` cục bộ cũng là tổ tiên của mốc này. Từ một cây làm việc sạch hoặc worktree riêng đang giữ nhánh `main`, dùng `git merge --ff-only 5d302b4` để giữ nguyên đúng hai commit đó. Bản ổn định mới nằm tiếp sau hai commit gốc trên `ToanTuan7`. Để tích hợp cả bản ổn định, dùng `git merge --ff-only ToanTuan7` sau khi kiểm tra đầu nhánh và bảo đảm dải commit đúng với bản bàn giao.
+
+## Nối lượt ReAct với nháp khắc phục A.8.8
+
+**Edge, FastAPI, PostgreSQL thử và Qwen2.5:7b thật** — Qua giao diện, thu phép đo Linux của `iso-demo-inventory`, chạy Agent, mở báo cáo và tạo nháp. Bản thu gói và nhận diện Debian được lưu riêng với phép đo ứng dụng 1.0.0. Báo cáo giữ kết luận **Chưa đủ bằng chứng** cho A.8.8. Luật lab phiên bản `a88-sample-version-v1` lập nháp cập nhật ứng dụng. Bản lưu giữ nguồn đã đọc, hash, đích, phiên bản rubric và viện dẫn của mô hình. [Báo cáo, trace và ba mã truy vết](a8-results/a88-react-remediation-link-1130.json)
+
+| Hạng mục | Định danh hoặc kết quả |
+| --- | --- |
+| Lượt ReAct | `eda376fd-2f7b-412e-9c7c-39a2d8f89936` |
+| Phát hiện | `2ed4402d-c2dc-4bd1-babb-554fb5e73b15` |
+| Đầu việc | `4690c51e-73ce-443b-9dfd-a2e47a9af19d` · Chờ duyệt |
+| Nguồn ứng dụng mẫu | `WEB-d0d139a6c162f015996e392cbbd2e4f6` · 1.0.0 trên đúng đợt Linux |
+| Thời gian đã đo | Đồ thị **23,406 s**, **24,810 s** từ bấm đánh giá đến tải báo cáo JSON. Thời lượng thuyết trình gồm lời nói và thao tác vẫn chờ đo. |
+
+Qua Edge đã mở lại từ hai phía sau khi tải lại. Qua API đã thử lặp thao tác tạo nháp, gắn sai đợt và chạy công cụ khi chưa duyệt. Bấm lặp trả lại cùng phát hiện, sai đợt bị từ chối, và chưa duyệt bị chặn HTTP 409. PDF/Excel ở trạng thái nháp xuất qua API và đã đọc lại các mã. Lần thử đầu đo ở đợt mặc định nên báo cáo của đợt Linux không có nguồn ứng dụng. Lần sau mở đúng đợt rồi khóa giao diện trong lúc chuyển đợt. Runner dọn DB thử, bảng chính giữ nguyên số dòng theo kiểm tra.
+
+Hồi quy A.8.19 qua Edge đạt ở lượt `3cda6659-6da2-4a1b-b21f-0557c37df2e1`. Phép đo gói khớp danh mục, toàn control vẫn thiếu bằng chứng. Lượt kiểm thử mặc định đạt 587 test Python, 8 test PostgreSQL chuyên biệt được bỏ qua vì chưa cấp biến test riêng trong lượt này. Hai lượt Edge dùng PostgreSQL thật. 16 test JavaScript, lint và build đạt.
+
+**Bước còn chờ** — Chuyên viên duyệt trên một đợt lab riêng được giữ để tiếp tục. Sau đó mới chạy công cụ đã duyệt, lưu phép đo lại, gửi xác minh và giao người khác thẩm định. Các trường hợp thiếu phép đo, còn 1.0.0 và đạt 1.1.0 đã có kiểm thử theo rubric. Biên nhận cập nhật và kết luận **Cải thiện một phần / REWORK** của ca cũ vẫn dùng riêng. [Hồ sơ ca đã duyệt](NGHIEM_THU_REACT_A88_LINUX.md)
+
+```powershell
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --a88-react-only --a88-react-remediation --output work/a88-react-remediation-new.json
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --a819-react-only --output work/a819-react-regression-new.json
+```

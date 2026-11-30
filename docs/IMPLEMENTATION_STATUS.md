@@ -26,6 +26,8 @@
 
 ### Chốt tích hợp tuần 8
 
+- **Phase 11 — IN_PROGRESS.** Commit `c49fb3d` nối báo cáo ReAct A.8.8 với nháp khắc phục theo đúng mã lượt, nguồn phiên bản ứng dụng lab và phiên bản rubric. Nghiệm thu Edge qua PostgreSQL thử, kiểm lại đợt, nguồn và tính toàn vẹn. PDF/Excel giữ mã lượt, mã phát hiện và mã đầu việc. Lượt mới chờ chuyên viên duyệt trước khi thực thi và người khác xác minh sau đo. [Lệnh, minh chứng và phần chờ](CHOT_BAO_VE_A88_A819_A816.md#nối-lượt-react-với-nháp-khắc-phục-a88)
+
 - **Phase 09, 13.** Mô tả đúng danh sách công cụ từng bước. Cho chọn lại một lần khi phản hồi sai, vẫn dùng cổng phạm vi và ngân sách cũ. Kiểm tra lại A.8.8 và A.8.19 từ React, lưu dấu vết và báo cáo theo mã lượt.
 - **Phase 14 — IN_PROGRESS.** Bộ mặc định đạt 580 bài. Chạy riêng 8 test PostgreSQL đã bỏ qua trên pgvector cô lập, đạt đủ 8, DB thử đã dọn. Lint/build frontend đạt. Chấm chuyên gia Edge A.8.8 vẫn chờ 2 nhãn. [Chi tiết kiểm thử và tích hợp](CHOT_BAO_VE_A88_A819_A816.md#ổn-định-chọn-công-cụ-và-tích-hợp-tuần-8)
 
