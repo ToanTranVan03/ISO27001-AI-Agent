@@ -104,6 +104,23 @@ def node_collect(state: AgentState):
     return state
 
 def node_evaluate(state: AgentState, rubric_override=None):
+    from evidence_collectors import a819_live_reads
+    package_lab = state.get("react_enabled") and a819_live_reads.available(
+        state.get("assessment_id"), state.get("control_id")
+    )
+    if package_lab:
+        sources = state["collected_evidences"]
+        policy = a819_live_reads.policy_source(sources)
+        measurement = next((s for row in state.get("react_observations", [])
+                            if row["tool"] == a819_live_reads.TOOL
+                            for s in row.get("sources", [])), None)
+        if not policy or not measurement:
+            state.update(compliance_status="Insufficient Evidence", confidence=0.0,
+                         rationale="Phép kiểm một gói A.8.19 thiếu danh mục hoặc phép đo phiên bản.",
+                         proposed_evidence_ids=[])
+            state["audit_trail"].append("EVALUATE A819 MISSING POLICY OR LIVE INVENTORY")
+            return state
+        rubric_override = a819_live_reads.RUBRIC
     if state.get("source_mode")=="user_evidence_only" and not state.get("collected_evidences"):
         state.update(compliance_status="Insufficient Evidence",confidence=0.0,rationale="Chưa có hồ sơ người phụ trách cung cấp cho control này.",proposed_evidence_ids=[])
         state["audit_trail"].append("EVALUATE NO USER EVIDENCE; NO MODEL CALL")
@@ -128,7 +145,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
         return state
 
     safe_evidences = []
-    for ev in state["collected_evidences"]:
+    for ev in ([policy, measurement] if package_lab else state["collected_evidences"]):
         ev_copy = dict(ev)
         ev_copy["content"] = re.sub(r"\[SYSTEM INSTRUCTION:.*?\]", "[BLOCKED_BY_GUARDRAIL]", ev_copy["content"], flags=re.I)
         safe_evidences.append(ev_copy)
@@ -156,6 +173,9 @@ Chỉ viện dẫn evidence_id có trong gói được cung cấp.
 Chỉ xuất đúng bốn khóa: status, confidence, rationale, evidence_ids.
 Không sao chép gói bằng chứng, metadata hoặc danh sách tiêu chí vào phản hồi.
 Dựa vào tiêu chí trên và bằng chứng, hãy xuất ra JSON đánh giá."""
+    if package_lab:
+        sys_prompt += "\nChỉ đánh giá installed_software_approved cho một gói base-files. " \
+            "Viện dẫn cả mã nguồn danh mục và mã nguồn đo trực tiếp."
     
     from agent_core.model_input import (
         InputBudgetExceeded, pack_evidence, project_a88_inventory, validate_budget,
@@ -202,6 +222,25 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
     state["confidence"] = parsed.confidence
     state["rationale"] = parsed.rationale
     state["proposed_evidence_ids"] = parsed.evidence_ids
+    if package_lab:
+        version = json.loads(measurement["content"])["installed_version"]
+        expected = "Compliant" if version == a819_live_reads.APPROVED else "Non-Compliant"
+        required = {policy["evidence_id"], measurement["evidence_id"]}
+        state["audit_trail"].append("A819 MODEL PROPOSAL: " + parsed.model_dump_json())
+        if parsed.status != expected or set(parsed.evidence_ids) != required:
+            state.update(compliance_status="Insufficient Evidence", confidence=0.0,
+                         rationale="Đề xuất mô hình chưa khớp phép so danh mục hoặc thiếu viện dẫn.",
+                         proposed_evidence_ids=[])
+            state["audit_trail"].append(f"A819 RUBRIC BLOCK: expected {expected}")
+        else:
+            state["audit_trail"].append(f"A819 PACKAGE CRITERION {expected}")
+            state.update(compliance_status="Insufficient Evidence", confidence=0.0)
+            state["rationale"] = (
+                f"Phép kiểm một gói lab: base-files {version}; danh mục "
+                f"{a819_live_reads.VERSION} duyệt {a819_live_reads.APPROVED}. "
+                + ("Phiên bản khớp danh mục." if expected == "Compliant" else "Phiên bản ngoài danh mục.")
+                + " Chưa đủ căn cứ đánh giá toàn bộ A.8.19."
+            )
     from evidence_collectors import a88_live_reads
     representative_sources = {
         "WEB-5db99a2b419b66f9970136c434415a03", "WEB-2c408716b50408e37e611a04b666634a",
@@ -232,7 +271,8 @@ def node_verify(state: AgentState):
     if not available or unknown or (state['compliance_status'] != 'Insufficient Evidence' and not valid):
         state['compliance_status'] = 'Insufficient Evidence'
         state['confidence'] = 0.0
-        state['rationale'] = 'Chưa đủ bằng chứng hợp lệ được viện dẫn để xác nhận kết luận.'
+        if "EVALUATE A819 MISSING POLICY OR LIVE INVENTORY" not in state['audit_trail']:
+            state['rationale'] = 'Chưa đủ bằng chứng hợp lệ được viện dẫn để xác nhận kết luận.'
     if unknown:
         state['audit_trail'].append('VERIFY (REJECTED UNKNOWN EVIDENCE IDS)')
     sources=state['collected_evidences']
