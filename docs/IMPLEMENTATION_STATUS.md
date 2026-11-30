@@ -18,6 +18,12 @@
 | 14 | IN_PROGRESS | Benchmark M1–M4 |
 | 15 | IN_PROGRESS | Đóng gói và nghiệm thu |
 
+## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
+
+- **Phase 09, 10 — IN_PROGRESS.** Commit `11b95bd` thêm phép đọc chỉ đọc A.8.19 theo đợt, tài sản và danh mục lab đã khóa. Qwen2.5:7b chọn hai công cụ trong LangGraph chính. Cổng xác minh yêu cầu đúng phiên bản và hai nguồn viện dẫn. Kết quả cấp gói được lưu riêng trong trace, kết luận toàn control vẫn thiếu bằng chứng.
+- **Phase 13 — PASS trong phạm vi demo đã thử.** `run_isolated_acceptance.py --execute --a819-react-only` và `--a88-react-only` mở và tải báo cáo đúng mã lượt trên Edge, FastAPI và PostgreSQL thử. Cả hai DB thử được dọn. Xem các lần lỗi và lần đạt trong [hồ sơ bảo vệ](CHOT_BAO_VE_A88_A819_A816.md).
+- **Phase 14 — IN_PROGRESS.** `python -m pytest -q --tb=short` với phụ thuộc CI cục bộ có 578 bài đạt và 8 bỏ qua vì chưa thiết lập biến DB test. `npm run lint` và `npm run build` đạt. Đối chiếu kỹ thuật A.8.19 ở cấp một gói đạt 3/3 từ runner đã lưu. Đối chiếu chuyên gia Edge A.8.8 chờ 2 nhãn. Phase 12 còn chờ môi trường và phiếu duyệt cho ca vá OS.
+
 ## Phase 01
 
 Khởi tạo dự án mới trong thư mục đích theo xác nhận của người dùng. Ngày kiểm chứng 2026-11-26, cây làm việc mới trên nền Git 7ee5918, chưa tạo commit mới.

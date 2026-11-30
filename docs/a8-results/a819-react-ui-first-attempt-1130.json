@@ -1,0 +1,31 @@
+{
+  "job_id": "993a1d31-32e5-4d1c-89e3-99cd2d4e9f37",
+  "report": {
+    "job_id": "993a1d31-32e5-4d1c-89e3-99cd2d4e9f37",
+    "assessment_id": "c84866ac-69b2-46ba-8859-b86789b81901",
+    "control_id": "A.8.19",
+    "status": "SUCCEEDED",
+    "error_message": null,
+    "started_at": "2026-11-30T13:23:47.520447+00:00",
+    "finished_at": "2026-11-30T13:23:53.932125+00:00",
+    "evaluation_id": 1,
+    "conclusion": "Insufficient Evidence",
+    "confidence": 0,
+    "rationale": "Chưa đủ bằng chứng hợp lệ được viện dẫn để xác nhận kết luận.",
+    "evidence_ids": [],
+    "audit_trail": [
+      "PLAN USER_EVIDENCE_ONLY",
+      "REACT STOP: unregistered_or_repeated_tool: 'live_a819_package'",
+      "EVALUATE A819 MISSING POLICY OR LIVE INVENTORY",
+      "VERIFY",
+      "REPORT",
+      "GRAPH_ELAPSED_SECONDS 6.375"
+    ],
+    "report_scope": "ISO/IEC 27001:2022 assessment evidence"
+  },
+  "reads": [],
+  "collect_seconds": 0,
+  "graph_seconds": 6.375,
+  "export_seconds": 0.4258690999999999,
+  "demo_seconds": 7.4139319
+}

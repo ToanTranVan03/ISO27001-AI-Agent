@@ -1,0 +1,88 @@
+{
+  "job_id": "c35d3acc-e41a-42d8-a960-1ab7d1797073",
+  "report": {
+    "job_id": "c35d3acc-e41a-42d8-a960-1ab7d1797073",
+    "assessment_id": "c84866ac-69b2-46ba-8859-b86789b81901",
+    "control_id": "A.8.19",
+    "status": "SUCCEEDED",
+    "error_message": null,
+    "started_at": "2026-11-30T13:25:28.854969+00:00",
+    "finished_at": "2026-11-30T13:25:45.865288+00:00",
+    "evaluation_id": 1,
+    "conclusion": "Insufficient Evidence",
+    "confidence": 0,
+    "rationale": "Phép kiểm một gói lab: base-files 12.4+deb12u15; danh mục a819-package-admission-lab-v1 duyệt 12.4+deb12u15. Phiên bản khớp danh mục. Chưa đủ căn cứ đánh giá toàn bộ A.8.19.",
+    "evidence_ids": [
+      "WEB-f45da753263383b4e54e4edf2ae1720d",
+      "LIVE-A819-32da3e23df428d511dd1"
+    ],
+    "audit_trail": [
+      "PLAN USER_EVIDENCE_ONLY",
+      "REACT SELECT read_configuration: Để lấy danh mục gói đã duyệt.",
+      "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"c84866ac-69b2-46ba-8859-b86789b81901\", \"control_id\": \"A.8.19\", \"observed_at\": \"2026-11-30T13:25:34.858829+00:00\", \"source_kind\": \"stored_dossier\", \"catalogue\": {\"evidence_id\": \"WEB-f45da753263383b4e54e4edf2ae1720d\", \"sha256\": \"3477b9fbcb663b9b2581d1d64f23323ae642ffdc0211e4d428868c71ceafca14\", \"version\": \"a819-package-admission-lab-v1\", \"package\": \"base-files\", \"approved_version\": \"12.4+deb12u15\"}, \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-f45da753263383b4e54e4edf2ae1720d\"], \"evidence_types\": [\"EVID_DOC_POLICY\"], \"elapsed_seconds\": 0.047}",
+      "REACT SELECT live_a819_package: Cần đo trực tiếp phiên bản gói base-files đang cài.",
+      "REACT OBSERVE {\"tool\": \"live_a819_package\", \"assessment_id\": \"c84866ac-69b2-46ba-8859-b86789b81901\", \"control_id\": \"A.8.19\", \"observed_at\": \"2026-11-30T13:25:36.169327+00:00\", \"source_kind\": \"live_container\", \"sources\": [{\"evidence_id\": \"LIVE-A819-32da3e23df428d511dd1\", \"sha256_hash\": \"32da3e23df428d511dd152ba2eb7f06f98a05de70f5e394b04e9bd08d5262785\", \"evidence_type\": \"LAB_READONLY\", \"source\": \"a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_a819_package\", \"content\": \"{\\\"assessment_id\\\": \\\"c84866ac-69b2-46ba-8859-b86789b81901\\\", \\\"asset_id\\\": \\\"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\\\", \\\"catalog_version\\\": \\\"a819-package-admission-lab-v1\\\", \\\"image_digest\\\": \\\"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\\\", \\\"installed_version\\\": \\\"12.4+deb12u15\\\", \\\"observed_at\\\": \\\"2026-11-30T13:25:36.291237+00:00\\\", \\\"package\\\": \\\"base-files\\\", \\\"scope\\\": \\\"One representative package criterion, not full A.8.19.\\\", \\\"tool\\\": \\\"live_a819_package\\\"}\"}], \"status\": \"new_sources\", \"evidence_ids\": [\"LIVE-A819-32da3e23df428d511dd1\"], \"evidence_types\": [\"LAB_READONLY\"], \"elapsed_seconds\": 0.11}",
+      "REACT STOP: tool_limit",
+      "MODEL_INPUT_BYTES 3488; CONTEXT 16384; NO SILENT TRUNCATION",
+      "A819 MODEL PROPOSAL: {\"status\":\"Compliant\",\"confidence\":1.0,\"rationale\":\"Gói base-files đã được cài đặt với phiên bản 12.4+deb12u15, khớp với phiên bản đã được phê duyệt.\",\"evidence_ids\":[\"WEB-f45da753263383b4e54e4edf2ae1720d\",\"LIVE-A819-32da3e23df428d511dd1\"]}",
+      "A819 PACKAGE CRITERION Compliant",
+      "EVALUATE",
+      "VERIFY",
+      "REPORT",
+      "GRAPH_ELAPSED_SECONDS 16.984"
+    ],
+    "report_scope": "ISO/IEC 27001:2022 assessment evidence"
+  },
+  "reads": [
+    {
+      "tool": "read_configuration",
+      "assessment_id": "c84866ac-69b2-46ba-8859-b86789b81901",
+      "control_id": "A.8.19",
+      "observed_at": "2026-11-30T13:25:34.858829+00:00",
+      "source_kind": "stored_dossier",
+      "catalogue": {
+        "evidence_id": "WEB-f45da753263383b4e54e4edf2ae1720d",
+        "sha256": "3477b9fbcb663b9b2581d1d64f23323ae642ffdc0211e4d428868c71ceafca14",
+        "version": "a819-package-admission-lab-v1",
+        "package": "base-files",
+        "approved_version": "12.4+deb12u15"
+      },
+      "status": "new_sources",
+      "evidence_ids": [
+        "WEB-f45da753263383b4e54e4edf2ae1720d"
+      ],
+      "evidence_types": [
+        "EVID_DOC_POLICY"
+      ],
+      "elapsed_seconds": 0.047
+    },
+    {
+      "tool": "live_a819_package",
+      "assessment_id": "c84866ac-69b2-46ba-8859-b86789b81901",
+      "control_id": "A.8.19",
+      "observed_at": "2026-11-30T13:25:36.169327+00:00",
+      "source_kind": "live_container",
+      "sources": [
+        {
+          "evidence_id": "LIVE-A819-32da3e23df428d511dd1",
+          "sha256_hash": "32da3e23df428d511dd152ba2eb7f06f98a05de70f5e394b04e9bd08d5262785",
+          "evidence_type": "LAB_READONLY",
+          "source": "a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_a819_package",
+          "content": "{\"assessment_id\": \"c84866ac-69b2-46ba-8859-b86789b81901\", \"asset_id\": \"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\", \"catalog_version\": \"a819-package-admission-lab-v1\", \"image_digest\": \"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\", \"installed_version\": \"12.4+deb12u15\", \"observed_at\": \"2026-11-30T13:25:36.291237+00:00\", \"package\": \"base-files\", \"scope\": \"One representative package criterion, not full A.8.19.\", \"tool\": \"live_a819_package\"}"
+        }
+      ],
+      "status": "new_sources",
+      "evidence_ids": [
+        "LIVE-A819-32da3e23df428d511dd1"
+      ],
+      "evidence_types": [
+        "LAB_READONLY"
+      ],
+      "elapsed_seconds": 0.11
+    }
+  ],
+  "collect_seconds": 0.157,
+  "graph_seconds": 16.984,
+  "export_seconds": 0.4588107999999993,
+  "demo_seconds": 18.5242369
+}

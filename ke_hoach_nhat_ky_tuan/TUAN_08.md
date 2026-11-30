@@ -1,10 +1,13 @@
 # Tuần 8 — Hoàn thiện bằng chứng và chuẩn bị bảo vệ
 
-**Cập nhật ngày 29/11/2026.**
+- **Thời gian:** 30/11/2026–06/12/2026 (thứ Hai–Chủ nhật).
+- **Trạng thái:** Đang thực hiện các việc chuyển tiếp từ tuần 7.
+- **Cập nhật:** 30/11/2026.
 
 ## Việc đã làm và kết quả
 
-Ghi theo mẫu **Ngày · Đã làm · Kết quả** khi tuần 8 bắt đầu.
+- **30/11 · Đã làm:** Nối A.8.19 vào nút đánh giá và vòng lặp ReAct chính, kiểm thử hồi quy A.8.8. **Kết quả:** Qwen thu phiên bản `base-files` trực tiếp, báo cáo Edge viện dẫn đúng nguồn. Phép kiểm một gói khớp danh mục. [Báo cáo và trace](../docs/a8-results/a819-react-ui-1130.json)
+- **30/11 · Đã làm:** Cập nhật kịch bản bảo vệ và kiểm tra ZIP chấm mù. **Kết quả:** Đã đo hai lượt thao tác Edge. A.8.8 còn chờ 2 nhãn chuyên gia. [Trang kết quả](../docs/CHOT_BAO_VE_A88_A819_A816.md)
 
 ## Việc chuyển tiếp từ tuần 7
 
