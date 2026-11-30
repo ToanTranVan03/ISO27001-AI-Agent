@@ -1,27 +1,28 @@
 # Tuần 8 — Hoàn thiện bằng chứng và chuẩn bị bảo vệ
 
 - **Thời gian:** 30/11/2026–06/12/2026 (thứ Hai–Chủ nhật).
-- **Trạng thái:** Đang thực hiện các việc chuyển tiếp từ tuần 7.
+- **Trạng thái:** Đang thực hiện. Đã nghiệm thu luồng A.8.8 trong lab và đang bổ sung bằng chứng còn thiếu.
 - **Cập nhật:** 30/11/2026.
 
 ## Việc đã làm và kết quả
 
-- **30/11 · Đã làm:** Nối A.8.19 vào nút đánh giá và vòng lặp ReAct chính, kiểm thử hồi quy A.8.8. **Kết quả:** Qwen thu phiên bản `base-files` trực tiếp, báo cáo Edge viện dẫn đúng nguồn. Phép kiểm một gói khớp danh mục. [Báo cáo và trace](../docs/a8-results/a819-react-ui-1130.json)
-- **30/11 · Đã làm:** Cập nhật kịch bản bảo vệ và kiểm tra ZIP chấm mù. **Kết quả:** Đã đo hai lượt thao tác Edge. A.8.8 còn chờ 2 nhãn chuyên gia. [Trang kết quả](../docs/CHOT_BAO_VE_A88_A819_A816.md)
-- **30/11 · Đã làm:** Giới hạn lựa chọn công cụ theo bước, thêm một lần chọn lại và kiểm thử trước tích hợp. **Kết quả:** Edge A.8.8/A.8.19 và 8/8 test PostgreSQL đạt. Kịch bản có lời nói, thao tác và ô ghi thời lượng diễn tập. [Kiểm thử và tích hợp](../docs/CHOT_BAO_VE_A88_A819_A816.md#ổn-định-chọn-công-cụ-và-tích-hợp-tuần-8)
-- **30/11 · Đã làm:** Kiểm lại ZIP và phiếu A.8.8, hoàn thiện bản lời nói 5 phút và rà nguồn A.6.2. **Kết quả:** ZIP khớp hash, chờ 2 nhãn chuyên gia. Kịch bản có đoạn lược khi quá giờ. A.6.2 chờ hợp đồng hoặc phụ lục đã ký từ Nhân sự. [Hồ sơ bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Yêu cầu nguồn A.6.2](../docs/PHIEU_THU_NGUON_38_2911.md#rà-nguồn-thay-thế-a62-ngày-30112026)
-- **30/11 · Đã làm:** Rà bốn tài liệu tuần 8 và phạm vi chia sẻ minh chứng. **Kết quả:** Phiếu thu nguồn dẫn tới ma trận và SoA dự thảo trong repo. ZIP dành cho người chấm và hồ sơ Nhân sự lưu riêng. [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md)
-- **30/11 · Đã làm:** Nối báo cáo ReAct A.8.8 với phát hiện và nháp khắc phục. **Kết quả:** Edge mở lại đúng hồ sơ sau tải lại, API chặn chạy khi chưa duyệt, PDF/Excel có mã truy vết. Lượt mới dừng chờ chuyên viên duyệt. [Lượt nghiệm thu](../docs/CHOT_BAO_VE_A88_A819_A816.md#nối-lượt-react-với-nháp-khắc-phục-a88)
-- **30/11 · Đã làm:** Tái hiện A.8.8 qua Edge và giữ đợt Linux lab để tiếp tục. **Kết quả:** Đã đối chiếu mã lượt, phát hiện, đầu việc trong PDF/Excel. Ba tài khoản theo vai trò đã kiểm tra. Hồ sơ đang chờ chuyên viên duyệt. [Hồ sơ giữ lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
-- **30/11 · Đã làm:** Mở lại đầu việc trên Edge, đối chiếu phê duyệt qua API và PostgreSQL, xuất PDF/Excel. **Kết quả:** Hai tệp khớp ba mã và nguồn 1.0.0. Lúc 21:29, hồ sơ vẫn ở phiên bản 1, chưa lưu duyệt hoặc người thực hiện. Chờ chuyên viên xác nhận giao việc trên đúng đợt lab. [Hướng dẫn thao tác](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
+| Ngày | Đã làm | Kết quả |
+| --- | --- | --- |
+| 30/11 | Nối A.8.19 vào cùng nút đánh giá và vòng lặp ReAct chính. Giới hạn công cụ theo từng bước và cho chọn lại tối đa một lần khi đề xuất sai. | Qwen thu trực tiếp phiên bản `base-files`. Báo cáo Edge viện dẫn đúng nguồn. Phiên bản khớp danh mục trong phạm vi một phép kiểm gói. Hồi quy Edge A.8.8/A.8.19 và **8/8 test PostgreSQL** chạy riêng đều đạt. [Báo cáo và trace](../docs/a8-results/a819-react-ui-1130.json) · [Kiểm thử](../docs/CHOT_BAO_VE_A88_A819_A816.md#ổn-định-chọn-công-cụ-và-tích-hợp-tuần-8) |
+| 30/11 | Nối báo cáo ReAct A.8.8 với phát hiện và đầu việc khắc phục. Sửa điều hướng khi đổi tài khoản. | Edge mở lại đúng hồ sơ sau tải lại và khi đổi sang tài khoản có quyền. API chặn chạy công cụ trước duyệt. [Truy vết lượt nghiệm thu](../docs/CHOT_BAO_VE_A88_A819_A816.md#nối-lượt-react-với-nháp-khắc-phục-a88) |
+| 30/11 | Nghiệm thu trên cùng hồ sơ Linux lab từ phê duyệt, cập nhật và đo lại đến gửi xác minh. | `iso-demo-inventory` đo được **1.0.0 → 1.1.0** trên cùng đích. Agent ghi `REQUEST_REVIEW`. Người xác minh ghi **Cải thiện một phần** và trả về **REWORK** vì còn thiếu bằng chứng quét định kỳ và vá OS. [Biên nhận](../docs/a8-results/a88-react-remediation-receipt-1130.json) · [PDF](../docs/a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](../docs/a8-results/a88-react-remediation-verified-1130.xlsx) |
+| 30/11 | Hoàn thiện kịch bản 5 phút, kiểm ZIP chấm mù và rà hồ sơ nguồn A.6.2. | Kịch bản có lời nói, thao tác, phương án dự phòng và ô ghi thời lượng. ZIP khớp SHA-256. Lượt Edge A.8.8 có **0/2 tiêu chí có nhãn chuyên gia hợp lệ**, tỷ lệ để trống. A.6.2 chờ hợp đồng hoặc phụ lục đã ký từ Nhân sự. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md) |
+| 30/11 | Rà và công khai minh chứng lab cần cho buổi bảo vệ. | PDF, Excel và biên nhận tải từ GitHub khớp SHA-256. Lượt kiểm thử cục bộ mặc định đạt **587 test Python**, bỏ qua 8 test cần DB riêng. **CI Ubuntu và Windows đều đạt.** [Kết quả CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/46447304424) |
 
-## Việc chuyển tiếp từ tuần 7
+## Việc còn chờ trong tuần 8
 
-- [ ] Diễn tập trọn 5 phút và ghi thời lượng thực tế. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
-- [x] Duyệt, thực hiện, đo lại và xác minh trên cùng hồ sơ ReAct A.8.8 trong đợt lab riêng. Ứng dụng mẫu lên 1.1.0, người xác minh ghi **Cải thiện một phần** và trả đầu việc về REWORK để bổ sung bằng chứng. [Kết quả và báo cáo trước–sau](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
+- [ ] Thu nguồn cho 37 control còn thiếu, thay nguồn A.6.2 và hoàn thiện thẩm định, quyết định áp dụng, phê duyệt SoA. [Điều kiện duyệt](../docs/DIEU_KIEN_DUYET_SOA_56.md)
 - [ ] Chốt rubric và thu phiếu chấm độc lập cho hai bộ A.8.8. Xác nhận mô hình đối chứng và quyền sử dụng bộ bốn ca trước khi chạy.
-- [ ] Thu kiểm kê kỳ **06/12/2026 lúc 19:15 giờ Việt Nam**. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
-- [ ] Ca vá OS chờ VM được cấp quyền, mã bản vá và phiếu duyệt. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
-- [ ] Bổ sung nguồn cho 37 control, thay nguồn A.6.2 và hoàn thiện thẩm định, quyết định áp dụng, phê duyệt SoA. [Điều kiện duyệt](../docs/DIEU_KIEN_DUYET_SOA_56.md)
+- [ ] Thu kiểm kê kỳ **06/12/2026 lúc 19:15 giờ Việt Nam**. Ca vá OS chờ VM được cấp quyền, mã bản vá và phiếu duyệt. Khi đủ bằng chứng, gửi xác minh lại đầu việc A.8.8 đang REWORK. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
+- [ ] Diễn tập trọn 5 phút và ghi thời lượng thực tế gồm lời nói và thao tác. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
 
-[Nhật ký tuần 7](TUAN_07.md)
+## Đồng bộ GitHub
+
+| Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
+| --- | --- | --- | --- | --- |
+| 30/11 | 20:36, 20:52, 22:10 | Trần Văn Toàn | `main` | Đồng bộ A.8.19 và ổn định ReAct (`fbf04fd`), tài liệu bảo vệ (`b82a686`), nghiệm thu A.8.8 kèm báo cáo và biên nhận (`6f2602f`). |
