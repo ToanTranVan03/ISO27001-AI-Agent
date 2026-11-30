@@ -12,6 +12,7 @@ const SESSION_KEY = "iso_team_token"; // Compatible with existing /workspace ses
 
 export default function App() {
   const [token, setToken] = useState(() => sessionStorage.getItem(SESSION_KEY) || "");
+  const activeToken = useRef(token);
   const [user, setUser] = useState(null);
   const [assessment, setAssessment] = useState(null);
   const [campaigns,setCampaigns]=useState([]);
@@ -47,12 +48,14 @@ export default function App() {
     const frame=requestAnimationFrame(()=>{if(previousCampaign)setAssessment(previousCampaign);else navigate({...readNavigation(''),assessmentId:assessment.assessment_id},true);});
     return()=>cancelAnimationFrame(frame);
   },[assessment,navigation.assessmentId,navigate,campaigns]);
-  const clearSession = useCallback(() => {
+  const clearSession = useCallback(({keepFinding=false}={}) => {
+    activeToken.current="";
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem("iso_team_assessment");
     setToken("");
     setUser(null);
     setAssessment(null);
+    if(keepFinding&&navigationRef.current.assessmentId&&navigationRef.current.findingId)return;
     const empty=readNavigation('');navigationRef.current=empty;setNavigation(empty);
     window.history.replaceState(null,'',window.location.pathname+window.location.search);
   }, []);
@@ -71,7 +74,7 @@ export default function App() {
           apiRequest("/api/auth/me", token),
           apiRequest("/api/assessments", token),
         ]);
-        if (cancelled) return;
+        if (cancelled || token!==activeToken.current) return;
         if (!campaigns.length) throw new ApiError("Tài khoản chưa thuộc đợt đánh giá nào.", 403);
         setUser(profile);setCampaigns(campaigns);
         const target=campaigns.find(c=>c.assessment_id===navigationRef.current.assessmentId)||campaigns[0];
@@ -81,7 +84,7 @@ export default function App() {
           window.history.replaceState(null,'',window.location.pathname+window.location.search);
         }else navigate({assessmentId:target.assessment_id},true);
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelled && token===activeToken.current) {
           if (err.status === 401) clearSession();
           else setError(err.message);
         }
@@ -97,7 +100,7 @@ export default function App() {
     try {
       return await apiRequest(path, token, options);
     } catch (err) {
-      if (err.status === 401) clearSession();
+      if (err.status === 401 && token===activeToken.current) clearSession();
       throw err;
     }
   }, [token, clearSession]);
@@ -116,6 +119,7 @@ export default function App() {
       if (!campaigns.length) throw new Error("Tài khoản chưa được thêm vào đợt đánh giá.");
       setPassword("");
       sessionStorage.setItem(SESSION_KEY, session.access_token);
+      activeToken.current=session.access_token;
       setToken(session.access_token);
       setUser(session.user);setCampaigns(campaigns);
       const target=campaigns.find(c=>c.assessment_id===navigationRef.current.assessmentId)||campaigns[0];
@@ -131,9 +135,9 @@ export default function App() {
   }
 
   async function logout() {
-    try { await request("/api/auth/logout", { method: "POST" }); }
+    clearSession({keepFinding:true});
+    try { await apiRequest("/api/auth/logout", token, { method: "POST" }); }
     catch { /* Always clear local session, even if the network is unavailable. */ }
-    clearSession();
   }
 
   if (loading) return (
