@@ -13,7 +13,7 @@
 - **30/11 · Đã làm:** Rà bốn tài liệu tuần 8 và phạm vi chia sẻ minh chứng. **Kết quả:** Phiếu thu nguồn dẫn tới ma trận và SoA dự thảo trong repo. ZIP dành cho người chấm và hồ sơ Nhân sự lưu riêng. [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md)
 - **30/11 · Đã làm:** Nối báo cáo ReAct A.8.8 với phát hiện và nháp khắc phục. **Kết quả:** Edge mở lại đúng hồ sơ sau tải lại, API chặn chạy khi chưa duyệt, PDF/Excel có mã truy vết. Lượt mới dừng chờ chuyên viên duyệt. [Lượt nghiệm thu](../docs/CHOT_BAO_VE_A88_A819_A816.md#nối-lượt-react-với-nháp-khắc-phục-a88)
 - **30/11 · Đã làm:** Tái hiện A.8.8 qua Edge và giữ đợt Linux lab để tiếp tục. **Kết quả:** Đã đối chiếu mã lượt, phát hiện, đầu việc trong PDF/Excel. Ba tài khoản theo vai trò đã kiểm tra. Hồ sơ đang chờ chuyên viên duyệt. [Hồ sơ giữ lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
-- **30/11 · Đã làm:** Mở lại đúng đầu việc trên Edge và xuất lại PDF/Excel qua API. **Kết quả:** Hai tệp khớp ba mã và nguồn 1.0.0. Đã kiểm tra đường dẫn và nút giao cho người thực hiện. Hồ sơ vẫn chờ duyệt. [Hướng dẫn thao tác](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
+- **30/11 · Đã làm:** Mở lại đầu việc trên Edge, đối chiếu phê duyệt qua API và PostgreSQL, xuất PDF/Excel. **Kết quả:** Hai tệp khớp ba mã và nguồn 1.0.0. Lúc 21:29, hồ sơ vẫn ở phiên bản 1, chưa lưu duyệt hoặc người thực hiện. Chờ chuyên viên xác nhận giao việc trên đúng đợt lab. [Hướng dẫn thao tác](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 
 ## Việc chuyển tiếp từ tuần 7
 
