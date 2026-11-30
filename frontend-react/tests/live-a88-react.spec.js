@@ -36,6 +36,7 @@ test('React starts the real ReAct job and exports the same report',async({page})
   const report=JSON.parse(await readFile(await download.path(),'utf8'));
   expect(report.job_id).toBe(job_id);
   expect(report.assessment_id).toBe(assessment);
+  expect(report.control_id).toBe(control);
   expect(report.rationale).not.toMatch(/chậm hơn 7 ngày/i);
   const reads=report.audit_trail.filter(line=>line.startsWith('REACT OBSERVE ')).map(line=>JSON.parse(line.slice(14)));
   const sources=reads.flatMap(row=>row.sources||[]);
@@ -51,8 +52,11 @@ test('React starts the real ReAct job and exports the same report',async({page})
     export_seconds:(performance.now()-exportStarted)/1000,demo_seconds:(performance.now()-started)/1000};
   await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,packageLab?'a819-react-ui-report.json':'a88-react-ui-report.json'),JSON.stringify(receipt,null,2));
   expect(sources).toHaveLength(packageLab?1:2);
+  expect(download.suggestedFilename()).toBe(`iso27001-${job_id}.json`);
+  const decisions=report.audit_trail.filter(line=>line.startsWith('REACT DECISION ')).map(line=>JSON.parse(line.slice(15)));
+  expect(decisions.filter(row=>row.outcome==='selected').map(row=>row.returned_tool)).toEqual(reads.map(row=>row.tool));
+  expect(decisions.every(row=>row.attempt<=2&&(row.outcome!=='selected'||row.allowed_tools.includes(row.returned_tool)))).toBe(true);
   if(packageLab){
-    expect(download.suggestedFilename()).toBe(`iso27001-${job_id}.json`);
     expect(reads.map(row=>row.tool)).toEqual(['read_configuration','live_a819_package']);
     expect(report.audit_trail).toContain('A819 PACKAGE CRITERION Compliant');
     expect(report.evidence_ids.some(id=>id.startsWith('WEB-'))).toBe(true);

@@ -24,6 +24,11 @@
 - **Phase 13 — PASS trong phạm vi demo đã thử.** `run_isolated_acceptance.py --execute --a819-react-only` và `--a88-react-only` mở và tải báo cáo đúng mã lượt trên Edge, FastAPI và PostgreSQL thử. Cả hai DB thử được dọn. Xem các lần lỗi và lần đạt trong [hồ sơ bảo vệ](CHOT_BAO_VE_A88_A819_A816.md).
 - **Phase 14 — IN_PROGRESS.** `python -m pytest -q --tb=short` với phụ thuộc CI cục bộ có 578 bài đạt và 8 bỏ qua vì chưa thiết lập biến DB test. `npm run lint` và `npm run build` đạt. Đối chiếu kỹ thuật A.8.19 ở cấp một gói đạt 3/3 từ runner đã lưu. Đối chiếu chuyên gia Edge A.8.8 chờ 2 nhãn. Phase 12 còn chờ môi trường và phiếu duyệt cho ca vá OS.
 
+### Chốt tích hợp tuần 8
+
+- **Phase 09, 13.** Mô tả đúng danh sách công cụ từng bước. Cho chọn lại một lần khi phản hồi sai, vẫn dùng cổng phạm vi và ngân sách cũ. Kiểm tra lại A.8.8 và A.8.19 từ React, lưu dấu vết và báo cáo theo mã lượt.
+- **Phase 14 — IN_PROGRESS.** Bộ mặc định đạt 580 bài. Chạy riêng 8 test PostgreSQL đã bỏ qua trên pgvector cô lập, đạt đủ 8, DB thử đã dọn. Lint/build frontend đạt. Chấm chuyên gia Edge A.8.8 vẫn chờ 2 nhãn. [Chi tiết kiểm thử và tích hợp](CHOT_BAO_VE_A88_A819_A816.md#ổn-định-chọn-công-cụ-và-tích-hợp-tuần-8)
+
 ## Phase 01
 
 Khởi tạo dự án mới trong thư mục đích theo xác nhận của người dùng. Ngày kiểm chứng 2026-11-26, cây làm việc mới trên nền Git 7ee5918, chưa tạo commit mới.

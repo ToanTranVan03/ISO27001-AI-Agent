@@ -25,11 +25,17 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-1. **0:00–0:30** — Mở đúng đợt A.8.8 và nêu đích Linux đã khóa.
-2. **0:30–2:15** — Bấm đánh giá, theo dõi mã job, đọc hai lần thu thêm trong trace rồi mở báo cáo theo đúng mã. Chỉ hai mã LIVE và giải thích vì sao A.8.8 còn thiếu bằng chứng.
-3. **2:15–3:30** — Mở báo cáo A.8.19, chỉ quyết định đọc danh mục, phép đọc LIVE và hai mã viện dẫn. Nói “Phiên bản gói khớp danh mục. Đây là một tiêu chí đại diện”. Chuyển sang bảng ba tình huống của runner, chỉ 3/3, 1/1 và 0/2.
-4. **3:30–4:30** — Mở A.8.16. Chỉ hai dữ kiện Qwen đã đọc, quy tắc rubric và lỗi hệ thống lưu khi chặn.
-5. **4:30–5:00** — Đọc riêng ba kết quả: 214/216 khớp thiết kế, 3/3 kỹ thuật A.8.19, 0/2 nhãn chuyên gia A.8.8. Nếu lab hoặc Ollama không sẵn sàng, mở báo cáo Edge gốc và lần lượt chỉ các phần đã lưu.
+Chuẩn bị sẵn màn hình A.8.8, báo cáo A.8.19 và bảng truy vết A.8.16. Bắt đầu đồng hồ khi nói câu mở đầu. Nếu lượt trực tiếp chưa xong ở phút 1:20, mở báo cáo Edge đã lưu và trình bày theo đúng mã lượt của tệp đó.
+
+| Mốc | Thao tác | Lời nói |
+| --- | --- | --- |
+| 0:00–0:30 | Mở đợt thử A.8.8. Chỉ tài sản Debian trong hồ sơ rồi bấm **Agent đánh giá hồ sơ đã thu**. | “Nhóm em kiểm chứng trên một đích Linux lab cố định. Em sẽ theo cùng mã lượt từ lúc bấm đánh giá đến tệp tải xuống.” |
+| 0:30–2:15 | Chỉ mã lượt. Mở báo cáo, bung dấu vết, chỉ hai phép đọc trực tiếp và một mã LIVE. Tải JSON nếu đang chạy trực tiếp. | “LangGraph gửi cho Qwen các công cụ còn được phép. Sau khi đọc biên nhận, Qwen chọn phép đo phiên bản gói và phép đọc nhận diện hệ điều hành. Mỗi bản thu có thời điểm và SHA-256. Hai nguồn này chưa chứng minh lịch sử quét định kỳ hoặc kết quả vá OS trên VM nên A.8.8 vẫn thiếu bằng chứng.” |
+| 2:15–3:30 | Mở báo cáo A.8.19, chỉ danh mục, bản đo `base-files` và hai mã nguồn. Chỉ bảng ba tình huống. | “Cùng nút đánh giá, hệ thống đọc danh mục đã khóa rồi thu phiên bản gói. Phiên bản khớp cho phép kết luận ở tiêu chí đại diện của một gói. Đối chiếu kỹ thuật khớp 3/3, báo thiếu đúng 1/1 và báo thiếu nhầm 0/2.” |
+| 3:30–4:30 | Mở truy vết A.8.16, chỉ hai dữ kiện và lỗi `RubricConclusionMismatch`. | “Đây là hai lượt của cùng một ca. Qwen đọc ngưỡng 0 và log giao thất bại nhưng đề xuất thiếu bằng chứng. Rubric xác định hai tiêu chí thử đều không đạt. Cổng chặn đề xuất và lưu lỗi để người đánh giá truy vết.” |
+| 4:30–5:00 | Quay lại đầu trang, chỉ ba dòng số liệu và dừng đồng hồ. | “Kết quả lịch sử khớp đáp án thiết kế 214/216 lượt. Đối chiếu kỹ thuật A.8.19 khớp 3/3 ở cấp gói. Chấm chuyên gia A.8.8 vẫn đang chờ hai nhãn.” |
+
+**Ghi sau khi diễn tập** — Ngày: ______ · Thời lượng thuyết trình thực tế: ______ · Lượt trực tiếp hay báo cáo đã lưu: ______. Thời lượng thao tác Edge của runner được ghi riêng trong biên nhận.
 
 Còn chờ phiếu chấm độc lập, bằng chứng quét định kỳ và hồ sơ vá OS trên VM. Kết quả A.8.19 đã đo kỹ thuật bằng Debian. Lynis/OpenSCAP chưa có lượt đo tương đương.
 
@@ -53,3 +59,27 @@ Còn chờ phiếu chấm độc lập, bằng chứng quét định kỳ và h�
 - Mốc trao đổi dùng tin nhắn giảng viên để chốt vòng lặp LangGraph chính, đối chiếu cùng đối tượng và demo 5 phút. Hai bản chép Thoại 045 và chieu281126 giúp xác định phần cần trình bày. Tên thiết bị và mô hình đối chứng trong các đoạn nghe chưa rõ vẫn cần xác nhận.
 - Toàn thu kỳ kiểm kê **06/12/2026 lúc 19:15 (UTC+7)** theo phạm vi đã xác nhận. Các lượt ngoài lịch giữ riêng với nguồn cảnh báo mô phỏng. Quản lý lab cung cấp VM, mã bản vá và phiếu duyệt trước khi thử vá OS. Khi đủ bằng chứng, Toàn gửi lại và Tú thẩm định. [Hồ sơ REWORK](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
 - Phạm vi 56 control dùng ma trận hiện hành. 37 control cần nguồn ngoài preset và A.6.2 cần hồ sơ điều khoản lao động có nội dung đọc được từ chủ hồ sơ nhân sự. Các chủ nguồn theo từng control được liệt kê trong gói yêu cầu. Người phụ trách ghi quyết định áp dụng và thẩm định trước khi duyệt SoA. [Nguồn cần bổ sung](YEU_CAU_NGUON_56_HIEN_HANH.md) · [SoA dự thảo](a8-results/soa56-defense-draft-2911.json)
+
+## Ổn định chọn công cụ và tích hợp tuần 8
+
+Sau khi A.8.8 đã đọc biên nhận và đo phiên bản gói, backend xây dựng danh sách còn lại chỉ có `live_os_configuration`. Mảng `tools` gửi cho Qwen dùng chính danh sách đó. Prompt cũ vẫn mô tả `read_configuration`, công cụ đọc hồ sơ lưu ở giai đoạn trước. Lượt lỗi trả đúng tên công cụ ấy, ngoài phạm vi bước hiện hành. Lượt chạy riêng trả đúng `live_os_configuration`. Trace cũ chỉ lưu tên bị chặn. Danh sách đã gửi được tái dựng từ mã tại commit và các công cụ đã chạy. [Trace bị chặn](a8-results/a88-react-regression-first-attempt-1130.json) · [Trace chạy riêng](a8-results/a88-react-regression-1130.json)
+
+Bản cập nhật chỉ mô tả các công cụ còn được phép. Khi Qwen trả sai schema hoặc tên ngoài danh sách, backend từ chối rồi cho chọn lại một lần ở bước đó nếu còn ngân sách 35 giây của vòng thu nguồn. Trace ghi danh sách gửi, số lần thử, lựa chọn và kết quả. Nếu vẫn sai, lượt thu nguồn dừng và chỉ dùng nguồn hợp lệ đã có. Test có mô phỏng lỗi để kiểm cả phục hồi và dừng.
+
+Hai lượt sau sửa chạy tuần tự qua cùng nút React. Mỗi bước chọn đúng ngay lần đầu, nên lần chọn lại được kiểm bằng fixture. Hai báo cáo tải xuống có cùng mã lượt với phản hồi API. Các mã LIVE được viện dẫn và khớp SHA-256. Trạng thái toàn control của cả hai lượt là **Chưa đủ bằng chứng**.
+
+| Ca | Mã lượt | Nguồn LIVE | Đồ thị | Edge sau đăng nhập |
+| --- | --- | ---: | ---: | ---: |
+| A.8.8 | `4a7fc9cb-5e43-49b8-ac73-72673d63e96d` | 2 | 18,859 s | 20,864 s |
+| A.8.19 | `9a303d5b-e558-4225-b17d-2b75a56fb6d9` | 1 và danh mục đã khóa | 17,453 s | 20,018 s |
+
+[A.8.8 và trace](a8-results/a88-week8-final-ui.json) · [Biên nhận A.8.8](a8-results/a88-week8-final-receipt.json) · [A.8.19 và trace](a8-results/a819-week8-final-ui.json) · [Biên nhận A.8.19](a8-results/a819-week8-final-receipt.json)
+
+```powershell
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --a88-react-only --output work/a88-week8-rerun.json
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --a819-react-only --output work/a819-week8-rerun.json
+```
+
+**Kiểm thử** — `python -m pytest -q --tb=short` đạt **580**, bỏ qua 8 bài phụ thuộc biến DB ở lượt mặc định. Đã chạy riêng `python -m pytest -q --tb=short tests/test_postgres.py` trên container pgvector dùng một lần, cấu hình ba URL `TEST_*_DATABASE_URL`, chạy `python -m compliance_ai.cli configure-db-roles` và `python -m alembic upgrade head` trước test. **8/8 đạt**, container thử đã được dọn. `npm run lint` và `npm run build` đạt, build báo bundle lớn hơn 500 kB.
+
+**Hai commit gốc** — GitHub `main` được kiểm tra ở `64a5feb`. Dải đến `5d302b4` gồm đúng `11b95bd` và `5d302b4`. `main` cục bộ cũng là tổ tiên của mốc này. Từ một cây làm việc sạch hoặc worktree riêng đang giữ nhánh `main`, dùng `git merge --ff-only 5d302b4` để giữ nguyên đúng hai commit đó. Bản ổn định mới nằm tiếp sau hai commit gốc trên `ToanTuan7`. Để tích hợp cả bản ổn định, dùng `git merge --ff-only ToanTuan7` sau khi kiểm tra đầu nhánh và bảo đảm dải commit đúng với bản bàn giao.

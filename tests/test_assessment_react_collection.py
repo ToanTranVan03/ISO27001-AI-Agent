@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from agent_core import graph_builder, react_collection
@@ -64,12 +66,56 @@ def test_unregistered_tool_never_reaches_collector(monkeypatch):
         pytest.fail("Unexpected evidence read")
 
     monkeypatch.setattr(database, "collect_user_evidence", forbidden)
-    monkeypatch.setattr(react_collection, "select_tool", lambda *_:
+    monkeypatch.setattr(react_collection, "select_tool", lambda *_, **__:
                         react_collection.Decision(tool="unregistered", reason="invalid"))
     result = run("A.8.8")
     assert result["react_observations"] == []
     assert result["compliance_status"] == "Insufficient Evidence"
     assert any("unregistered_or_repeated_tool" in row for row in result["audit_trail"])
+    attempts = [json.loads(row.split(" ", 2)[2]) for row in result["audit_trail"]
+                if row.startswith("REACT DECISION ")]
+    assert [(row["attempt"], row["outcome"]) for row in attempts] == [(1, "rejected"), (2, "rejected")]
+
+
+@pytest.mark.parametrize(("first_content", "outcome"), [
+    ('{"tool":"read_configuration","reason":"old choice"}', "rejected"),
+    ('{"tool":{},"reason":"bad schema"}', "invalid_payload"),
+])
+def test_live_decision_retries_with_only_remaining_tool(monkeypatch, first_content, outcome):
+    lab = react_collection.a88_live_reads
+    monkeypatch.setenv("ISO_A88_REACT_LIVE_READS", "1")
+    prompts = []
+
+    class Client:
+        def __init__(self, **_):
+            pass
+
+        def chat(self, *, messages, **_):
+            payload = json.loads(messages[1]["content"])
+            assert payload["tools"] == ["live_os_configuration"]
+            assert list(payload["tool_descriptions"]) == payload["tools"]
+            assert "read_configuration" not in messages[0]["content"]
+            prompts.append(messages[0]["content"])
+            content = first_content if len(prompts) == 1 else (
+                '{"tool":"live_os_configuration","reason":"valid choice"}'
+            )
+            return {"message": {"content": content}}
+
+    monkeypatch.setattr(react_collection.ollama, "Client", Client)
+    result = react_collection.react_decide({
+        "assessment_id": lab.ASSESSMENT, "control_id": "A.8.8", "objective": "Kiểm tra",
+        "collected_evidences": [{"evidence_id": "E1"}], "audit_trail": [],
+        "react_observations": [{"tool": "read_probe_receipts", "source_kind": "stored_dossier"},
+                               {"tool": "live_package_versions", "source_kind": "live_container"}],
+    })
+    assert len(prompts) == 2
+    assert "Lựa chọn trước bị từ chối" in prompts[1]
+    assert result["react_tool"] == "live_os_configuration"
+    attempts = [json.loads(row.split(" ", 2)[2]) for row in result["audit_trail"][:-1]]
+    assert [(row["step"], row["attempt"], row["outcome"]) for row in attempts] == [
+        (3, 1, outcome), (3, 2, "selected"),
+    ]
+    assert attempts[1]["returned_tool"] == "live_os_configuration"
 
 
 def test_graph_stops_when_first_tool_supplies_evidence(monkeypatch):

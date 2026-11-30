@@ -8,6 +8,7 @@
 
 - **30/11 · Đã làm:** Nối A.8.19 vào nút đánh giá và vòng lặp ReAct chính, kiểm thử hồi quy A.8.8. **Kết quả:** Qwen thu phiên bản `base-files` trực tiếp, báo cáo Edge viện dẫn đúng nguồn. Phép kiểm một gói khớp danh mục. [Báo cáo và trace](../docs/a8-results/a819-react-ui-1130.json)
 - **30/11 · Đã làm:** Cập nhật kịch bản bảo vệ và kiểm tra ZIP chấm mù. **Kết quả:** Đã đo hai lượt thao tác Edge. A.8.8 còn chờ 2 nhãn chuyên gia. [Trang kết quả](../docs/CHOT_BAO_VE_A88_A819_A816.md)
+- **30/11 · Đã làm:** Giới hạn lựa chọn công cụ theo bước, thêm một lần chọn lại và kiểm thử trước tích hợp. **Kết quả:** Edge A.8.8/A.8.19 và 8/8 test PostgreSQL đạt. Kịch bản có lời nói, thao tác và ô ghi thời lượng diễn tập. [Kiểm thử và tích hợp](../docs/CHOT_BAO_VE_A88_A819_A816.md#ổn-định-chọn-công-cụ-và-tích-hợp-tuần-8)
 
 ## Việc chuyển tiếp từ tuần 7
 
