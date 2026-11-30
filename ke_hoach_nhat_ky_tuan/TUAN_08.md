@@ -12,6 +12,7 @@
 - **30/11 · Đã làm:** Kiểm lại ZIP và phiếu A.8.8, hoàn thiện bản lời nói 5 phút và rà nguồn A.6.2. **Kết quả:** ZIP khớp hash, chờ 2 nhãn chuyên gia. Kịch bản có đoạn lược khi quá giờ. A.6.2 chờ hợp đồng hoặc phụ lục đã ký từ Nhân sự. [Hồ sơ bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Yêu cầu nguồn A.6.2](../docs/PHIEU_THU_NGUON_38_2911.md#rà-nguồn-thay-thế-a62-ngày-30112026)
 - **30/11 · Đã làm:** Rà bốn tài liệu tuần 8 và phạm vi chia sẻ minh chứng. **Kết quả:** Phiếu thu nguồn dẫn tới ma trận và SoA dự thảo trong repo. ZIP dành cho người chấm và hồ sơ Nhân sự lưu riêng. [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md)
 - **30/11 · Đã làm:** Nối báo cáo ReAct A.8.8 với phát hiện và nháp khắc phục. **Kết quả:** Edge mở lại đúng hồ sơ sau tải lại, API chặn chạy khi chưa duyệt, PDF/Excel có mã truy vết. Lượt mới dừng chờ chuyên viên duyệt. [Lượt nghiệm thu](../docs/CHOT_BAO_VE_A88_A819_A816.md#nối-lượt-react-với-nháp-khắc-phục-a88)
+- **30/11 · Đã làm:** Tái hiện A.8.8 qua Edge và giữ đợt Linux lab để tiếp tục. **Kết quả:** Đã đối chiếu mã lượt, phát hiện, đầu việc trong PDF/Excel. Ba tài khoản theo vai trò đã kiểm tra. Hồ sơ đang chờ chuyên viên duyệt. [Hồ sơ giữ lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 
 ## Việc chuyển tiếp từ tuần 7
 

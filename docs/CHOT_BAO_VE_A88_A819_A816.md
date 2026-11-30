@@ -37,6 +37,8 @@ Mở sẵn đợt ABC Lab giả lập dịch vụ phần mềm quy mô nhỏ. Ch
 
 **Thao tác** — Trong lúc chờ, chỉ mã lượt. Khi có kết quả, bấm **Mở báo cáo lượt này**, bung **Nguồn viện dẫn và dấu vết gọi công cụ**, chỉ `live_package_versions`, `live_os_configuration` và một mã nguồn LIVE. Đối chiếu mã lượt trên báo cáo. Nếu đến **1:20** lượt vẫn chưa xong, chuyển ngay sang báo cáo Edge đã lưu và nêu mã của báo cáo đó.
 
+**Hồ sơ nối tiếp** — Mở [lượt giữ lại](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt), chỉ cùng mã lượt ở báo cáo và phát hiện, rồi chỉ đầu việc **Chờ duyệt** và nguồn 1.0.0. Nếu dùng biên nhận 1.0.0 → 1.1.0 để minh họa, nói rõ đó là ca đã duyệt riêng.
+
 **Nói** — “LangGraph đọc biên nhận đã lưu trước. Từ quan sát đó, Qwen chọn đo phiên bản gói. Sau khi nhận kết quả, mô hình chọn tiếp phép đọc nhận diện hệ điều hành. Danh sách công cụ được backend giới hạn ở mỗi bước. Hai nguồn LIVE cho biết phiên bản hiện tại và tài sản Debian đã đo. Hồ sơ vẫn thiếu lịch sử quét định kỳ và bằng chứng trước–sau của bản vá hệ điều hành trên VM. Vì vậy báo cáo giữ kết luận chưa đủ bằng chứng.”
 
 **Có thể lược nếu quá giờ** — Thao tác tải lại JSON và phần chỉ thời điểm, SHA-256 của nguồn. Giữ hai tên công cụ và lý do kết luận thiếu bằng chứng.
@@ -115,6 +117,51 @@ Hai lượt sau sửa chạy tuần tự qua cùng nút React. Mỗi bước ch�
 **Hai commit gốc** — GitHub `main` được kiểm tra ở `64a5feb`. Dải đến `5d302b4` gồm đúng `11b95bd` và `5d302b4`. `main` cục bộ cũng là tổ tiên của mốc này. Từ một cây làm việc sạch hoặc worktree riêng đang giữ nhánh `main`, dùng `git merge --ff-only 5d302b4` để giữ nguyên đúng hai commit đó. Bản ổn định mới nằm tiếp sau hai commit gốc trên `ToanTuan7`. Để tích hợp cả bản ổn định, dùng `git merge --ff-only ToanTuan7` sau khi kiểm tra đầu nhánh và bảo đảm dải commit đúng với bản bàn giao.
 
 ## Nối lượt ReAct với nháp khắc phục A.8.8
+
+### Hồ sơ giữ lại để chuyên viên duyệt
+
+DB thử của lượt bên dưới đã được dọn. Ngày 30/11, nhóm chạy lại qua Edge với FastAPI, PostgreSQL cô lập và Qwen2.5:7b, rồi giữ DB của lượt mới để tiếp tục. [Báo cáo và trace đã lưu](a8-results/a88-react-retained-draft-1130.json)
+
+| Khâu | Kết quả |
+| --- | --- |
+| Lượt ReAct | `17260523-43c4-4b3b-b8da-63e8c7b780ff` |
+| Phát hiện | `fc582718-ac39-4cff-ad04-d0d3242bfc89` |
+| Đầu việc | `08fff1c9-7d24-49dd-a9b1-86588b443478` · Chờ duyệt |
+| Nguồn ban đầu | `WEB-fc467a7ca6c38a6825d905d522a13f01` · Đo `iso-demo-inventory` 1.0.0 trên Linux lab |
+| Đã kiểm qua Edge | Chạy Agent, tải báo cáo, tạo nháp và mở lại đúng báo cáo từ phát hiện sau khi tải lại. Đồ thị 21,672 s, từ bấm đánh giá đến tải JSON 23,448 s. |
+| Đã kiểm qua API | Tạo lại trả cùng phát hiện, chặn sai đợt, chặn chạy trước duyệt (HTTP 409), kiểm riêng ba tài khoản và xuất PDF/Excel. Hai tệp đã mở lại và đối chiếu ba mã cùng trạng thái nháp. |
+| Đã kiểm bằng fixture | Thiếu phép đo yêu cầu bổ sung, còn 1.0.0 giữ việc mở, nguồn hợp lệ ở 1.1.0 đề nghị chuyên viên xác minh. |
+| Còn chờ | Phê duyệt thật, thực thi và đo lại trên đúng đích, gửi xác minh và kết luận của người xác minh. |
+
+Để trình bày trong 5 phút, ở phần A.8.8 đi từ báo cáo sang nháp và chỉ nguồn 1.0.0 cùng vai trò duyệt. Dừng ở trạng thái **Chờ duyệt** của lượt này. Nếu minh họa bước đo 1.1.0, mở [biên nhận của ca đã duyệt riêng](NGHIEM_THU_REACT_A88_LINUX.md) và nêu đó là một hồ sơ khác.
+
+**Tiếp tục trên máy lab.** Mở đường dẫn hồ sơ sau. Khi API thử đã dừng, chạy lệnh mở lại từ thư mục repo.
+
+```powershell
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
+```
+
+```text
+http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff
+```
+
+Tài khoản chuyên viên `release_admin`, người thực hiện `a88_operator` và người xác minh `a88_verifier` thuộc đợt thử. Từ PowerShell trên máy lab, đúng tài khoản Windows đã tạo hồ sơ, đọc mật khẩu cục bộ bằng lệnh sau. Giao quyền truy cập cho đúng người được phân công.
+
+```powershell
+$vault = (Get-Content -Raw 'work/iso_acceptance_602f085ec06d/a88-access.dpapi') | ConvertTo-SecureString
+([PSCredential]::new('lab', $vault)).GetNetworkCredential().Password | ConvertFrom-Json
+```
+
+1. Chuyên viên kiểm tra nguồn 1.0.0 và đích Linux, chọn `a88_operator`, nhập hạn và căn cứ rồi bấm **Duyệt và giao thực hiện**.
+2. Sau khi được duyệt, người có quyền chạy **Chạy cập nhật ứng dụng mẫu** trên đúng đích. Đọc hai phép đo trong biên nhận rồi dùng **Lưu biên nhận cập nhật vào nguồn A.8.8** nếu khớp đích và ứng dụng.
+3. Người thực hiện mở đầu việc, gắn nguồn đo sau, đánh dấu bước đối chiếu, nhập ghi chú và bấm **Gửi xác minh — chưa kết luận đạt** nếu đủ nguồn.
+4. Người xác minh mở **Mở tiêu chí và bằng chứng để thẩm định**, đọc biên nhận rồi ghi kết luận của mình. Chỉ ghi phạm vi phiên bản ứng dụng mẫu nếu đó là phần duy nhất được chứng minh. Sau đó xuất lại PDF và Excel.
+
+Bản PDF và Excel của nháp lưu tại `work/iso_acceptance_602f085ec06d/a88-react-remediation-draft.pdf` và `work/iso_acceptance_602f085ec06d/a88-react-remediation-draft.xlsx`. Biên nhận mới trước–sau chỉ xuất hiện sau khi chạy công cụ được duyệt trên hồ sơ này.
+
+Hồi quy A.8.19 qua Edge đạt với chế độ tự dọn DB mặc định. Kết quả ở `work/a819-retained-runner-regression-1130.json`. Kiểm tra số dòng các bảng chính cho kết quả trước và sau bằng nhau ở cả hai lượt.
+
+### Lượt thử trước đã dọn DB
 
 **Edge, FastAPI, PostgreSQL thử và Qwen2.5:7b thật** — Qua giao diện, thu phép đo Linux của `iso-demo-inventory`, chạy Agent, mở báo cáo và tạo nháp. Bản thu gói và nhận diện Debian được lưu riêng với phép đo ứng dụng 1.0.0. Báo cáo giữ kết luận **Chưa đủ bằng chứng** cho A.8.8. Luật lab phiên bản `a88-sample-version-v1` lập nháp cập nhật ứng dụng. Bản lưu giữ nguồn đã đọc, hash, đích, phiên bản rubric và viện dẫn của mô hình. [Báo cáo, trace và ba mã truy vết](a8-results/a88-react-remediation-link-1130.json)
 

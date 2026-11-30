@@ -179,3 +179,7 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 
 - Phase 07 / IN_PROGRESS. Đã chạy CLI kiểm kê chỉ đọc trên đúng container và lưu JSON kèm SHA-256. Danh mục cảnh báo mô phỏng, lượt mới là smoke. [Lệnh và bàn giao](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
 - Phase 12 / BLOCKED cho ca vá OS. Docker có container Debian 12, WSL chỉ liệt kê docker-desktop. Cần VM đúng phạm vi, mã bản vá và phê duyệt. Mốc đối chiếu 16db49b.
+
+## Bàn giao hồ sơ ReAct A.8.8 giữ lại — 2026-11-30
+
+- Phase 13 / IN_PROGRESS. Lệnh `python run_isolated_acceptance.py --execute --a88-react-only --a88-react-remediation --keep-a88-draft --output work/a88-react-handoff-1130.json` đạt 1 test Edge với FastAPI, PostgreSQL thử và Qwen2.5:7b. Đã kiểm tra mở lại báo cáo và nháp, xuất PDF/Excel, phân vai và chặn thực thi trước duyệt. 44 test Python liên quan đạt. Hồ sơ giữ lại đang `PENDING_APPROVAL`. Chuyên viên duyệt trước khi chạy cập nhật, người thực hiện gửi và một người khác xác minh. [Mã truy vết và cách tiếp tục](CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
