@@ -6,13 +6,13 @@ Rà qua API đọc hồ sơ. 37 control thiếu nguồn ngoài preset, A.6.2 c�
 
 ### Rà nguồn thay thế A.6.2 ngày 30/11/2026
 
-- Tra cứu chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976`. Hồ sơ `bc.docx` vẫn có lỗi `too_little_extracted_text`. Ba snapshot doanh nghiệp còn lại cho biết bối cảnh danh mục. Manifest nhận nguồn A.6.2 đang trống. Chưa tìm thấy tài liệu thay thế trong workspace.
+- Tra cứu chỉ đọc đợt `7f7c009b-bdcd-5b33-934e-15251ad2c976`. Tệp đã nộp vẫn có lỗi `too_little_extracted_text`. Ba snapshot doanh nghiệp còn lại cho biết bối cảnh danh mục. Manifest nhận nguồn A.6.2 đang trống. Chưa tìm thấy tài liệu thay thế trong workspace.
 - **Cần xin từ chủ hồ sơ Nhân sự** — Bản hợp đồng lao động hoặc phụ lục đã ký, đủ nội dung đọc được về trách nhiệm ATTT, ngày hiệu lực và nhóm áp dụng trong kỳ đánh giá. Nếu giấy tờ được lưu riêng, kèm bản ghi ký hoặc xác nhận điện tử đối chiếu được với mã hợp đồng/phụ lục và phiên bản điều khoản. Dùng bản sao được phép chia sẻ và che dữ liệu cá nhân ngoài phần cần thẩm định.
 - **Người thực hiện** — Toàn liên hệ chủ hồ sơ Nhân sự. Người phụ trách ATTT xác nhận điều khoản trong phạm vi. Khi có nguồn, chuẩn bị hồ sơ `EVID_PPL_CONTRACT_NDA` cho đúng đợt và A.6.2, kiểm tra khả năng trích xuất, lập viện dẫn theo trang hoặc mục trước khi chuyển người đánh giá thẩm định. Trạng thái hiện tại là **Chờ nguồn thay thế**.
 
 Các mục dưới đây là yêu cầu thu tài liệu hoặc phép đo theo rubric nghiên cứu. Nộp bản gốc đọc được, ghi đối tượng, môi trường, thời điểm, xuất xứ và người chịu trách nhiệm, rồi đối chiếu đủ tiêu chí trong hàng. Hồ sơ nhạy cảm dùng bản che thông tin theo quyền được giao. Nguồn thiếu một tiêu chí cần ghi rõ phần chưa bao phủ.
 
-[Ảnh chụp đợt](../work/scope56-recheck-defense-2911/snapshot.json) · [Ma trận 56 dòng](../work/scope56-recheck-defense-2911/controls.csv) · [SoA dự thảo hiện hành](../work/scope56-recheck-defense-2911/soa-draft.json) · [Hồ sơ tiếp nhận](THU_HO_SO_VA_THAM_DINH_56.md)
+Bản chụp đợt và hồ sơ nguồn được lưu trong phạm vi nội bộ. Tài liệu có thể mở từ repo gồm ma trận phạm vi và bản SoA dự thảo của mốc bảo vệ. [Ma trận 56 dòng](a8-results/matrix56-defense-2911.csv) · [SoA dự thảo tại mốc bảo vệ](a8-results/soa56-defense-draft-2911.json) · [Hồ sơ tiếp nhận](THU_HO_SO_VA_THAM_DINH_56.md)
 
 | Control | Nguồn cần thu và nội dung kiểm | Bộ phận đề nghị | Phạm vi cần ghi |
 | --- | --- | --- | --- |
