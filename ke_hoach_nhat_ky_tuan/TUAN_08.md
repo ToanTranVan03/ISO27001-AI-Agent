@@ -35,6 +35,8 @@
 | 01/12 | Đối chiếu bản kiểm kê Docker Debian 12 với Debian Security Tracker chính thức, kiểm SHA-256 hai nguồn. | **102/105** dòng đối chiếu được, gồm **53** có cảnh báo khớp ở cấp gói nguồn và **49** không tìm thấy cảnh báo áp dụng. **3** thiếu dữ kiện. Hồ sơ vẫn **REWORK**. [Kết quả và lệnh chạy lại](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) |
 | 01/12 | Nộp báo cáo đối chiếu Debian vào đúng đợt Linux lab và rà cảnh báo cho `zlib1g:amd64`. | Chia báo cáo thành hai phần giữ đủ **105 dòng**. Edge tải lại cả hai phần, khớp SHA-256. Lần nộp lại dùng cùng mã nguồn. Đầu việc cũ vẫn **REWORK**. [Mã nguồn và căn cứ Debian](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói) |
 | 01/12 | Kiểm chỉ mục APT, mô phỏng nâng `zlib1g:amd64` và thử phục hồi từ ảnh gốc. | APT gốc thiếu chỉ mục. Bản sao xác minh kho Bookworm Security và mô phỏng `1:1.2.13.dfsg-1` → `1:1.2.13.dfsg-1+deb12u1`, **0 phụ thuộc thay đổi**. Bản phục hồi khớp hash cơ sở gói và kiểm nén/giải nén đạt. Nháp **Chờ duyệt**. [Kết quả kiểm và dòng duyệt](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật) |
+| 01/12 | Bổ sung số báo thiếu đúng/nhầm và số đo thời gian khi đối chiếu phiếu A.8.8. | **31 bài tập trung đạt**. Gói chấm khớp SHA-256, phiếu độc lập vẫn **0/2**. [Mẫu số và lệnh nhận phiếu](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
+| 01/12 | Rà góp ý của thầy, phục hồi lab và kiểm lại demo A.8.8 trên Edge. | Mở được hồ sơ **REWORK** đã lưu. Lượt Qwen mới đạt **1/1**, hai phép đọc LIVE, hai tiêu chí **Chưa đủ bằng chứng**. Đợt chính vẫn **37/56** thiếu nguồn. [Kết quả chạy lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-tra-lại-sau-khởi-động-ngày-0112) |
 
 ## Kiểm chứng tự động trên ca lab
 

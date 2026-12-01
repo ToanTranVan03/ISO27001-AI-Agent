@@ -114,7 +114,7 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### Lệnh mở demo
 
-Khi API thử đang chạy, [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Ngày 01/12 đã bấm lại trên Edge và mở đúng báo cáo, phát hiện, biên nhận và trạng thái REWORK. Nếu cổng `57628` tắt, dùng bộ tài liệu dự phòng hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+Khi API thử đang chạy, [mở báo cáo ReAct đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Bấm **Mở báo cáo lượt này** rồi **Mở phát hiện của lượt này**. Ngày 01/12 đã kiểm lại đường đi hai chiều trên Edge, tải được báo cáo và biên nhận đúng mã, thấy nguồn sau và kết luận **Cải thiện một phần / REWORK**. Phép kiểm tự động chỉ đo thao tác mở hồ sơ lưu. Thời lượng nói và thao tác đủ bài vẫn chờ người trình bày bấm giờ. Nếu cổng `57628` tắt, dùng bộ tài liệu dự phòng hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
@@ -157,7 +157,20 @@ Mốc kiểm thử trước đó `7061fd2` đạt 8/8 trong 9,47 giây. Log tư�
 
 > Thầy muốn nhóm trình diễn trên thiết bị và hệ điều hành nào, dùng phép kiểm cụ thể nào và chốt phạm vi ở cấp tiêu chí hay control ạ? Về đối chứng, nhóm đã có phép kiểm gói Debian cùng tài sản. Thầy muốn thêm Lynis/OpenSCAP hay một model cụ thể ạ? Nếu dùng model, nhờ thầy xác nhận tên và phiên bản giúp nhóm.
 
-Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng tài sản, phạm vi và hiện trạng. Lượt chạy model đối chứng còn chờ tên, phiên bản và quyền dùng bộ nguồn đã khóa.
+Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng tài sản, phạm vi và hiện trạng. Bản nhận dạng lại ghi âm 28/11 có nhắc 3B/7B và cách kiểm chứng quyết định, nhưng chưa xác định được tên/tag mô hình đối chứng. Lượt đối chứng còn chờ xác nhận tên, phiên bản và quyền dùng bộ nguồn đã khóa. Thoại 045 được rà theo bản chép đã lưu, đoạn thiết bị 08:43–09:35 còn nhiễu.
+
+### Ba việc cần chốt tiếp
+
+1. **Đối chiếu chuyên gia.** Toàn gửi riêng gói hai tiêu chí của lượt `a8cb2edc` cho người chưa xem kết quả. CLI đã xuất được số khớp, số báo thiếu đúng/nhầm và thời gian tách riêng sau khi nhận phiếu hợp lệ. Hiện **0/2** nhãn thật. [Gói và lệnh nhận phiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+2. **Chốt demo một lượt.** Mở báo cáo ReAct trước, sang phát hiện và biên nhận của cùng lượt, rồi dùng A.8.19 và A.8.16 để trình bày đối chiếu và lỗi bị chặn. Toàn diễn tập có lời nói và ghi giờ thực tế vào cuối kịch bản.
+3. **Thu hồ sơ vận hành.** Nhân sự cung cấp nguồn thay A.6.2. Các chủ nguồn cung cấp bằng chứng A.8.13, A.8.15, A.8.19 trước để thẩm định và ghi quyết định áp dụng. A.8.8 theo dõi riêng chuỗi kiểm kê, nháp cập nhật gói Debian và ca vá OS trên VM. Hai phần đối chiếu Debian đã có ở đợt lab, nháp `zlib1g` đang **Chờ duyệt** và đầu việc cũ vẫn **REWORK**. [Bàn giao nhóm nhỏ](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) · [Kết quả Debian và nháp](A88_DOI_CHIEU_DEBIAN_1201.md)
+
+### Kiểm tra lại sau khởi động ngày 01/12
+
+- **Hồ sơ đã giữ lại.** Edge tải JSON của lượt `17260523`, mở đúng phát hiện, tải biên nhận **1.0.0 → 1.1.0** và xem lịch sử **Cải thiện một phần / REWORK**. Điều hướng về đúng báo cáo. Lệnh kiểm dùng dữ liệu đã lưu trong DB demo.
+- **Lượt mới.** Lần đầu Qwen chọn đúng hai công cụ đọc nhưng chúng trả lỗi vì container cũ dừng khi thiếu tệp `backup_restore.py`. Container dùng cấu hình mount cũ, còn [Compose hiện tại](../docker-compose.a8.yml) đã khai báo `backup_restore.py` và `logging_trial.py`. Đã bổ sung hai tệp hỗ trợ vào đúng container lab và xác nhận cùng ID/image, trạng thái healthy, hash probe và phiên bản công cụ khớp baseline.
+- **Chạy lại thật.** Lượt `9599b6dc-aaac-4cfe-9917-c29978db48cf` qua Edge, FastAPI, PostgreSQL thử và Qwen2.5:7b đạt **1/1**. LangGraph đọc hồ sơ rồi chọn thêm hai phép đọc trực tiếp. Báo cáo viện dẫn hai nguồn LIVE và rubric trả **Chưa đủ bằng chứng** cho cả hai tiêu chí. Thời gian thu công cụ **0,328 giây**, đồ thị **3,469 giây**, mở và tải báo cáo **0,373 giây**, toàn đoạn thao tác được đo **5,816 giây**. Lượt này lưu riêng với gói chấm mù và kịch bản có lời nói.
+- **Bản lưu cục bộ.** `work/a88-feedback-edge-1201.json` ghi phép kiểm hồ sơ đã lưu. `work/a88-feedback-live-1201.json` và `work/a88-feedback-live-retry-1201.json` ghi hai lần chạy thử. DB mới đã dọn, số lượng bản ghi đợt chính khớp trước–sau. API đợt chính xác nhận **37/56** thiếu nguồn ngoài preset, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành.
 
 **Hồi quy 29/11:** Lượt Edge `10feae20-5623-41ce-aa40-a4c2c8f3e55b` thu hai nguồn LIVE, mở và tải báo cáo cùng mã lượt. Đồ thị 19,032 giây, thao tác Edge 20,821 giây. [Báo cáo](a8-results/a88-edge-after-a819-2911.json) · [Biên nhận](a8-results/a88-edge-after-a819-receipt-2911.json)
 
