@@ -52,3 +52,16 @@ python -X utf8 prepare_a88_criterion_handoff.py export work/Goi-cham-mu-A88-a8cb
 - Fixture sai hash bị loại **2/2 dòng**, CLI trả mã 1. Ca kiểm thử riêng chặn mã lượt cũ, rubric sai, viện dẫn ngoài nguồn hoặc sai trường, khai báo đã xem kết quả và lý do trống.
 - Các fixture và kết quả thử CLI có nhãn thử nghiệm, lưu dưới `work/a88-criterion-fixtures-1201/`. Không dùng các số này làm kết quả đối chiếu chuyên gia.
 - Bộ test tập trung đạt **20** test. `python -m pytest -q` đạt **605** test, 8 test PostgreSQL chuyên biệt bỏ qua do thiếu cấu hình DSN.
+
+## Chạy bù PostgreSQL
+
+Ngày 01/12/2026, đã chạy bù **8/8 bài đạt, 0 lỗi, 0 bỏ qua** trong 11 giây. Dùng cùng quy trình migration và ba vai trò của [script kiểm thử hiện có](../scripts/test-postgres.ps1). Container `pgvector/pgvector:pg16` chạy riêng trên cổng loopback cấp động, với dữ liệu tạm và DB `compliance_ai_test`. Cả ba biến `TEST_MIGRATION_DATABASE_URL`, `TEST_DATABASE_URL` và `TEST_EVALUATOR_DATABASE_URL` đều trỏ đến DB này bằng các vai trò lần lượt là `compliance_migrator`, `compliance_app` và `compliance_evaluator`.
+
+```powershell
+python -X utf8 -m alembic upgrade head
+python -X utf8 -m pytest -v -rA tests/test_postgres.py
+```
+
+Đã dọn container thử sau khi chạy. Log cục bộ nằm tại `work/postgres-week8-1201.log`. Lượt chạy dùng DB cô lập và bảo toàn dữ liệu đợt chính.
+
+Đã kiểm lại ZIP theo SHA-256 đã bàn giao và rà mã lượt cùng hash gói trong các CSV của workspace và Downloads. Chưa thấy phiếu thật khớp lượt. **0/2 tiêu chí có nhãn hợp lệ**. Số khớp và tỷ lệ tiếp tục để trống. Dùng lại báo cáo Agent và rubric đã khóa.
