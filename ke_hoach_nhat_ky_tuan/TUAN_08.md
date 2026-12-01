@@ -32,6 +32,7 @@
 | 01/12 | Thu thêm một lượt A.8.8 và chuẩn bị lịch kiểm kê hằng ngày riêng. | Đo **105 mục gói** trên đúng container lúc **12:25**, lưu JSON và SHA-256. Lượt thử dùng cảnh báo mô phỏng. Chuỗi ngày bắt đầu **02/12 lúc 13:00**, kỳ Chủ nhật **06/12 lúc 19:15** giữ nguyên. [Bản thu và lịch thử](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
 | 01/12 | Chạy thử tiếp nhận hồ sơ vá OS và rà nguồn cho sáu control ưu tiên. | Connector đọc **3/3 tệp fixture**, **4/4 test đạt**. Hyper-V chờ cấp quyền và hồ sơ vá. Sáu control chưa có nguồn mới, đã ghi yêu cầu cụ thể cho chủ nguồn. SoA dự thảo, chấm độc lập A.8.8 **0/2**, demo chờ số đo nói và thao tác. [Yêu cầu nguồn](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md#yêu-cầu-nguồn-ưu-tiên-ngày-0112) |
 | 01/12 | Thêm lệnh thu theo lịch 02–05/12 và bảng theo dõi A.8.8 có kiểm SHA-256. | **14/14 test đạt**. Báo cáo thật 01/12 là lượt ngoài lịch dùng cảnh báo mô phỏng. Bốn kỳ thử chưa đến hạn, kỳ 06/12 lúc 19:15 theo dõi riêng. Hyper-V vẫn từ chối quyền đọc, hồ sơ giữ **REWORK**. [Lệnh và bảng theo dõi](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
+| 01/12 | Đối chiếu bản kiểm kê Docker Debian 12 với Debian Security Tracker chính thức, kiểm SHA-256 hai nguồn. | **102/105** dòng đối chiếu được, gồm **53** có cảnh báo khớp ở cấp gói nguồn và **49** không tìm thấy cảnh báo áp dụng. **3** thiếu dữ kiện. Hồ sơ vẫn **REWORK**. [Kết quả và lệnh chạy lại](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) |
 
 ## Kiểm chứng tự động trên ca lab
 
