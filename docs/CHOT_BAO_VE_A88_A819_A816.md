@@ -22,6 +22,8 @@
 
 Sáu ca mô phỏng A.8.8, 12 tiêu chí đã khóa đáp án trước khi chạy Qwen thật qua LangGraph. Qwen lần đầu và pipeline cuối đều khớp **11/12**. Báo thiếu đúng **5/5** và báo thiếu nhầm **0/7**. Ở một tiêu chí vá OS, Qwen đề xuất đạt hai lần dù đo lại chưa có bản vá. Cổng chặn cả hai đề xuất và chuyển tiêu chí sang rà thủ công. Lượt Edge đã khóa và kết quả chấm độc lập **0/2** được theo dõi riêng. [Bộ ca, bảng kết quả và trace gốc](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
 
+Sau khi tách biên nhận, phép đo sau và tính hợp lệ, Qwen trả **Không đạt** cho A88-LAB-06 ngay lần đầu, đúng với phép đo lại `patch_present: false`. Trên bộ cũ, Qwen lần đầu và pipeline cuối cùng khớp **10/12**, hai tiêu chí thiếu hoặc mâu thuẫn chuyển rà. Trên bốn ca mới, cả hai giai đoạn khớp **7/8** và một tiêu chí thiếu phép đo chuyển rà. [Bảng trước–sau và trace theo ca](KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
+
 ## A.8.19 · Bảng đã kiểm với báo cáo gốc
 
 Ba ca dùng cùng bản sao Debian `9ba9bb4b1851`. Hash trạng thái gói và OS giữ nguyên qua lượt đo. Đã đối chiếu hash danh mục đã khóa, mã tài sản, phiên bản thực đo, mã nguồn Agent viện dẫn và kết quả của cả hai bên.

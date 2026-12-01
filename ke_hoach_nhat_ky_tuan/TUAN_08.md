@@ -26,6 +26,7 @@
 | Ngày | Đã làm | Kết quả |
 | --- | --- | --- |
 | 01/12 | Khóa sáu ca mô phỏng và chạy Qwen qua LangGraph cho hai tiêu chí A.8.8. | Khớp **11/12**, báo thiếu đúng **5/5**, báo thiếu nhầm **0/7**. Hai đề xuất sai ở cùng tiêu chí vá OS bị chặn. Chấm độc lập vẫn **0/2**. [Bảng kết quả, lệnh chạy và trace](../docs/KIEM_CHUNG_TU_DONG_A88_LAB_1201.md) |
+| 01/12 | Truy vết A88-LAB-06 và truyền riêng biên nhận, phép đo sau và kết quả kiểm tính hợp lệ vào Qwen. | Ca 06 trả đúng **Không đạt** ngay lần đầu. Bộ sáu ca chạy lại khớp **10/12**, hai tiêu chí chuyển rà. Bốn ca mới khớp **7/8**, một tiêu chí chuyển rà. [Bảng trước–sau và kết quả ca mới](../docs/KIEM_CHUNG_SUA_A88_LAB_06_1201.md) |
 
 ## Theo dõi công việc tuần 8
 

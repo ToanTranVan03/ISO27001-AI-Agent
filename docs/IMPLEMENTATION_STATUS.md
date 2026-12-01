@@ -26,6 +26,7 @@
 - Phase 14 đã chuẩn bị gói chấm mù và CLI sàng lọc cho lượt A.8.8 mới. Đã kiểm ba nguồn, rubric, phiếu hợp lệ và phiếu sai hash. `python -m pytest -q` đạt 605 test, 8 bỏ qua theo DSN. Chờ người có chuyên môn trả phiếu, hiện 0/2 nhãn hợp lệ. [Hồ sơ giao chấm](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 - Đã chạy bù **8/8 test PostgreSQL** trên DB thử pgvector với đủ ba DSN, 0 lỗi và 0 bỏ qua. Kết quả chấm A.8.8 tiếp tục chờ phiếu chuyên gia. [Lệnh chạy và kết quả](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql)
 - Phase 14 đã kiểm chứng **6 ca A.8.8 mô phỏng** qua Qwen2.5:7b và LangGraph chính. Cả Qwen lần đầu và pipeline cuối khớp **11/12** tiêu chí, cổng chặn 2 đề xuất trong cùng một tiêu chí. Lưu manifest, trace, số đo và lệnh chạy lại. Chấm độc lập vẫn 0/2. [Báo cáo kiểm chứng](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
+- Phase 09/14 đã sửa tầng chuẩn bị bằng chứng sau vá và chạy Qwen thật. Ca 06 khớp ngay lần đầu. Hai bộ sau sửa khớp **10/12** và **7/8**, tổng cộng ba tiêu chí chuyển rà. `pytest -q` đạt 611 bài và bỏ qua 8 bài cần DSN riêng. [Kết quả và giới hạn](KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
 
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 
