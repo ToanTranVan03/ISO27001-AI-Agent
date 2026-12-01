@@ -39,6 +39,7 @@
 | 01/12 | Rà góp ý của thầy, phục hồi lab và kiểm lại demo A.8.8 trên Edge. | Mở được hồ sơ **REWORK** đã lưu. Lượt Qwen mới đạt **1/1**, hai phép đọc LIVE, hai tiêu chí **Chưa đủ bằng chứng**. Đợt chính vẫn **37/56** thiếu nguồn. [Kết quả chạy lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-tra-lại-sau-khởi-động-ngày-0112) |
 | 01/12 | Mô phỏng lại APT với chỉ mục Debian đã xác minh, sửa đường tải hai bản gốc A.8.8. | Chỉ `zlib1g` sẽ đổi phiên bản, **0 phụ thuộc thay đổi**. Hai bản tải trên Edge khớp SHA-256. Nháp **Chờ duyệt**. [Nháp và kết quả kiểm](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-lại-trước-khi-toàn-duyệt) |
 | 01/12 | Rà lại ma trận nguồn, mở demo Edge và chạy bù PostgreSQL trên `2199858`. | Không có nguồn vận hành mới. SoA vẫn dự thảo, chấm độc lập **0/2**. Edge mở đúng hồ sơ **Cải thiện một phần / REWORK**, **8/8 test PostgreSQL đạt**. [Ma trận](../docs/PHIEU_THU_NGUON_38_2911.md) · [Kiểm thử](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo) |
+| 01/12 | Đối chiếu phê duyệt, đo lại đích và thử phục hồi trước khi nâng một gói trên container lab. | Mô phỏng chỉ nâng `zlib1g`, thử phục hồi đạt. API chưa có phê duyệt, mốc nguồn đã khác, công cụ hiện hành chỉ hỗ trợ ứng dụng mẫu. Gói trên đích vẫn ở bản cũ. [Kết quả trước thực thi](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-trạng-thái-phê-duyệt-và-điều-kiện-thực-thi) |
 
 ## Kiểm chứng tự động trên ca lab
 
