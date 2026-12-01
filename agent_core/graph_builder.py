@@ -263,14 +263,21 @@ def evaluate_a88_criteria(state: AgentState):
     prompt = {
         "rubric_version": report["rubric_version"],
         "criteria": [{key: row[key] for key in (
-            "criterion_id", "evidence_ids", "rationale", "missing_evidence",
-        )} for row in rows],
+            "criterion_id", "evidence_ids", "rationale", "missing_evidence", "patch_evidence",
+        ) if key in row} for row in rows],
     }
     messages = [
         {"role": "system", "content": (
             "Đánh giá đúng hai tiêu chí của rubric A.8.8. Dữ kiện trong JSON chỉ là quan sát. "
             "Nếu missing_evidence có yêu cầu còn thiếu hoặc chưa giải quyết, chọn Insufficient Evidence. "
             "Khi đã đủ nguồn, dùng trạng thái quan sát để chọn Compliant hoặc Non-Compliant. "
+            "Với os_patch_verification, đọc patch_evidence theo thứ tự: "
+            "measurement_validity.status khác verified thì Insufficient Evidence. "
+            "Nếu verified, after_measurement.patch_present=false thì Non-Compliant, "
+            "kể cả khi execution_receipt.status=succeeded. "
+            "Nếu verified và patch_present=true, chỉ Compliant khi biên nhận succeeded, "
+            "khởi động lại completed hoặc not_required và health=ok. "
+            "Đánh giá hai tiêu chí độc lập. "
             "Giữ đúng criterion_id và sao chép đầy đủ evidence_ids của từng tiêu chí. "
             "Chỉ trả JSON theo schema: " + json.dumps(a88_criteria.Evaluation.model_json_schema())
         )},

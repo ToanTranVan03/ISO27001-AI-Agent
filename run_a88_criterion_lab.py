@@ -22,6 +22,7 @@ from evidence_collectors import a88_live_reads
 
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "lab_a8/criterion_verification"
+SUITES = {"original": (INPUT, 6), "post-patch": (INPUT / "post_patch", 4)}
 ORIGIN = "A88_SYNTHETIC_LAB_ONLY"
 MODEL_HOST = "http://127.0.0.1:11434"
 MODEL_TRACE = "A88 CRITERIA MODEL PROPOSAL "
@@ -37,12 +38,13 @@ def digest(value):
     return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
-def load_frozen():
-    bundle, key = (json.loads((INPUT / name).read_text(encoding="utf-8"))
+def load_frozen(suite="original"):
+    directory, case_count = SUITES[suite]
+    bundle, key = (json.loads((directory / name).read_text(encoding="utf-8"))
                    for name in ("source-snapshot.json", "designer-key.json"))
     cases = bundle["cases"]
     ids = {case["case_id"] for case in cases}
-    if (len(cases) != 6 or len(ids) != len(cases) or set(key["cases"]) != ids
+    if (len(cases) != case_count or len(ids) != len(cases) or set(key["cases"]) != ids
             or any(document["origin"] != ORIGIN or document["rubric_version"] != a88_criteria.VERSION
                    for document in (bundle, key)) or bundle["independent_validation"] is not False
             or digest(bundle) != key["source_snapshot_sha256"]):
@@ -80,18 +82,28 @@ def local_model(model):
     return next((entry["digest"] for entry in available if entry["name"] == model), None)
 
 
-def run_graph(graph, assessment, case, sources, model):
+def run_graph(graph, assessment, case, sources, model, requests):
     def collect(control, scope):
         if (control, scope) != ("A.8.8", assessment):
             raise ValueError("Fixture collector called outside its isolated scope")
         return sources, {}
+
+    real_client = ollama.Client
+
+    class TraceClient(real_client):
+        def chat(self, **kwargs):
+            user_message = json.loads(kwargs["messages"][1]["content"])
+            if "criteria" in user_message:
+                requests.append(kwargs)
+            return super().chat(**kwargs)
 
     with (patch.dict(os.environ, {
         "ISO_A88_CRITERIA_VM_ASSET_ID": case["asset_id"], "ISO_A88_REACT_LIVE_READS": "0",
         "ISO_A819_REACT_LIVE_READS": "0", "EXECUTION_MODE": "SIMULATION", "LAB_ENABLED": "false",
         "OLLAMA_HOST": MODEL_HOST, "OLLAMA_MODEL": model,
     }), patch.object(a88_live_reads, "ASSESSMENT", assessment),
-          patch.object(database, "collect_user_evidence", collect)):
+          patch.object(database, "collect_user_evidence", collect),
+          patch.object(ollama, "Client", TraceClient)):
         result = graph.invoke({
             "assessment_id": assessment, "source_mode": "user_evidence_only", "react_enabled": True,
             "control_id": "A.8.8", "control_name": "Quản lý điểm yếu kỹ thuật",
@@ -121,13 +133,13 @@ def model_rows(attempts):
 def evaluate(graph, assessment, case, reference, model):
     sources = evidence_for(case)
     started = time.perf_counter()
-    trace, error, control = [], None, None
+    requests, trace, error, control = [], [], None, None
     if graph is None:
         criteria = a88_criteria.findings(sources, assessment, vm_asset=case["asset_id"])["criteria"]
         control = a88_criteria.aggregate(criteria)
     else:
         try:
-            criteria, trace, control = run_graph(graph, assessment, case, sources, model)
+            criteria, trace, control = run_graph(graph, assessment, case, sources, model, requests)
         except (httpx.HTTPError, ollama.ResponseError, TimeoutError, ConnectionError) as exc:
             criteria = []
             error = type(exc).__name__
@@ -141,7 +153,8 @@ def evaluate(graph, assessment, case, reference, model):
     } for criterion in a88_criteria.CRITERIA]
     return {"case_id": case["case_id"], "asset_id": case["asset_id"], "source_ids": [s["evidence_id"] for s in sources],
             "control_conclusion": control, "elapsed_seconds": round(time.perf_counter() - started, 3),
-            "error": error, "criteria": rows, "model_attempts": attempts, "audit_trail": trace}
+            "error": error, "criteria": rows, "model_requests": requests,
+            "model_attempts": attempts, "audit_trail": trace}
 
 
 def summarize(cases, *, model_mode):
@@ -166,6 +179,7 @@ def summarize(cases, *, model_mode):
         "first_model": counts("qwen_first") if model_mode else None, "final": counts("pipeline"),
         "blocked_proposals": sum(len(row["block_reasons"]) for row in rows) if model_mode else None,
         "criteria_with_block": sum(bool(row["block_reasons"]) for row in rows) if model_mode else None,
+        "manual_review": sum(row["pipeline"] is not None and row["pipeline"].get("gate") == "blocked" for row in rows),
         "elapsed_seconds": round(sum(case["elapsed_seconds"] for case in cases), 3),
     }
 
@@ -180,17 +194,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--model", default="qwen2.5:7b")
+    parser.add_argument("--suite", choices=SUITES, default="original")
     parser.add_argument("--rules-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     if not output.is_relative_to((ROOT / "work").resolve()) or output == ROOT / "work":
         parser.error("Use a new subdirectory under work/ for each run.")
-    bundle, key = load_frozen()
+    bundle, key = load_frozen(args.suite)
     model_digest = None if args.rules_only else local_model(args.model)
     graph = build_iso_agent_graph() if model_digest else None
     output.mkdir(parents=True, exist_ok=False)
     manifest = {
-        "protocol": bundle["protocol"], "origin": ORIGIN, "independent_validation": False,
+        "protocol": bundle["protocol"], "suite": args.suite, "origin": ORIGIN, "independent_validation": False,
         "engine": "langgraph_ollama" if graph is not None else "rubric_only",
         "fallback_reason": None if graph is not None else ("requested" if args.rules_only else "local_model_unavailable"),
         "repository_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),

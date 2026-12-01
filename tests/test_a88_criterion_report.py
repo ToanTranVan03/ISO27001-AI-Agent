@@ -153,6 +153,50 @@ def test_incomplete_or_conflicting_evidence_stays_missing():
     assert report["criteria"][0]["conclusion"] == a88_criteria.MISSING
 
 
+def test_patch_prompt_preserves_success_receipt_and_negative_after_measurement(monkeypatch):
+    patch = patch_sources()
+
+    def classify(rows):
+        observation = rows[1]["patch_evidence"]
+        assert observation["execution_receipt"] == {"evidence_id": patch[1]["evidence_id"], "status": "succeeded"}
+        assert observation["after_measurement"]["evidence_id"] == patch[2]["evidence_id"]
+        assert observation["after_measurement"]["patch_present"] is False
+        assert observation["measurement_validity"] == {
+            "status": "verified", "target_vm": VM, "same_vm": True,
+            "same_patch": True, "patch_id": "test-only", "observed_at": END, "after_execution": True,
+        }
+        return proposal(rows)
+
+    result, report = graph(monkeypatch, scan_sources() + patch, classify)
+    assert report["criteria"][1]["conclusion"] == a88_criteria.FAIL
+    assert result["compliance_status"] == "Partially Compliant"
+
+
+@pytest.mark.parametrize("invalid", ["missing", "foreign_vm", "wrong_patch", "stale", "conflict"])
+def test_invalid_after_measurement_cannot_prove_patch(invalid):
+    patch = patch_sources(install_present=True)
+    mapping = {"os_family": "Debian", "patch_id": "test-only"}
+    if invalid == "missing":
+        patch.pop()
+    elif invalid == "conflict":
+        patch[1] = source(a88_criteria.PATCH, "execution", **mapping, approved_at=FIRST,
+                          executed_at=SECOND, approval_reference="fixture-approval", status="failed")
+    else:
+        if invalid == "wrong_patch":
+            mapping["patch_id"] = "another-patch"
+        patch[2] = source(a88_criteria.PATCH, "after", **mapping, patch_present=True, os_build="2",
+                          reboot_state="completed", health="ok", observed_at=FIRST if invalid == "stale" else END,
+                          asset="foreign-vm" if invalid == "foreign_vm" else VM)
+    report = a88_criteria.findings(patch, ASSESSMENT, vm_asset=VM)["criteria"][1]
+    observation = report["patch_evidence"]
+    assert observation["measurement_validity"]["status"] == "unverified"
+    assert report["conclusion"] == a88_criteria.MISSING
+    if invalid in ("missing", "foreign_vm"):
+        assert observation["after_measurement"] is None
+    if invalid == "foreign_vm":
+        assert patch[2]["evidence_id"] not in report["evidence_ids"]
+
+
 def test_report_endpoint_preserves_legacy_and_exposes_new_criteria(monkeypatch):
     job_id = uuid4()
     monkeypatch.setattr(team_api, "job", lambda *_: {"job_id": str(job_id), "control_id": "A.8.8"})

@@ -126,7 +126,32 @@ def _scan(items):
                     if passed else "Lịch sử đầy đủ ghi nhận kỳ bị bỏ lỡ hoặc kiểm tra thất bại.")
 
 
-def _patch(items, vm_configured):
+def _patch_observation(items, asset_id):
+    def only(role):
+        matches = [(raw, anchor) for raw, anchor in items if raw.get("role") == role]
+        return matches[0] if len(matches) == 1 else ({}, {})
+
+    receipt, receipt_source = only("execution")
+    after, after_source = only("after")
+    receipt_status = receipt.get("status")
+    patch_present = after.get("patch_present")
+    return {
+        "execution_receipt": {
+            "evidence_id": receipt_source.get("evidence_id"),
+            "status": receipt_status if receipt_status in ("succeeded", "failed") else None,
+        } if receipt_source else None,
+        "after_measurement": {
+            "evidence_id": after_source["evidence_id"],
+            "patch_present": patch_present if type(patch_present) is bool else None,
+            "reboot_state": after.get("reboot_state") if after.get("reboot_state") in
+            ("completed", "not_required", "pending") else None,
+            "health": after.get("health") if after.get("health") in ("ok", "failed") else None,
+        } if after_source else None,
+        "measurement_validity": {"status": "unverified", "target_vm": asset_id},
+    }
+
+
+def _patch(items, vm_configured, observation):
     rows = {raw.get("role"): raw for raw, _ in items}
     if not vm_configured or set(rows) != {"before", "execution", "after"} or len(items) != 3:
         raise ValueError("Cần VM đúng phạm vi và ba bản ghi riêng gồm đo trước, thực thi và đo lại.")
@@ -148,8 +173,13 @@ def _patch(items, vm_configured):
         raise ValueError("Thiếu căn cứ về khởi động lại hoặc tình trạng máy sau vá.")
     if before["patch_present"] or (execution["status"] == "failed" and after["patch_present"]):
         raise ValueError("Hiện trạng và biên nhận cần được đối chiếu trước khi đánh giá lần vá này.")
-    passed = (after["patch_present"] and execution["status"] == "succeeded"
-              and reboot != "pending" and after["health"] == "ok")
+    observation["measurement_validity"].update(
+        status="verified", same_vm=True, patch_id=after["patch_id"], same_patch=True,
+        observed_at=_time(after["observed_at"]).isoformat(), after_execution=True,
+    )
+    if not after["patch_present"]:
+        return False, "Phép đo sau hợp lệ xác nhận bản vá vẫn vắng mặt trên cùng VM."
+    passed = execution["status"] == "succeeded" and reboot != "pending" and after["health"] == "ok"
     return passed, ("Đo lại xác nhận bản vá có mặt và máy hoạt động trên cùng VM."
                     if passed else "Hồ sơ đủ nguồn ghi nhận lần vá chưa đáp ứng phép kiểm sau vá.")
 
@@ -158,11 +188,10 @@ def findings(sources, assessment, *, vm_asset=None):
     asset_id = vm_asset or ASSET
     baseline, live, typed = _read_sources(sources, assessment, asset_id)
     rows = []
-    for criterion, context, check in (
-        (SCAN, baseline, _scan), (PATCH, live, lambda items: _patch(items, bool(vm_asset))),
-    ):
+    for criterion, context in ((SCAN, baseline), (PATCH, live)):
         items = typed[criterion]
         anchors = [anchor for _, anchor in items] or context
+        patch_evidence = _patch_observation(items, asset_id) if criterion == PATCH else None
         try:
             if not items:
                 detail = ("Chỉ có bản kiểm kê container dùng nguồn cảnh báo mô phỏng."
@@ -173,15 +202,19 @@ def findings(sources, assessment, *, vm_asset=None):
             hashes = {anchor["sha256"] for anchor in anchors}
             if None in hashes or len(hashes) != len(anchors):
                 raise ValueError("Các bản ghi bắt buộc cần nguồn gốc riêng. Đã phát hiện trùng SHA-256.")
-            passed, reason = check(items)
+            passed, reason = (_patch(items, bool(vm_asset), patch_evidence) if patch_evidence is not None
+                              else _scan(items))
             conclusion, missing = (PASS if passed else FAIL), []
         except ValueError as exc:
             conclusion, reason, missing = MISSING, str(exc), [REQUIRED[criterion]]
         except TypeError:
             conclusion, reason, missing = MISSING, "Trường dữ liệu của nguồn có kiểu không hợp lệ.", [REQUIRED[criterion]]
-        rows.append({"criterion_id": criterion, "conclusion": conclusion, "rationale": reason,
-                     "evidence_ids": [anchor["evidence_id"] for anchor in anchors],
-                     "missing_evidence": missing, "sources": anchors})
+        row = {"criterion_id": criterion, "conclusion": conclusion, "rationale": reason,
+               "evidence_ids": [anchor["evidence_id"] for anchor in anchors],
+               "missing_evidence": missing, "sources": anchors}
+        if patch_evidence is not None:
+            row["patch_evidence"] = patch_evidence
+        rows.append(row)
     return {"rubric_version": VERSION, "asset_id": asset_id, "criteria": rows}
 
 
