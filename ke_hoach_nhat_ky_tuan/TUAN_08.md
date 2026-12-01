@@ -31,6 +31,7 @@
 | 01/12 | Rà chỉ đọc đợt chính và chuẩn bị kỳ kiểm kê 06/12. | Docker khớp baseline. Đợt chính vẫn **37/56 thiếu nguồn ngoài preset**, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành. Chờ hồ sơ A.6.2, A.8.13, A.8.15 và A.8.19 từ chủ nguồn. [Bảng bàn giao](../docs/CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai) |
 | 01/12 | Thu thêm một lượt A.8.8 và chuẩn bị lịch kiểm kê hằng ngày riêng. | Đo **105 mục gói** trên đúng container lúc **12:25**, lưu JSON và SHA-256. Lượt thử dùng cảnh báo mô phỏng. Chuỗi ngày bắt đầu **02/12 lúc 13:00**, kỳ Chủ nhật **06/12 lúc 19:15** giữ nguyên. [Bản thu và lịch thử](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
 | 01/12 | Chạy thử tiếp nhận hồ sơ vá OS và rà nguồn cho sáu control ưu tiên. | Connector đọc **3/3 tệp fixture**, **4/4 test đạt**. Hyper-V chờ cấp quyền và hồ sơ vá. Sáu control chưa có nguồn mới, đã ghi yêu cầu cụ thể cho chủ nguồn. SoA dự thảo, chấm độc lập A.8.8 **0/2**, demo chờ số đo nói và thao tác. [Yêu cầu nguồn](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md#yêu-cầu-nguồn-ưu-tiên-ngày-0112) |
+| 01/12 | Thêm lệnh thu theo lịch 02–05/12 và bảng theo dõi A.8.8 có kiểm SHA-256. | **14/14 test đạt**. Báo cáo thật 01/12 là lượt ngoài lịch dùng cảnh báo mô phỏng. Bốn kỳ thử chưa đến hạn, kỳ 06/12 lúc 19:15 theo dõi riêng. Hyper-V vẫn từ chối quyền đọc, hồ sơ giữ **REWORK**. [Lệnh và bảng theo dõi](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
 
 ## Kiểm chứng tự động trên ca lab
 
@@ -45,6 +46,7 @@
 - [x] Nghiệm thu luồng phê duyệt, cập nhật, đo lại và xác minh trên cùng hồ sơ ReAct A.8.8 trong đợt Linux lab. Kết luận **Cải thiện một phần**, đầu việc chuyển về **REWORK** để bổ sung bằng chứng. [Kết quả và báo cáo trước–sau](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 - [ ] Thu nguồn cho 37 control còn thiếu, thay nguồn A.6.2 và hoàn thiện thẩm định, quyết định áp dụng, phê duyệt SoA. [Điều kiện duyệt](../docs/DIEU_KIEN_DUYET_SOA_56.md)
 - [ ] Chốt rubric và thu phiếu chấm độc lập cho hai bộ A.8.8. Xác nhận mô hình đối chứng và quyền sử dụng bộ bốn ca trước khi chạy.
+- [ ] Thu bốn kỳ thử A.8.8 từ **02–05/12/2026 lúc 13:00 giờ Việt Nam**. [Lệnh và bảng theo dõi](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab)
 - [ ] Thu kiểm kê kỳ **06/12/2026 lúc 19:15 giờ Việt Nam**. Ca vá OS chờ VM được cấp quyền, mã bản vá và phiếu duyệt. Khi đủ bằng chứng, gửi xác minh lại đầu việc A.8.8 đang REWORK. [Hồ sơ lab](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
 - [ ] Diễn tập trọn 5 phút và ghi thời lượng thực tế gồm lời nói và thao tác. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
 

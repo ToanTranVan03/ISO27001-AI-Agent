@@ -30,13 +30,25 @@ Ngày **01/12/2026 lúc 12:25:37 (UTC+7)**, bộ thu chỉ đọc lấy **105 d�
 
 Chuỗi thử riêng `A88-DAILY-1201` dự kiến thu lúc **13:00 (UTC+7), từ 02/12 đến 05/12/2026**. Toàn chạy thủ công, trong khoảng 12:45–13:15, và ghi một kết quả cho mỗi ngày. Kỳ Chủ nhật **06/12 lúc 19:15** tiếp tục dùng `work/a88-repeat-2911` tại thư mục gốc của dự án theo lịch đã chốt.
 
-Chạy từ worktree `main-tuan8-1201` vào giờ của chuỗi thử hằng ngày.
+Vào lúc 13:00 giờ Việt Nam mỗi ngày từ 02 đến 05/12, Toàn chạy dòng PowerShell sau từ thư mục gốc `D:\AI_Agent_ISO27001`.
 
 ```powershell
-..\..\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_repeat_inventory --baseline work/a88-container-inventory-initial-2911.json --output-dir work/a88-daily-1201 --purpose collection
+Push-Location .\work\main-tuan8-1201; try { & ..\..\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_daily_inventory collect } finally { Pop-Location }
 ```
 
-Mỗi kỳ, đối chiếu giờ quan sát với lịch và tính lại SHA-256 của JSON so với tệp cùng tên. Chỉ ghi một kỳ đủ dữ kiện khi nguồn khớp tài sản, image, phạm vi, phiên bản công cụ và hash danh mục. Ghi giờ trễ, kỳ bỏ lỡ hoặc đích đổi theo thực tế. Nếu thu đủ các kỳ đúng lịch thì kết luận trong phạm vi **tính định kỳ của kiểm kê gói lab**. Tiêu chí quét lỗ hổng cần chính sách cùng báo cáo quét thực tế và nguồn cảnh báo phù hợp.
+Lệnh lưu JSON gốc và tệp `.sha256` tại `work/main-tuan8-1201/work/a88-daily-1201` tính từ thư mục gốc. Lệnh in SHA-256 và bảng theo dõi sau khi lưu. Đổi `collect` thành `status` để đọc lại bảng và tính lại SHA-256 của từng tệp mà không cần bật Docker. Công cụ báo lỗi nếu Docker chưa sẵn sàng, container tắt, tài sản hoặc image khác baseline, hoặc kỳ này đã có báo cáo hợp lệ. Giờ đo lấy từ phép thu thực tế. Nếu bắt đầu trong cửa sổ nhưng giờ đo vượt cửa sổ, báo cáo được xếp **Ngoài lịch**.
+
+| Kỳ dự kiến (UTC+7) | Giờ thu thực tế (UTC+7) | Mã tài sản | Báo cáo | Trạng thái tại 01/12 |
+| --- | --- | --- | --- | --- |
+| — | 01/12/2026 12:25:37 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261201T052537359690Z.json` | Ngoài lịch · cảnh báo mô phỏng |
+| 02/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+| 03/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+| 04/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+| 05/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+
+Bảng chuyển sang **Chờ thu** khi cửa sổ mở và chưa có báo cáo, đồng thời ghi chú nếu đã qua cửa sổ. Một báo cáo hợp lệ đo trong cửa sổ được ghi **Đúng kỳ**. Tệp trùng, sai tài sản hoặc sai hash được ghi **Bị loại**, kèm lý do. Chỉ dùng các lượt thực tế phù hợp để chứng minh tính định kỳ của kiểm kê gói lab. Tiêu chí quét lỗ hổng cần chính sách, báo cáo quét thực tế và nguồn cảnh báo phù hợp.
+
+Đã dùng báo cáo gốc 01/12 để chạy `status` và lệnh `collect` ngày 01/12 đã dừng ngoài cửa sổ trước khi thu. Các ca đúng kỳ, ngoài lịch, tệp trùng, SHA-256 sai, sai tài sản và sự cố Docker dùng fixture riêng. `python -m pytest -q tests/test_a88_daily_inventory.py tests/test_a88_repeat_inventory.py tests/test_os_patch_preflight.py` đạt **14/14**.
 
 ### Tiếp nhận hồ sơ vá OS ngày 01/12
 

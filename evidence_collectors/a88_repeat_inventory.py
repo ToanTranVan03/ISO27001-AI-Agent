@@ -2,12 +2,24 @@ import argparse
 import hashlib
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from evidence_collectors.a8_live import _parse, evaluate_extended
 
 BASELINE_SHA = "8137fcba28698b1261019a05f8edbd1e7c1bcdb41955b22e7ef5cdf73c580eb3"
+BASELINE_FIELDS = (
+    "assessment_id", "finding_id", "control_id", "scope", "os_release",
+    "container_id", "image_digest", "dpkg_query_version", "probe_sha256", "advisory_sha256",
+)
+REPORT_KIND = "CONTAINER_INVENTORY_SYNTHETIC_ADVISORY"
+
+
+def load_baseline(path: Path) -> dict:
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != BASELINE_SHA:
+        raise ValueError("The original baseline SHA-256 does not match.")
+    return json.loads(content)
 
 
 def docker(*args: str) -> bytes:
@@ -37,7 +49,8 @@ def collect(baseline: dict, purpose: str) -> dict:
         or not obs["inventory"].strip()
     ):
         raise ValueError("Incomplete observation or conflicting asset metadata.")
-    advisory_hash = hashlib.sha256(json.dumps(obs["advisory_catalog"], sort_keys=True).encode()).hexdigest()
+    advisory = json.dumps(obs["advisory_catalog"], sort_keys=True).encode()
+    advisory_hash = hashlib.sha256(advisory).hexdigest()
     if advisory_hash != baseline["advisory_sha256"]:
         raise ValueError("Synthetic advisory catalogue changed.")
     observed_at = datetime.fromisoformat(probe["observed_at"])
@@ -45,11 +58,8 @@ def collect(baseline: dict, purpose: str) -> dict:
         raise ValueError("Observation must be newer than the baseline.")
     facts, issues = evaluate_extended("A.8.8", obs, observed_at)
     return {
-        **{key: baseline[key] for key in (
-            "assessment_id", "finding_id", "control_id", "scope", "os_release",
-            "container_id", "image_digest", "dpkg_query_version", "probe_sha256", "advisory_sha256",
-        )},
-        "kind": "CONTAINER_INVENTORY_SYNTHETIC_ADVISORY",
+        **{key: baseline[key] for key in BASELINE_FIELDS},
+        "kind": REPORT_KIND,
         "purpose": purpose,
         "profile": "mixed",
         "baseline_sha256": BASELINE_SHA,
@@ -60,16 +70,25 @@ def collect(baseline: dict, purpose: str) -> dict:
     }
 
 
+def report_filename(asset_id: str, observed_at: datetime) -> str:
+    stamp = observed_at.astimezone(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    return f"a88-inventory-{asset_id}-{stamp}.json"
+
+
 def save_report(report: dict, directory: Path) -> tuple[Path, str]:
     probe = report["raw_probe"]
-    timestamp = datetime.fromisoformat(probe["observed_at"]).astimezone(timezone.utc)
+    timestamp = datetime.fromisoformat(probe["observed_at"]).astimezone(UTC)
     directory.mkdir(parents=True, exist_ok=True)
     for previous in directory.glob("a88-inventory-*.json"):
-        prior = json.loads(previous.read_bytes())["raw_probe"]
-        if prior["asset_id"] == probe["asset_id"] and datetime.fromisoformat(prior["observed_at"]) == timestamp:
+        try:
+            prior = json.loads(previous.read_bytes())["raw_probe"]
+            prior_asset = prior["asset_id"]
+            prior_time = datetime.fromisoformat(prior["observed_at"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if prior_asset == probe["asset_id"] and prior_time == timestamp:
             raise ValueError(f"Observation already archived in {previous.name}.")
-    stamp = timestamp.strftime("%Y%m%dT%H%M%S%fZ")
-    output = directory / f"a88-inventory-{probe['asset_id']}-{stamp}.json"
+    output = directory / report_filename(probe["asset_id"], timestamp)
     payload = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     digest = hashlib.sha256(payload).hexdigest()
     with output.open("xb") as handle:
@@ -80,16 +99,15 @@ def save_report(report: dict, directory: Path) -> tuple[Path, str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Repeat the read-only A.8.8 Linux container inventory.")
+    parser = argparse.ArgumentParser(
+        description="Repeat the read-only A.8.8 Linux container inventory.",
+    )
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--purpose", choices=("smoke", "collection"), required=True)
     args = parser.parse_args()
     try:
-        baseline = args.baseline.read_bytes()
-        if hashlib.sha256(baseline).hexdigest() != BASELINE_SHA:
-            raise ValueError("The original baseline SHA-256 does not match.")
-        report = collect(json.loads(baseline), args.purpose)
+        report = collect(load_baseline(args.baseline), args.purpose)
         output, digest = save_report(report, args.output_dir)
         print(f"{output} SHA-256 {digest}")
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
