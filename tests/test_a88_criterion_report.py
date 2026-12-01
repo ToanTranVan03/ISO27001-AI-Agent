@@ -197,6 +197,43 @@ def test_invalid_after_measurement_cannot_prove_patch(invalid):
         assert patch[2]["evidence_id"] not in report["evidence_ids"]
 
 
+@pytest.mark.parametrize("conflict", [False, True])
+def test_missing_or_conflicting_patch_is_decided_before_model(monkeypatch, conflict):
+    patch = patch_sources(install_present=True)
+    if conflict:
+        patch[1] = source(a88_criteria.PATCH, "execution", os_family="Debian", patch_id="test-only",
+                          approved_at=FIRST, executed_at=SECOND,
+                          approval_reference="fixture-approval", status="failed")
+    else:
+        patch.pop()
+
+    def classify(rows):
+        assert [row["criterion_id"] for row in rows] == [a88_criteria.SCAN]
+        return proposal(rows)
+
+    result, report = graph(monkeypatch, scan_sources() + patch, classify)
+    row = report["criteria"][1]
+    assert row["conclusion"] == a88_criteria.MISSING and row["gate"] == "rubric_direct"
+    assert row["evidence_ids"] == [source["evidence_id"] for source in patch]
+    rule_index, = [i for i, event in enumerate(result["audit_trail"]) if event.startswith(a88_criteria.RULE_TRACE)]
+    proposal_index, = [i for i, event in enumerate(result["audit_trail"])
+                       if event.startswith("A88 CRITERIA MODEL PROPOSAL ")]
+    assert rule_index < proposal_index
+    assert result["compliance_status"] == a88_criteria.MISSING
+
+
+def test_out_of_scope_model_proposal_cannot_replace_direct_rubric_decision(monkeypatch):
+    def classify(rows):
+        assert [row["criterion_id"] for row in rows] == [a88_criteria.SCAN]
+        return [{"criterion_id": a88_criteria.PATCH, "conclusion": a88_criteria.FAIL, "evidence_ids": []}]
+
+    result, report = graph(monkeypatch, scan_sources() + patch_sources()[:2], classify)
+    scan, patch = report["criteria"]
+    assert scan["gate"] == "blocked" and scan["block_reason"] == "invalid_criterion_schema"
+    assert patch["gate"] == "rubric_direct" and patch["conclusion"] == a88_criteria.MISSING
+    assert result["compliance_status"] == a88_criteria.MISSING
+
+
 def test_report_endpoint_preserves_legacy_and_exposes_new_criteria(monkeypatch):
     job_id = uuid4()
     monkeypatch.setattr(team_api, "job", lambda *_: {"job_id": str(job_id), "control_id": "A.8.8"})

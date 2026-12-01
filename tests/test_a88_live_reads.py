@@ -71,19 +71,10 @@ def test_representative_lab_cannot_establish_full_control(monkeypatch):
     tool = "live_package_versions"
     content = json.dumps({"assessment_id": lab.ASSESSMENT, "asset_id": lab.ASSET,
                           "tool": tool, "observed_at": "2026-11-29T13:00:00Z"})
-    result = {"criteria": [
-        {"criterion_id": a88_criteria.SCAN, "conclusion": a88_criteria.MISSING, "evidence_ids": []},
-        {"criterion_id": a88_criteria.PATCH, "conclusion": a88_criteria.PASS, "evidence_ids": [source_id]},
-    ]}
+    def unexpected_call(**_):
+        pytest.fail("A container inventory cannot justify a model assessment of the VM patch.")
 
-    class Client:
-        def __init__(self, **_):
-            pass
-
-        def chat(self, **_):
-            return {"message": {"content": json.dumps(result)}}
-
-    monkeypatch.setattr(graph_builder.ollama, "Client", Client)
+    monkeypatch.setattr(graph_builder.ollama, "Client", unexpected_call)
     monkeypatch.delenv("ISO_A88_REACT_LIVE_READS", raising=False)
     monkeypatch.delenv("ISO_A88_CRITERIA_VM_ASSET_ID", raising=False)
     state = graph_builder.node_evaluate({
@@ -95,4 +86,6 @@ def test_representative_lab_cannot_establish_full_control(monkeypatch):
     })
     assert state["compliance_status"] == "Insufficient Evidence"
     assert "seven-day" not in state["rationale"]
-    assert state["criterion_report"]["criteria"][1]["block_reason"] == "criterion_rubric_mismatch"
+    patch = state["criterion_report"]["criteria"][1]
+    assert patch["gate"] == "rubric_direct" and patch["conclusion"] == a88_criteria.MISSING
+    assert patch["evidence_ids"] == [source_id]

@@ -12,6 +12,7 @@ from evidence_collectors.os_patch_preflight import instant
 VERSION = "a88-collab-rubric-v1"
 PROTOCOL = "a88-criterion-evidence-v1"
 TRACE = "A88 CRITERIA REPORT "
+RULE_TRACE = "A88 CRITERIA RUBRIC DECISION "
 SCAN = "periodic_vulnerability_scan"
 PATCH = "os_patch_verification"
 CRITERIA = (SCAN, PATCH)
@@ -34,6 +35,10 @@ class Proposal(BaseModel):
 class Evaluation(BaseModel):
     model_config = ConfigDict(extra="forbid")
     criteria: list[Proposal] = Field(min_length=2, max_length=2)
+
+
+class SingleEvaluation(Evaluation):
+    criteria: list[Proposal] = Field(min_length=1, max_length=1)
 
 
 def _anchor(raw, source):
@@ -218,17 +223,17 @@ def findings(sources, assessment, *, vm_asset=None):
     return {"rubric_version": VERSION, "asset_id": asset_id, "criteria": rows}
 
 
-def proposal_errors(report, payload):
+def proposal_errors(rows, payload, schema):
     """Check each proposal against the same run's scoped, criterion-specific observations."""
     try:
-        proposals = Evaluation.model_validate_json(payload).criteria
+        proposals = schema.model_validate_json(payload).criteria
     except ValidationError:
         proposals, schema_error = [], True
     else:
-        schema_error = len({row.criterion_id for row in proposals}) != len(CRITERIA)
+        schema_error = {proposal.criterion_id for proposal in proposals} != {row["criterion_id"] for row in rows}
     proposed = {row.criterion_id: row for row in proposals}
     errors = {}
-    for row in report["criteria"]:
+    for row in rows:
         candidate = proposed.get(row["criterion_id"])
         error = None
         if schema_error:

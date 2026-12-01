@@ -76,7 +76,7 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     expect(criteria.asset_id).toMatch(/^08b11382ce92/);
     expect(criteria.criteria.map(row=>[row.criterion_id,row.conclusion,row.gate])).toEqual([
       ['periodic_vulnerability_scan','Insufficient Evidence','accepted'],
-      ['os_patch_verification','Insufficient Evidence','accepted'],
+      ['os_patch_verification','Insufficient Evidence','rubric_direct'],
     ]);
     for(const [index,label] of ['Quét lỗ hổng định kỳ','Xác minh bản vá hệ điều hành'].entries()){
       const panel=section.getByRole('article',{name:label});

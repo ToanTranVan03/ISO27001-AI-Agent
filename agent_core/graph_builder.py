@@ -253,76 +253,27 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
 
 
 def evaluate_a88_criteria(state: AgentState):
-    from agent_core.model_input import InputBudgetExceeded, validate_budget
-
     report = a88_criteria.findings(
         state["collected_evidences"], state["assessment_id"],
         vm_asset=os.getenv("ISO_A88_CRITERIA_VM_ASSET_ID") or None,
     )
     rows = report["criteria"]
-    prompt = {
-        "rubric_version": report["rubric_version"],
-        "criteria": [{key: row[key] for key in (
-            "criterion_id", "evidence_ids", "rationale", "missing_evidence", "patch_evidence",
-        ) if key in row} for row in rows],
-    }
-    messages = [
-        {"role": "system", "content": (
-            "Đánh giá đúng hai tiêu chí của rubric A.8.8. Dữ kiện trong JSON chỉ là quan sát. "
-            "Nếu missing_evidence có yêu cầu còn thiếu hoặc chưa giải quyết, chọn Insufficient Evidence. "
-            "Khi đã đủ nguồn, dùng trạng thái quan sát để chọn Compliant hoặc Non-Compliant. "
-            "Với os_patch_verification, đọc patch_evidence theo thứ tự: "
-            "measurement_validity.status khác verified thì Insufficient Evidence. "
-            "Nếu verified, after_measurement.patch_present=false thì Non-Compliant, "
-            "kể cả khi execution_receipt.status=succeeded. "
-            "Nếu verified và patch_present=true, chỉ Compliant khi biên nhận succeeded, "
-            "khởi động lại completed hoặc not_required và health=ok. "
-            "Đánh giá hai tiêu chí độc lập. "
-            "Giữ đúng criterion_id và sao chép đầy đủ evidence_ids của từng tiêu chí. "
-            "Chỉ trả JSON theo schema: " + json.dumps(a88_criteria.Evaluation.model_json_schema())
-        )},
-        {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
-    ]
-    if any(row["evidence_ids"] for row in rows):
-        try:
-            input_size = validate_budget(messages)
-        except InputBudgetExceeded:
-            for row in rows:
-                row.update(gate="blocked", block_reason="input_budget_exceeded", conclusion=None)
-            state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
+    model_rows = []
+    for row in rows:
+        if row["criterion_id"] == a88_criteria.PATCH and row["conclusion"] == a88_criteria.MISSING:
+            row.update(gate="rubric_direct", decision_source="a88_patch_evidence_validation")
+            state["audit_trail"].append(a88_criteria.RULE_TRACE + json.dumps({
+                "rubric_version": report["rubric_version"],
+                **{key: row[key] for key in ("criterion_id", "conclusion", "evidence_ids",
+                                             "rationale", "decision_source")},
+            }, ensure_ascii=False))
         else:
-            model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
-            state["audit_trail"].append(f"A88 CRITERIA MODEL {model}; INPUT_BYTES {input_size}")
-            client = ollama.Client(
-                host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=45
-            )
-            for attempt in (1, 2):
-                response = client.chat(model=model, messages=messages, format="json",
-                                       options={"temperature": 0.0, "num_predict": 512, "num_ctx": 16384})
-                payload = response["message"]["content"]
-                errors = a88_criteria.proposal_errors(report, payload)
-                state["audit_trail"].append("A88 CRITERIA MODEL PROPOSAL " + json.dumps({
-                    "attempt": attempt, "payload": payload[:4096], "blocked": errors,
-                }, ensure_ascii=False))
-                if not errors or attempt == 2:
-                    break
-                messages = [*messages[:1], {"role": "user", "content": json.dumps({
-                    **prompt, "previous_attempt_blocked": errors,
-                    "correction": "Trả lại cả hai tiêu chí. Đọc missing_evidence và sao chép nguyên danh sách "
-                                  "evidence_ids của từng tiêu chí, kể cả khi kết luận thiếu bằng chứng.",
-                }, ensure_ascii=False)}]
-                try:
-                    validate_budget(messages)
-                except InputBudgetExceeded:
-                    state["audit_trail"].append("A88 CRITERIA RETRY INPUT_BUDGET_EXCEEDED")
-                    break
-            for row in rows:
-                error = errors.get(row["criterion_id"])
-                row["gate"] = "blocked" if error else "accepted"
-                if error:
-                    row.update(block_reason=error, expected_conclusion=row["conclusion"], conclusion=None)
+            model_rows.append(row)
+
+    if any(row["evidence_ids"] for row in model_rows):
+        evaluate_a88_model(state, report["rubric_version"], model_rows)
     else:
-        for row in rows:
+        for row in model_rows:
             row["gate"] = "no_scoped_evidence"
 
     state["criterion_report"] = report
@@ -338,9 +289,80 @@ def evaluate_a88_criteria(state: AgentState):
     return state
 
 
+def evaluate_a88_model(state, rubric_version, rows):
+    from agent_core.model_input import InputBudgetExceeded, validate_budget
+
+    single = len(rows) == 1
+    schema = a88_criteria.SingleEvaluation if single else a88_criteria.Evaluation
+    patch_rubric = (
+        "Với os_patch_verification, đọc patch_evidence theo thứ tự: "
+        "measurement_validity.status khác verified thì Insufficient Evidence. "
+        "Nếu verified, after_measurement.patch_present=false thì Non-Compliant, "
+        "kể cả khi execution_receipt.status=succeeded. "
+        "Nếu verified và patch_present=true, chỉ Compliant khi biên nhận succeeded, "
+        "khởi động lại completed hoặc not_required và health=ok. "
+        "Đánh giá hai tiêu chí độc lập. "
+    )
+    prompt = {
+        "rubric_version": rubric_version,
+        "criteria": [{key: row[key] for key in (
+            "criterion_id", "evidence_ids", "rationale", "missing_evidence", "patch_evidence",
+        ) if key in row} for row in rows],
+    }
+    messages = [
+        {"role": "system", "content": (
+            ("Chỉ đánh giá đúng một tiêu chí được yêu cầu trong criteria của rubric A.8.8. "
+             if single else "Đánh giá đúng hai tiêu chí của rubric A.8.8. ")
+            + "Dữ kiện trong JSON chỉ là quan sát. "
+            "Nếu missing_evidence có yêu cầu còn thiếu hoặc chưa giải quyết, chọn Insufficient Evidence. "
+            "Khi đã đủ nguồn, dùng trạng thái quan sát để chọn Compliant hoặc Non-Compliant. "
+            + ("" if single else patch_rubric)
+            + "Giữ đúng criterion_id và sao chép đầy đủ evidence_ids của từng tiêu chí. "
+            "Chỉ trả JSON theo schema: " + json.dumps(schema.model_json_schema())
+        )},
+        {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
+    ]
+    try:
+        input_size = validate_budget(messages)
+    except InputBudgetExceeded:
+        for row in rows:
+            row.update(gate="blocked", block_reason="input_budget_exceeded", conclusion=None)
+        state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
+        return
+
+    model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+    state["audit_trail"].append(f"A88 CRITERIA MODEL {model}; INPUT_BYTES {input_size}")
+    client = ollama.Client(host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=45)
+    for attempt in (1, 2):
+        response = client.chat(model=model, messages=messages, format="json",
+                               options={"temperature": 0.0, "num_predict": 512, "num_ctx": 16384})
+        payload = response["message"]["content"]
+        errors = a88_criteria.proposal_errors(rows, payload, schema)
+        state["audit_trail"].append("A88 CRITERIA MODEL PROPOSAL " + json.dumps({
+            "attempt": attempt, "payload": payload[:4096], "blocked": errors,
+        }, ensure_ascii=False))
+        if not errors or attempt == 2:
+            break
+        messages = [*messages[:1], {"role": "user", "content": json.dumps({
+            **prompt, "previous_attempt_blocked": errors,
+            "correction": ("Chỉ trả tiêu chí được yêu cầu. " if single else "Trả lại cả hai tiêu chí. ")
+                          + "Đọc missing_evidence và sao chép nguyên danh sách "
+                            "evidence_ids của từng tiêu chí, kể cả khi kết luận thiếu bằng chứng.",
+        }, ensure_ascii=False)}]
+        try:
+            validate_budget(messages)
+        except InputBudgetExceeded:
+            state["audit_trail"].append("A88 CRITERIA RETRY INPUT_BUDGET_EXCEEDED")
+            break
+    for row in rows:
+        error = errors.get(row["criterion_id"])
+        row["gate"] = "blocked" if error else "accepted"
+        if error:
+            row.update(block_reason=error, expected_conclusion=row["conclusion"], conclusion=None)
+
+
 def node_verify(state: AgentState):
-    # Evidence-first: keep ONLY IDs genuinely returned by the model and present in
-    # the evidence collected for this evaluation. Ground truth is never read here.
+    # Only keep citations present in the evidence collected for this evaluation.
     available = {ev['evidence_id'] for ev in state['collected_evidences']}
     proposed = state.get('proposed_evidence_ids', [])
     valid = [value for value in proposed if value in available]

@@ -146,9 +146,13 @@ def evaluate(graph, assessment, case, reference, model):
     attempts = [json.loads(line[len(MODEL_TRACE):]) for line in trace if line.startswith(MODEL_TRACE)]
     first = model_rows(attempts)
     final = {row["criterion_id"]: row for row in criteria}
+    rule_events = [json.loads(line[len(a88_criteria.RULE_TRACE):]) for line in trace
+                   if line.startswith(a88_criteria.RULE_TRACE)]
+    rules = {event["criterion_id"]: event for event in rule_events}
     rows = [{
         "criterion_id": criterion, "reference": reference[criterion],
-        "qwen_first": first.get(criterion), "pipeline": final.get(criterion),
+        "qwen_first": None if criterion in rules else first.get(criterion),
+        "rule_decision": rules.get(criterion), "pipeline": final.get(criterion),
         "block_reasons": [attempt["blocked"][criterion] for attempt in attempts if criterion in attempt["blocked"]],
     } for criterion in a88_criteria.CRITERIA]
     return {"case_id": case["case_id"], "asset_id": case["asset_id"], "source_ids": [s["evidence_id"] for s in sources],
@@ -159,16 +163,19 @@ def evaluate(graph, assessment, case, reference, model):
 
 def summarize(cases, *, model_mode):
     rows = [row for case in cases if case["error"] is None for row in case["criteria"]]
+    model_rows = [row for row in rows if row["rule_decision"] is None]
 
-    def counts(stage):
-        compared = [(row["reference"]["conclusion"], (row[stage] or {}).get("conclusion")) for row in rows]
+    def counts(rows_to_compare, stage):
+        compared = [(row["reference"]["conclusion"], (row[stage] or {}).get("conclusion")) for row in rows_to_compare]
         missing = a88_criteria.MISSING
         return {
             "evaluated": sum(actual in VERDICTS for _, actual in compared),
-            "total": len(rows), "correct": sum(expected == actual for expected, actual in compared),
+            "total": len(compared), "correct": sum(expected == actual for expected, actual in compared),
             "missing_correct": sum(actual == expected == missing for expected, actual in compared),
             "missing_expected": sum(expected == missing for expected, _ in compared),
             "missing_false": sum(actual == missing and expected != missing for expected, actual in compared),
+            "missing_called_noncompliant": sum(expected == missing and actual == a88_criteria.FAIL
+                                                 for expected, actual in compared),
             "sufficient_expected": sum(expected != missing for expected, _ in compared),
             "sufficient_fail_correct": sum(actual == expected == a88_criteria.FAIL for expected, actual in compared),
             "sufficient_fail_expected": sum(expected == a88_criteria.FAIL for expected, _ in compared),
@@ -176,7 +183,11 @@ def summarize(cases, *, model_mode):
 
     return {
         "failed_cases": sum(case["error"] is not None for case in cases),
-        "first_model": counts("qwen_first") if model_mode else None, "final": counts("pipeline"),
+        "first_model": counts(model_rows, "qwen_first") if model_mode else None,
+        "rule_decisions": len(rows) - len(model_rows),
+        "cases_with_rule_decision": sum(any(row["rule_decision"] is not None for row in case["criteria"])
+                                        for case in cases),
+        "final": counts(rows, "pipeline"),
         "blocked_proposals": sum(len(row["block_reasons"]) for row in rows) if model_mode else None,
         "criteria_with_block": sum(bool(row["block_reasons"]) for row in rows) if model_mode else None,
         "manual_review": sum(row["pipeline"] is not None and row["pipeline"].get("gate") == "blocked" for row in rows),
