@@ -33,8 +33,8 @@
 | 01/12 | Chạy thử tiếp nhận hồ sơ vá OS và rà nguồn cho sáu control ưu tiên. | Connector đọc **3/3 tệp fixture**, **4/4 test đạt**. Hyper-V chờ cấp quyền và hồ sơ vá. Sáu control chưa có nguồn mới, đã ghi yêu cầu cụ thể cho chủ nguồn. SoA dự thảo, chấm độc lập A.8.8 **0/2**, demo chờ số đo nói và thao tác. [Yêu cầu nguồn](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md#yêu-cầu-nguồn-ưu-tiên-ngày-0112) |
 | 01/12 | Thêm lệnh thu theo lịch 02–05/12 và bảng theo dõi A.8.8 có kiểm SHA-256. | **14/14 test đạt**. Báo cáo thật 01/12 là lượt ngoài lịch dùng cảnh báo mô phỏng. Bốn kỳ thử chưa đến hạn, kỳ 06/12 lúc 19:15 theo dõi riêng. Hyper-V vẫn từ chối quyền đọc, hồ sơ giữ **REWORK**. [Lệnh và bảng theo dõi](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
 | 01/12 | Đối chiếu bản kiểm kê Docker Debian 12 với Debian Security Tracker chính thức, kiểm SHA-256 hai nguồn. | **102/105** dòng đối chiếu được, gồm **53** có cảnh báo khớp ở cấp gói nguồn và **49** không tìm thấy cảnh báo áp dụng. **3** thiếu dữ kiện. Hồ sơ vẫn **REWORK**. [Kết quả và lệnh chạy lại](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) |
-| 01/12 | Nộp báo cáo đối chiếu Debian vào đợt Linux lab, rà `zlib1g:amd64` và lưu nháp cập nhật. | Edge tải đủ hai nguồn khớp SHA-256. Debian có bản sửa `1:1.2.13.dfsg-1+deb12u1`. Nháp **Chờ duyệt**, đầu việc cũ vẫn **REWORK**. [Mã nguồn và nháp](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói) |
-| 01/12 | Rà APT, kiểm kho Bookworm Security có chữ ký, mô phỏng cập nhật và thử phục hồi ảnh gốc. | Chỉ nâng `zlib1g:amd64`, **0 phụ thuộc thay đổi**. Kiểm nén/giải nén trên bản phục hồi đạt. Đã cập nhật nháp **Chờ duyệt**, chưa áp dụng bản vá. [Kết quả kiểm và dòng duyệt](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật) |
+| 01/12 | Nộp báo cáo đối chiếu Debian vào đúng đợt Linux lab và rà cảnh báo cho `zlib1g:amd64`. | Chia báo cáo thành hai phần giữ đủ **105 dòng**. Edge tải lại cả hai phần, khớp SHA-256. Lần nộp lại dùng cùng mã nguồn. Đầu việc cũ vẫn **REWORK**. [Mã nguồn và căn cứ Debian](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói) |
+| 01/12 | Kiểm chỉ mục APT, mô phỏng nâng `zlib1g:amd64` và thử phục hồi từ ảnh gốc. | APT gốc thiếu chỉ mục. Bản sao xác minh kho Bookworm Security và mô phỏng `1:1.2.13.dfsg-1` → `1:1.2.13.dfsg-1+deb12u1`, **0 phụ thuộc thay đổi**. Bản phục hồi khớp hash cơ sở gói và kiểm nén/giải nén đạt. Nháp **Chờ duyệt**. [Kết quả kiểm và dòng duyệt](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật) |
 
 ## Kiểm chứng tự động trên ca lab
 
@@ -58,5 +58,4 @@
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
 | --- | --- | --- | --- | --- |
 | 30/11 | 20:36, 20:52, 22:10, 22:19 | Trần Văn Toàn | `main` | Đồng bộ A.8.19 và ổn định ReAct (`fbf04fd`), tài liệu bảo vệ (`b82a686`), nghiệm thu A.8.8 kèm báo cáo và biên nhận (`6f2602f`), chuẩn hóa nhật ký tuần 8 (`39436db`). |
-| 01/12 | 08:17 | Trần Văn Toàn | `main` | Đồng bộ kịch bản bảo vệ và kết quả rà gói chấm, hồ sơ nguồn tuần 8 (`9c6390c`). |
-| 01/12 | 10:05 | Trần Văn Toàn | `main` | Đồng bộ bản demo tuần 8, kiểm chứng A.8.8 và nghiệm thu lab A.8.13, A.8.15, A.8.19 (`97a7166`). |
+| 01/12 | 08:17, 10:05 | Trần Văn Toàn | `main` | Kịch bản bảo vệ, gói chấm và hồ sơ nguồn (`9c6390c`). Demo tuần 8, kiểm chứng A.8.8 và nghiệm thu lab A.8.13/A.8.15/A.8.19 (`97a7166`). |
