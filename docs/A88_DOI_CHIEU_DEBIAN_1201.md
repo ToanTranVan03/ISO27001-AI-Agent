@@ -41,3 +41,27 @@ Chạy PowerShell từ worktree `main-tuan8-1201`. Lệnh chỉ đọc tệp c�
 ```
 
 Kiểm thử tập trung đạt **24/24**, gồm ghép gói nguồn, sai bản phát hành, thiếu dữ kiện, ánh xạ mơ hồ và thứ tự phiên bản. Phép so độc lập trên đúng container khớp `dpkg --compare-versions` **246/246** cặp. Bộ Python đạt **673**, bỏ qua **8** bài PostgreSQL cần DSN thử. Ruff đạt trên các tệp thay đổi.
+
+## Nộp vào hồ sơ A.8.8 và rà một gói
+
+Ngày **01/12/2026 lúc 12:48 (UTC+7)**, đã nộp báo cáo vào control A.8.8 của đợt Linux lab 2911. Luồng nhập nguồn giới hạn 100.000 ký tự mỗi tệp. Hai phần giữ đủ 105 dòng, mỗi phần ghi vị trí, hash bản báo cáo đầy đủ và phạm vi **đối chiếu kiểm kê tại một thời điểm**. Bản báo cáo đầy đủ, bản kiểm kê và bản Tracker vẫn lưu cục bộ. [Mở đúng phát hiện A.8.8](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e)
+
+| Phần | Mã nguồn | SHA-256 tệp đã nộp |
+| --- | --- | --- |
+| 1 | `WEB-9c1580733fc5c1f422b4ba898e357ac9` | `2cf8efbd08a1f01498e7ef977c22600ab4a5e305eca2860662e44909a0e1e038` |
+| 2 | `WEB-b0745a38230ce7ab3d5c00957649ea3f` | `8a57728e2b728309d65c3f139081a59dde58b50d84ccb9426b335e12e01648f7` |
+
+Đã dùng API để kiểm tra hash, kiểm tra trước khi nộp, tải lại bản gốc và xác nhận lần chạy lại dùng đúng hai mã nguồn trên. Trên Edge, mở cùng phát hiện, tải cả hai tệp bằng nút **Bản gốc**, đọc JSON và xác nhận SHA-256 cùng phạm vi. Đầu việc `82fe9cee-ccba-4606-a2e0-c2e70152082d` vẫn **REWORK**, giữ kết luận **Cải thiện một phần** và biên nhận ứng dụng mẫu trước đó.
+
+| Gói cần rà | Dữ kiện và kết luận |
+| --- | --- |
+| `zlib1g:amd64` | Dòng 105 của bản kiểm kê ghi phiên bản nhị phân `1:1.2.13.dfsg-1`. Lần đọc lại `dpkg-query` xác nhận trạng thái `installed`, kiến trúc amd64 và gói nguồn `zlib` cùng phiên bản. Debian ghi đúng phiên bản Bookworm này bị ảnh hưởng bởi `CVE-2026-27171`. Debian công bố bản sửa `1:1.2.13.dfsg-1+deb12u1` và có gói nhị phân amd64 cùng mốc. Kết luận áp dụng ở cấp gói cài đặt. [CVE trên Tracker](https://security-tracker.debian.org/tracker/CVE-2026-27171) · [DLA-4951-1](https://security-tracker.debian.org/tracker/DLA-4951-1) · [Gói Debian amd64](https://packages.debian.org/bookworm/amd64/zlib1g) |
+| `adduser` `3.134`, `base-passwd` `3.6.1`, `sysvinit-utils` `3.06-4` | Ba dòng vẫn **Chưa đủ dữ kiện**. Cần xác nhận từ Debian cho đúng gói nguồn `adduser`, `base-passwd`, `sysvinit` và bản phát hành Bookworm, gồm trạng thái ảnh hưởng, phạm vi phiên bản và mốc sửa nếu có. |
+
+### Nháp cập nhật để duyệt
+
+Nháp `fed60ac3-99e4-407b-b636-af2db17a4e93` đang **Chờ duyệt kế hoạch**. Đích là container `08b11382ce92` cùng ID đầy đủ và image trong báo cáo. Phạm vi là `zlib1g:amd64` từ `1:1.2.13.dfsg-1` tới `1:1.2.13.dfsg-1+deb12u1` theo DLA-4951-1.
+
+- Trước khi duyệt, IT vận hành lab xác nhận chỉ mục APT có chữ ký từ Bookworm Security, các gói phụ thuộc liên quan và phương án phục hồi phù hợp với container. `apt-cache policy` hiện chỉ thấy phiên bản đang cài. `dpkg --verify` báo thiếu hai tệp changelog tài liệu.
+- Phép đo dự kiến sau khi được duyệt và thực thi gồm phiên bản gói nhị phân và gói nguồn, kiến trúc, trạng thái cài, kiểm tra thư viện và dịch vụ phụ thuộc trên cùng tài sản. Lưu thời điểm, SHA-256 và biên nhận. Đến lúc bàn giao, phiên bản đo được vẫn là `1:1.2.13.dfsg-1`.
+- Hồ sơ quét theo kỳ **02–05/12 lúc 13:00**, kỳ riêng **06/12 lúc 19:15** và hồ sơ vá OS trên VM tiếp tục theo dõi riêng. Ca VM còn chờ mã VM, quyền, mã bản vá, phiếu duyệt và checkpoint. Hai phần vừa nộp bổ sung căn cứ tình trạng gói tại một thời điểm.
