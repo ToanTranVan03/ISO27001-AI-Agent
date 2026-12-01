@@ -1,0 +1,48 @@
+{
+  "protocol": "a88-criterion-lab-suite-v1",
+  "origin": "A88_SYNTHETIC_LAB_ONLY",
+  "rubric_version": "a88-collab-rubric-v1",
+  "cases": {
+    "A88-POST-01": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Compliant",
+        "rationale": "Ba kỳ đều hoàn thành đúng cửa sổ."
+      },
+      "os_patch_verification": {
+        "conclusion": "Non-Compliant",
+        "rationale": "Biên nhận thực thi thành công. Đo sau đúng VM và đúng bản vá xác nhận vẫn vắng mặt."
+      }
+    },
+    "A88-POST-02": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Compliant",
+        "rationale": "Ba bản ghi khóa đúng công cụ và phạm vi."
+      },
+      "os_patch_verification": {
+        "conclusion": "Compliant",
+        "rationale": "Đo sau đúng VM, đúng mã vá và đúng thời điểm xác nhận đã có bản vá. Hồ sơ ghi lý do không cần khởi động lại."
+      }
+    },
+    "A88-POST-03": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Thiếu bản ghi kỳ thứ ba."
+      },
+      "os_patch_verification": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Biên nhận thành công. Hồ sơ vẫn thiếu phép đo sau trên VM."
+      }
+    },
+    "A88-POST-04": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Non-Compliant",
+        "rationale": "Bản ghi sau kỳ thứ ba xác nhận kỳ này bị bỏ lỡ."
+      },
+      "os_patch_verification": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Phép đo sau thấy bản vá trên VM khác. VM cần kiểm chưa có phép đo sau hợp lệ."
+      }
+    }
+  },
+  "source_snapshot_sha256": "aa255ba82f04bf4490a17098c29057cf86c7a211f3dd522a5dd271e303c5af2d"
+}
