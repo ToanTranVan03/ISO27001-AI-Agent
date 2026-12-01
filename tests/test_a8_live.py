@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import json
 import subprocess
 from datetime import datetime, timedelta, timezone
@@ -9,6 +10,7 @@ import pytest
 
 from agent_core import a8_assessment as a8
 from evidence_collectors import a8_live as live
+from evidence_collectors import a815_logging
 from lab_a8.backup_restore import write_exercise
 from test_a8_assessment import api_env  # Shared isolated API storage/actors.
 
@@ -118,6 +120,79 @@ def test_restore_rejects_receipts_from_a_different_capture_asset(tmp_path, monke
     probe(monkeypatch, {path.name: path.read_bytes().decode() for path in output.iterdir()})
     evidence = live.collect_live('conforming', control('A.8.13'))
     assert list(evidence['facts'].values()) == [True, None]
+
+
+@pytest.fixture
+def logging_sources():
+    now = datetime.now(timezone.utc)
+    event = dict(schema='a815-application-event-v1', event_id='ebe6f68e-c060-4e58-aef9-04527488918d',
+                 source_asset_id='test-container', emitted_at=(now - timedelta(seconds=2)).isoformat(),
+                 event='application_start', message='Synthetic event')
+    content = json.dumps(event) + '\n'
+    checksum = hashlib.sha256(content.encode()).hexdigest()
+    seal = dict(schema='a815-log-seal-v1', event_id=event['event_id'], source_asset_id='test-container',
+                artifact='application.log', encoding='UTF-8/LF', sealed_at=(now - timedelta(seconds=1)).isoformat(),
+                byte_length=len(content.encode()), sha256=checksum)
+    receipt = dict(schema='a815-receiver-receipt-v1', receiver_asset_id='lab-receiver',
+                   peer_address='127.0.0.1', received_at=now.isoformat(), payload_sha256=checksum, event=event)
+    return content, seal, receipt, now
+
+
+@pytest.mark.parametrize(('change', 'expected'), [
+    ('none', True), ('appended', False), ('permissions', False), ('missing-seal', None),
+    ('wrong-file', None), ('wrong-encoding', None), ('wrong-time', None),
+])
+def test_structured_application_log_integrity(logging_sources, monkeypatch, change, expected):
+    content, seal, _, now = logging_sources
+    permissions = '644 root root'
+    if change == 'appended':
+        content += 'event=changed-after-integrity-seal\n'
+    if change == 'permissions':
+        permissions = '666 root root'
+    if change == 'wrong-file':
+        seal['artifact'] = 'another.log'
+    if change == 'wrong-encoding':
+        seal['encoding'] = 'UTF-8/CRLF'
+    if change == 'wrong-time':
+        seal['sealed_at'] = (now - timedelta(days=1)).isoformat()
+    probe(monkeypatch, {'application.log': content, 'application.sha256': seal['sha256'], 'resource_stat': permissions,
+                       'application-seal.json': None if change == 'missing-seal' else json.dumps(seal)})
+    evidence = live.collect_live('conforming', control('A.8.15'))
+    assert evidence['facts'] == {'audit_logs_enabled': True, 'logs_integrity_protected': expected}
+
+
+@pytest.mark.parametrize(('change', 'status'), [
+    ('none', 'matched'), ('missing-receipt', 'insufficient_evidence'), ('source-is-receiver', 'insufficient_evidence'),
+    ('wrong-time', 'insufficient_evidence'), ('wrong-hash', 'mismatch'), ('wrong-id', 'mismatch'),
+    ('wrong-source', 'mismatch'), ('wrong-content', 'mismatch'),
+])
+def test_receiver_matches_actual_event(logging_sources, change, status):
+    content, _, receipt, now = logging_sources
+    receiver_asset = 'lab-receiver'
+    if change == 'missing-receipt':
+        receipt = None
+    if change == 'source-is-receiver':
+        receipt['receiver_asset_id'] = receiver_asset = 'test-container'
+    if change == 'wrong-time':
+        receipt['received_at'] = (now - timedelta(days=1)).isoformat()
+    if change == 'wrong-hash':
+        receipt['payload_sha256'] = '0' * 64
+    if change == 'wrong-id':
+        receipt['event']['event_id'] = 'ebe6f68e-c060-4e58-aef9-04527488918e'
+    if change == 'wrong-source':
+        receipt['event']['source_asset_id'] = 'other-asset'
+    if change == 'wrong-content':
+        receipt['event']['message'] = 'Different payload'
+    result = a815_logging.match_delivery(content, 'test-container', now, receipt, receiver_asset)
+    assert result['status'] == status
+
+
+def test_legacy_log_can_still_be_verified(monkeypatch):
+    content = 'event=application_start actor=lab-service\n'
+    probe(monkeypatch, {'application.log': content, 'application.sha256': hashlib.sha256(content.encode()).hexdigest(),
+                       'resource_stat': '644 root root'})
+    evidence = live.collect_live('conforming', control('A.8.15'))
+    assert all(evidence['facts'].values())
 
 
 def test_live_failure_and_stale_time_do_not_pass(monkeypatch):

@@ -12,6 +12,7 @@ import re
 import subprocess
 from copy import deepcopy
 from datetime import datetime, timezone
+from evidence_collectors import a815_logging
 from evidence_collectors.a8_live_extended import SPECS,evaluate as evaluate_extended
 
 PASSIVE_IDS = ('A.8.3', 'A.8.10', 'A.8.13', 'A.8.15', 'A.8.19')
@@ -27,7 +28,8 @@ DESCRIPTIONS = {
                ('backup-receipt.json + restore-receipt.json + backup.dat + backup.sha256 + restored.dat',
                 'Biên nhận khớp bản sao, tài sản, đối tượng và thời điểm. SHA-256 đo lại khớp bản sao đã niêm phong.')],
     'A.8.15': [('application.log', 'Ứng dụng lab thực sự ghi ít nhất một sự kiện.'),
-               ('application.log + application.sha256 + resource_stat', 'Log khớp seal và không cho group/other ghi; chưa kiểm chứng auditd/SIEM.')],
+               ('application.log + application.sha256 + resource_stat + application-seal.json (log có cấu trúc)',
+                'Log khớp seal đúng tệp và không cho group/other ghi. Biên nhận máy thu được đối chiếu riêng.')],
     'A.8.19': [('install_access_rc', 'labworker không có quyền ghi thư mục cài đặt (test -w trả 1).'),
                ('installed.tsv + approved.tsv', 'Inventory dpkg-query lúc thu khớp danh mục phê duyệt của lab; chưa xác nhận quản trị thay đổi ngoài lab.')],
 }
@@ -64,7 +66,7 @@ def _parse(raw):
         if key in values or key not in {'observed_at', 'asset_id', 'write_access_rc', 'resource_stat',
                 'access-review.csv', 'retention.conf', 'deletion-receipt', 'object_exists_rc',
                 'backup.dat', 'backup.sha256', 'restored.dat', 'backup-receipt.json', 'restore-receipt.json',
-                'application.log', 'application.sha256',
+                'application.log', 'application.sha256', 'application-seal.json',
                 'install_access_rc', 'install_stat', 'installed.tsv', 'approved.tsv','probe.json'}:
             raise ValueError('Invalid live probe field')
         values[key] = None if encoded == 'MISSING' else base64.b64decode(encoded, validate=True).decode('utf-8')
@@ -112,7 +114,7 @@ def _restore_matches(text, digest, asset_id, observed):
 def collect_live(profile, control, *, container='iso-a8-lab'):
     if profile not in LIVE_PROFILES:
         raise ValueError('Live lab supports four profiles; stale/conflicting are replay cases only')
-    if not re.fullmatch(r'iso-a8-lab(?:-a813-[0-9a-f]{12})?', container):
+    if not re.fullmatch(r'iso-a8-lab(?:-a81[35]-[0-9a-f]{12})?', container):
         raise ValueError('Invalid live lab container')
     cid = control['control_id']
     facts = {k: None for k in control['checks']}
@@ -196,9 +198,15 @@ def collect_live(profile, control, *, container='iso-a8-lab'):
                 first = check(lambda: digest('backup.dat') == _backup_hash(text))
                 second = check(lambda: _restore_matches(text, digest, values['asset_id'], observed))
             elif cid == 'A.8.15':
-                first = check(lambda: 'event=application_start' in text('application.log'))
-                second = check(lambda: digest('application.log') == text('application.sha256').strip() and
-                               mode('resource_stat') & 0o022 == 0)
+                if values.get('application-seal.json') is not None or (values.get('application.log') or '').lstrip().startswith('{'):
+                    first = check(lambda: a815_logging.read_event(text('application.log'), values['asset_id'], observed))
+                    second = check(lambda: a815_logging.integrity_matches(
+                        text('application.log'), text('application.sha256'), text('application-seal.json'),
+                        values['asset_id'], observed, mode('resource_stat')))
+                else:
+                    first = check(lambda: 'event=application_start' in text('application.log'))
+                    second = check(lambda: digest('application.log') == text('application.sha256').strip() and
+                                   mode('resource_stat') & 0o022 == 0)
             else:
                 first = check(lambda: mode('install_stat')>=0 and denied('install_access_rc'))
                 second = check(lambda: bool(text('installed.tsv').strip()) and text('installed.tsv') == text('approved.tsv'))

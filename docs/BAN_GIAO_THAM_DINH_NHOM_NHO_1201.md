@@ -12,6 +12,8 @@
 
 A.8.13 đã có [biên bản kiểm chứng bổ sung](NGHIEM_THU_KHOI_PHUC_A813_1201.md) truy nguyên sai lệch ở ca lab cũ và lưu lượt mới với biên nhận ghép theo bản sao, tài sản, đối tượng và thời điểm. Hồ sơ này phục vụ minh họa phép thử một tệp mẫu. Nguồn vận hành cần bổ sung vẫn theo bảng trên.
 
+A.8.15 đã có [biên bản so log nguồn và máy thu trong Docker](NGHIEM_THU_NHAT_KY_A815_1201.md). Biên bản truy được nguyên nhân lệch seal ở hai trace cũ và lưu hai biên nhận máy thu trên sự kiện thử mới. Nguồn vận hành cần bổ sung vẫn theo bảng trên.
+
 1. Đăng nhập bằng tài khoản được phân công trong đợt chính và bấm link control. Trong **Đọc tiêu chí & bổ sung bằng chứng**, mở gói có đúng mã nguồn ở bảng trên, kiểm tra thời điểm, đích và giới hạn mẫu.
 2. Mở **Thẩm định kết luận trên nguồn hiện hành** để ghi nhận xét từng tiêu chí, kèm nguồn và phần chưa xác minh. Người phụ trách mở **Tính áp dụng & kế hoạch xử lý** để xác định áp dụng hoặc loại trừ có căn cứ. Với control áp dụng, ghi người làm, hạn hoặc kỳ rà và cách kiểm tra lại.
 3. Vào **Báo cáo & xuất SoA → Hồ sơ nào còn chặn trình duyệt?** để xem điều kiện còn thiếu. Ba control đều chưa có quyết định áp dụng và thẩm định hiện hành. Người phụ trách còn phải xác nhận phiên bản rubric trước khi trình duyệt SoA. [Điều kiện chi tiết](DIEU_KIEN_DUYET_SOA_56.md)

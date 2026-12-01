@@ -22,6 +22,7 @@
 | 01/12 | Chạy bù bộ kiểm thử PostgreSQL trên DB cô lập và rà phiếu A.8.8 trả về. | **8/8 bài đạt**, không lỗi hoặc bỏ qua. ZIP khớp SHA-256, chấm độc lập vẫn **0/2 nhãn hợp lệ** và tỷ lệ để trống. [Lệnh chạy và kết quả](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql) |
 | 01/12 | Chạy bù PostgreSQL tại `7061fd2` và rà minh chứng cho demo 5 phút trên mã `106584e`. | **8/8 bài đạt**. Đối chiếu báo cáo Edge, biên nhận, PDF và Excel theo mã lượt. Đã chốt trang kết quả, còn chờ thời lượng diễn tập, kiểm chứng vá OS trên VM thật và phiếu độc lập **0/2**. [Kiểm thử](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo) · [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) |
 | 01/12 | Truy vết A.8.13 và thêm kiểm tra biên nhận gắn đúng bản sao, tài sản, đối tượng và thời điểm. | **4/4 ca Docker** khớp rubric lab. Khôi phục sai bị ghi không đạt ở tiêu chí, thiếu biên nhận trả chưa đủ bằng chứng. SoA giữ dự thảo. [Biên bản và minh chứng](../docs/NGHIEM_THU_KHOI_PHUC_A813_1201.md) |
+| 01/12 | Truy nguyên lệch seal A.8.15 và đối chiếu log nguồn với biên nhận trên container thu riêng. | **3/3 ca Docker** khớp dự kiến. Hai sự kiện gửi khớp biên nhận, ca chỉ có log cục bộ ghi thiếu bằng chứng giao nhận. Hồi quy A.8.13 **4/4**. [Biên bản và minh chứng](../docs/NGHIEM_THU_NHAT_KY_A815_1201.md) |
 
 ## Kiểm chứng tự động trên ca lab
 

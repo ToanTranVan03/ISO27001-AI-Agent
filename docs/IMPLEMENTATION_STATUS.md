@@ -30,6 +30,7 @@
 - Phase 09/14 đã chạy hai bộ nguồn đã khóa và hồi quy Edge với bản `106584e`. Qwen lần đầu khớp **7/7** và **5/5** tiêu chí được giao. Rubric chốt tám tiêu chí thiếu bằng chứng và pipeline khớp **12/12** và **8/8**. Ca 06 giữ đúng. `pytest -q` đạt 615 bài, 8 bài cần DSN bỏ qua. [Bảng trước–sau và trace JSON](HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
 - Phase 13/15 đã rà hồ sơ demo ở `7061fd2`. `python -X utf8 -m alembic upgrade head` hoàn tất trên DB thử pgvector và `python -X utf8 -m pytest -v -ra tests/test_postgres.py` đạt **8/8**. Đã mở báo cáo Edge đã lưu, biên nhận, PDF và Excel, đối chiếu mã truy vết. Chờ Toàn bấm giờ diễn tập, nghiệm thu vá OS trên VM thật và phiếu độc lập A.8.8. [Trang kết quả và lệnh kiểm thử](CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo)
 - Phase 10 đã kiểm chứng A.8.13 trên Docker riêng bằng `python -m lab_a8.verify_a813`. Bốn ca khớp rubric lab, gồm thiếu biên nhận dù hai tệp có cùng hash. Pytest tập trung 48 bài đạt, toàn bộ pytest 626 đạt. Chờ log và biên bản vận hành để thẩm định. [Báo cáo và lệnh chạy](NGHIEM_THU_KHOI_PHUC_A813_1201.md)
+- Phase 10 đã truy nguyên seal A.8.15 và kiểm hai tiêu chí log cục bộ cùng biên nhận từ container thu. `python -m lab_a8.verify_a815` đạt 3/3 ca, hồi quy A.8.13 đạt 4/4. Pytest tập trung 64 bài đạt, toàn bộ pytest 642 đạt. Chờ nguồn log và xác nhận nhận sự kiện trên hệ thống vận hành. [Báo cáo và lệnh chạy](NGHIEM_THU_NHAT_KY_A815_1201.md)
 
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 

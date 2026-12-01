@@ -15,7 +15,7 @@ emit() {
   printf '\n'
 }
 value() { printf '%s\t' "$1"; printf '%s' "$2" | base64 -w 0; printf '\n'; }
-if [ "$2" = A.8.13 ]; then
+if [ "$2" = A.8.13 ] || [ "$2" = A.8.15 ]; then
   value observed_at "$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)"
 else
   value observed_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -44,9 +44,12 @@ case "$2" in
     emit restore-receipt.json "$backup_root/restore-receipt.json"
     ;;
   A.8.15)
-    emit application.log "$root/logs/application.log"
-    emit application.sha256 "$root/logs/application.sha256"
-    value resource_stat "$(stat -c '%a %U %G' "$root/logs/application.log")"
+    log_root="/lab/a815/$1"
+    if [ ! -d "$log_root" ]; then log_root="$root/logs"; fi
+    emit application.log "$log_root/application.log"
+    emit application.sha256 "$log_root/application.sha256"
+    emit application-seal.json "$log_root/application-seal.json"
+    value resource_stat "$(stat -c '%a %U %G' "$log_root/application.log")"
     ;;
   A.8.19)
     if su -s /bin/sh labworker -c "test -w '$root/install'"; then rc=0; else rc=$?; fi

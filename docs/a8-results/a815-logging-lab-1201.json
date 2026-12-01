@@ -1,0 +1,332 @@
+{
+  "scope": "isolated-synthetic-application-log-delivery",
+  "control": {
+    "control_id": "A.8.15",
+    "name": "Logging",
+    "source": "Logging",
+    "checks": [
+      "audit_logs_enabled",
+      "logs_integrity_protected"
+    ],
+    "owner": "SOC",
+    "applicable": true,
+    "inclusion_reason": "Doanh nghiệp lab sử dụng dịch vụ Logging; lựa chọn trong phạm vi kỹ thuật của đồ án.",
+    "applicability_approved": false,
+    "rubric_version": "a8-live-v2-active",
+    "scope_note": "Phép thử đại diện trên tài nguyên container; không đại diện toàn bộ control/ISMS.",
+    "criteria": [
+      {
+        "check": "audit_logs_enabled",
+        "raw_source": "application.log",
+        "pass_condition": "Ứng dụng lab thực sự ghi ít nhất một sự kiện.",
+        "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+        "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+        "verification_kind": "live-container-observation"
+      },
+      {
+        "check": "logs_integrity_protected",
+        "raw_source": "application.log + application.sha256 + resource_stat + application-seal.json (log có cấu trúc)",
+        "pass_condition": "Log khớp seal đúng tệp và không cho group/other ghi. Biên nhận máy thu được đối chiếu riêng.",
+        "missing_condition": "Thiếu tệp/trường, sai định dạng hoặc nguồn không đọc được => unknown; không tự coi là đạt.",
+        "fail_condition": "Có đủ dữ liệu nhưng không thỏa điều kiện pass.",
+        "verification_kind": "live-container-observation"
+      }
+    ],
+    "review_status": "PENDING_HUMAN_APPROVAL"
+  },
+  "assessor": "rules",
+  "implementation_sha256": "256113b6edd2d625484b1f30550597aa586a6efffbfad9716ca6fdd85f562a2a",
+  "topology": {
+    "source_asset": "146ea8ca3b12",
+    "receiver_asset": "iso-a8-lab-a815-34a4ae60406e-receiver",
+    "receiver_container_id": "a864ced58d1b5e2b3127f53cd02662a3ecf653ebd64d0dbbe802cfd8f6395fb0",
+    "listener": "127.0.0.1:18150",
+    "network": "shared loopback, no external interfaces"
+  },
+  "passed": true,
+  "cases": [
+    {
+      "profile": "conforming",
+      "event_id": "9c5dd30c-fa33-4896-b4cd-56cbf9508b6c",
+      "expected": "Compliant",
+      "evidence": {
+        "evidence_id": "A8LIVE-f61b80e00094acd2b097f906",
+        "source": "live-container://A.8.15",
+        "source_sha256": "f61b80e00094acd2b097f9063b17494ef04eabbc4fb6e7ae7b8b375c69128120",
+        "collected_at": "2026-12-01T02:55:56.407788+00:00",
+        "observed_at": "2026-12-01T02:55:56.390284Z",
+        "asset_id": "146ea8ca3b12",
+        "control_id": "A.8.15",
+        "facts": {
+          "audit_logs_enabled": true,
+          "logs_integrity_protected": true
+        },
+        "artifacts": [
+          {
+            "artifact": "observed_at",
+            "content": "2026-12-01T02:55:56.390284Z",
+            "sha256": "a404172c08a38b609933713667474dfb2172a639c24b543327f652a6e91d524a"
+          },
+          {
+            "artifact": "asset_id",
+            "content": "146ea8ca3b12",
+            "sha256": "265297a32642e3c8a9f432b5368e45bf25aecd9fdc70a9f65fbfbff19c8a289e"
+          },
+          {
+            "artifact": "application.log",
+            "content": "{\"emitted_at\": \"2026-12-01T02:55:56.282060+00:00\", \"event\": \"application_start\", \"event_id\": \"9c5dd30c-fa33-4896-b4cd-56cbf9508b6c\", \"message\": \"Synthetic A.8.15 service startup\", \"schema\": \"a815-application-event-v1\", \"source_asset_id\": \"146ea8ca3b12\"}\n",
+            "sha256": "68e3e6b5c7b985bffc9887bd6821eb438d12ab8a05ed8161354a2eba11f438d1"
+          },
+          {
+            "artifact": "application.sha256",
+            "content": "68e3e6b5c7b985bffc9887bd6821eb438d12ab8a05ed8161354a2eba11f438d1\n",
+            "sha256": "e2b6eeb55cdb9fbfe93d7b91307ff53aa9794cca712cc4ecbb8976409f3234bb"
+          },
+          {
+            "artifact": "application-seal.json",
+            "content": "{\"artifact\": \"application.log\", \"byte_length\": 254, \"encoding\": \"UTF-8/LF\", \"event_id\": \"9c5dd30c-fa33-4896-b4cd-56cbf9508b6c\", \"schema\": \"a815-log-seal-v1\", \"sealed_at\": \"2026-12-01T02:55:56.282270+00:00\", \"sha256\": \"68e3e6b5c7b985bffc9887bd6821eb438d12ab8a05ed8161354a2eba11f438d1\", \"source_asset_id\": \"146ea8ca3b12\"}",
+            "sha256": "69eba8e899abb2b8812cb33555120ef36af7d4701ee674c15da6a59c67dd4a06"
+          },
+          {
+            "artifact": "resource_stat",
+            "content": "644 root root",
+            "sha256": "b9f0b72765fd8a7e8740f30f05af0fa9b4c6ce0bc9b67f5a48360ceceeee59d3"
+          }
+        ],
+        "collection_errors": [],
+        "is_synthetic": true,
+        "transport": "live",
+        "source_kind": "live-container-observation",
+        "probe_kind": "read-only-resource-observation",
+        "observation_available": true,
+        "freshness_note": "Observed now in an isolated, intentionally configured lab; not production evidence."
+      },
+      "result": {
+        "status": "Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A8LIVE-f61b80e00094acd2b097f906"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected_delivery": "matched",
+      "delivery": {
+        "event_id": "9c5dd30c-fa33-4896-b4cd-56cbf9508b6c",
+        "source_asset_id": "146ea8ca3b12",
+        "receiver_asset_id": "iso-a8-lab-a815-34a4ae60406e-receiver",
+        "status": "matched",
+        "received_at": "2026-12-01T02:55:56.290337+00:00"
+      },
+      "passed": true,
+      "receiver_artifact": {
+        "artifact": "9c5dd30c-fa33-4896-b4cd-56cbf9508b6c.json",
+        "content": "{\"event\": {\"emitted_at\": \"2026-12-01T02:55:56.282060+00:00\", \"event\": \"application_start\", \"event_id\": \"9c5dd30c-fa33-4896-b4cd-56cbf9508b6c\", \"message\": \"Synthetic A.8.15 service startup\", \"schema\": \"a815-application-event-v1\", \"source_asset_id\": \"146ea8ca3b12\"}, \"payload_sha256\": \"68e3e6b5c7b985bffc9887bd6821eb438d12ab8a05ed8161354a2eba11f438d1\", \"peer_address\": \"127.0.0.1\", \"received_at\": \"2026-12-01T02:55:56.290337+00:00\", \"receiver_asset_id\": \"iso-a8-lab-a815-34a4ae60406e-receiver\", \"schema\": \"a815-receiver-receipt-v1\"}",
+        "sha256": "dafc9d5f7c1e960957a96838704afdb1367e014c0cd1c51cd0634db0b2b60410"
+      }
+    },
+    {
+      "profile": "mixed",
+      "event_id": "4a362cc3-67a7-4d9d-8e83-77500b93bc04",
+      "expected": "Partially Compliant",
+      "evidence": {
+        "evidence_id": "A8LIVE-6cb58374fbcffd17725fc5ff",
+        "source": "live-container://A.8.15",
+        "source_sha256": "6cb58374fbcffd17725fc5ff500f048d2702eb04cfef83de246bcee22056ac96",
+        "collected_at": "2026-12-01T02:55:57.039319+00:00",
+        "observed_at": "2026-12-01T02:55:57.019762Z",
+        "asset_id": "146ea8ca3b12",
+        "control_id": "A.8.15",
+        "facts": {
+          "audit_logs_enabled": true,
+          "logs_integrity_protected": false
+        },
+        "artifacts": [
+          {
+            "artifact": "observed_at",
+            "content": "2026-12-01T02:55:57.019762Z",
+            "sha256": "403cf2e7cfebd57ab5b0a5a35646f6d30b225673da217f4f510839305876bb0e"
+          },
+          {
+            "artifact": "asset_id",
+            "content": "146ea8ca3b12",
+            "sha256": "265297a32642e3c8a9f432b5368e45bf25aecd9fdc70a9f65fbfbff19c8a289e"
+          },
+          {
+            "artifact": "application.log",
+            "content": "{\"emitted_at\": \"2026-12-01T02:55:56.907519+00:00\", \"event\": \"application_start\", \"event_id\": \"4a362cc3-67a7-4d9d-8e83-77500b93bc04\", \"message\": \"Synthetic A.8.15 service startup\", \"schema\": \"a815-application-event-v1\", \"source_asset_id\": \"146ea8ca3b12\"}\nevent=changed-after-integrity-seal\n",
+            "sha256": "ddfd7792fcfb3e51e3dbfb0c735fe57f39dfd5d8662adb70981addc490350ad4"
+          },
+          {
+            "artifact": "application.sha256",
+            "content": "f802f417bf527bc28b72ff8d793c332b03a9c85b15de9a213e9095713e889781\n",
+            "sha256": "89af9c340fe6c1ff03715d1a66fccba465e0c126a794e9e975cb7b710bbdef14"
+          },
+          {
+            "artifact": "application-seal.json",
+            "content": "{\"artifact\": \"application.log\", \"byte_length\": 254, \"encoding\": \"UTF-8/LF\", \"event_id\": \"4a362cc3-67a7-4d9d-8e83-77500b93bc04\", \"schema\": \"a815-log-seal-v1\", \"sealed_at\": \"2026-12-01T02:55:56.907713+00:00\", \"sha256\": \"f802f417bf527bc28b72ff8d793c332b03a9c85b15de9a213e9095713e889781\", \"source_asset_id\": \"146ea8ca3b12\"}",
+            "sha256": "e348c74f8e2c48ec20100df5ce66c472fdcff3505e64d4dcb1487350600435db"
+          },
+          {
+            "artifact": "resource_stat",
+            "content": "644 root root",
+            "sha256": "b9f0b72765fd8a7e8740f30f05af0fa9b4c6ce0bc9b67f5a48360ceceeee59d3"
+          }
+        ],
+        "collection_errors": [],
+        "is_synthetic": true,
+        "transport": "live",
+        "source_kind": "live-container-observation",
+        "probe_kind": "read-only-resource-observation",
+        "observation_available": true,
+        "freshness_note": "Observed now in an isolated, intentionally configured lab; not production evidence."
+      },
+      "result": {
+        "status": "Partially Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A8LIVE-6cb58374fbcffd17725fc5ff"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected_delivery": "matched",
+      "delivery": {
+        "event_id": "4a362cc3-67a7-4d9d-8e83-77500b93bc04",
+        "source_asset_id": "146ea8ca3b12",
+        "receiver_asset_id": "iso-a8-lab-a815-34a4ae60406e-receiver",
+        "status": "matched",
+        "received_at": "2026-12-01T02:55:56.913642+00:00"
+      },
+      "passed": true,
+      "receiver_artifact": {
+        "artifact": "4a362cc3-67a7-4d9d-8e83-77500b93bc04.json",
+        "content": "{\"event\": {\"emitted_at\": \"2026-12-01T02:55:56.907519+00:00\", \"event\": \"application_start\", \"event_id\": \"4a362cc3-67a7-4d9d-8e83-77500b93bc04\", \"message\": \"Synthetic A.8.15 service startup\", \"schema\": \"a815-application-event-v1\", \"source_asset_id\": \"146ea8ca3b12\"}, \"payload_sha256\": \"f802f417bf527bc28b72ff8d793c332b03a9c85b15de9a213e9095713e889781\", \"peer_address\": \"127.0.0.1\", \"received_at\": \"2026-12-01T02:55:56.913642+00:00\", \"receiver_asset_id\": \"iso-a8-lab-a815-34a4ae60406e-receiver\", \"schema\": \"a815-receiver-receipt-v1\"}",
+        "sha256": "61eb7279a2c3ab40cd353c05e370e0852701d26fc8f911aef03e603e6c1adf0d"
+      }
+    },
+    {
+      "profile": "incomplete",
+      "event_id": "42a0395e-695d-4708-b030-097ca80d971a",
+      "expected": "Compliant",
+      "evidence": {
+        "evidence_id": "A8LIVE-07aaecfb87a5ab9e9ad6f286",
+        "source": "live-container://A.8.15",
+        "source_sha256": "07aaecfb87a5ab9e9ad6f286248952d4c3752b84963b4df69d6d259629e088c6",
+        "collected_at": "2026-12-01T02:55:57.655295+00:00",
+        "observed_at": "2026-12-01T02:55:57.637217Z",
+        "asset_id": "146ea8ca3b12",
+        "control_id": "A.8.15",
+        "facts": {
+          "audit_logs_enabled": true,
+          "logs_integrity_protected": true
+        },
+        "artifacts": [
+          {
+            "artifact": "observed_at",
+            "content": "2026-12-01T02:55:57.637217Z",
+            "sha256": "2ea682e160c57549e6f3ff8cdc8f535c781e9c6cd21119bdbf25d2db199ab18d"
+          },
+          {
+            "artifact": "asset_id",
+            "content": "146ea8ca3b12",
+            "sha256": "265297a32642e3c8a9f432b5368e45bf25aecd9fdc70a9f65fbfbff19c8a289e"
+          },
+          {
+            "artifact": "application.log",
+            "content": "{\"emitted_at\": \"2026-12-01T02:55:57.528579+00:00\", \"event\": \"application_start\", \"event_id\": \"42a0395e-695d-4708-b030-097ca80d971a\", \"message\": \"Synthetic A.8.15 service startup\", \"schema\": \"a815-application-event-v1\", \"source_asset_id\": \"146ea8ca3b12\"}\n",
+            "sha256": "4688f2afe87a3733714f720efcb9b130ce4fe67173e5332f81ae6c8700567793"
+          },
+          {
+            "artifact": "application.sha256",
+            "content": "4688f2afe87a3733714f720efcb9b130ce4fe67173e5332f81ae6c8700567793\n",
+            "sha256": "2a1984f4d28e70e447eaef3f00ca2a2f017340780f913e036f58c52d282330eb"
+          },
+          {
+            "artifact": "application-seal.json",
+            "content": "{\"artifact\": \"application.log\", \"byte_length\": 254, \"encoding\": \"UTF-8/LF\", \"event_id\": \"42a0395e-695d-4708-b030-097ca80d971a\", \"schema\": \"a815-log-seal-v1\", \"sealed_at\": \"2026-12-01T02:55:57.528817+00:00\", \"sha256\": \"4688f2afe87a3733714f720efcb9b130ce4fe67173e5332f81ae6c8700567793\", \"source_asset_id\": \"146ea8ca3b12\"}",
+            "sha256": "a684afb94bab9ffb8c7d9657289f947f81f0dc77d5628fa7644853c80445a55c"
+          },
+          {
+            "artifact": "resource_stat",
+            "content": "644 root root",
+            "sha256": "b9f0b72765fd8a7e8740f30f05af0fa9b4c6ce0bc9b67f5a48360ceceeee59d3"
+          }
+        ],
+        "collection_errors": [],
+        "is_synthetic": true,
+        "transport": "live",
+        "source_kind": "live-container-observation",
+        "probe_kind": "read-only-resource-observation",
+        "observation_available": true,
+        "freshness_note": "Observed now in an isolated, intentionally configured lab; not production evidence."
+      },
+      "result": {
+        "status": "Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A8LIVE-07aaecfb87a5ab9e9ad6f286"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected_delivery": "insufficient_evidence",
+      "delivery": {
+        "event_id": "42a0395e-695d-4708-b030-097ca80d971a",
+        "source_asset_id": "146ea8ca3b12",
+        "receiver_asset_id": "iso-a8-lab-a815-34a4ae60406e-receiver",
+        "status": "insufficient_evidence",
+        "reason": "receiver_receipt_missing"
+      },
+      "passed": true,
+      "receiver_artifact": null
+    }
+  ],
+  "a813_regression": [
+    {
+      "profile": "conforming",
+      "status": "Compliant",
+      "expected": "Compliant",
+      "facts": {
+        "backup_success": true,
+        "restore_test_passed": true
+      },
+      "evidence_id": "A8LIVE-19c93f4f339e367b1da82cd3",
+      "source_sha256": "19c93f4f339e367b1da82cd333f07bf866d8311ac655eec8777132a73db754cd",
+      "passed": true
+    },
+    {
+      "profile": "mixed",
+      "status": "Partially Compliant",
+      "expected": "Partially Compliant",
+      "facts": {
+        "backup_success": true,
+        "restore_test_passed": false
+      },
+      "evidence_id": "A8LIVE-75d9b38f792f87311dcf18d6",
+      "source_sha256": "75d9b38f792f87311dcf18d67d4c21d797977bd226a1598f5ab0e9a18b8bf8b5",
+      "passed": true
+    },
+    {
+      "profile": "incomplete",
+      "status": "Insufficient Evidence",
+      "expected": "Insufficient Evidence",
+      "facts": {
+        "backup_success": true,
+        "restore_test_passed": null
+      },
+      "evidence_id": "A8LIVE-e059dba8350c3a006bcce358",
+      "source_sha256": "e059dba8350c3a006bcce358b34ac0f624eb60ff3a4363560ef875a5c80bfdb6",
+      "passed": true
+    },
+    {
+      "profile": "nonconforming",
+      "status": "Non-Compliant",
+      "expected": "Non-Compliant",
+      "facts": {
+        "backup_success": false,
+        "restore_test_passed": false
+      },
+      "evidence_id": "A8LIVE-cfb028bab9021c858ff8b929",
+      "source_sha256": "cfb028bab9021c858ff8b92937633c991cd00eea1fd40f01ee78f8103da79ab2",
+      "passed": true
+    }
+  ]
+}
