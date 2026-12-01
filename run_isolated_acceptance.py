@@ -252,6 +252,7 @@ def main():
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
+    parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
@@ -346,6 +347,7 @@ def main():
                 runner=ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
                 specs=['tests/live-isolated.spec.js']+(['tests/live-orchestration.spec.js'] if args.extended else [])+(['tests/live-remediation.spec.js'] if args.remediation else [])+(['tests/live-z-governance.spec.js'] if args.governance else [])+(['tests/live-zz-clients.spec.js'] if args.clients else [])+(['tests/live-zzz-employee-workflows.spec.js'] if args.employee_workflows else [])
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
+                if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:

@@ -1,0 +1,2314 @@
+{
+  "title": "SoA dự thảo — toàn bộ phạm vi 56 control của đồ án",
+  "approval": "DRAFT_NOT_APPROVED",
+  "scope": "8 control A.6, 14 control A.7, 34 control A.8; không đồng nghĩa toàn bộ Annex A/ISMS.",
+  "entries": [
+    {
+      "control_id": "A.6.1",
+      "name": "Screening",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.2",
+      "name": "Terms and conditions of employment",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.3",
+      "name": "Information security awareness, education and training",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.4",
+      "name": "Disciplinary process",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.5",
+      "name": "Responsibilities after termination or change of employment",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.6",
+      "name": "Confidentiality or non-disclosure agreements",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.7",
+      "name": "Remote working",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.6.8",
+      "name": "Information security event reporting",
+      "pillar": "Con người",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.1",
+      "name": "Physical security perimeters",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.2",
+      "name": "Physical entry",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.3",
+      "name": "Securing offices, rooms and facilities",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.4",
+      "name": "Physical security monitoring",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.5",
+      "name": "Protecting against physical and environmental threats",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.6",
+      "name": "Working in secure areas",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.7",
+      "name": "Clear desk and clear screen",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.8",
+      "name": "Equipment siting and protection",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.9",
+      "name": "Security of assets off-premises",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.10",
+      "name": "Storage media",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.11",
+      "name": "Supporting utilities",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.12",
+      "name": "Cabling security",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.13",
+      "name": "Equipment maintenance",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.7.14",
+      "name": "Secure disposal or re-use of equipment",
+      "pillar": "Phần cứng / vật lý",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.1",
+      "name": "User endpoint devices",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.2",
+      "name": "Privileged access rights",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.3",
+      "name": "Information access restriction",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.4",
+      "name": "Access to source code",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.5",
+      "name": "Secure authentication",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.6",
+      "name": "Capacity management",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.7",
+      "name": "Protection against malware",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.8",
+      "name": "Management of technical vulnerabilities",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.9",
+      "name": "Configuration management",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.10",
+      "name": "Information deletion",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.11",
+      "name": "Data masking",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.12",
+      "name": "Data leakage prevention",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.13",
+      "name": "Information backup",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": true,
+      "applicability_reason": "DỮ LIỆU THỬ · A.8.13 áp dụng cho dịch vụ tương ứng trong đợt thử.",
+      "applicability_recorded_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+      "implementation_status": "Insufficient Evidence",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": true,
+      "human_review": {
+        "control_id": "A.8.13",
+        "review_token": "6d4c7f32c0f2ba1beac9a962567cea5ed88c73b6833b652a28ec4a08c896514d",
+        "conclusion": "Insufficient Evidence",
+        "rationale": "DỮ LIỆU THỬ · Bằng chứng lab đại diện. Hash bản sao khớp seal của một tệp mẫu, còn thiếu log sao lưu vận hành theo kỳ. Phép khôi phục conforming khớp SHA-256, còn thiếu biên bản đúng hệ thống và căn cứ RPO/RTO.",
+        "evidence_ids": [
+          "WEB-fce3ca11f06113eac85321dd06e800e8"
+        ],
+        "criteria_reviews": [
+          {
+            "criterion_index": 0,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · Hash bản sao khớp seal của một tệp mẫu, còn thiếu log sao lưu vận hành theo kỳ.",
+            "evidence_ids": [
+              "WEB-fce3ca11f06113eac85321dd06e800e8"
+            ]
+          },
+          {
+            "criterion_index": 1,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · Phép khôi phục conforming khớp SHA-256, còn thiếu biên bản đúng hệ thống và căn cứ RPO/RTO.",
+            "evidence_ids": [
+              "WEB-fce3ca11f06113eac85321dd06e800e8"
+            ]
+          }
+        ],
+        "reviewed_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+        "reviewed_at": "2026-12-01T04:05:06.383444+00:00",
+        "protocol": "human-criteria-review-v2",
+        "machine_conclusion": "Chưa đánh giá"
+      },
+      "evidence_ids": [
+        "WEB-fce3ca11f06113eac85321dd06e800e8"
+      ],
+      "evidence_hashes": [
+        "462746ec440bacbb5b19dfa8b9995434248285ebc28a1244f09b92a26f7cc73f"
+      ],
+      "assessment_state": "not_evaluated",
+      "treatment": "Hash bản sao khớp seal của một tệp mẫu, còn thiếu log sao lưu vận hành theo kỳ. Phép khôi phục conforming khớp SHA-256, còn thiếu biên bản đúng hệ thống và căn cứ RPO/RTO.",
+      "treatment_owner": "IT vận hành lab · vai trò thử",
+      "treatment_due": "2026-12-31",
+      "verification_plan": "Thu nguồn vận hành đúng tài sản rồi đối chiếu từng tiêu chí.",
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.14",
+      "name": "Redundancy of information processing facilities",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.15",
+      "name": "Logging",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": true,
+      "applicability_reason": "DỮ LIỆU THỬ · A.8.15 áp dụng cho dịch vụ tương ứng trong đợt thử.",
+      "applicability_recorded_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+      "implementation_status": "Insufficient Evidence",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": true,
+      "human_review": {
+        "control_id": "A.8.15",
+        "review_token": "21b4a6e6b3f4ad9acb0293aaf6e2c1b1cb2cd0e92b7606cf2598aaadd847fe3f",
+        "conclusion": "Insufficient Evidence",
+        "rationale": "DỮ LIỆU THỬ · Bằng chứng lab đại diện. Ca conforming có sự kiện và biên nhận máy thu Docker, còn thiếu log từ hệ thống vận hành. Log mẫu nguyên vẹn theo seal, còn thiếu chính sách lưu giữ và cấu hình máy thu thực tế.",
+        "evidence_ids": [
+          "WEB-e405588b4f363c0fbaff39f7f0cd6b9a"
+        ],
+        "criteria_reviews": [
+          {
+            "criterion_index": 0,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · Ca conforming có sự kiện và biên nhận máy thu Docker, còn thiếu log từ hệ thống vận hành.",
+            "evidence_ids": [
+              "WEB-e405588b4f363c0fbaff39f7f0cd6b9a"
+            ]
+          },
+          {
+            "criterion_index": 1,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · Log mẫu nguyên vẹn theo seal, còn thiếu chính sách lưu giữ và cấu hình máy thu thực tế.",
+            "evidence_ids": [
+              "WEB-e405588b4f363c0fbaff39f7f0cd6b9a"
+            ]
+          }
+        ],
+        "reviewed_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+        "reviewed_at": "2026-12-01T04:05:08.688822+00:00",
+        "protocol": "human-criteria-review-v2",
+        "machine_conclusion": "Chưa đánh giá"
+      },
+      "evidence_ids": [
+        "WEB-e405588b4f363c0fbaff39f7f0cd6b9a"
+      ],
+      "evidence_hashes": [
+        "b1dc74414a3e80005f6fd72a1d4a2c1957dd55257c3622af532141a334aab5d8"
+      ],
+      "assessment_state": "not_evaluated",
+      "treatment": "Ca conforming có sự kiện và biên nhận máy thu Docker, còn thiếu log từ hệ thống vận hành. Log mẫu nguyên vẹn theo seal, còn thiếu chính sách lưu giữ và cấu hình máy thu thực tế.",
+      "treatment_owner": "IT vận hành lab · vai trò thử",
+      "treatment_due": "2026-12-31",
+      "verification_plan": "Thu nguồn vận hành đúng tài sản rồi đối chiếu từng tiêu chí.",
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.16",
+      "name": "Monitoring activities",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.17",
+      "name": "Clock synchronization",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.18",
+      "name": "Use of privileged utility programs",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.19",
+      "name": "Installation of software on operational systems",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": true,
+      "applicability_reason": "DỮ LIỆU THỬ · A.8.19 áp dụng cho dịch vụ tương ứng trong đợt thử.",
+      "applicability_recorded_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+      "implementation_status": "Insufficient Evidence",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": true,
+      "human_review": {
+        "control_id": "A.8.19",
+        "review_token": "807f7bcc9adaaaab790a0aa40ae857b8694bcfb2e249ff6a337c1972a9a39c1c",
+        "conclusion": "Insufficient Evidence",
+        "rationale": "DỮ LIỆU THỬ · Bằng chứng lab đại diện. Ca approved đo labadmin được ghi và labworker bị từ chối, còn thiếu cấu hình quyền cài thực tế. base-files khớp danh mục lab, còn thiếu danh mục doanh nghiệp đang hiệu lực và log hoặc phiếu cài đặt.",
+        "evidence_ids": [
+          "WEB-77ab4ce3ef570302765b125dbb5947bb",
+          "WEB-aa940b8a182742692cdd917297e046ae",
+          "WEB-231d908f8832bc80310d6dbab4a0df30",
+          "WEB-cd3751cdbf351933e88a75e2cbfea108"
+        ],
+        "criteria_reviews": [
+          {
+            "criterion_index": 0,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · Ca approved đo labadmin được ghi và labworker bị từ chối, còn thiếu cấu hình quyền cài thực tế.",
+            "evidence_ids": [
+              "WEB-77ab4ce3ef570302765b125dbb5947bb"
+            ]
+          },
+          {
+            "criterion_index": 1,
+            "verdict": "unknown",
+            "rationale": "DỮ LIỆU THỬ · base-files khớp danh mục lab, còn thiếu danh mục doanh nghiệp đang hiệu lực và log hoặc phiếu cài đặt.",
+            "evidence_ids": [
+              "WEB-aa940b8a182742692cdd917297e046ae",
+              "WEB-231d908f8832bc80310d6dbab4a0df30",
+              "WEB-cd3751cdbf351933e88a75e2cbfea108"
+            ]
+          }
+        ],
+        "reviewed_by": "773ff7ac-2f5b-4043-bb7e-2cf3df8fb76c",
+        "reviewed_at": "2026-12-01T04:05:12.422633+00:00",
+        "protocol": "human-criteria-review-v2",
+        "machine_conclusion": "Chưa đánh giá"
+      },
+      "evidence_ids": [
+        "WEB-77ab4ce3ef570302765b125dbb5947bb",
+        "WEB-aa940b8a182742692cdd917297e046ae",
+        "WEB-231d908f8832bc80310d6dbab4a0df30",
+        "WEB-cd3751cdbf351933e88a75e2cbfea108"
+      ],
+      "evidence_hashes": [
+        "09d08db33c60f295171b7ac0232a2395eaf49940c2bec284dc33cd5a8af571d6",
+        "8693be1423830b78ed47a4563317ba15460ff7acb29b18f37bfab2a22a9560e6",
+        "f0bd93bee7f32d334661f36c476ecfaaa62e963989cbfa1b0b2a5017b4cd3c46",
+        "8b9692b55f155dcd9f10c407030f79a9f3a409fa4b9fc2463c52aa6d907ac1a1"
+      ],
+      "assessment_state": "not_evaluated",
+      "treatment": "Ca approved đo labadmin được ghi và labworker bị từ chối, còn thiếu cấu hình quyền cài thực tế. base-files khớp danh mục lab, còn thiếu danh mục doanh nghiệp đang hiệu lực và log hoặc phiếu cài đặt.",
+      "treatment_owner": "IT vận hành lab · vai trò thử",
+      "treatment_due": "2026-12-31",
+      "verification_plan": "Thu nguồn vận hành đúng tài sản rồi đối chiếu từng tiêu chí.",
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.20",
+      "name": "Networks security",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.21",
+      "name": "Security of network services",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.22",
+      "name": "Segregation of networks",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.23",
+      "name": "Web filtering",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.24",
+      "name": "Use of cryptography",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.25",
+      "name": "Secure development life cycle",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.26",
+      "name": "Application security requirements",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.27",
+      "name": "Secure system architecture and engineering principles",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.28",
+      "name": "Secure coding",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.29",
+      "name": "Security testing in development and acceptance",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.30",
+      "name": "Outsourced development",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.31",
+      "name": "Separation of development, test and production environments",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.32",
+      "name": "Change management",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": true,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.33",
+      "name": "Test information",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    },
+    {
+      "control_id": "A.8.34",
+      "name": "Protection of information systems during audit testing",
+      "pillar": "Phần mềm / kỹ thuật",
+      "applicable": null,
+      "applicability_reason": "Chờ người phụ trách xác định; không tự loại trừ control chưa triển khai.",
+      "applicability_recorded_by": null,
+      "implementation_status": "Chưa đánh giá",
+      "machine_conclusion": "Chưa đánh giá",
+      "human_review_current": false,
+      "human_review": null,
+      "evidence_ids": [],
+      "evidence_hashes": [],
+      "assessment_state": "not_evaluated",
+      "treatment": "Chờ xác định kế hoạch xử lý/thu thập bằng chứng.",
+      "treatment_owner": null,
+      "treatment_due": null,
+      "verification_plan": null,
+      "priority_experiment": false,
+      "experiment_is_formal_conclusion": false,
+      "note": "Kết quả ca thử A.8 không tự thay thế đánh giá toàn đợt; chưa tự phê duyệt."
+    }
+  ],
+  "fingerprint": "0b51bc5a7e375c1d3d4c5967e97d9d8b0641ccf6b6a6bbd034d7b5f61497eb6e",
+  "human_approval": null,
+  "pending_controls": [
+    "A.6.1",
+    "A.6.2",
+    "A.6.3",
+    "A.6.4",
+    "A.6.5",
+    "A.6.6",
+    "A.6.7",
+    "A.6.8",
+    "A.7.1",
+    "A.7.2",
+    "A.7.3",
+    "A.7.4",
+    "A.7.5",
+    "A.7.6",
+    "A.7.7",
+    "A.7.8",
+    "A.7.9",
+    "A.7.10",
+    "A.7.11",
+    "A.7.12",
+    "A.7.13",
+    "A.7.14",
+    "A.8.1",
+    "A.8.2",
+    "A.8.3",
+    "A.8.4",
+    "A.8.5",
+    "A.8.6",
+    "A.8.7",
+    "A.8.8",
+    "A.8.9",
+    "A.8.10",
+    "A.8.11",
+    "A.8.12",
+    "A.8.14",
+    "A.8.16",
+    "A.8.17",
+    "A.8.18",
+    "A.8.20",
+    "A.8.21",
+    "A.8.22",
+    "A.8.23",
+    "A.8.24",
+    "A.8.25",
+    "A.8.26",
+    "A.8.27",
+    "A.8.28",
+    "A.8.29",
+    "A.8.30",
+    "A.8.31",
+    "A.8.32",
+    "A.8.33",
+    "A.8.34"
+  ],
+  "approval_ready": false,
+  "pending_rubric_approval": true,
+  "readiness": {
+    "protocol": "scope56-approval-v2-followup",
+    "as_of": "2026-12-01",
+    "timezone": "Asia/Bangkok",
+    "controls": [
+      {
+        "control_id": "A.6.1",
+        "name": "Screening",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.2",
+        "name": "Terms and conditions of employment",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.3",
+        "name": "Information security awareness, education and training",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.4",
+        "name": "Disciplinary process",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.5",
+        "name": "Responsibilities after termination or change of employment",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.6",
+        "name": "Confidentiality or non-disclosure agreements",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.7",
+        "name": "Remote working",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.6.8",
+        "name": "Information security event reporting",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.1",
+        "name": "Physical security perimeters",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.2",
+        "name": "Physical entry",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.3",
+        "name": "Securing offices, rooms and facilities",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.4",
+        "name": "Physical security monitoring",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.5",
+        "name": "Protecting against physical and environmental threats",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.6",
+        "name": "Working in secure areas",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.7",
+        "name": "Clear desk and clear screen",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.8",
+        "name": "Equipment siting and protection",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.9",
+        "name": "Security of assets off-premises",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.10",
+        "name": "Storage media",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.11",
+        "name": "Supporting utilities",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.12",
+        "name": "Cabling security",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.13",
+        "name": "Equipment maintenance",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.7.14",
+        "name": "Secure disposal or re-use of equipment",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.1",
+        "name": "User endpoint devices",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.2",
+        "name": "Privileged access rights",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.3",
+        "name": "Information access restriction",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.4",
+        "name": "Access to source code",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.5",
+        "name": "Secure authentication",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.6",
+        "name": "Capacity management",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.7",
+        "name": "Protection against malware",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.8",
+        "name": "Management of technical vulnerabilities",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.9",
+        "name": "Configuration management",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.10",
+        "name": "Information deletion",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.11",
+        "name": "Data masking",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.12",
+        "name": "Data leakage prevention",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.13",
+        "name": "Information backup",
+        "applicable": true,
+        "blockers": [],
+        "blocker_labels": [],
+        "ready": true,
+        "owner": "IT vận hành lab · vai trò thử",
+        "due_date": "2026-12-31",
+        "due_state": "scheduled"
+      },
+      {
+        "control_id": "A.8.14",
+        "name": "Redundancy of information processing facilities",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.15",
+        "name": "Logging",
+        "applicable": true,
+        "blockers": [],
+        "blocker_labels": [],
+        "ready": true,
+        "owner": "IT vận hành lab · vai trò thử",
+        "due_date": "2026-12-31",
+        "due_state": "scheduled"
+      },
+      {
+        "control_id": "A.8.16",
+        "name": "Monitoring activities",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.17",
+        "name": "Clock synchronization",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.18",
+        "name": "Use of privileged utility programs",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.19",
+        "name": "Installation of software on operational systems",
+        "applicable": true,
+        "blockers": [],
+        "blocker_labels": [],
+        "ready": true,
+        "owner": "IT vận hành lab · vai trò thử",
+        "due_date": "2026-12-31",
+        "due_state": "scheduled"
+      },
+      {
+        "control_id": "A.8.20",
+        "name": "Networks security",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.21",
+        "name": "Security of network services",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.22",
+        "name": "Segregation of networks",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.23",
+        "name": "Web filtering",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.24",
+        "name": "Use of cryptography",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.25",
+        "name": "Secure development life cycle",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.26",
+        "name": "Application security requirements",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.27",
+        "name": "Secure system architecture and engineering principles",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.28",
+        "name": "Secure coding",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.29",
+        "name": "Security testing in development and acceptance",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.30",
+        "name": "Outsourced development",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.31",
+        "name": "Separation of development, test and production environments",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.32",
+        "name": "Change management",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.33",
+        "name": "Test information",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      },
+      {
+        "control_id": "A.8.34",
+        "name": "Protection of information systems during audit testing",
+        "applicable": null,
+        "blockers": [
+          "applicability_missing"
+        ],
+        "blocker_labels": [
+          "Chưa ghi quyết định tính áp dụng"
+        ],
+        "ready": false,
+        "owner": null,
+        "due_date": null,
+        "due_state": "not_recorded"
+      }
+    ],
+    "total_controls": 56,
+    "ready_controls": 3,
+    "pending_controls": [
+      "A.6.1",
+      "A.6.2",
+      "A.6.3",
+      "A.6.4",
+      "A.6.5",
+      "A.6.6",
+      "A.6.7",
+      "A.6.8",
+      "A.7.1",
+      "A.7.2",
+      "A.7.3",
+      "A.7.4",
+      "A.7.5",
+      "A.7.6",
+      "A.7.7",
+      "A.7.8",
+      "A.7.9",
+      "A.7.10",
+      "A.7.11",
+      "A.7.12",
+      "A.7.13",
+      "A.7.14",
+      "A.8.1",
+      "A.8.2",
+      "A.8.3",
+      "A.8.4",
+      "A.8.5",
+      "A.8.6",
+      "A.8.7",
+      "A.8.8",
+      "A.8.9",
+      "A.8.10",
+      "A.8.11",
+      "A.8.12",
+      "A.8.14",
+      "A.8.16",
+      "A.8.17",
+      "A.8.18",
+      "A.8.20",
+      "A.8.21",
+      "A.8.22",
+      "A.8.23",
+      "A.8.24",
+      "A.8.25",
+      "A.8.26",
+      "A.8.27",
+      "A.8.28",
+      "A.8.29",
+      "A.8.30",
+      "A.8.31",
+      "A.8.32",
+      "A.8.33",
+      "A.8.34"
+    ],
+    "by_blocker": {
+      "applicability_missing": 53
+    },
+    "past_due_controls": [],
+    "global_blockers": [
+      "rubric_not_approved"
+    ],
+    "approval_ready": false,
+    "note": "Điều kiện trình duyệt SoA của đồ án, không phải tỷ lệ đạt ISO. Hạn kế hoạch đã qua là cảnh báo cần rà; không tự kết luận chưa hoàn thành, không tự gia hạn hoặc duyệt."
+  },
+  "approval_protocol": "scope56-approval-v2-followup",
+  "approval_note": "Chỉ phê duyệt phạm vi 56 control của đồ án; không chứng nhận toàn ISMS."
+}
