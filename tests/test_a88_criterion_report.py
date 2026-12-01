@@ -88,6 +88,20 @@ def test_both_missing_without_source_in_main_graph(monkeypatch):
     assert result["compliance_status"] == a88_criteria.MISSING
     assert [row["conclusion"] for row in report["criteria"]] == [a88_criteria.MISSING] * 2
     assert all(row["missing_evidence"] and row["evidence_ids"] == [] for row in report["criteria"])
+    assert all(row["gate"] == "rubric_direct" for row in report["criteria"])
+
+
+def test_unverified_scan_does_not_stop_model_reviewing_valid_patch(monkeypatch):
+    def classify(rows):
+        assert [row["criterion_id"] for row in rows] == [a88_criteria.PATCH]
+        assert rows[0]["patch_evidence"]["after_measurement"]["patch_present"] is False
+        return proposal(rows)
+
+    _, report = graph(monkeypatch, scan_sources()[:2] + patch_sources(), classify)
+    scan, patch = report["criteria"]
+    assert scan["gate"] == "rubric_direct" and scan["conclusion"] == a88_criteria.MISSING
+    assert scan["decision_source"] == "a88_scan_evidence_validation"
+    assert patch["gate"] == "accepted" and patch["conclusion"] == a88_criteria.FAIL
 
 
 def test_different_criterion_results_derive_control_conclusion(monkeypatch):

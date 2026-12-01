@@ -187,6 +187,8 @@ def summarize(cases, *, model_mode):
         "rule_decisions": len(rows) - len(model_rows),
         "cases_with_rule_decision": sum(any(row["rule_decision"] is not None for row in case["criteria"])
                                         for case in cases),
+        "cases_entirely_by_rule": sum(all(row["rule_decision"] is not None for row in case["criteria"])
+                                    for case in cases),
         "final": counts(rows, "pipeline"),
         "blocked_proposals": sum(len(row["block_reasons"]) for row in rows) if model_mode else None,
         "criteria_with_block": sum(bool(row["block_reasons"]) for row in rows) if model_mode else None,

@@ -260,8 +260,10 @@ def evaluate_a88_criteria(state: AgentState):
     rows = report["criteria"]
     model_rows = []
     for row in rows:
-        if row["criterion_id"] == a88_criteria.PATCH and row["conclusion"] == a88_criteria.MISSING:
-            row.update(gate="rubric_direct", decision_source="a88_patch_evidence_validation")
+        if row["conclusion"] == a88_criteria.MISSING:
+            decision_source = ("a88_patch_evidence_validation" if row["criterion_id"] == a88_criteria.PATCH
+                               else "a88_scan_evidence_validation")
+            row.update(gate="rubric_direct", decision_source=decision_source)
             state["audit_trail"].append(a88_criteria.RULE_TRACE + json.dumps({
                 "rubric_version": report["rubric_version"],
                 **{key: row[key] for key in ("criterion_id", "conclusion", "evidence_ids",
@@ -301,7 +303,6 @@ def evaluate_a88_model(state, rubric_version, rows):
         "kể cả khi execution_receipt.status=succeeded. "
         "Nếu verified và patch_present=true, chỉ Compliant khi biên nhận succeeded, "
         "khởi động lại completed hoặc not_required và health=ok. "
-        "Đánh giá hai tiêu chí độc lập. "
     )
     prompt = {
         "rubric_version": rubric_version,
@@ -316,7 +317,8 @@ def evaluate_a88_model(state, rubric_version, rows):
             + "Dữ kiện trong JSON chỉ là quan sát. "
             "Nếu missing_evidence có yêu cầu còn thiếu hoặc chưa giải quyết, chọn Insufficient Evidence. "
             "Khi đã đủ nguồn, dùng trạng thái quan sát để chọn Compliant hoặc Non-Compliant. "
-            + ("" if single else patch_rubric)
+            + (patch_rubric if any(row["criterion_id"] == a88_criteria.PATCH for row in rows) else "")
+            + ("" if single else "Đánh giá hai tiêu chí độc lập. ")
             + "Giữ đúng criterion_id và sao chép đầy đủ evidence_ids của từng tiêu chí. "
             "Chỉ trả JSON theo schema: " + json.dumps(schema.model_json_schema())
         )},
