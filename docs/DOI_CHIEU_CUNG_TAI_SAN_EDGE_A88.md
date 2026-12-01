@@ -48,4 +48,15 @@ Rà lại ngày 01/12/2026: SHA-256 của ZIP và năm mục trong manifest kh�
 
 Khi có phiếu hợp lệ, ghi từng tiêu chí, kết luận hai bên, nguồn và lý do bất đồng. Mẫu số khớp chuyên gia là số tiêu chí có nhãn hợp lệ. Tỷ lệ báo thiếu đúng dùng số tiêu chí tham chiếu xác nhận thiếu làm mẫu số. Báo riêng số lần báo thiếu nhầm trên các tiêu chí được xác nhận có đủ căn cứ. Chỉ tính đúng/sai cấp control khi đủ nhãn của cả hai tiêu chí. Chỉ so thời gian khi hai bên dùng cùng phạm vi và mốc đo. Ghi tỷ lệ trống khi mẫu số bằng 0.
 
+**Kiểm tra tiếp nhận sau mốc `626c5f8`, ngày 01/12.** ZIP vẫn khớp SHA-256 và hash từng tệp. Chưa thấy phiếu trả về của lượt `032917c6-262d-4d02-af28-88ed8adfa387` trong các tệp tiếp nhận đã rà.
+
+| Chỉ số | Kết quả hiện tại |
+| --- | --- |
+| Tiêu chí có nhãn độc lập hợp lệ | **0/2** |
+| Số kết luận Agent khớp / số tiêu chí có nhãn hợp lệ | — |
+| Tỷ lệ khớp chuyên gia | — |
+| Thời gian chấm và bất đồng theo tiêu chí | Chờ phiếu |
+
+Người chấm gửi bản CSV đã điền và ghi kèm mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận chưa xem kết quả Agent của đúng lượt này. Với mỗi tiêu chí, cần kết luận, tên tệp và trường viện dẫn, lý do áp dụng rubric. **Chưa đủ bằng chứng** là một kết luận hợp lệ nếu chỉ rõ nguồn còn thiếu và lý do. Nếu có số đo, gửi giờ bắt đầu, giờ nộp và múi giờ. Điều phối viên giữ nguyên phiếu gốc, đối chiếu hash nguồn với manifest và ghi rõ trường cần bổ sung trước khi đưa dòng vào mẫu số. Theo dõi bộ bốn ca trong [hồ sơ riêng](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md).
+
 Nếu chuẩn bị lượt kỹ thuật mới, cần bản sao lab được phép, phiên bản công cụ và profile có phép kiểm khớp trực tiếp tiêu chí. Chốt ánh xạ trước khi chạy. Với hai tiêu chí hiện tại, muốn có tham chiếu đầy đủ cần lịch sử quét cùng đích và bộ hồ sơ vá trên VM. Cài công cụ chỉ để lấy thêm thông tin cấu hình hoặc phiên bản hiện hành vẫn để mẫu số so sánh hai tiêu chí ở 0.

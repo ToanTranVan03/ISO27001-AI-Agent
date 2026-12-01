@@ -15,6 +15,7 @@
 | 30/11 | Rà và công khai minh chứng lab cần cho buổi bảo vệ. | PDF, Excel và biên nhận tải từ GitHub khớp SHA-256. Lượt kiểm thử cục bộ mặc định đạt **587 test Python**, bỏ qua 8 test cần DB riêng. **CI Ubuntu và Windows đều đạt.** [Kết quả CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/46447304424) |
 | 01/12 | Chốt kịch bản 5 phút theo cùng hồ sơ ReAct A.8.8 đến xác minh. Rà minh chứng, gói chấm mù và thư mục tiếp nhận nguồn. | Trace, biên nhận, PDF và Excel khớp mã truy vết. Kịch bản trình bày **Cải thiện một phần / REWORK**. Hai bộ chấm độc lập đang **0/2** và **0/4**. Chưa có nguồn mới trong 56 manifest tiếp nhận. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Đầu vào còn chờ](../docs/CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai) |
 | 01/12 | Rà sáu nguồn lab của A.8.13, A.8.15 và A.8.19. Chuẩn bị hồ sơ theo tiêu chí và xuất lại SoA dự thảo. | Sáu nguồn đọc được và khớp hash. Đã chỉ ra phần bao phủ và đầu vào từng control còn thiếu. Cả ba chờ người đánh giá và quyết định áp dụng. A.6.2 vẫn chờ Nhân sự, A.8.8 vẫn **0/2**. [Bàn giao thẩm định](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) |
+| 01/12 | Kiểm lại phiếu trả về, manifest tiếp nhận và trạng thái SoA trước khi thẩm định. | A.8.8 vẫn **0/2** nhãn hợp lệ, để trống số khớp và tỷ lệ. Ba control và A.6.2 chưa có nguồn mới. Fingerprint SoA khớp bản dự thảo nội bộ. Đã ghi đầu vào cần nhận và người phụ trách. [Hồ sơ bàn giao](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) |
 
 ## Theo dõi công việc tuần 8
 

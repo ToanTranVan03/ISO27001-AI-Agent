@@ -16,6 +16,10 @@
 
 ## SoA và đầu vào còn chờ
 
+Rà lại sau mốc `626c5f8` ngày 01/12: manifest của ba control và A.6.2 vẫn trống. API vẫn trả hai nguồn lab đọc được cho mỗi control trong bảng. Cả ba chưa có thẩm định hiện hành hoặc quyết định áp dụng. SoA 56 dòng vẫn `DRAFT_NOT_APPROVED` và fingerprint khớp bản xuất nội bộ. Các kết quả không khớp về khôi phục, seal log và danh mục vẫn được giữ theo mã nguồn trên.
+
+Khi nhận bộ nguồn mới, người tiếp nhận ghi mã tài sản hoặc dịch vụ, khoảng thời gian, nơi xuất và người cung cấp. Kiểm tệp đọc được và tính SHA-256 trước khi đưa vào đúng control. Với A.8.13, log và biên bản cần đối chiếu cùng bộ sao lưu hoặc mã lần thử. Với A.8.15, ghép sự kiện gửi và nhận theo mã sự kiện hoặc dấu thời gian. Với A.8.19, đối chiếu danh mục đúng phiên bản, hiệu lực, đích và vai trò tài khoản. Ghi riêng nguồn thiếu hoặc không khớp để người đánh giá xử lý. Quyết định áp dụng do người phụ trách ghi riêng với kết luận theo tiêu chí.
+
 - Đã xuất SoA mới từ API vào `work/soa56-review-draft-1201.json` để rà nội bộ. Dự thảo có 56 dòng, 19 control có nguồn ngoài preset, 18 có nguồn đạt kiểm tra khả năng đọc, 0 quyết định áp dụng và 0 thẩm định hiện hành. Fingerprint trước và sau rà khớp. [Ma trận yêu cầu nguồn](PHIEU_THU_NGUON_38_2911.md)
 - **A.6.2** còn dùng nguồn trích được một ký tự và có lỗi `too_little_extracted_text`. Thư mục tiếp nhận mới chỉ có manifest trống và hướng dẫn. Nhân sự/ATTT cần bản hợp đồng hoặc phụ lục được phép dùng, có điều khoản ATTT, ngày hiệu lực, phạm vi và căn cứ ký. Giữ bản có dữ liệu nhân sự trong kho nội bộ.
 - **A.8.8** chờ phiếu độc lập **0/2**, tỷ lệ để trống. Toàn gửi riêng ZIP hai tiêu chí cho người có chuyên môn chưa xem kết quả Agent. Tiếp tục kỳ kiểm kê **06/12 lúc 19:15 (UTC+7)**. Ca vá OS chờ quản lý lab xác nhận VM, bản vá và phiếu duyệt. Thời lượng demo chờ Toàn bấm giờ cả lời nói và thao tác. [Quy trình nhận phiếu](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md) · [Lịch và ca vá OS](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
