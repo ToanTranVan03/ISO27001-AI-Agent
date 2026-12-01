@@ -1,6 +1,8 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
-[Kịch bản 5 phút](#kịch-bản-5-phút) · [Nhật ký tuần 8](../ke_hoach_nhat_ky_tuan/TUAN_08.md)
+**Bản demo tuần 8** · Mã đã nghiệm thu `106584e` · Mốc báo cáo đã lưu `7061fd2`
+
+[Kết quả A.8.8](#kiểm-chứng-tự-động-trên-ca-lab) · [Kịch bản 5 phút](#kịch-bản-5-phút) · [Lệnh mở demo](#lệnh-mở-demo) · [Kiểm thử PostgreSQL](#kiểm-thử-postgresql-bản-demo) · [Nhật ký tuần 8](../ke_hoach_nhat_ky_tuan/TUAN_08.md)
 
 | Minh chứng | Kết quả và phạm vi |
 | --- | --- |
@@ -14,17 +16,25 @@
 | **Đối chiếu AI tham khảo · Hai tiêu chí Edge A.8.8** | Codex đã biết kết quả Agent. Đã chấm **2/2 tiêu chí**, khớp căn cứ thiếu bằng chứng **2/2** khi đối chiếu lý do cấp control. Agent có **0 cặp nhãn cấp tiêu chí** để so trực tiếp. [Bảng từng tiêu chí](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) |
 | **A.8.8 · Kết luận từng tiêu chí, lượt mới** | Lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` lưu hai kết luận **Chưa đủ bằng chứng**, viện dẫn lần lượt bản kiểm kê dùng cảnh báo mô phỏng và hai phép đọc hiện trạng Debian. Đề xuất **Không đạt** cho vá OS ở lần đầu bị chặn. Qwen sửa ở lần thử lại. Chưa có phiếu chuyên gia của lượt mới. [Bảng nghiệm thu](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md) · [JSON](a8-results/a88-criterion-edge-1201.json) |
 | **Chấm độc lập · Lượt A.8.8 mới** | ZIP đã khóa ba nguồn và rubric của chính lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`. Đã thử tiếp nhận phiếu hợp lệ và sai hash bằng fixture. Hiện **0/2 tiêu chí có nhãn hợp lệ**, số khớp và tỷ lệ để trống. [Hướng dẫn nhận phiếu và bảng đối chiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
-| **Kiểm thử PostgreSQL · Tuần 8** | Chạy bù **8/8 bài đạt, 0 lỗi, 0 bỏ qua** trên DB thử cô lập `compliance_ai_test`. [Lệnh chạy và kết quả](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql) |
+| **Kiểm thử PostgreSQL · Bản demo** | Chạy bù trên `7061fd2`, **8/8 bài đạt** trong 9,47 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
 | **Đối chiếu AI tham khảo · A.8.8** | Codex khớp **4/4** với luật và **4/4** với pipeline Qwen trên bộ bốn ca. Codex đã xem kết quả máy. [Bảng đối chiếu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88) |
 | **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Đây là kết quả của toàn pipeline, gồm cổng và Qwen. [Bảng kết quả lịch sử](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
 
 ## Kiểm chứng tự động trên ca lab
 
-Sáu ca mô phỏng A.8.8, 12 tiêu chí đã khóa đáp án trước khi chạy Qwen thật qua LangGraph. Qwen lần đầu và pipeline cuối đều khớp **11/12**. Báo thiếu đúng **5/5** và báo thiếu nhầm **0/7**. Ở một tiêu chí vá OS, Qwen đề xuất đạt hai lần dù đo lại chưa có bản vá. Cổng chặn cả hai đề xuất và chuyển tiêu chí sang rà thủ công. Lượt Edge đã khóa và kết quả chấm độc lập **0/2** được theo dõi riêng. [Bộ ca, bảng kết quả và trace gốc](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
+Hai bộ ca A.8.8 dùng nguồn mô phỏng, đáp án thiết kế đã khóa và rubric `a88-collab-rubric-v1`. Cột Qwen chỉ đếm tiêu chí được giao cho mô hình. Cột pipeline đếm toàn bộ tiêu chí.
 
-Sau khi tách biên nhận, phép đo sau và tính hợp lệ, Qwen trả **Không đạt** cho A88-LAB-06 ngay lần đầu, đúng với phép đo lại `patch_present: false`. Trên bộ cũ, Qwen lần đầu và pipeline cuối cùng khớp **10/12**, hai tiêu chí thiếu hoặc mâu thuẫn chuyển rà. Trên bốn ca mới, cả hai giai đoạn khớp **7/8** và một tiêu chí thiếu phép đo chuyển rà. [Bảng trước–sau và trace theo ca](KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
+| Mốc | Qwen lần đầu khớp | Rubric chốt trực tiếp | Pipeline khớp | Minh chứng |
+| --- | ---: | ---: | ---: | --- |
+| Sáu ca cũ trước sửa | 11/12 | 0 | 11/12 | [Kết quả gốc](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md) |
+| Sáu ca cũ sau sửa phép đo | 10/12 | 0 | 10/12 | [Trace](a8-results/a88-criterion-lab-original-after-1201.json) |
+| Bốn ca mới sau sửa phép đo | 7/8 | 0 | 7/8 | [Trace](a8-results/a88-criterion-lab-new-after-1201.json) |
+| Sáu ca cũ ở `106584e` | **7/7** | **5** | **12/12** | [Báo cáo gốc](a8-results/a88-criterion-lab-original-rule-final-1201.json) |
+| Bốn ca mới ở `106584e` | **5/5** | **3** | **8/8** | [Báo cáo gốc](a8-results/a88-criterion-lab-new-rule-final-1201.json) |
 
-Bản hồi quy cuối `106584e` chốt trực tiếp các tiêu chí A.8.8 khi rubric xác định hồ sơ chưa đủ. Qwen lần đầu khớp **7/7** tiêu chí được giao ở bộ cũ và **5/5** ở bộ mới. Rubric chốt lần lượt **5** và **3** tiêu chí. Pipeline khớp **12/12** và **8/8**, giữ ca 06 đúng, 0 đề xuất bị chặn và 0 tiêu chí chuyển rà. Hồi quy tải báo cáo trên Edge đã đạt. Đề xuất dùng bản này cho demo lab mô phỏng. [Bảng hồi quy và nguồn gốc từng quyết định](HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
+Ca **A88-LAB-06** có biên nhận `WEB-2add1eac108e3d6fb5b0d95efc8cba91` báo thực thi thành công. Phép đo sau `WEB-e6930a83359fee2494cd01ede7c892fd` được xác nhận đúng VM mô phỏng `A88-FIXTURE-VM-06`, đúng bản vá `FIXTURE-DEB-001` và đo sau khi thực thi. Giá trị `patch_present: false` xác nhận bản vá vắng mặt, nên rubric yêu cầu **Không đạt**. Ở **A88-POST-03**, hồ sơ có biên nhận nhưng thiếu phép đo sau. Ở **A88-POST-04**, phép đo đến từ VM khác. Rubric chốt **Chưa đủ bằng chứng** cho hai ca đó. [Bảng trước–sau đầy đủ và trace](HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
+
+Ở mốc cuối, cả hai bộ có **0 đề xuất bị chặn, 0 tiêu chí chuyển rà**. Lượt Edge hồi quy `516d3840-80d0-4f6a-b238-7ba73f90ed85` mở và tải JSON chứa hai kết luận **Chưa đủ bằng chứng**. Đồ thị chạy **8,625 giây**, thao tác Edge **11,307 giây**. Hiệu lực vá OS trên VM thật còn chờ nghiệm thu. Chấm độc lập của lượt đã khóa vẫn **0/2**, tỷ lệ để trống. [Báo cáo Edge hồi quy](a8-results/a88-edge-rule-final-1201.json)
 
 ## A.8.19 · Bảng đã kiểm với báo cáo gốc
 
@@ -40,7 +50,7 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` trong ABC Linux lab. Bấm giờ ở câu mở đầu. Nếu giao diện không sẵn sàng, trình bày cùng lượt bằng trace, biên nhận và báo cáo sau xác minh. [Trace A.8.8](a8-results/a88-react-retained-draft-1130.json) · [Biên nhận](a8-results/a88-react-remediation-receipt-1130.json) · [PDF](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](a8-results/a88-react-remediation-verified-1130.xlsx)
+Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` trong ABC Linux lab. Bấm giờ ở câu mở đầu. Khi trình bày ngoại tuyến, dùng trace lúc tạo nháp cho bước thu nguồn, biên nhận cho phép đo lại và PDF trang 3 hoặc sheet **Verification** cho kết luận **Cải thiện một phần / REWORK**. Trên giao diện, xem `REQUEST_REVIEW` ở quyết định sau đo lại của đầu việc. [Trace A.8.8](a8-results/a88-react-retained-draft-1130.json) · [Biên nhận](a8-results/a88-react-remediation-receipt-1130.json) · [PDF](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](a8-results/a88-react-remediation-verified-1130.xlsx)
 
 ### 0:00–0:30 · Mở ca A.8.8
 
@@ -78,11 +88,36 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 **Thao tác** — Quay lại bảng kết quả đầu trang. Dừng đồng hồ sau câu cuối.
 
-**Nói** — “Kết quả lịch sử khớp đáp án thiết kế 214 trên 216 lượt. Đối chiếu kỹ thuật A.8.19 khớp 3 trên 3 ở cấp gói. Hai tiêu chí A.8.8 đang chờ nhãn độc lập nên nhóm để trống tỷ lệ khớp chuyên gia. Em xin hết.”
+**Nói** — “Trên hai bộ ca mô phỏng A.8.8, pipeline khớp 12 trên 12 và 8 trên 8 tiêu chí. Một phép đo hợp lệ xác nhận bản vá vắng mặt dẫn đến Không đạt. Thiếu phép đo hợp lệ dẫn đến Chưa đủ bằng chứng. Mốc lịch sử riêng là 214 trên 216 lượt khớp đáp án thiết kế. Nhóm vẫn chờ nghiệm thu trên VM thật và phiếu chuyên gia cho hai tiêu chí đã khóa.”
 
 **Thời gian thao tác Edge đã đo** — **23,448 giây** từ bấm đánh giá đến tải JSON của lượt chính. Thời gian đồ thị **21,672 giây** nằm trong khoảng này. Phê duyệt, thực thi và xác minh diễn ra sau đó.
 
 **Ghi sau khi diễn tập** — Ngày ______ · Thời lượng nói và thao tác ______ phút ______ giây · Dùng giao diện hay báo cáo đã lưu ______ · Đoạn đã lược ______.
+
+### Lệnh mở demo
+
+Ưu tiên [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46c9-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Nếu API giữ lại đã dừng, chạy từ thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+
+```powershell
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
+```
+
+Để tái hiện riêng bước đánh giá qua Edge trên mã `106584e`, chạy từ checkout đã cài dependency, build frontend và cấu hình PostgreSQL cục bộ, Docker lab và Ollama. Runner tạo lượt và DB thử mới. Mở trace đã lưu nếu cần trình bày đúng các mã nêu trong kịch bản.
+
+```powershell
+python -X utf8 run_isolated_acceptance.py --execute --a88-react-only --headed --output work/a88-week8-demo-replay.json
+```
+
+## Kiểm thử PostgreSQL bản demo
+
+Ngày 01/12/2026, chạy tại HEAD `7061fd20d086b4e282a9709b67723b68cbc5723b`. Phần chênh lệch từ `106584e` chỉ gồm tài liệu và báo cáo JSON. Dùng container `pgvector/pgvector:pg16` tạm, dữ liệu trên tmpfs và cổng loopback động. Cấu hình ba biến `TEST_*_DATABASE_URL` cho các vai trò migration, app và evaluator trong DB `compliance_ai_test`.
+
+```powershell
+..\..\.venv\Scripts\python.exe -X utf8 -m alembic upgrade head
+..\..\.venv\Scripts\python.exe -X utf8 -m pytest -v -ra tests/test_postgres.py
+```
+
+Alembic hoàn tất. **8 bài đạt trong 9,47 giây**, 0 lỗi, 0 bỏ qua. Container đã dọn. Lượt `pytest -q` mặc định đạt 615 bài, bỏ qua 8 bài cần DSN. Frontend lint và build đạt. Build ghi cảnh báo bundle trên 500 kB. Log lần chạy riêng lưu cục bộ tại `work/postgres-week8-demo-final-1201.log` trong worktree tuần 8.
 
 ## Đã xong · Minh chứng · Còn chờ ai
 

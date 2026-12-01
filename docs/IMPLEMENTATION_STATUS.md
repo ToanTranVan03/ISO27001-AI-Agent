@@ -28,6 +28,7 @@
 - Phase 14 đã kiểm chứng **6 ca A.8.8 mô phỏng** qua Qwen2.5:7b và LangGraph chính. Cả Qwen lần đầu và pipeline cuối khớp **11/12** tiêu chí, cổng chặn 2 đề xuất trong cùng một tiêu chí. Lưu manifest, trace, số đo và lệnh chạy lại. Chấm độc lập vẫn 0/2. [Báo cáo kiểm chứng](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
 - Phase 09/14 đã sửa tầng chuẩn bị bằng chứng sau vá và chạy Qwen thật. Ca 06 khớp ngay lần đầu. Hai bộ sau sửa khớp **10/12** và **7/8**, tổng cộng ba tiêu chí chuyển rà. `pytest -q` đạt 611 bài và bỏ qua 8 bài cần DSN riêng. [Kết quả và giới hạn](KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
 - Phase 09/14 đã chạy hai bộ nguồn đã khóa và hồi quy Edge với bản `106584e`. Qwen lần đầu khớp **7/7** và **5/5** tiêu chí được giao. Rubric chốt tám tiêu chí thiếu bằng chứng và pipeline khớp **12/12** và **8/8**. Ca 06 giữ đúng. `pytest -q` đạt 615 bài, 8 bài cần DSN bỏ qua. [Bảng trước–sau và trace JSON](HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
+- Phase 13/15 đã rà hồ sơ demo ở `7061fd2`. `python -X utf8 -m alembic upgrade head` hoàn tất trên DB thử pgvector và `python -X utf8 -m pytest -v -ra tests/test_postgres.py` đạt **8/8**. Đã mở báo cáo Edge đã lưu, biên nhận, PDF và Excel, đối chiếu mã truy vết. Chờ Toàn bấm giờ diễn tập, nghiệm thu vá OS trên VM thật và phiếu độc lập A.8.8. [Trang kết quả và lệnh kiểm thử](CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo)
 
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 
