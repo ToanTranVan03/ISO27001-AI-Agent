@@ -34,6 +34,7 @@
 | 01/12 | Thêm lệnh thu theo lịch 02–05/12 và bảng theo dõi A.8.8 có kiểm SHA-256. | **14/14 test đạt**. Báo cáo thật 01/12 là lượt ngoài lịch dùng cảnh báo mô phỏng. Bốn kỳ thử chưa đến hạn, kỳ 06/12 lúc 19:15 theo dõi riêng. Hyper-V vẫn từ chối quyền đọc, hồ sơ giữ **REWORK**. [Lệnh và bảng theo dõi](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
 | 01/12 | Đối chiếu bản kiểm kê Docker Debian 12 với Debian Security Tracker chính thức, kiểm SHA-256 hai nguồn. | **102/105** dòng đối chiếu được, gồm **53** có cảnh báo khớp ở cấp gói nguồn và **49** không tìm thấy cảnh báo áp dụng. **3** thiếu dữ kiện. Hồ sơ vẫn **REWORK**. [Kết quả và lệnh chạy lại](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) |
 | 01/12 | Nộp báo cáo đối chiếu Debian vào đợt Linux lab, rà `zlib1g:amd64` và lưu nháp cập nhật. | Edge tải đủ hai nguồn khớp SHA-256. Debian có bản sửa `1:1.2.13.dfsg-1+deb12u1`. Nháp **Chờ duyệt**, đầu việc cũ vẫn **REWORK**. [Mã nguồn và nháp](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói) |
+| 01/12 | Rà APT, kiểm kho Bookworm Security có chữ ký, mô phỏng cập nhật và thử phục hồi ảnh gốc. | Chỉ nâng `zlib1g:amd64`, **0 phụ thuộc thay đổi**. Kiểm nén/giải nén trên bản phục hồi đạt. Đã cập nhật nháp **Chờ duyệt**, chưa áp dụng bản vá. [Kết quả kiểm và dòng duyệt](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật) |
 
 ## Kiểm chứng tự động trên ca lab
 

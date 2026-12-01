@@ -62,6 +62,24 @@ Ngày **01/12/2026 lúc 12:48 (UTC+7)**, đã nộp báo cáo vào control A.8.8
 
 Nháp `fed60ac3-99e4-407b-b636-af2db17a4e93` đang **Chờ duyệt kế hoạch**. Đích là container `08b11382ce92` cùng ID đầy đủ và image trong báo cáo. Phạm vi là `zlib1g:amd64` từ `1:1.2.13.dfsg-1` tới `1:1.2.13.dfsg-1+deb12u1` theo DLA-4951-1.
 
-- Trước khi duyệt, IT vận hành lab xác nhận chỉ mục APT có chữ ký từ Bookworm Security, các gói phụ thuộc liên quan và phương án phục hồi phù hợp với container. `apt-cache policy` hiện chỉ thấy phiên bản đang cài. `dpkg --verify` báo thiếu hai tệp changelog tài liệu.
+- Ở lần rà ban đầu, `apt-cache policy` chỉ thấy phiên bản đang cài và `dpkg --verify` báo thiếu hai tệp changelog tài liệu. Kết quả kiểm chỉ mục, mô phỏng và phục hồi được ghi bên dưới.
 - Phép đo dự kiến sau khi được duyệt và thực thi gồm phiên bản gói nhị phân và gói nguồn, kiến trúc, trạng thái cài, kiểm tra thư viện và dịch vụ phụ thuộc trên cùng tài sản. Lưu thời điểm, SHA-256 và biên nhận. Đến lúc bàn giao, phiên bản đo được vẫn là `1:1.2.13.dfsg-1`.
 - Hồ sơ quét theo kỳ **02–05/12 lúc 13:00**, kỳ riêng **06/12 lúc 19:15** và hồ sơ vá OS trên VM tiếp tục theo dõi riêng. Ca VM còn chờ mã VM, quyền, mã bản vá, phiếu duyệt và checkpoint. Hai phần vừa nộp bổ sung căn cứ tình trạng gói tại một thời điểm.
+
+### Kiểm tra trước khi trình duyệt cập nhật
+
+Ngày **01/12/2026 lúc 12:54 (UTC+7)**, container gốc `08b11382ce92` báo Debian 12 Bookworm, kiến trúc amd64 và `zlib1g:amd64` đang cài ở `1:1.2.13.dfsg-1`. APT gốc đã khai báo `bookworm-security` trong `debian.sources` và có keyring Debian. Thư mục `/var/lib/apt/lists` trống. [Dockerfile](../lab_a8/Dockerfile) xóa chỉ mục sau bước dựng ảnh, vì vậy dữ liệu APT gốc chỉ có bản đang cài từ `/var/lib/dpkg/status`.
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| Bản sao `a88-zlib-preflight-1201` (`ca06504bc056`) | Dùng đúng ảnh `sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db`. Hash cơ sở gói và cấu hình nguồn trùng container gốc. Làm mới chỉ mục trong thư mục tạm trên bản sao, không công bố cổng. |
+| Nguồn ứng viên | `https://security.debian.org/debian-security bookworm-security/main amd64` cung cấp `1:1.2.13.dfsg-1+deb12u1`. APT xác minh `InRelease` với Debian archive keyring, chữ ký Bookworm hợp lệ và `gpgv` trả 0. Hash gói trong chỉ mục khớp trang Debian. [DLA-4951-1](https://security-tracker.debian.org/tracker/DLA-4951-1) · [Metadata gói amd64](https://packages.debian.org/bookworm/amd64/zlib1g/download) |
+| Mô phỏng APT | `1 upgraded, 0 newly installed, 0 to remove`. Chỉ `zlib1g:amd64` thay đổi, `libc6 (>= 2.14)` đã được đáp ứng. Cơ sở gói trên bản sao giữ cùng SHA-256 sau mô phỏng. |
+| Phục hồi thử | Container `a88-zlib-restore-check-1201` (`dbf740bf983e`) được dựng từ cùng ảnh với mạng tắt. Cơ sở gói khớp hash và phép nén/giải nén mẫu đạt. Container gốc vẫn `healthy`, hash cơ sở gói khớp, chỉ mục vẫn trống và phiên bản đang cài giữ nguyên. |
+| Hồ sơ | Đã kiểm hash hai nguồn đã nộp và cập nhật nháp `fed60ac3-99e4-407b-b636-af2db17a4e93` qua lệnh `edit`, vẫn **Chờ duyệt kế hoạch**. Đầu việc trước vẫn **REWORK**. |
+
+**Dòng trình duyệt** — Debian Bookworm lab `08b11382ce92` · `zlib1g:amd64` · `1:1.2.13.dfsg-1` → `1:1.2.13.dfsg-1+deb12u1` · **0 phụ thuộc thay đổi**.
+
+Trước khi thực thi sau phê duyệt, ghi lại đích và cửa sổ triển khai, sao lưu dữ liệu và cấu hình bind mount liên quan, xác nhận lại mô phỏng chỉ đổi gói này. Nếu phải phục hồi từ ảnh gốc và dữ liệu đã lưu, container thay thế có ID mới và cần baseline riêng. Sau khi thực thi, đọc độc lập phiên bản nhị phân, gói nguồn, kiến trúc và trạng thái cài trên đúng target đã duyệt, so danh sách gói trước–sau, kiểm thư viện và tình trạng dịch vụ rồi lưu biên nhận. **Chưa áp dụng bản vá.**
+
+Minh chứng cục bộ nằm trong `work/a88-debian-tracker-1201/` của worktree. `zlib-apt-simulate.log` có SHA-256 `511a43f8bfcfa691c60c8562cc2f7264d8c4c608aaa77113ab12389f64bbb9ac`. Tệp `zlib-bookworm-security-InRelease` có SHA-256 `b5bae8d1dc84356167874eff9e07ff74a7ae7d7f730f73427a56891b61c24096`. Kết quả chỉ dùng cho gói trên container lab. Hồ sơ vá OS trên VM và lịch thu kiểm kê được theo dõi riêng.
