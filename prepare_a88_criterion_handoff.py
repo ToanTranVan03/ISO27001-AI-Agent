@@ -228,12 +228,42 @@ def comparison(run, labels):
             "reviewer_conclusion": human["conclusion"] if human else None,
             "reviewer_citations": human["citations"] if human else None,
             "reviewer_rationale": human["rationale"] if human else None,
+            "reviewer_elapsed_seconds": (
+                (instant(human["submitted_at"]) - instant(human["started_at"])).total_seconds()
+                if human else None
+            ),
             "match": agent["conclusion"] == human["conclusion"] if human else None,
         })
-    valid = len(labels)
-    matched = sum(row["match"] is True for row in rows) if valid else None
-    return {"run_id": run["job_id"], "total_criteria": len(CRITERIA),
-            "valid_labels": valid, "matched": matched, "match_rate": matched / valid if valid else None, "rows": rows}
+    paired = [row for row in rows if row["reviewer_conclusion"] is not None]
+    valid = len(paired)
+    matched = sum(row["match"] for row in paired) if valid else None
+    missing = [row for row in paired if row["reviewer_conclusion"] == MISSING]
+    sufficient = [row for row in paired if row["reviewer_conclusion"] != MISSING]
+    correct_missing = sum(row["agent_conclusion"] == MISSING for row in missing) if valid else None
+    false_missing = sum(row["agent_conclusion"] == MISSING for row in sufficient) if valid else None
+    reviewed = [labels[row["criterion"]] for row in paired]
+    return {
+        "run_id": run["job_id"], "total_criteria": len(CRITERIA), "valid_labels": valid,
+        "matched": matched, "match_rate": matched / valid if valid else None,
+        "missing_evidence": {
+            "correct_missing": correct_missing, "reference_missing": len(missing),
+            "correct_missing_rate": correct_missing / len(missing) if missing else None,
+            "false_missing": false_missing, "reference_sufficient": len(sufficient),
+            "false_missing_rate": false_missing / len(sufficient) if sufficient else None,
+        },
+        "control_comparison": None,
+        "timing": {
+            "agent_job_seconds": (
+                instant(run["finished_at"]) - instant(run["started_at"])
+            ).total_seconds(),
+            "reviewer_elapsed_seconds": (
+                max(instant(row["submitted_at"]) for row in reviewed)
+                - min(instant(row["started_at"]) for row in reviewed)
+            ).total_seconds() if reviewed else None,
+            "comparable": False,
+        },
+        "rows": rows,
+    }
 
 
 def main():

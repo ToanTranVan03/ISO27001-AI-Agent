@@ -26,6 +26,8 @@ Lệnh kiểm lại tệp ZIP, các SHA-256 và phiên bản rubric. Với từn
 
 Sau khi điều phối viên xác nhận danh tính, chuyên môn, căn cứ và điều kiện chấm của phiếu thật, chạy lại với `--reviewer-confirmed`. Kết quả JSON in số nhãn hợp lệ trên 2, số kết luận khớp trên số nhãn hợp lệ và từng dòng viện dẫn/lý do của hai bên. Khi có bất đồng, đối chiếu dữ kiện được viện dẫn với đoạn quy tắc trong rubric trước khi ghi nguyên nhân. Dùng riêng một phiếu cho mỗi người chấm. Phiếu gốc và dữ liệu đối chiếu theo người lưu cục bộ.
 
+Báo cáo đối chiếu còn xuất số lần Agent báo thiếu đúng trên số tiêu chí chuyên gia xác nhận thiếu, và số lần báo thiếu nhầm trên số tiêu chí chuyên gia xác nhận đủ dữ kiện. Mẫu số 0 để tỷ lệ trống. Thời gian mỗi tiêu chí lấy từ giờ mở và nộp phiếu. Thời gian toàn phiếu lấy từ lượt mở sớm nhất đến lượt nộp muộn nhất để tránh cộng trùng. Thời gian job Agent lấy từ mốc bắt đầu và kết thúc đã lưu. Giữ các thời gian riêng vì cửa sổ đo khác nhau. Hai tiêu chí khóa ở cấp tiêu chí nên ô đúng/sai cấp control để trống.
+
 Có thể dựng lại ZIP vào một tên mới từ nguồn đã lưu, không cần một lượt Agent mới.
 
 ```powershell
