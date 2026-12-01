@@ -112,7 +112,7 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### Lệnh mở demo
 
-Khi API thử đang chạy, [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46c9-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Lúc chốt hồ sơ ngày 01/12, cổng `57628` chưa chạy. Dùng [trace đã lưu](a8-results/a88-react-retained-draft-1130.json) hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+Khi API thử đang chạy, [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Lúc chốt hồ sơ ngày 01/12, cổng `57628` chưa chạy. Dùng [trace đã lưu](a8-results/a88-react-retained-draft-1130.json) hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
