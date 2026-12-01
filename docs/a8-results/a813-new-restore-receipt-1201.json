@@ -1,0 +1,13 @@
+{
+  "schema": "a813-restore-receipt-v1",
+  "classification": "SYNTHETIC_LAB_RESTORE_REPLAY",
+  "scope": "DỮ LIỆU THỬ · Phục hồi lại một bản sao tệp mẫu đã lưu trong thư mục cô lập.",
+  "asset_id": "27188ef438ce",
+  "backup_id": "93cc71dc-14b6-4098-8a27-d6c0c17bbaf0",
+  "object_id": "lab-business-records",
+  "restore_id": "a9077413-de7a-4b6d-a377-d03eacf0035f",
+  "restored_at": "2026-12-01T04:17:49.843Z",
+  "input_sha256": "1f288f4b30e86e7c818ed91db0c54ea2bf71299cf467a7752c234228be2cb88f",
+  "restored_sha256": "1f288f4b30e86e7c818ed91db0c54ea2bf71299cf467a7752c234228be2cb88f",
+  "baseline_evidence_id": "WEB-b3c8a74f00fcdd9ac3059aaeac33dc5d"
+}

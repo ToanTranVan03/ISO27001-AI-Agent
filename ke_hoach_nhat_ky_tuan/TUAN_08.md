@@ -25,6 +25,7 @@
 | 01/12 | Truy nguyên lệch seal A.8.15 và đối chiếu log nguồn với biên nhận trên container thu riêng. | **3/3 ca Docker** khớp dự kiến. Hai sự kiện gửi khớp biên nhận, ca chỉ có log cục bộ ghi thiếu bằng chứng giao nhận. Hồi quy A.8.13 **4/4**. [Biên bản và minh chứng](../docs/NGHIEM_THU_NHAT_KY_A815_1201.md) |
 | 01/12 | Đối chiếu danh mục A.8.19 với phiên bản gói thực đo và thử quyền ghi của hai tài khoản lab. | **4/4 ca Docker** khớp dự kiến, gồm danh mục hết hiệu lực và tài khoản ngoài phạm vi có quyền ghi. Đã cập nhật bàn giao ba control. SoA vẫn dự thảo. [Biên bản và minh chứng](../docs/NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md) |
 | 01/12 | Nộp sáu nguồn lab của A.8.13, A.8.15 và A.8.19 qua Edge, lưu thẩm định và quyết định áp dụng thử. | SoA 56 dòng ở trạng thái dự thảo, 53 dòng còn chặn. Edge **1/1** và PostgreSQL **8/8** đạt. [Biên bản và SoA](../docs/NGHIEM_THU_SOA_BA_CONTROL_1201.md) |
+| 01/12 | Nộp biên nhận khôi phục mới cho A.8.13 và kiểm tra lại bằng tài khoản xác minh thử. | Thẩm định cũ còn đọc được và bị đánh dấu cần rà lại. Thẩm định mới viện dẫn đúng hai nguồn. SoA vẫn dự thảo, Edge đạt cả ca mới và ca hồi quy. [Bảng trước–sau](../docs/NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) |
 
 ## Kiểm chứng tự động trên ca lab
 

@@ -33,6 +33,7 @@
 - Phase 10 đã truy nguyên seal A.8.15 và kiểm hai tiêu chí log cục bộ cùng biên nhận từ container thu. `python -m lab_a8.verify_a815` đạt 3/3 ca, hồi quy A.8.13 đạt 4/4. Pytest tập trung 64 bài đạt, toàn bộ pytest 642 đạt. Chờ nguồn log và xác nhận nhận sự kiện trên hệ thống vận hành. [Báo cáo và lệnh chạy](NGHIEM_THU_NHAT_KY_A815_1201.md)
 - Phase 10 đã kiểm một gói và quyền ghi hai tài khoản A.8.19. `python -m lab_a8.verify_a819` đạt 4/4 ca Docker. 61 test tập trung và 655 test toàn bộ đạt. Chờ danh mục, quyền và log cài đặt vận hành. [Báo cáo và lệnh chạy](NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md)
 - Phase 13/15 đã nộp sáu nguồn lab cho ba control qua Edge trên DB riêng và xuất SoA dự thảo. Edge 1/1, PostgreSQL 8/8. Còn chờ nguồn vận hành và thẩm định thực tế. [Hồ sơ nghiệm thu](NGHIEM_THU_SOA_BA_CONTROL_1201.md)
+- Phase 13/15 đã kiểm việc giữ và đánh dấu thẩm định A.8.13 khi nộp nguồn mới. `--a813-soa-revalidation` và hồi quy `--three-control-soa` đều đạt trên Edge. SoA vẫn bị chặn duyệt, API trả 409. Chờ nguồn vận hành và thẩm định thực tế. [Bảng trước–sau](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md)
 
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 
