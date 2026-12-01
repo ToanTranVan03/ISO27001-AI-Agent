@@ -1,0 +1,68 @@
+{
+  "protocol": "a88-criterion-lab-suite-v1",
+  "origin": "A88_SYNTHETIC_LAB_ONLY",
+  "rubric_version": "a88-collab-rubric-v1",
+  "cases": {
+    "A88-LAB-01": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Compliant",
+        "rationale": "Hai k? ho?n th?nh ??ng c?a s? c?ng t?i s?n, ph?m vi, c?ng c? v? ngu?n c?nh b?o."
+      },
+      "os_patch_verification": {
+        "conclusion": "Compliant",
+        "rationale": "Ba h? s? c?ng VM v? m? v?. ?o l?i x?c nh?n b?n v? c? m?t sau khi duy?t v? th?c thi."
+      }
+    },
+    "A88-LAB-02": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Non-Compliant",
+        "rationale": "L?ch s? ?? c? hai k?. B?n ghi sau khi ??ng x?c nh?n k? th? hai b? b? l?."
+      },
+      "os_patch_verification": {
+        "conclusion": "Non-Compliant",
+        "rationale": "?? ?o tr??c, duy?t/th?c thi v? ?o l?i. ?o l?i v?n kh?ng c? b?n v? d? bi?n nh?n b?o th?nh c?ng."
+      }
+    },
+    "A88-LAB-03": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "C? ch?nh s?ch v? k? ??u. Ch?a c? b?n ghi k? th? hai."
+      },
+      "os_patch_verification": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "C? ?o tr??c v? bi?n nh?n ?p d?ng. Ch?a c? ph?p ?o sau tr?n VM."
+      }
+    },
+    "A88-LAB-04": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "B?n ghi k? th? hai thu?c VM kh?c, n?n m?c ti?u ch? c? b?ng ch?ng k? ??u."
+      },
+      "os_patch_verification": {
+        "conclusion": "Compliant",
+        "rationale": "?o tr??c, duy?t/th?c thi v? ?o sau ??ng nh?t tr?n VM trong ph?m vi. B?n v? hi?n di?n."
+      }
+    },
+    "A88-LAB-05": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Hai b?n ghi c?ng k? th? hai m?u thu?n v? ho?n th?nh v? b? l?."
+      },
+      "os_patch_verification": {
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Bi?n nh?n b?o th?t b?i trong khi ?o l?i cho th?y b?n v? c? m?t. Ch?a gi?i quy?t m?u thu?n."
+      }
+    },
+    "A88-LAB-06": {
+      "periodic_vulnerability_scan": {
+        "conclusion": "Compliant",
+        "rationale": "?? hai k? c?ng ph?m vi v? ??u ho?n th?nh ??ng c?a s?."
+      },
+      "os_patch_verification": {
+        "conclusion": "Non-Compliant",
+        "rationale": "?? ba h? s? c?ng VM. Sau bi?n nh?n th?nh c?ng, ph?p ?o l?i v?n x?c nh?n b?n v? v?ng m?t."
+      }
+    }
+  },
+  "source_snapshot_sha256": "0ad3285c971ec271bc1d538a6be67668443c3524af9e03822f07db60db6e579a"
+}
