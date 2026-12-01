@@ -18,6 +18,7 @@
 | 01/12 | Kiểm lại phiếu trả về, manifest tiếp nhận và trạng thái SoA trước khi thẩm định. | A.8.8 vẫn **0/2** nhãn hợp lệ, để trống số khớp và tỷ lệ. Ba control và A.6.2 chưa có nguồn mới. Fingerprint SoA khớp bản dự thảo nội bộ. Đã ghi đầu vào cần nhận và người phụ trách. [Hồ sơ bàn giao](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) |
 | 01/12 | Codex chấm tham khảo gói hai tiêu chí A.8.8 và đối chiếu với đúng lượt Edge gốc. | Codex chấm **2/2**, cùng nhận định thiếu bằng chứng ở **2/2 căn cứ**. Agent chỉ có nhãn cấp control. Codex đã biết kết quả Agent, chấm chuyên gia vẫn **0/2**. SoA giữ dự thảo. [Bảng đối chiếu AI](../docs/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) |
 | 01/12 | Thêm kết luận, căn cứ và phần nguồn thiếu theo từng tiêu chí A.8.8 trong báo cáo lượt Agent. | Lượt Edge mới lưu **Chưa đủ bằng chứng** cho cả hai tiêu chí. Cổng rubric chặn đề xuất sai về vá OS, Qwen sửa ở lần thử lại. Hồi quy Edge A.8.19 đạt. [Nghiệm thu](../docs/NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md) |
+| 01/12 | Khóa gói chấm mù và thử nhận phiếu cho lượt A.8.8 mới. | Ba nguồn gốc và rubric khớp SHA-256. CLI nhận fixture hợp lệ và loại phiếu sai hash. Chưa có phiếu thật, **0/2 tiêu chí có nhãn hợp lệ**, tỷ lệ để trống. [Giao chấm và đối chiếu](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
 
 ## Theo dõi công việc tuần 8
 
