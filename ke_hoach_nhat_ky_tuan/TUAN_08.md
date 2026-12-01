@@ -37,6 +37,8 @@
 | 01/12 | Kiểm chỉ mục APT, mô phỏng nâng `zlib1g:amd64` và thử phục hồi từ ảnh gốc. | APT gốc thiếu chỉ mục. Bản sao xác minh kho Bookworm Security và mô phỏng `1:1.2.13.dfsg-1` → `1:1.2.13.dfsg-1+deb12u1`, **0 phụ thuộc thay đổi**. Bản phục hồi khớp hash cơ sở gói và kiểm nén/giải nén đạt. Nháp **Chờ duyệt**. [Kết quả kiểm và dòng duyệt](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật) |
 | 01/12 | Bổ sung số báo thiếu đúng/nhầm và số đo thời gian khi đối chiếu phiếu A.8.8. | **31 bài tập trung đạt**. Gói chấm khớp SHA-256, phiếu độc lập vẫn **0/2**. [Mẫu số và lệnh nhận phiếu](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
 | 01/12 | Rà góp ý của thầy, phục hồi lab và kiểm lại demo A.8.8 trên Edge. | Mở được hồ sơ **REWORK** đã lưu. Lượt Qwen mới đạt **1/1**, hai phép đọc LIVE, hai tiêu chí **Chưa đủ bằng chứng**. Đợt chính vẫn **37/56** thiếu nguồn. [Kết quả chạy lại](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-tra-lại-sau-khởi-động-ngày-0112) |
+| 01/12 | Mô phỏng lại APT với chỉ mục Debian đã xác minh, sửa đường tải hai bản gốc A.8.8. | Chỉ `zlib1g` sẽ đổi phiên bản, **0 phụ thuộc thay đổi**. Hai bản tải trên Edge khớp SHA-256. Nháp **Chờ duyệt**. [Nháp và kết quả kiểm](../docs/A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-lại-trước-khi-toàn-duyệt) |
+| 01/12 | Rà lại ma trận nguồn, mở demo Edge và chạy bù PostgreSQL trên `2199858`. | Không có nguồn vận hành mới. SoA vẫn dự thảo, chấm độc lập **0/2**. Edge mở đúng hồ sơ **Cải thiện một phần / REWORK**, **8/8 test PostgreSQL đạt**. [Ma trận](../docs/PHIEU_THU_NGUON_38_2911.md) · [Kiểm thử](../docs/CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo) |
 
 ## Kiểm chứng tự động trên ca lab
 

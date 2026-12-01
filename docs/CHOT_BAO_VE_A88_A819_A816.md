@@ -20,7 +20,7 @@
 | **Đối chiếu AI tham khảo · Hai tiêu chí Edge A.8.8** | Codex đã biết kết quả Agent. Đã chấm **2/2 tiêu chí**, khớp căn cứ thiếu bằng chứng **2/2** khi đối chiếu lý do cấp control. Agent có **0 cặp nhãn cấp tiêu chí** để so trực tiếp. [Bảng từng tiêu chí](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) |
 | **A.8.8 · Kết luận từng tiêu chí, lượt mới** | Lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` lưu hai kết luận **Chưa đủ bằng chứng**, viện dẫn lần lượt bản kiểm kê dùng cảnh báo mô phỏng và hai phép đọc hiện trạng Debian. Đề xuất **Không đạt** cho vá OS ở lần đầu bị chặn. Qwen sửa ở lần thử lại. Chưa có phiếu chuyên gia của lượt mới. [Bảng nghiệm thu](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md) · [JSON](a8-results/a88-criterion-edge-1201.json) |
 | **Chấm độc lập · Lượt A.8.8 mới** | ZIP đã khóa ba nguồn và rubric của chính lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`. Đã thử tiếp nhận phiếu hợp lệ và sai hash bằng fixture. Hiện **0/2 tiêu chí có nhãn hợp lệ**, số khớp và tỷ lệ để trống. [Hướng dẫn nhận phiếu và bảng đối chiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
-| **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `b32b024`, **8/8 bài đạt** trong 9,42 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
+| **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `2199858`, **8/8 bài đạt** trong 11,64 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
 | **Đối chiếu AI tham khảo · A.8.8** | Codex khớp **4/4** với luật và **4/4** với pipeline Qwen trên bộ bốn ca. Codex đã xem kết quả máy. [Bảng đối chiếu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88) |
 | **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Đây là kết quả của toàn pipeline, gồm cổng và Qwen. [Bảng kết quả lịch sử](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
 
@@ -139,6 +139,8 @@ Alembic hoàn tất. **8 bài đạt trong 9,42 giây**, 0 lỗi, 0 bỏ qua. Co
 
 Mốc kiểm thử trước đó `7061fd2` đạt 8/8 trong 9,47 giây. Log tương ứng ở `work/postgres-week8-demo-final-1201.log`.
 
+Đã chạy bù trên bản `21998584abfcf80d59d77ad6bf7227e94392050d` với cùng cấu hình DB thử. Lệnh `python -X utf8 -m pytest -q --tb=short tests/test_postgres.py` trả **8 đạt trong 11,64 giây**. DB thử đã dọn. Log mới tại `work/postgres-week8-2199858-1201.log`.
+
 ## Đã xong · Minh chứng · Còn chờ ai
 
 | Yêu cầu | Đã làm | Minh chứng | Còn chờ ai và đầu vào |
@@ -168,6 +170,7 @@ Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng 
 ### Kiểm tra lại sau khởi động ngày 01/12
 
 - **Hồ sơ đã giữ lại.** Edge tải JSON của lượt `17260523`, mở đúng phát hiện, tải biên nhận **1.0.0 → 1.1.0** và xem lịch sử **Cải thiện một phần / REWORK**. Điều hướng về đúng báo cáo. Lệnh kiểm dùng dữ liệu đã lưu trong DB demo.
+- **Kiểm lại liên kết trên mốc `2199858`.** Edge mở đúng mã lượt, tải JSON và biên nhận, xác nhận `REQUEST_REVIEW` và người xác minh khác người thực hiện. Từ phát hiện quay lại đúng báo cáo. Kết quả lưu nội bộ tại `work/a88-closeout-edge-1201.json`. Thời lượng cả lời nói và thao tác chờ Toàn bấm giờ.
 - **Lượt mới.** Lần đầu Qwen chọn đúng hai công cụ đọc nhưng chúng trả lỗi vì container cũ dừng khi thiếu tệp `backup_restore.py`. Container dùng cấu hình mount cũ, còn [Compose hiện tại](../docker-compose.a8.yml) đã khai báo `backup_restore.py` và `logging_trial.py`. Đã bổ sung hai tệp hỗ trợ vào đúng container lab và xác nhận cùng ID/image, trạng thái healthy, hash probe và phiên bản công cụ khớp baseline.
 - **Chạy lại thật.** Lượt `9599b6dc-aaac-4cfe-9917-c29978db48cf` qua Edge, FastAPI, PostgreSQL thử và Qwen2.5:7b đạt **1/1**. LangGraph đọc hồ sơ rồi chọn thêm hai phép đọc trực tiếp. Báo cáo viện dẫn hai nguồn LIVE và rubric trả **Chưa đủ bằng chứng** cho cả hai tiêu chí. Thời gian thu công cụ **0,328 giây**, đồ thị **3,469 giây**, mở và tải báo cáo **0,373 giây**, toàn đoạn thao tác được đo **5,816 giây**. Lượt này lưu riêng với gói chấm mù và kịch bản có lời nói.
 - **Bản lưu cục bộ.** `work/a88-feedback-edge-1201.json` ghi phép kiểm hồ sơ đã lưu. `work/a88-feedback-live-1201.json` và `work/a88-feedback-live-retry-1201.json` ghi hai lần chạy thử. DB mới đã dọn, số lượng bản ghi đợt chính khớp trước–sau. API đợt chính xác nhận **37/56** thiếu nguồn ngoài preset, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành.
