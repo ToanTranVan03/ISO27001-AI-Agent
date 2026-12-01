@@ -1,0 +1,32 @@
+{
+  "locked_at": "2026-12-01T03:01:19.595861+00:00",
+  "catalogs": [
+    {
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "package": "base-files",
+      "origin": "synthetic-lab-policy",
+      "version": "approved-v1",
+      "approved_version": "12.4+deb12u15",
+      "effective_at": "2026-12-01T03:01:19.595861+00:00",
+      "expires_at": "2026-12-02T03:01:19.595861+00:00"
+    },
+    {
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "package": "base-files",
+      "origin": "synthetic-lab-policy",
+      "version": "restricted-v1",
+      "approved_version": "12.4+deb12u14",
+      "effective_at": "2026-12-01T03:01:19.595861+00:00",
+      "expires_at": "2026-12-02T03:01:19.595861+00:00"
+    },
+    {
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "package": "base-files",
+      "origin": "synthetic-lab-policy",
+      "version": "expired-v1",
+      "approved_version": "12.4+deb12u15",
+      "effective_at": "2026-11-29T03:01:19.595861+00:00",
+      "expires_at": "2026-11-30T03:01:19.595861+00:00"
+    }
+  ]
+}

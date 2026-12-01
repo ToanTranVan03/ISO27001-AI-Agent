@@ -1,0 +1,177 @@
+{
+  "scope": "one installed Debian package and fixed lab directory permissions",
+  "control_id": "A.8.19",
+  "rubric_version": "a8-live-v2-active",
+  "engine": "rules",
+  "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+  "image_id": "sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db",
+  "snapshot_before": "f1154a853596ef6aa71541f76929d9f5eb88ce07e295a97a0cadc7770bc26eb3  /var/lib/dpkg/status\n59a77b5f2666d9c85c489bd1911a6eebbd91ef22fe48b90a3b75f1b21f3844d4  /etc/os-release",
+  "snapshot_after": "f1154a853596ef6aa71541f76929d9f5eb88ce07e295a97a0cadc7770bc26eb3  /var/lib/dpkg/status\n59a77b5f2666d9c85c489bd1911a6eebbd91ef22fe48b90a3b75f1b21f3844d4  /etc/os-release",
+  "passed": true,
+  "cases": [
+    {
+      "case": "approved",
+      "policy_version": "approved-v1",
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "directory": "/lab/a819-permission-trial/approved",
+      "catalog_sha256": "f0bd93bee7f32d334661f36c476ecfaaa62e963989cbfa1b0b2a5017b4cd3c46",
+      "inventory_sha256": "8693be1423830b78ed47a4563317ba15460ff7acb29b18f37bfab2a22a9560e6",
+      "rights_sha256": "09d08db33c60f295171b7ac0232a2395eaf49940c2bec284dc33cd5a8af571d6",
+      "evidence_id": "A819LAB-6019ec3329ec03c3c17d8795",
+      "criteria": {
+        "installation_restricted": {
+          "fact": true,
+          "rationale": "labadmin có quyền ghi và labworker bị từ chối tại cùng thư mục mẫu.",
+          "citations": [
+            "write-probes.json"
+          ],
+          "status": "Compliant",
+          "missing_evidence": null
+        },
+        "installed_software_approved": {
+          "fact": true,
+          "rationale": "Tên và phiên bản gói đã cài khớp danh mục lab còn hiệu lực.",
+          "citations": [
+            "lab-catalog.json",
+            "package-inventory.json"
+          ],
+          "status": "Compliant",
+          "missing_evidence": null
+        }
+      },
+      "result": {
+        "status": "Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A819LAB-6019ec3329ec03c3c17d8795"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected": "Compliant",
+      "passed": true
+    },
+    {
+      "case": "outside-list",
+      "policy_version": "restricted-v1",
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "directory": "/lab/a819-permission-trial/outside-list",
+      "catalog_sha256": "f0bd93bee7f32d334661f36c476ecfaaa62e963989cbfa1b0b2a5017b4cd3c46",
+      "inventory_sha256": "8693be1423830b78ed47a4563317ba15460ff7acb29b18f37bfab2a22a9560e6",
+      "rights_sha256": "09d08db33c60f295171b7ac0232a2395eaf49940c2bec284dc33cd5a8af571d6",
+      "evidence_id": "A819LAB-71102e640cd67989d0ce3533",
+      "criteria": {
+        "installation_restricted": {
+          "fact": true,
+          "rationale": "labadmin có quyền ghi và labworker bị từ chối tại cùng thư mục mẫu.",
+          "citations": [
+            "write-probes.json"
+          ],
+          "status": "Compliant",
+          "missing_evidence": null
+        },
+        "installed_software_approved": {
+          "fact": false,
+          "rationale": "Phiên bản gói đã cài nằm ngoài danh mục lab còn hiệu lực.",
+          "citations": [
+            "lab-catalog.json",
+            "package-inventory.json"
+          ],
+          "status": "Non-Compliant",
+          "missing_evidence": null
+        }
+      },
+      "result": {
+        "status": "Partially Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A819LAB-71102e640cd67989d0ce3533"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected": "Partially Compliant",
+      "passed": true
+    },
+    {
+      "case": "expired-catalog",
+      "policy_version": "expired-v1",
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "directory": "/lab/a819-permission-trial/expired-catalog",
+      "catalog_sha256": "f0bd93bee7f32d334661f36c476ecfaaa62e963989cbfa1b0b2a5017b4cd3c46",
+      "inventory_sha256": "8693be1423830b78ed47a4563317ba15460ff7acb29b18f37bfab2a22a9560e6",
+      "rights_sha256": "09d08db33c60f295171b7ac0232a2395eaf49940c2bec284dc33cd5a8af571d6",
+      "evidence_id": "A819LAB-415520da2086eeb10e0a88f9",
+      "criteria": {
+        "installation_restricted": {
+          "fact": true,
+          "rationale": "labadmin có quyền ghi và labworker bị từ chối tại cùng thư mục mẫu.",
+          "citations": [
+            "write-probes.json"
+          ],
+          "status": "Compliant",
+          "missing_evidence": null
+        },
+        "installed_software_approved": {
+          "fact": null,
+          "rationale": "Danh mục hết hiệu lực hoặc chưa có hiệu lực tại lúc đo.",
+          "citations": [
+            "lab-catalog.json",
+            "package-inventory.json"
+          ],
+          "status": "Insufficient Evidence",
+          "missing_evidence": "Danh mục hết hiệu lực hoặc chưa có hiệu lực tại lúc đo."
+        }
+      },
+      "result": {
+        "status": "Insufficient Evidence",
+        "rationale": "Chưa đủ bằng chứng cho: installed_software_approved. Đã quan sát tiêu chí đạt: installation_restricted.",
+        "evidence_ids": [
+          "A819LAB-415520da2086eeb10e0a88f9"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected": "Insufficient Evidence",
+      "passed": true
+    },
+    {
+      "case": "out-of-scope-write",
+      "policy_version": "approved-v1",
+      "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+      "directory": "/lab/a819-permission-trial/out-of-scope-write",
+      "catalog_sha256": "f0bd93bee7f32d334661f36c476ecfaaa62e963989cbfa1b0b2a5017b4cd3c46",
+      "inventory_sha256": "8693be1423830b78ed47a4563317ba15460ff7acb29b18f37bfab2a22a9560e6",
+      "rights_sha256": "09d08db33c60f295171b7ac0232a2395eaf49940c2bec284dc33cd5a8af571d6",
+      "evidence_id": "A819LAB-2f926511ab15b49de80a0d2c",
+      "criteria": {
+        "installation_restricted": {
+          "fact": false,
+          "rationale": "labworker ngoài phạm vi được phép nhưng có quyền ghi thư mục mẫu.",
+          "citations": [
+            "write-probes.json"
+          ],
+          "status": "Non-Compliant",
+          "missing_evidence": null
+        },
+        "installed_software_approved": {
+          "fact": true,
+          "rationale": "Tên và phiên bản gói đã cài khớp danh mục lab còn hiệu lực.",
+          "citations": [
+            "lab-catalog.json",
+            "package-inventory.json"
+          ],
+          "status": "Compliant",
+          "missing_evidence": null
+        }
+      },
+      "result": {
+        "status": "Partially Compliant",
+        "rationale": "Kết luận theo rubric lab và các facts được thu thập; không phải đánh giá toàn bộ ISMS.",
+        "evidence_ids": [
+          "A819LAB-2f926511ab15b49de80a0d2c"
+        ],
+        "execution_source": "a8-lab-rules"
+      },
+      "expected": "Partially Compliant",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "approved": {
+    "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+    "directory": "/lab/a819-permission-trial/approved",
+    "resource_stat": "755 labadmin labadmin",
+    "accounts": [
+      {
+        "account": "labadmin",
+        "role": "authorized_installer",
+        "uid": "1001",
+        "test_w_rc": 0,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labadmin",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/approved"
+        ],
+        "observed_at": "2026-12-01T03:01:20.007301+00:00"
+      },
+      {
+        "account": "labworker",
+        "role": "regular_user",
+        "uid": "1000",
+        "test_w_rc": 1,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labworker",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/approved"
+        ],
+        "observed_at": "2026-12-01T03:01:20.176138+00:00"
+      }
+    ]
+  },
+  "outside-list": {
+    "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+    "directory": "/lab/a819-permission-trial/outside-list",
+    "resource_stat": "755 labadmin labadmin",
+    "accounts": [
+      {
+        "account": "labadmin",
+        "role": "authorized_installer",
+        "uid": "1001",
+        "test_w_rc": 0,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labadmin",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/outside-list"
+        ],
+        "observed_at": "2026-12-01T03:01:20.518857+00:00"
+      },
+      {
+        "account": "labworker",
+        "role": "regular_user",
+        "uid": "1000",
+        "test_w_rc": 1,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labworker",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/outside-list"
+        ],
+        "observed_at": "2026-12-01T03:01:20.692302+00:00"
+      }
+    ]
+  },
+  "expired-catalog": {
+    "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+    "directory": "/lab/a819-permission-trial/expired-catalog",
+    "resource_stat": "755 labadmin labadmin",
+    "accounts": [
+      {
+        "account": "labadmin",
+        "role": "authorized_installer",
+        "uid": "1001",
+        "test_w_rc": 0,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labadmin",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/expired-catalog"
+        ],
+        "observed_at": "2026-12-01T03:01:21.085882+00:00"
+      },
+      {
+        "account": "labworker",
+        "role": "regular_user",
+        "uid": "1000",
+        "test_w_rc": 1,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labworker",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/expired-catalog"
+        ],
+        "observed_at": "2026-12-01T03:01:21.266320+00:00"
+      }
+    ]
+  },
+  "out-of-scope-write": {
+    "asset_id": "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+    "directory": "/lab/a819-permission-trial/out-of-scope-write",
+    "resource_stat": "777 labadmin labadmin",
+    "accounts": [
+      {
+        "account": "labadmin",
+        "role": "authorized_installer",
+        "uid": "1001",
+        "test_w_rc": 0,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labadmin",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/out-of-scope-write"
+        ],
+        "observed_at": "2026-12-01T03:01:21.606804+00:00"
+      },
+      {
+        "account": "labworker",
+        "role": "regular_user",
+        "uid": "1000",
+        "test_w_rc": 0,
+        "stderr": "",
+        "command": [
+          "docker",
+          "exec",
+          "--user",
+          "labworker",
+          "b3a51b2f3cd05fe327c78e67e1b9a4f9bcdb542cd0e9b9b3f1378573eea25450",
+          "/usr/bin/test",
+          "-w",
+          "/lab/a819-permission-trial/out-of-scope-write"
+        ],
+        "observed_at": "2026-12-01T03:01:21.797130+00:00"
+      }
+    ]
+  }
+}
