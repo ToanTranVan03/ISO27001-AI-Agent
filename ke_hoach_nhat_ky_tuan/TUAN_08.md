@@ -58,4 +58,4 @@
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
 | --- | --- | --- | --- | --- |
 | 30/11 | 20:36, 20:52, 22:10, 22:19 | Trần Văn Toàn | `main` | Đồng bộ A.8.19 và ổn định ReAct (`fbf04fd`), tài liệu bảo vệ (`b82a686`), nghiệm thu A.8.8 kèm báo cáo và biên nhận (`6f2602f`), chuẩn hóa nhật ký tuần 8 (`39436db`). |
-| 01/12 | 08:17, 10:05, 13:01 | Trần Văn Toàn | `main` | Kịch bản bảo vệ, gói chấm và hồ sơ nguồn (`9c6390c`). Demo tuần 8, kiểm chứng A.8.8 và nghiệm thu lab A.8.13/A.8.15/A.8.19 (`97a7166`). Nghi?m thu SoA d? th?o tr?n DB th?, ??i chi?u Debian, m? ph?ng zlib1g v? c?p nh?t nh?t k? (`8a88ca8`). |
+| 01/12 | 08:17, 10:05, khoảng 13:01 | Trần Văn Toàn | `main` | Kịch bản bảo vệ, gói chấm và hồ sơ nguồn (`9c6390c`). Demo tuần 8 và nghiệm thu lab A.8.8/A.8.13/A.8.15/A.8.19 (`97a7166`). Nghiệm thu SoA dự thảo, đối chiếu Debian, mô phỏng cập nhật `zlib1g` và gộp nhật ký tuần 8 (`8a88ca8`). |
