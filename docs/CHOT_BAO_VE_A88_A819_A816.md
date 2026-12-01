@@ -2,7 +2,11 @@
 
 **Bản demo tuần 8** · Mã đã nghiệm thu `106584e` · Mốc báo cáo đã lưu `7061fd2`
 
-[Kết quả A.8.8](#kiểm-chứng-tự-động-trên-ca-lab) · [Kịch bản 5 phút](#kịch-bản-5-phút) · [Lệnh mở demo](#lệnh-mở-demo) · [Kiểm thử PostgreSQL](#kiểm-thử-postgresql-bản-demo) · [Nhật ký tuần 8](../ke_hoach_nhat_ky_tuan/TUAN_08.md)
+**Chốt hồ sơ kỹ thuật ngày 01/12/2026** · Bản kiểm thử cuối `b32b024`
+
+[Kịch bản 5 phút](#kịch-bản-5-phút) · [Báo cáo ReAct A.8.8](a8-results/a88-react-ui-acceptance-2911.json) · [Đối chiếu A.8.19](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) · [Ca chặn sai A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#2-hai-lượt-a816-của-cùng-một-ca)
+
+[SoA dự thảo đợt chính](a8-results/soa56-defense-draft-2911.json) · [SoA thử ba control](a8-results/soa-three-lab-controls-1201.json) · [A.8.13 và trạng thái thẩm định](#a813--thẩm-định-khi-thêm-nguồn) · [Kiểm thử PostgreSQL](#kiểm-thử-postgresql-bản-demo) · [Đầu vào và người phụ trách](#đã-xong--minh-chứng--còn-chờ-ai) · [Nhật ký tuần 8](../ke_hoach_nhat_ky_tuan/TUAN_08.md)
 
 | Minh chứng | Kết quả và phạm vi |
 | --- | --- |
@@ -16,9 +20,21 @@
 | **Đối chiếu AI tham khảo · Hai tiêu chí Edge A.8.8** | Codex đã biết kết quả Agent. Đã chấm **2/2 tiêu chí**, khớp căn cứ thiếu bằng chứng **2/2** khi đối chiếu lý do cấp control. Agent có **0 cặp nhãn cấp tiêu chí** để so trực tiếp. [Bảng từng tiêu chí](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) |
 | **A.8.8 · Kết luận từng tiêu chí, lượt mới** | Lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` lưu hai kết luận **Chưa đủ bằng chứng**, viện dẫn lần lượt bản kiểm kê dùng cảnh báo mô phỏng và hai phép đọc hiện trạng Debian. Đề xuất **Không đạt** cho vá OS ở lần đầu bị chặn. Qwen sửa ở lần thử lại. Chưa có phiếu chuyên gia của lượt mới. [Bảng nghiệm thu](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md) · [JSON](a8-results/a88-criterion-edge-1201.json) |
 | **Chấm độc lập · Lượt A.8.8 mới** | ZIP đã khóa ba nguồn và rubric của chính lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`. Đã thử tiếp nhận phiếu hợp lệ và sai hash bằng fixture. Hiện **0/2 tiêu chí có nhãn hợp lệ**, số khớp và tỷ lệ để trống. [Hướng dẫn nhận phiếu và bảng đối chiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
-| **Kiểm thử PostgreSQL · Bản demo** | Chạy bù trên `7061fd2`, **8/8 bài đạt** trong 9,47 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
+| **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `b32b024`, **8/8 bài đạt** trong 9,42 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
 | **Đối chiếu AI tham khảo · A.8.8** | Codex khớp **4/4** với luật và **4/4** với pipeline Qwen trên bộ bốn ca. Codex đã xem kết quả máy. [Bảng đối chiếu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88) |
 | **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Đây là kết quả của toàn pipeline, gồm cổng và Qwen. [Bảng kết quả lịch sử](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
+
+## A.8.13 · Thẩm định khi thêm nguồn
+
+Đợt thử dùng DB cô lập `iso_acceptance_03147019efa5`. Quyết định giữ A.8.13 ở phạm vi áp dụng được ghi riêng trong đợt thử. Bảng sau theo ba bản SoA đã tải từ Edge.
+
+| Mốc | Thẩm định hiện hành | Kết luận trong hồ sơ | Dòng còn chặn |
+| --- | --- | --- | ---: |
+| Đã lưu thẩm định trên nguồn đầu | Có | **Chưa đủ bằng chứng**. | **55** |
+| Thêm biên nhận khôi phục và tải lại | Không. Phiên bản bộ nguồn đã đổi, A.8.13 phát sinh `review_missing`. | Giữ kết luận cũ **Chưa đủ bằng chứng** trong lịch sử. Cột kết quả hiện hành hiển thị **Chưa đánh giá**. | **56** |
+| Người xác minh thử thẩm định lại | Có. Tiêu chí khôi phục viện dẫn cả hai nguồn, chặn `review_missing` được gỡ. | Vẫn **Chưa đủ bằng chứng** cho phạm vi vận hành. | **55** |
+
+Tính hiện hành cho biết kết luận đã được ghi trên bộ nguồn nào. Kết luận tuân thủ cho biết bộ nguồn đó chứng minh được đến đâu. Rubric vẫn chờ xác nhận và API từ chối duyệt toàn SoA với HTTP 409. [Biên bản, mã nguồn và SHA-256](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) · [Truy vết API và ba dòng SoA](a8-results/a813-review-revalidation-1201.json)
 
 ## Kiểm chứng tự động trên ca lab
 
@@ -96,7 +112,7 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### Lệnh mở demo
 
-Ưu tiên [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46c9-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Nếu API giữ lại đã dừng, chạy từ thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+Khi API thử đang chạy, [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46c9-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Lúc chốt hồ sơ ngày 01/12, cổng `57628` chưa chạy. Dùng [trace đã lưu](a8-results/a88-react-retained-draft-1130.json) hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
@@ -110,14 +126,16 @@ python -X utf8 run_isolated_acceptance.py --execute --a88-react-only --headed --
 
 ## Kiểm thử PostgreSQL bản demo
 
-Ngày 01/12/2026, chạy tại HEAD `7061fd20d086b4e282a9709b67723b68cbc5723b`. Phần chênh lệch từ `106584e` chỉ gồm tài liệu và báo cáo JSON. Dùng container `pgvector/pgvector:pg16` tạm, dữ liệu trên tmpfs và cổng loopback động. Cấu hình ba biến `TEST_*_DATABASE_URL` cho các vai trò migration, app và evaluator trong DB `compliance_ai_test`.
+Ngày 01/12/2026, chạy lại tại HEAD `b32b024cac79f53c87c156969f4439167040dced`. Dùng container `pgvector/pgvector:pg16` tạm, dữ liệu trên tmpfs và cổng loopback động. Cấu hình ba biến `TEST_*_DATABASE_URL` cho các vai trò migration, app và evaluator trong DB `compliance_ai_test`.
 
 ```powershell
 ..\..\.venv\Scripts\python.exe -X utf8 -m alembic upgrade head
 ..\..\.venv\Scripts\python.exe -X utf8 -m pytest -v -ra tests/test_postgres.py
 ```
 
-Alembic hoàn tất. **8 bài đạt trong 9,47 giây**, 0 lỗi, 0 bỏ qua. Container đã dọn. Lượt `pytest -q` mặc định đạt 615 bài, bỏ qua 8 bài cần DSN. Frontend lint và build đạt. Build ghi cảnh báo bundle trên 500 kB. Log lần chạy riêng lưu cục bộ tại `work/postgres-week8-demo-final-1201.log` trong worktree tuần 8.
+Alembic hoàn tất. **8 bài đạt trong 9,42 giây**, 0 lỗi, 0 bỏ qua. Container thử đã dọn. Log lưu cục bộ tại `work/postgres-week8-b32b024-1201.log`. Dùng lại kết quả đã lưu trên cùng mốc mã gồm 655 bài pytest mặc định, frontend lint/build và hai ca Edge A.8.13/ba control đều đạt. [Biên bản kiểm thử giao diện](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md)
+
+Mốc kiểm thử trước đó `7061fd2` đạt 8/8 trong 9,47 giây. Log tương ứng ở `work/postgres-week8-demo-final-1201.log`.
 
 ## Đã xong · Minh chứng · Còn chờ ai
 
@@ -127,7 +145,8 @@ Alembic hoàn tất. **8 bài đạt trong 9,47 giây**, 0 lỗi, 0 bỏ qua. Co
 | Đã kiểm nguồn, rubric, hash và mẫu phiếu của gói hai tiêu chí. Bộ bốn ca được theo dõi riêng. | [Quy trình giao và nhận phiếu](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#gửi-người-chấm) | Toàn gửi riêng cho người có chuyên môn chưa xem kết quả lượt tương ứng. Người chấm trả phiếu có viện dẫn, lý do và thời gian. Điều phối viên kiểm phiên bản và điều kiện trước khi tính. |
 | Có runner model đối chứng và phép đối chiếu kỹ thuật cấp gói A.8.19. | [Runner và điều kiện](CHOT_BON_DAU_VAO_BAO_VE_A8.md#2-mô-hình-đối-chiếu) · [Phép kiểm gói](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) | Giảng viên hoặc nhóm chốt tên và phiên bản model, người giữ nguồn xác nhận quyền sử dụng. Quản lý lab xác nhận tài sản và phép kiểm tương đương trước khi tính Lynis/OpenSCAP. |
 | Đã đối chiếu hai bản chép với góp ý viết về hành động, ReAct chính, đối chứng và demo 5 phút. | [Kịch bản](#kịch-bản-5-phút) | Toàn hỏi giảng viên thiết bị và phép kiểm mong muốn. Đoạn cuối Thoại 045 nghe giống server, router hoặc switch. Chờ xác nhận đích, phép kiểm và quyền trước khi thử. Toàn diễn tập và điền thời lượng thật. |
-| Đã lập yêu cầu nguồn và chuẩn bị thẩm định A.8.13, A.8.15, A.8.19. SoA hiện vẫn là dự thảo. | [Hồ sơ ba control](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) · [Ma trận nguồn cần xin](PHIEU_THU_NGUON_38_2911.md) · [SoA mốc bảo vệ](a8-results/soa56-defense-draft-2911.json) | IT vận hành, SOC và IT quản trị phần mềm bổ sung nguồn còn thiếu. Người đánh giá ghi kết luận từng tiêu chí, người phụ trách ghi quyết định áp dụng. Nhân sự/ATTT cung cấp bản A.6.2 được phép dùng. 37 control còn thiếu nguồn ngoài preset. |
+| Đã lập yêu cầu nguồn và kiểm thử thẩm định A.8.13, A.8.15, A.8.19. | [Hồ sơ ba control](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) | **IT vận hành** cung cấp log sao lưu theo kỳ, biên bản khôi phục đúng hệ thống và căn cứ RPO/RTO cho A.8.13. **IT/SOC** cung cấp cấu hình, bản ghi từ máy thu thật và chính sách lưu giữ cho A.8.15. **IT quản trị phần mềm** cung cấp danh mục còn hiệu lực, cấu hình quyền, kiểm kê cùng tài sản và log cài đặt cho A.8.19. |
+| Đã xuất SoA dự thảo phạm vi 56 control. | [SoA đợt chính](a8-results/soa56-defense-draft-2911.json) · [Ma trận nguồn và bộ phận phụ trách](PHIEU_THU_NGUON_38_2911.md) | Theo mốc rà hồ sơ đã lưu, **37 control thiếu nguồn ngoài preset**. **Nhân sự/ATTT** cung cấp tài liệu thay thế A.6.2 được phép dùng và đọc được. Các chủ nguồn cung cấp bằng chứng theo ma trận. **Người đánh giá** thẩm định tiêu chí trên bộ nguồn hiện hành. **Người phụ trách ISMS** xác nhận rubric, ghi căn cứ áp dụng và chỉ trình duyệt khi các hồ sơ đủ điều kiện. |
 
 Còn chờ phiếu chấm độc lập, bằng chứng quét định kỳ và hồ sơ vá OS trên VM. Kết quả A.8.19 đã đo kỹ thuật bằng Debian. Lynis/OpenSCAP chưa có lượt đo tương đương.
 
