@@ -27,6 +27,8 @@
 | 01/12 | Nộp sáu nguồn lab của A.8.13, A.8.15 và A.8.19 qua Edge, lưu thẩm định và quyết định áp dụng thử. | SoA 56 dòng ở trạng thái dự thảo, 53 dòng còn chặn. Edge **1/1** và PostgreSQL **8/8** đạt. [Biên bản và SoA](../docs/NGHIEM_THU_SOA_BA_CONTROL_1201.md) |
 | 01/12 | Nộp biên nhận khôi phục mới cho A.8.13 và kiểm tra lại bằng tài khoản xác minh thử. | Số dòng chặn **55 → 56 → 55** khi thẩm định mất hiệu lực theo bộ nguồn rồi được cập nhật. Kết luận lưu trước và sau đều **Chưa đủ bằng chứng**. Edge đạt cả ca mới và ca hồi quy. [Bảng trước–sau](../docs/NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) |
 | 01/12 | Chốt trang bảo vệ, đối chiếu minh chứng và chạy bù PostgreSQL tại `b32b024`. | **8/8 bài đạt** trên DB cô lập. Trang đầu mối có kịch bản 5 phút, báo cáo ReAct, ca đối chiếu và chặn sai, SoA dự thảo và đầu vào còn chờ. [Trang bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md) |
+| 01/12 | Kiểm lại bộ giao chấm A.8.8, đường demo Edge và báo cáo dự phòng. | ZIP đúng nguồn và phiếu trống. Hiện có **0/2 nhãn độc lập hợp lệ**. Edge mở đúng hồ sơ **REWORK**, các tệp dự phòng khớp hồ sơ. **11 bài kiểm thử** giao chấm và kiểm kê đạt. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) |
+| 01/12 | Rà chỉ đọc đợt chính và chuẩn bị kỳ kiểm kê 06/12. | Docker khớp baseline. Đợt chính vẫn **37/56 thiếu nguồn ngoài preset**, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành. Chờ hồ sơ A.6.2, A.8.13, A.8.15 và A.8.19 từ chủ nguồn. [Bảng bàn giao](../docs/CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai) |
 
 ## Kiểm chứng tự động trên ca lab
 
