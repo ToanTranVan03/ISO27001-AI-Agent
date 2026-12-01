@@ -47,3 +47,4 @@
 | --- | --- | --- | --- | --- |
 | 30/11 | 20:36, 20:52, 22:10, 22:19 | Trần Văn Toàn | `main` | Đồng bộ A.8.19 và ổn định ReAct (`fbf04fd`), tài liệu bảo vệ (`b82a686`), nghiệm thu A.8.8 kèm báo cáo và biên nhận (`6f2602f`), chuẩn hóa nhật ký tuần 8 (`39436db`). |
 | 01/12 | 08:17 | Trần Văn Toàn | `main` | Đồng bộ kịch bản bảo vệ và kết quả rà gói chấm, hồ sơ nguồn tuần 8 (`9c6390c`). |
+| 01/12 | 10:05 | Trần Văn Toàn | `main` | Đồng bộ bản demo tuần 8, kiểm chứng A.8.8 và nghiệm thu lab A.8.13, A.8.15, A.8.19 (`97a7166`). |
