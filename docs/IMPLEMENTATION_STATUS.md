@@ -18,6 +18,12 @@
 | 14 | IN_PROGRESS | Benchmark M1–M4 |
 | 15 | IN_PROGRESS | Đóng gói và nghiệm thu |
 
+## Cập nhật 01/12/2026 · Phase 09 và 13
+
+- Commit `116eba9` xuất kết luận hai tiêu chí A.8.8 qua LangGraph, lưu trace theo lượt và hiển thị trong báo cáo React/JSON. Cổng kiểm tra giới hạn theo đợt, tài sản và nguồn của từng tiêu chí. Lượt Qwen thật `a8cb2edc-38c2-4595-94d0-6187422a44f5` cho thấy một đề xuất bị chặn và một lần sửa hợp lệ.
+- `python -m pytest -q` đạt 596 test, 8 bỏ qua theo DSN. Lint/build và hai lượt Edge A.8.8/A.8.19 đạt. Bộ nguồn đủ và ca sai viện dẫn được kiểm bằng fixture. [Lệnh chạy và biên bản](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md)
+- Bước sau là thu bằng chứng quét định kỳ, hồ sơ vá VM được cấp quyền và nhãn chuyên gia của đúng lượt. SoA giữ trạng thái dự thảo.
+
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 
 - **Phase 09, 10 — IN_PROGRESS.** Commit `11b95bd` thêm phép đọc chỉ đọc A.8.19 theo đợt, tài sản và danh mục lab đã khóa. Qwen2.5:7b chọn hai công cụ trong LangGraph chính. Cổng xác minh yêu cầu đúng phiên bản và hai nguồn viện dẫn. Kết quả cấp gói được lưu riêng trong trace, kết luận toàn control vẫn thiếu bằng chứng.
