@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 
@@ -64,13 +65,16 @@ def test_projection_preserves_source_hash_and_points_to_omitted_rows():
 
 
 def test_representative_lab_cannot_establish_full_control(monkeypatch):
-    from agent_core import graph_builder
+    from agent_core import a88_criteria, graph_builder
 
-    source_id = "WEB-2c408716b50408e37e611a04b666634a"
-    result = {
-        "status": "Partially Compliant", "confidence": 0.8,
-        "rationale": "Unsupported claim about a seven-day delay", "evidence_ids": [source_id],
-    }
+    source_id = "LIVE-A88-fixture"
+    tool = "live_package_versions"
+    content = json.dumps({"assessment_id": lab.ASSESSMENT, "asset_id": lab.ASSET,
+                          "tool": tool, "observed_at": "2026-11-29T13:00:00Z"})
+    result = {"criteria": [
+        {"criterion_id": a88_criteria.SCAN, "conclusion": a88_criteria.MISSING, "evidence_ids": []},
+        {"criterion_id": a88_criteria.PATCH, "conclusion": a88_criteria.PASS, "evidence_ids": [source_id]},
+    ]}
 
     class Client:
         def __init__(self, **_):
@@ -80,12 +84,15 @@ def test_representative_lab_cannot_establish_full_control(monkeypatch):
             return {"message": {"content": json.dumps(result)}}
 
     monkeypatch.setattr(graph_builder.ollama, "Client", Client)
-    monkeypatch.setattr(graph_builder, "get_rubric", lambda _: None)
+    monkeypatch.delenv("ISO_A88_REACT_LIVE_READS", raising=False)
+    monkeypatch.delenv("ISO_A88_CRITERIA_VM_ASSET_ID", raising=False)
     state = graph_builder.node_evaluate({
         "assessment_id": lab.ASSESSMENT, "control_id": "A.8.8", "control_name": "A.8.8",
         "react_enabled": True, "source_mode": "user_evidence_only", "audit_trail": [],
-        "collected_evidences": [{"evidence_id": source_id, "content": "Lab receipt"}],
+        "collected_evidences": [{"evidence_id": source_id, "content": content,
+                                 "source": f"a8-capture://{lab.ASSET}/{tool}",
+                                 "sha256_hash": hashlib.sha256(content.encode()).hexdigest()}],
     })
     assert state["compliance_status"] == "Insufficient Evidence"
     assert "seven-day" not in state["rationale"]
-    assert "REACT REPRESENTATIVE RUBRIC MODEL STATUS: Partially Compliant" in state["audit_trail"]
+    assert state["criterion_report"]["criteria"][1]["block_reason"] == "criterion_rubric_mismatch"

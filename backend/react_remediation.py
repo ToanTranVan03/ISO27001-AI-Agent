@@ -60,12 +60,6 @@ def seal_application_baseline(state, rubric_hash):
             if proof and proof['source_sha256'] == source['sha256_hash']:
                 proof.update(rubric_sha256=rubric_hash, tool=sources[evidence_id])
                 state['audit_trail'].append(TRACE_PREFIX + json.dumps(proof, ensure_ascii=False))
-                if all(s['evidence_id'] in (evidence_id, 'WEB-d755782d3355988b69fce1647d8b5abf')
-                       or s['source'].startswith(f'a8-capture://{a88_live_reads.ASSET}/')
-                       for s in state['collected_evidences']):
-                    state.update(compliance_status='Insufficient Evidence', confidence=0.0,
-                                 rationale='Nguồn chỉ bao phủ ứng dụng mẫu và container lab. '
-                                           'Còn thiếu báo cáo quét định kỳ và bằng chứng vá hệ điều hành trên VM.')
                 return
 
 

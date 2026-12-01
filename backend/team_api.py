@@ -439,6 +439,11 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
     evaluation = teamwork.get_job_evaluation(str(job_id))
     if not evaluation:
         raise HTTPException(409, detail='Lượt đánh giá chưa có báo cáo.')
+    if data['control_id'] == 'A.8.8':
+        from agent_core.a88_criteria import saved_report
+        criteria = saved_report(evaluation['audit_trail'])
+        if criteria:
+            evaluation = {**evaluation, 'criterion_report': criteria}
     return {**data, **evaluation, 'report_scope': 'ISO/IEC 27001:2022 assessment evidence'}
 
 

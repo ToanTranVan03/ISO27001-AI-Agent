@@ -18,6 +18,7 @@ COMMANDS = {
 def available(assessment, control):
     return (
         os.getenv("ISO_A88_REACT_LIVE_READS") == "1"
+        and not os.getenv("ISO_A88_CRITERIA_VM_ASSET_ID")
         and assessment == ASSESSMENT and control == "A.8.8"
     )
 

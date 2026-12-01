@@ -63,9 +63,30 @@ test('React starts the real ReAct job and exports the same report',async({page,r
   expect(report.job_id).toBe(job_id);
   expect(report.assessment_id).toBe(assessment);
   expect(report.control_id).toBe(control);
-  expect(report.rationale).not.toMatch(/chậm hơn 7 ngày/i);
   const reads=report.audit_trail.filter(line=>line.startsWith('REACT OBSERVE ')).map(line=>JSON.parse(line.slice(14)));
   const sources=reads.flatMap(row=>row.sources||[]);
+  const receipt={job_id,report,reads,collect_seconds:reads.reduce((sum,row)=>sum+row.elapsed_seconds,0),
+    graph_seconds:Number(report.audit_trail.find(line=>line.startsWith('GRAPH_ELAPSED_SECONDS '))?.split(' ')[1]),
+    export_seconds:(performance.now()-exportStarted)/1000,demo_seconds:(performance.now()-started)/1000};
+  await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,packageLab?'a819-react-ui-report.json':'a88-react-ui-report.json'),JSON.stringify(receipt,null,2));
+  expect(report.rationale).not.toMatch(/chậm hơn 7 ngày/i);
+  if(!packageLab){
+    const criteria=report.criterion_report;
+    expect(criteria.rubric_version).toBe('a88-collab-rubric-v1');
+    expect(criteria.asset_id).toMatch(/^08b11382ce92/);
+    expect(criteria.criteria.map(row=>[row.criterion_id,row.conclusion,row.gate])).toEqual([
+      ['periodic_vulnerability_scan','Insufficient Evidence','accepted'],
+      ['os_patch_verification','Insufficient Evidence','accepted'],
+    ]);
+    for(const [index,label] of ['Quét lỗ hổng định kỳ','Xác minh bản vá hệ điều hành'].entries()){
+      const panel=section.getByRole('article',{name:label});
+      const row=criteria.criteria[index];
+      await expect(panel).toContainText('Chưa đủ bằng chứng');
+      await expect(panel).toContainText(row.rationale);
+      await expect(panel).toContainText(row.missing_evidence[0]);
+      for(const id of row.evidence_ids)await expect(panel).toContainText(id);
+    }
+  }
   for(const source of sources){
     expect(hash(source.content)).toBe(source.sha256_hash);
     expect(report.evidence_ids).toContain(source.evidence_id);
@@ -73,10 +94,6 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     expect(raw.asset_id).toMatch(/^08b11382ce92/);
     expect(Date.parse(raw.observed_at)).toBeGreaterThan(0);
   }
-  const receipt={job_id,report,reads,collect_seconds:reads.reduce((sum,row)=>sum+row.elapsed_seconds,0),
-    graph_seconds:Number(report.audit_trail.find(line=>line.startsWith('GRAPH_ELAPSED_SECONDS '))?.split(' ')[1]),
-    export_seconds:(performance.now()-exportStarted)/1000,demo_seconds:(performance.now()-started)/1000};
-  await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,packageLab?'a819-react-ui-report.json':'a88-react-ui-report.json'),JSON.stringify(receipt,null,2));
   expect(sources).toHaveLength(packageLab?1:2);
   expect(download.suggestedFilename()).toBe(`iso27001-${job_id}.json`);
   const decisions=report.audit_trail.filter(line=>line.startsWith('REACT DECISION ')).map(line=>JSON.parse(line.slice(15)));
@@ -90,6 +107,18 @@ test('React starts the real ReAct job and exports the same report',async({page,r
       assessment_id:assessment, package:'base-files', installed_version:'12.4+deb12u15',
       catalog_version:'a819-package-admission-lab-v1',
     });
+  }
+  if(!packageLab&&!remediation){
+    const legacy=JSON.parse(await readFile(join(process.cwd(),'../docs/a8-results/a88-react-ui-acceptance-2911.json'),'utf8')).report;
+    // Fixture only for the legacy response. The newly created job and download above use the real API.
+    await page.route(`**/api/jobs/${job_id}/report`,route=>route.fulfill({
+      json:{...legacy,job_id,assessment_id:assessment},
+    }));
+    await page.reload();
+    await open.click();
+    await expect(section).toContainText('Lượt này lưu kết luận cấp control.');
+    await expect(section).toContainText(legacy.rationale);
+    await expect(section.getByRole('article',{name:'Quét lỗ hổng định kỳ'})).toHaveCount(0);
   }
   if(remediation){
     const path=base+'/react-runs/'+job_id;
