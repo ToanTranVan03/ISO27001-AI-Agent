@@ -19,7 +19,7 @@ Cập nhật 11/11/2026. Rubric: **`a8-live-v2-active`**. Phạm vi đồ án v�
 | A.8.9 | Đọc cấu hình hiện tại, tính hash, đối chiếu baseline/CAB lab | Baseline lab chưa được người có thẩm quyền duyệt |
 | A.8.10 | Retention cấu hình, biên nhận và tồn tại đối tượng | Chưa chứng minh secure erase/vòng đời mọi dữ liệu |
 | A.8.12 | Giao dịch TCP chứa mẫu LAB-CONFIDENTIAL, phản hồi chặn và sự kiện audit | Bộ lọc nội dung đơn giản trong lab, chưa là DLP doanh nghiệp |
-| A.8.13 | Hash backup và nội dung restore thực | Chưa chứng minh RPO/RTO, offsite hoặc lịch vận hành dài hạn |
+| A.8.13 | Hash bản sao lưu và phép khôi phục tệp mẫu có biên nhận ghép đúng đích, bản sao và thời điểm | Chưa chứng minh RPO/RTO, offsite hoặc lịch vận hành dài hạn. [Biên bản chạy thử](NGHIEM_THU_KHOI_PHUC_A813_1201.md) |
 | A.8.15 | Log ứng dụng, seal hash và quyền tệp thực | Không phải auditd/SIEM; quản trị root vẫn có thể thay cả log và seal |
 | A.8.16 | Watcher phát hiện sửa tệp thử, thời gian phát hiện và biên nhận sink lab | Tác vụ ngắn trong tiến trình probe, không phải giám sát vận hành lâu dài/SIEM ngoài |
 | A.8.17 | Đối chiếu nguồn thời gian ứng dụng qua TCP, HMAC/nonce, đo offset/RTT | Hai phía cùng clock container, có offset chủ đích; không chứng minh NTP hoặc OS được đồng bộ độc lập |

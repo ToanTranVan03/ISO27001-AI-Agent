@@ -8,6 +8,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import subprocess
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -23,7 +24,8 @@ DESCRIPTIONS = {
     'A.8.10': [('retention.conf', 'Cấu hình retention của lab trong 1–30 ngày.'),
                ('object_exists_rc + deletion-receipt', 'Có biên nhận phép kiểm tra và đối tượng đã không còn tồn tại.')],
     'A.8.13': [('backup.dat + backup.sha256', 'Hash nội dung backup khớp seal lúc tạo backup.'),
-               ('backup.dat + restored.dat', 'Nội dung đã khôi phục khớp backup.')],
+               ('backup-receipt.json + restore-receipt.json + backup.dat + backup.sha256 + restored.dat',
+                'Biên nhận khớp bản sao, tài sản, đối tượng và thời điểm. SHA-256 đo lại khớp bản sao đã niêm phong.')],
     'A.8.15': [('application.log', 'Ứng dụng lab thực sự ghi ít nhất một sự kiện.'),
                ('application.log + application.sha256 + resource_stat', 'Log khớp seal và không cho group/other ghi; chưa kiểm chứng auditd/SIEM.')],
     'A.8.19': [('install_access_rc', 'labworker không có quyền ghi thư mục cài đặt (test -w trả 1).'),
@@ -61,16 +63,57 @@ def _parse(raw):
         key, encoded = line.split('\t')
         if key in values or key not in {'observed_at', 'asset_id', 'write_access_rc', 'resource_stat',
                 'access-review.csv', 'retention.conf', 'deletion-receipt', 'object_exists_rc',
-                'backup.dat', 'backup.sha256', 'restored.dat', 'application.log', 'application.sha256',
+                'backup.dat', 'backup.sha256', 'restored.dat', 'backup-receipt.json', 'restore-receipt.json',
+                'application.log', 'application.sha256',
                 'install_access_rc', 'install_stat', 'installed.tsv', 'approved.tsv','probe.json'}:
             raise ValueError('Invalid live probe field')
         values[key] = None if encoded == 'MISSING' else base64.b64decode(encoded, validate=True).decode('utf-8')
     return values
 
 
-def collect_live(profile, control):
+def _backup_hash(text):
+    seal = text('backup.sha256').strip()
+    if not re.fullmatch(r'[0-9a-f]{64}', seal):
+        raise ValueError('Invalid backup seal')
+    return seal
+
+
+def _receipt(text, name, schema):
+    receipt = json.loads(text(name))
+    if not isinstance(receipt, dict) or receipt.get('schema') != schema:
+        raise ValueError('Invalid receipt schema: ' + name)
+    return receipt
+
+
+def _restore_matches(text, digest, asset_id, observed):
+    backup = _receipt(text, 'backup-receipt.json', 'a813-backup-receipt-v1')
+    restore = _receipt(text, 'restore-receipt.json', 'a813-restore-receipt-v1')
+    if any(not isinstance(backup.get(key), str) or not backup[key].strip() or
+           backup[key] != restore.get(key) for key in ('backup_id', 'asset_id', 'object_id')):
+        raise ValueError('Backup/restore receipt identity mismatch')
+    if backup['asset_id'] != asset_id:
+        raise ValueError('Backup/restore asset differs from capture')
+    if not isinstance(restore.get('restore_id'), str) or not restore['restore_id'].strip():
+        raise ValueError('Missing restore run ID')
+    backup_time = datetime.fromisoformat(backup['created_at'])
+    restore_time = datetime.fromisoformat(restore['restored_at'])
+    if backup_time.tzinfo is None or restore_time.tzinfo is None or not backup_time <= restore_time <= observed:
+        raise ValueError('Backup/restore time is outside the capture sequence')
+    seal = _backup_hash(text)
+    if not text('backup.dat'):
+        raise ValueError('Empty backup artifact')
+    backup_hash, restored_hash = digest('backup.dat'), digest('restored.dat')
+    if (backup.get('backup_sha256') != seal or restore.get('input_sha256') != backup_hash or
+            restore.get('restored_sha256') != restored_hash):
+        raise ValueError('Receipt hashes do not match captured artifacts')
+    return restored_hash == backup_hash == seal
+
+
+def collect_live(profile, control, *, container='iso-a8-lab'):
     if profile not in LIVE_PROFILES:
         raise ValueError('Live lab supports four profiles; stale/conflicting are replay cases only')
+    if not re.fullmatch(r'iso-a8-lab(?:-a813-[0-9a-f]{12})?', container):
+        raise ValueError('Invalid live lab container')
     cid = control['control_id']
     facts = {k: None for k in control['checks']}
     errors, values, artifacts = [], {}, []
@@ -79,7 +122,7 @@ def collect_live(profile, control):
         errors.append({'artifact': 'live-probe', 'error': 'live_probe_not_implemented'})
     else:
         try:
-            proc = subprocess.run(['docker', 'exec', 'iso-a8-lab', '/bin/sh', '/live_probe.sh', profile, cid],
+            proc = subprocess.run(['docker', 'exec', container, '/bin/sh', '/live_probe.sh', profile, cid],
                                   capture_output=True, timeout=15)
             if proc.returncode:
                 raise OSError('Live probe failed')
@@ -150,8 +193,8 @@ def collect_live(profile, control):
                 first = check(lambda: 1 <= int(text('retention.conf').strip().split('=')[1]) <= 30)
                 second = check(lambda: bool(text('deletion-receipt')) and denied('object_exists_rc'))
             elif cid == 'A.8.13':
-                first = check(lambda: digest('backup.dat') == text('backup.sha256').strip())
-                second = check(lambda: bool(text('backup.dat')) and text('backup.dat') == text('restored.dat'))
+                first = check(lambda: digest('backup.dat') == _backup_hash(text))
+                second = check(lambda: _restore_matches(text, digest, values['asset_id'], observed))
             elif cid == 'A.8.15':
                 first = check(lambda: 'event=application_start' in text('application.log'))
                 second = check(lambda: digest('application.log') == text('application.sha256').strip() and

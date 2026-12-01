@@ -1,7 +1,7 @@
 import base64
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -9,6 +9,7 @@ import pytest
 
 from agent_core import a8_assessment as a8
 from evidence_collectors import a8_live as live
+from lab_a8.backup_restore import write_exercise
 from test_a8_assessment import api_env  # Shared isolated API storage/actors.
 
 
@@ -62,6 +63,61 @@ def test_restore_missing_is_unknown_and_changed_backup_fails(monkeypatch):
     e=live.collect_live('incomplete',control('A.8.13'))
     assert list(e['facts'].values())==[False,None]
     assert a8.rules(e)['status']=='Insufficient Evidence'
+
+
+@pytest.mark.parametrize(('profile', 'restore_fact', 'status'), [
+    ('conforming', True, 'Compliant'),
+    ('mixed', False, 'Partially Compliant'),
+    ('incomplete', None, 'Insufficient Evidence'),
+    ('nonconforming', False, 'Non-Compliant'),
+])
+def test_backup_restore_exercise(tmp_path, monkeypatch, profile, restore_fact, status):
+    original = a8.LAB / 'raw' / 'conforming' / 'A.8.13' / 'backup.dat'
+    before = original.read_bytes()
+    output = tmp_path / 'exercise'
+    write_exercise(original, output, 'test-container', profile)
+    fields = {path.name: path.read_bytes().decode() for path in output.iterdir()}
+    probe(monkeypatch, fields)
+    c = control('A.8.13')
+    evidence = live.collect_live(profile, c)
+    assert original.read_bytes() == before
+    assert evidence['facts']['backup_success'] == (profile != 'nonconforming')
+    assert evidence['facts']['restore_test_passed'] is restore_fact
+    assert a8.assess(c, evidence, 'rules')['status'] == status
+    if profile == 'incomplete':
+        assert fields['restored.dat'] == fields['backup.dat']
+        assert 'restore-receipt.json' not in fields
+
+
+@pytest.mark.parametrize(('field', 'value'), [
+    ('backup_id', 'different-backup'),
+    ('asset_id', 'different-container'),
+    ('object_id', 'different-object'),
+    ('restored_at', '2020-01-01T00:00:00+00:00'),
+    ('restored_at', '2099-01-01T00:00:00+00:00'),
+    ('restored_sha256', '0' * 64),
+])
+def test_restore_rejects_unbound_evidence(tmp_path, monkeypatch, field, value):
+    original = a8.LAB / 'raw' / 'conforming' / 'A.8.13' / 'backup.dat'
+    output = tmp_path / 'exercise'
+    write_exercise(original, output, 'test-container', 'conforming')
+    fields = {path.name: path.read_bytes().decode() for path in output.iterdir()}
+    receipt = json.loads(fields['restore-receipt.json'])
+    receipt[field] = value
+    fields['restore-receipt.json'] = json.dumps(receipt)
+    probe(monkeypatch, fields)
+    evidence = live.collect_live('conforming', control('A.8.13'))
+    assert list(evidence['facts'].values()) == [True, None]
+    assert evidence['collection_errors']
+
+
+def test_restore_rejects_receipts_from_a_different_capture_asset(tmp_path, monkeypatch):
+    original = a8.LAB / 'raw' / 'conforming' / 'A.8.13' / 'backup.dat'
+    output = tmp_path / 'exercise'
+    write_exercise(original, output, 'other-container', 'conforming')
+    probe(monkeypatch, {path.name: path.read_bytes().decode() for path in output.iterdir()})
+    evidence = live.collect_live('conforming', control('A.8.13'))
+    assert list(evidence['facts'].values()) == [True, None]
 
 
 def test_live_failure_and_stale_time_do_not_pass(monkeypatch):

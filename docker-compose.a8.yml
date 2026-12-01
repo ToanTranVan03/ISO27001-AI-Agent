@@ -12,6 +12,7 @@ services:
       - ./lab_a8/runtime.sh:/runtime.sh:ro
       - ./lab_a8/live_setup.sh:/live_setup.sh:ro
       - ./lab_a8/live_probe.sh:/live_probe.sh:ro
+      - ./lab_a8/backup_restore.py:/backup_restore.py:ro
       - ./lab_a8/extended_probe.py:/extended_probe.py:ro
     command: ["/bin/sh", "/runtime.sh"]
     healthcheck:

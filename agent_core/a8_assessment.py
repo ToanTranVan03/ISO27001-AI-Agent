@@ -32,7 +32,7 @@ def implementation_hash():
     return digest({p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in (
         'agent_core/a8_assessment.py','evidence_collectors/a8_raw.py','evidence_collectors/a8_live.py',
         'evidence_collectors/a8_live_extended.py','lab_a8/extended_probe.py',
-        'lab_a8/live_probe.sh','lab_a8/live_setup.sh','lab_a8/runtime.sh','lab_a8/Dockerfile')})
+        'lab_a8/live_probe.sh','lab_a8/live_setup.sh','lab_a8/backup_restore.py','lab_a8/runtime.sh','lab_a8/Dockerfile')})
 
 
 def collect(profile, control, transport='files'):

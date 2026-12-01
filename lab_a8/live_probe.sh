@@ -15,7 +15,11 @@ emit() {
   printf '\n'
 }
 value() { printf '%s\t' "$1"; printf '%s' "$2" | base64 -w 0; printf '\n'; }
-value observed_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+if [ "$2" = A.8.13 ]; then
+  value observed_at "$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)"
+else
+  value observed_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+fi
 value asset_id "$(hostname)"
 case "$2" in
   A.8.3)
@@ -31,9 +35,13 @@ case "$2" in
     value object_exists_rc "$rc"
     ;;
   A.8.13)
-    emit backup.dat "$root/backup.dat"
-    emit backup.sha256 "$root/backup.sha256"
-    emit restored.dat "$root/restored.dat"
+    backup_root="$root/backup-exercise"
+    if [ ! -d "$backup_root" ]; then backup_root=$root; fi
+    emit backup.dat "$backup_root/backup.dat"
+    emit backup.sha256 "$backup_root/backup.sha256"
+    emit restored.dat "$backup_root/restored.dat"
+    emit backup-receipt.json "$backup_root/backup-receipt.json"
+    emit restore-receipt.json "$backup_root/restore-receipt.json"
     ;;
   A.8.15)
     emit application.log "$root/logs/application.log"
