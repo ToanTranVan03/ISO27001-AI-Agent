@@ -122,4 +122,19 @@ Tại cổng 8000, bộ nguồn của phát hiện cũ có 1 tệp. Bộ hiện 
 
 Edge mở đúng phát hiện mới ở cổng 8000, hiển thị nút duyệt, tải được hai bản gốc khớp SHA-256 và mở lại đúng phát hiện sau khi tải lại trang. Thẻ nâng gói dùng luồng thực hiện thủ công. Phát hiện cũ vẫn mở được với đầu việc **REWORK**.
 
-Minh chứng cục bộ ở `work/a88-debian-tracker-1201/` gồm `zlib-source-delta-1201.json`, `zlib-rebind-target-1201.log`, `zlib-followup-1201.json` và `zlib-followup-edge-1201.json`. Ca này đang chờ phê duyệt mới. Lịch kiểm kê, đầu việc **REWORK** và hồ sơ vá OS trên VM tiếp tục theo dõi riêng.
+Minh chứng lập nháp ở `work/a88-debian-tracker-1201/` gồm `zlib-source-delta-1201.json`, `zlib-rebind-target-1201.log`, `zlib-followup-1201.json` và `zlib-followup-edge-1201.json`. Lịch kiểm kê, đầu việc **REWORK** và hồ sơ vá OS trên VM tiếp tục theo dõi riêng.
+
+### Biên nhận nâng một gói đã duyệt ngày 01/12
+
+API cổng 8000 ghi phê duyệt lúc **19:43:51 giờ Việt Nam** cho đúng đầu việc `1a57e315-eeb9-42e9-84ce-4a7dc021420c`, giao Trần Văn Toàn. Mốc nguồn, rubric, hồ sơ đợt, ID đầy đủ và image của container `08b11382ce92` đều trùng mốc duyệt. Khóa SHA-256 của kế hoạch trong biên nhận. [Mở đầu việc](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707)
+
+| Mốc | Kết quả trong cùng container |
+| --- | --- |
+| Trước lúc 19:48:58 | `zlib1g:amd64` ở `1:1.2.13.dfsg-1`, trạng thái `installed`. Container `healthy`, mạng `none`. |
+| Kiểm nguồn và phục hồi | Tệp `.deb` khớp SHA-256 `ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d` từ chỉ mục Bookworm Security đã xác minh chữ ký. Ảnh phục hồi cục bộ `sha256:e28b986cd960b0aec9ce39e9babd28b51769d93d75b69c4c14d3e7e9485e66f6` khớp hash cơ sở gói trước cập nhật và chạy thử nén/giải nén đạt trên bản sao. |
+| Áp dụng lúc 19:49:52 | Mô phỏng trên đích báo **1 nâng, 0 thêm, 0 gỡ**. APT đọc tệp `.deb` cục bộ với danh sách kho trống trong lab ngoại tuyến, chạy đúng một lần trên đích và trả mã **0**. |
+| Đo lại lúc 19:49:53 | `dpkg-query` độc lập đọc `1:1.2.13.dfsg-1+deb12u1` ở gói nhị phân và gói nguồn. So toàn bộ danh sách dpkg chỉ thấy `zlib1g:amd64` đổi phiên bản. Phép thử nén/giải nén đạt, container vẫn `healthy` và mạng `none`. |
+
+Biên nhận JSON mang mã nguồn **`WEB-c754c18490a80adb7a2b717223c674bf`**, SHA-256 `e6e07a23e973e0d49a45c22bd405ee366655b0f96362982cee7ead160dd56f67`. Đã nộp vào A.8.8 và gắn đúng đầu việc, API tải lại khớp từng byte. Edge hiển thị nguồn đã gắn, tải đúng bản gốc và hiển thị nút gửi xác minh. Tệp gốc, hai phép đo, log và hash nằm trong `work/a88-debian-tracker-1201/zlib-approved-execution-1201/`.
+
+Đầu việc đang **Đang thực hiện**. Toàn kiểm tra nguồn đã gắn, ghi chú và đánh dấu bước cuối rồi bấm **Gửi xác minh**. Kết luận chuyên viên vẫn chờ. Kết quả kỹ thuật chỉ xác nhận cập nhật một gói trên container lab. Lịch kiểm kê, ca vá OS trên VM và đầu việc **REWORK** cũ giữ mốc riêng.
