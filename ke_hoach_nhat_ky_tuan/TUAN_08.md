@@ -2,7 +2,7 @@
 
 - **Thời gian:** 30/11/2026–06/12/2026 (thứ Hai–Chủ nhật).
 - **Trạng thái:** Đang thực hiện. Đã nghiệm thu luồng A.8.8 trong lab và đang bổ sung bằng chứng còn thiếu.
-- **Cập nhật:** 30/11/2026.
+- **Cập nhật:** 01/12/2026.
 
 ## Việc đã làm và kết quả
 
@@ -13,6 +13,7 @@
 | 30/11 | Nghiệm thu trên cùng hồ sơ Linux lab từ phê duyệt, cập nhật và đo lại đến gửi xác minh. | `iso-demo-inventory` đo được **1.0.0 → 1.1.0** trên cùng đích. Agent ghi `REQUEST_REVIEW`. Người xác minh ghi **Cải thiện một phần** và trả về **REWORK** vì còn thiếu bằng chứng quét định kỳ và vá OS. [Biên nhận](../docs/a8-results/a88-react-remediation-receipt-1130.json) · [PDF](../docs/a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](../docs/a8-results/a88-react-remediation-verified-1130.xlsx) |
 | 30/11 | Hoàn thiện kịch bản 5 phút, kiểm ZIP chấm mù và rà hồ sơ nguồn A.6.2. | Kịch bản có lời nói, thao tác, phương án dự phòng và ô ghi thời lượng. ZIP khớp SHA-256. Lượt Edge A.8.8 có **0/2 tiêu chí có nhãn chuyên gia hợp lệ**, tỷ lệ để trống. A.6.2 chờ hợp đồng hoặc phụ lục đã ký từ Nhân sự. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Phiếu thu nguồn](../docs/PHIEU_THU_NGUON_38_2911.md) |
 | 30/11 | Rà và công khai minh chứng lab cần cho buổi bảo vệ. | PDF, Excel và biên nhận tải từ GitHub khớp SHA-256. Lượt kiểm thử cục bộ mặc định đạt **587 test Python**, bỏ qua 8 test cần DB riêng. **CI Ubuntu và Windows đều đạt.** [Kết quả CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/46447304424) |
+| 01/12 | Chốt kịch bản 5 phút theo cùng hồ sơ ReAct A.8.8 đến xác minh. Rà minh chứng, gói chấm mù và thư mục tiếp nhận nguồn. | Trace, biên nhận, PDF và Excel khớp mã truy vết. Kịch bản trình bày **Cải thiện một phần / REWORK**. Hai bộ chấm độc lập đang **0/2** và **0/4**. Chưa có nguồn mới trong 56 manifest tiếp nhận. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Đầu vào còn chờ](../docs/CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai) |
 
 ## Theo dõi công việc tuần 8
 

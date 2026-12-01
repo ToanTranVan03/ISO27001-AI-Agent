@@ -14,6 +14,8 @@ Các mục dưới đây là yêu cầu thu tài liệu hoặc phép đo theo ru
 
 Bản chụp đợt và hồ sơ nguồn được lưu trong phạm vi nội bộ. Tài liệu có thể mở từ repo gồm ma trận phạm vi và bản SoA dự thảo của mốc bảo vệ. [Ma trận 56 dòng](a8-results/matrix56-defense-2911.csv) · [SoA dự thảo tại mốc bảo vệ](a8-results/soa56-defense-draft-2911.json) · [Hồ sơ tiếp nhận](THU_HO_SO_VA_THAM_DINH_56.md)
 
+Rà thư mục tiếp nhận ngày 01/12/2026: 56 manifest còn trống và chưa có tệp nguồn mới trong bộ hồ sơ. A.6.2 vẫn chờ bản thay thế từ Nhân sự. Giữ số 37 control thiếu nguồn ngoài preset và trạng thái SoA dự thảo theo ảnh chụp đợt đã lưu. Khi có nguồn, người phụ trách nộp đúng đợt và control, đối chiếu khả năng trích xuất cùng phạm vi bằng chứng rồi chuyển thẩm định trước khi cập nhật ma trận.
+
 | Control | Nguồn cần thu và nội dung kiểm | Bộ phận đề nghị | Phạm vi cần ghi |
 | --- | --- | --- | --- |
 | A.6.1 | Tồn tại hồ sơ kiểm tra lý lịch; Có xác nhận từ bộ phận nhân sự (HR) | Nhân sự / người phụ trách ATTT | Nhóm nhân sự/đối tác trong đợt và kỳ đánh giá |

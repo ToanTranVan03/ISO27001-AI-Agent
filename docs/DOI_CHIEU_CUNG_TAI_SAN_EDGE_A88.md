@@ -44,4 +44,8 @@ Khi nhận phiếu, giữ bản gốc và kiểm mã gói, hash, rubric, hai mã
 
 Rà workspace ngày 30/11/2026: SHA-256 của ZIP và các mục trong manifest khớp. Hai nguồn LIVE trong ZIP trùng byte với trace của lượt Edge gốc. Mẫu phiếu có đủ hai mã tiêu chí và chưa điền. Chưa tìm thấy phiếu điền cho gói này. Trạng thái giữ **0/2 tiêu chí có nhãn hợp lệ**. Tỷ lệ khớp chuyên gia để trống.
 
+Rà lại ngày 01/12/2026: SHA-256 của ZIP và năm mục trong manifest khớp. Hai nguồn LIVE trùng byte với trace và hai dòng chấm còn trống. Trong các tệp giao chấm đã rà ở workspace và các tệp có tên liên quan tại Downloads, chưa có phiếu chuyên gia đủ điều kiện. Bảng điều phối bộ bốn ca riêng vẫn có **0/4** nhãn độc lập hợp lệ.
+
+Khi có phiếu hợp lệ, ghi từng tiêu chí, kết luận hai bên, nguồn và lý do bất đồng. Mẫu số khớp chuyên gia là số tiêu chí có nhãn hợp lệ. Tỷ lệ báo thiếu đúng dùng số tiêu chí tham chiếu xác nhận thiếu làm mẫu số. Báo riêng số lần báo thiếu nhầm trên các tiêu chí được xác nhận có đủ căn cứ. Chỉ tính đúng/sai cấp control khi đủ nhãn của cả hai tiêu chí. Chỉ so thời gian khi hai bên dùng cùng phạm vi và mốc đo. Ghi tỷ lệ trống khi mẫu số bằng 0.
+
 Nếu chuẩn bị lượt kỹ thuật mới, cần bản sao lab được phép, phiên bản công cụ và profile có phép kiểm khớp trực tiếp tiêu chí. Chốt ánh xạ trước khi chạy. Với hai tiêu chí hiện tại, muốn có tham chiếu đầy đủ cần lịch sử quét cùng đích và bộ hồ sơ vá trên VM. Cài công cụ chỉ để lấy thêm thông tin cấu hình hoặc phiên bản hiện hành vẫn để mẫu số so sánh hai tiêu chí ở 0.

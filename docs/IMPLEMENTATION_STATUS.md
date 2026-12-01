@@ -183,3 +183,9 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 ## Bàn giao hồ sơ ReAct A.8.8 giữ lại — 2026-11-30
 
 - Phase 13 / IN_PROGRESS. Lệnh `python run_isolated_acceptance.py --execute --a88-react-only --a88-react-remediation --keep-a88-draft --output work/a88-react-handoff-1130.json` đạt 1 test Edge với FastAPI, PostgreSQL thử và Qwen2.5:7b. Đã kiểm tra mở lại báo cáo và nháp, xuất PDF/Excel, phân vai và chặn thực thi trước duyệt. 44 test Python liên quan đạt. Hồ sơ giữ lại đang `PENDING_APPROVAL`. Chuyên viên duyệt trước khi chạy cập nhật, người thực hiện gửi và một người khác xác minh. [Mã truy vết và cách tiếp tục](CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
+
+## Rà lại hồ sơ bảo vệ tuần 8 — 2026-12-01
+
+- Phase 13 / PASS trong phạm vi demo A.8.8 trên ứng dụng mẫu. Từ mốc `39436db`, đã dùng `pypdf`, `openpyxl` và đối chiếu byte với `git show origin/main:<path>` để kiểm ba tệp đã công khai. Trace, biên nhận và bản xuất xác nhận cùng đầu việc, phiên bản **1.0.0 → 1.1.0** và kết luận sau xác minh **Cải thiện một phần / REWORK**. Còn chờ người trình bày bấm giờ đủ bài. [Kịch bản và minh chứng](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
+- Phase 14 / IN_PROGRESS. Kiểm bằng `zipfile` và `hashlib` xác nhận SHA-256 của ZIP, năm mục trong manifest và hai nguồn LIVE. Hai dòng phiếu đều trống. Chấm độc lập **0/2** tiêu chí Edge và **0/4** ca bộ riêng. Chờ người chấm và xác nhận model, phiên bản, quyền sử dụng nguồn.
+- Phase 12 / BLOCKED cho ca vá OS. Cần VM được cấp quyền, bản vá và phiếu duyệt. Chưa đến kỳ kiểm kê 06/12. Phase 15 / IN_PROGRESS cho SoA. Đã kiểm 56 manifest tiếp nhận trống, chưa có nguồn mới thay A.6.2. [Người phụ trách và đầu vào](CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai)
