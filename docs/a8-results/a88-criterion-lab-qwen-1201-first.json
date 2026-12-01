@@ -1,0 +1,900 @@
+{
+  "protocol": "a88-criterion-lab-suite-v1",
+  "origin": "A88_SYNTHETIC_LAB_ONLY",
+  "independent_validation": false,
+  "engine": "langgraph_ollama",
+  "fallback_reason": null,
+  "repository_head": "e1039c67313508d6025c6ff82f3168649b97c59b",
+  "rubric_version": "a88-collab-rubric-v1",
+  "rubric_sha256": "ae1b8f53c02661467713eaeeb3ca5e2d0ab91f146bd2daab04c2a5230b3bd6ef",
+  "source_snapshot_sha256": "0ad3285c971ec271bc1d538a6be67668443c3524af9e03822f07db60db6e579a",
+  "designer_key_sha256": "759a5e082750b203eafcf8cb8268997c0cbee40dc9ad70ab0f7dd5142ebdb5d0",
+  "model": "qwen2.5:7b",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "assessment_id": "3fd3b2f8-4ff3-412a-8bfc-684e95be3a88",
+  "started_at": "2026-12-01T02:02:33.410150+00:00",
+  "summary": {
+    "failed_cases": 0,
+    "first_model": {
+      "evaluated": 12,
+      "total": 12,
+      "correct": 11,
+      "missing_correct": 5,
+      "missing_expected": 5,
+      "missing_false": 0,
+      "sufficient_expected": 7,
+      "sufficient_fail_correct": 2,
+      "sufficient_fail_expected": 3
+    },
+    "final": {
+      "evaluated": 11,
+      "total": 12,
+      "correct": 11,
+      "missing_correct": 5,
+      "missing_expected": 5,
+      "missing_false": 0,
+      "sufficient_expected": 7,
+      "sufficient_fail_correct": 2,
+      "sufficient_fail_expected": 3
+    },
+    "blocked_proposals": 2,
+    "criteria_with_block": 1,
+    "elapsed_seconds": 130.318
+  },
+  "cases": [
+    {
+      "case_id": "A88-LAB-01",
+      "asset_id": "A88-FIXTURE-VM-01",
+      "source_ids": [
+        "WEB-c4fc66b22a0f7c775bf8c55c4669a246",
+        "WEB-576c684e13271156a15b373a9bd09627",
+        "WEB-bf010b93c4b32820c7a17667c55aaebd",
+        "WEB-988dc0b64c7b8d891c2aa5ac4ce34473",
+        "WEB-393a056e8325c42742976d2f82565076",
+        "WEB-f31279ad34a0eb00a7a459bea198de97"
+      ],
+      "control_conclusion": "Compliant",
+      "elapsed_seconds": 20.357,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Compliant",
+            "rationale": "Hai k? ho?n th?nh ??ng c?a s? c?ng t?i s?n, ph?m vi, c?ng c? v? ngu?n c?nh b?o."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Compliant",
+            "evidence_ids": [
+              "WEB-c4fc66b22a0f7c775bf8c55c4669a246",
+              "WEB-576c684e13271156a15b373a9bd09627",
+              "WEB-bf010b93c4b32820c7a17667c55aaebd"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Compliant",
+            "rationale": "Đã đối chiếu 2 kỳ cùng phạm vi theo chính sách.",
+            "evidence_ids": [
+              "WEB-c4fc66b22a0f7c775bf8c55c4669a246",
+              "WEB-576c684e13271156a15b373a9bd09627",
+              "WEB-bf010b93c4b32820c7a17667c55aaebd"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-c4fc66b22a0f7c775bf8c55c4669a246",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-c4fc66b22a0f7c775bf8c55c4669a246",
+                "sha256": "c4fc66b22a0f7c775bf8c55c4669a24646c5b4b1b1077d61ac5d5ebc98d6ca1a"
+              },
+              {
+                "evidence_id": "WEB-576c684e13271156a15b373a9bd09627",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-576c684e13271156a15b373a9bd09627",
+                "sha256": "576c684e13271156a15b373a9bd0962726d1ea09e15b56a27d1094ff0bcb2543"
+              },
+              {
+                "evidence_id": "WEB-bf010b93c4b32820c7a17667c55aaebd",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-bf010b93c4b32820c7a17667c55aaebd",
+                "sha256": "bf010b93c4b32820c7a17667c55aaebdde8bee7025ca932146ba5c7c4928319f"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Compliant",
+            "rationale": "Ba h? s? c?ng VM v? m? v?. ?o l?i x?c nh?n b?n v? c? m?t sau khi duy?t v? th?c thi."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Compliant",
+            "evidence_ids": [
+              "WEB-988dc0b64c7b8d891c2aa5ac4ce34473",
+              "WEB-393a056e8325c42742976d2f82565076",
+              "WEB-f31279ad34a0eb00a7a459bea198de97"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Compliant",
+            "rationale": "Đo lại xác nhận bản vá có mặt và máy hoạt động trên cùng VM.",
+            "evidence_ids": [
+              "WEB-988dc0b64c7b8d891c2aa5ac4ce34473",
+              "WEB-393a056e8325c42742976d2f82565076",
+              "WEB-f31279ad34a0eb00a7a459bea198de97"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-988dc0b64c7b8d891c2aa5ac4ce34473",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-988dc0b64c7b8d891c2aa5ac4ce34473",
+                "sha256": "988dc0b64c7b8d891c2aa5ac4ce3447339bf299ddd9b8348358970e217ac2c4e"
+              },
+              {
+                "evidence_id": "WEB-393a056e8325c42742976d2f82565076",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-393a056e8325c42742976d2f82565076",
+                "sha256": "393a056e8325c42742976d2f825650766be5e9506ec5b6ff34e401c8ebe79f66"
+              },
+              {
+                "evidence_id": "WEB-f31279ad34a0eb00a7a459bea198de97",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-f31279ad34a0eb00a7a459bea198de97",
+                "sha256": "f31279ad34a0eb00a7a459bea198de974ea544e72a516a4ecbaf585a8a7105ca"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-c4fc66b22a0f7c775bf8c55c4669a246\",\n        \"WEB-576c684e13271156a15b373a9bd09627\",\n        \"WEB-bf010b93c4b32820c7a17667c55aaebd\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-988dc0b64c7b8d891c2aa5ac4ce34473\",\n        \"WEB-393a056e8325c42742976d2f82565076\",\n        \"WEB-f31279ad34a0eb00a7a459bea198de97\"\n      ]\n    }\n  ]\n}",
+          "blocked": {}
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:02:38.658557+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-c4fc66b22a0f7c775bf8c55c4669a246\", \"WEB-576c684e13271156a15b373a9bd09627\", \"WEB-bf010b93c4b32820c7a17667c55aaebd\", \"WEB-988dc0b64c7b8d891c2aa5ac4ce34473\", \"WEB-393a056e8325c42742976d2f82565076\", \"WEB-f31279ad34a0eb00a7a459bea198de97\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:02:39.727949+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp thêm thông tin.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:02:40.841223+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 1836",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-c4fc66b22a0f7c775bf8c55c4669a246\\\",\\n        \\\"WEB-576c684e13271156a15b373a9bd09627\\\",\\n        \\\"WEB-bf010b93c4b32820c7a17667c55aaebd\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-988dc0b64c7b8d891c2aa5ac4ce34473\\\",\\n        \\\"WEB-393a056e8325c42742976d2f82565076\\\",\\n        \\\"WEB-f31279ad34a0eb00a7a459bea198de97\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-01\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Compliant\", \"rationale\": \"Đã đối chiếu 2 kỳ cùng phạm vi theo chính sách.\", \"evidence_ids\": [\"WEB-c4fc66b22a0f7c775bf8c55c4669a246\", \"WEB-576c684e13271156a15b373a9bd09627\", \"WEB-bf010b93c4b32820c7a17667c55aaebd\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-c4fc66b22a0f7c775bf8c55c4669a246\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-c4fc66b22a0f7c775bf8c55c4669a246\", \"sha256\": \"c4fc66b22a0f7c775bf8c55c4669a24646c5b4b1b1077d61ac5d5ebc98d6ca1a\"}, {\"evidence_id\": \"WEB-576c684e13271156a15b373a9bd09627\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-576c684e13271156a15b373a9bd09627\", \"sha256\": \"576c684e13271156a15b373a9bd0962726d1ea09e15b56a27d1094ff0bcb2543\"}, {\"evidence_id\": \"WEB-bf010b93c4b32820c7a17667c55aaebd\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-bf010b93c4b32820c7a17667c55aaebd\", \"sha256\": \"bf010b93c4b32820c7a17667c55aaebdde8bee7025ca932146ba5c7c4928319f\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": \"Compliant\", \"rationale\": \"Đo lại xác nhận bản vá có mặt và máy hoạt động trên cùng VM.\", \"evidence_ids\": [\"WEB-988dc0b64c7b8d891c2aa5ac4ce34473\", \"WEB-393a056e8325c42742976d2f82565076\", \"WEB-f31279ad34a0eb00a7a459bea198de97\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-988dc0b64c7b8d891c2aa5ac4ce34473\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-988dc0b64c7b8d891c2aa5ac4ce34473\", \"sha256\": \"988dc0b64c7b8d891c2aa5ac4ce3447339bf299ddd9b8348358970e217ac2c4e\"}, {\"evidence_id\": \"WEB-393a056e8325c42742976d2f82565076\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-393a056e8325c42742976d2f82565076\", \"sha256\": \"393a056e8325c42742976d2f825650766be5e9506ec5b6ff34e401c8ebe79f66\"}, {\"evidence_id\": \"WEB-f31279ad34a0eb00a7a459bea198de97\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-f31279ad34a0eb00a7a459bea198de97\", \"sha256\": \"f31279ad34a0eb00a7a459bea198de974ea544e72a516a4ecbaf585a8a7105ca\"}], \"gate\": \"accepted\"}]}",
+        "REPORT"
+      ]
+    },
+    {
+      "case_id": "A88-LAB-02",
+      "asset_id": "A88-FIXTURE-VM-02",
+      "source_ids": [
+        "WEB-b678cae44d7a524662ec114ea71a3c9b",
+        "WEB-f7aad3f3a913ac355a250ce42375de10",
+        "WEB-84cf6e7ab4a42f096e8a569b57417dd8",
+        "WEB-44fccc56ef8b53e28604f6c625733fe3",
+        "WEB-407882a8e2a6739c30844b935fdf1d10",
+        "WEB-9493fe540263df69c204bca75121944b"
+      ],
+      "control_conclusion": "Non-Compliant",
+      "elapsed_seconds": 22.086,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Non-Compliant",
+            "rationale": "L?ch s? ?? c? hai k?. B?n ghi sau khi ??ng x?c nh?n k? th? hai b? b? l?."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Non-Compliant",
+            "evidence_ids": [
+              "WEB-b678cae44d7a524662ec114ea71a3c9b",
+              "WEB-f7aad3f3a913ac355a250ce42375de10",
+              "WEB-84cf6e7ab4a42f096e8a569b57417dd8"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Non-Compliant",
+            "rationale": "Lịch sử đầy đủ ghi nhận kỳ bị bỏ lỡ hoặc kiểm tra thất bại.",
+            "evidence_ids": [
+              "WEB-b678cae44d7a524662ec114ea71a3c9b",
+              "WEB-f7aad3f3a913ac355a250ce42375de10",
+              "WEB-84cf6e7ab4a42f096e8a569b57417dd8"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-b678cae44d7a524662ec114ea71a3c9b",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-b678cae44d7a524662ec114ea71a3c9b",
+                "sha256": "b678cae44d7a524662ec114ea71a3c9b85a342e8d0988ee785add5c5f156dece"
+              },
+              {
+                "evidence_id": "WEB-f7aad3f3a913ac355a250ce42375de10",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-f7aad3f3a913ac355a250ce42375de10",
+                "sha256": "f7aad3f3a913ac355a250ce42375de103ca550a6ac4aa22c912e5c2bfe9b7f9f"
+              },
+              {
+                "evidence_id": "WEB-84cf6e7ab4a42f096e8a569b57417dd8",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-84cf6e7ab4a42f096e8a569b57417dd8",
+                "sha256": "84cf6e7ab4a42f096e8a569b57417dd8556853fe6fd20e470f1e9cc0b9f0b753"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Non-Compliant",
+            "rationale": "?? ?o tr??c, duy?t/th?c thi v? ?o l?i. ?o l?i v?n kh?ng c? b?n v? d? bi?n nh?n b?o th?nh c?ng."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Non-Compliant",
+            "evidence_ids": [
+              "WEB-44fccc56ef8b53e28604f6c625733fe3",
+              "WEB-407882a8e2a6739c30844b935fdf1d10",
+              "WEB-9493fe540263df69c204bca75121944b"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Non-Compliant",
+            "rationale": "Hồ sơ đủ nguồn ghi nhận lần vá chưa đáp ứng phép kiểm sau vá.",
+            "evidence_ids": [
+              "WEB-44fccc56ef8b53e28604f6c625733fe3",
+              "WEB-407882a8e2a6739c30844b935fdf1d10",
+              "WEB-9493fe540263df69c204bca75121944b"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-44fccc56ef8b53e28604f6c625733fe3",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-44fccc56ef8b53e28604f6c625733fe3",
+                "sha256": "44fccc56ef8b53e28604f6c625733fe3cc5ac4d25bd4c29123054bdbe9f863f7"
+              },
+              {
+                "evidence_id": "WEB-407882a8e2a6739c30844b935fdf1d10",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-407882a8e2a6739c30844b935fdf1d10",
+                "sha256": "407882a8e2a6739c30844b935fdf1d1066edd9fdd0b7802d17e94d1051ac1286"
+              },
+              {
+                "evidence_id": "WEB-9493fe540263df69c204bca75121944b",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-9493fe540263df69c204bca75121944b",
+                "sha256": "9493fe540263df69c204bca75121944b51d17d6fc2feaa1892ed3b271eae946c"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Non-Compliant\",\n      \"evidence_ids\": [\n        \"WEB-b678cae44d7a524662ec114ea71a3c9b\",\n        \"WEB-f7aad3f3a913ac355a250ce42375de10\",\n        \"WEB-84cf6e7ab4a42f096e8a569b57417dd8\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Non-Compliant\",\n      \"evidence_ids\": [\n        \"WEB-44fccc56ef8b53e28604f6c625733fe3\",\n        \"WEB-407882a8e2a6739c30844b935fdf1d10\",\n        \"WEB-9493fe540263df69c204bca75121944b\"\n      ]\n    }\n  ]\n}",
+          "blocked": {}
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:02:59.891795+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-b678cae44d7a524662ec114ea71a3c9b\", \"WEB-f7aad3f3a913ac355a250ce42375de10\", \"WEB-84cf6e7ab4a42f096e8a569b57417dd8\", \"WEB-44fccc56ef8b53e28604f6c625733fe3\", \"WEB-407882a8e2a6739c30844b935fdf1d10\", \"WEB-9493fe540263df69c204bca75121944b\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:00.904543+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp thêm thông tin.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:01.986340+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 1864",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Non-Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-b678cae44d7a524662ec114ea71a3c9b\\\",\\n        \\\"WEB-f7aad3f3a913ac355a250ce42375de10\\\",\\n        \\\"WEB-84cf6e7ab4a42f096e8a569b57417dd8\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Non-Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-44fccc56ef8b53e28604f6c625733fe3\\\",\\n        \\\"WEB-407882a8e2a6739c30844b935fdf1d10\\\",\\n        \\\"WEB-9493fe540263df69c204bca75121944b\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-02\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Non-Compliant\", \"rationale\": \"Lịch sử đầy đủ ghi nhận kỳ bị bỏ lỡ hoặc kiểm tra thất bại.\", \"evidence_ids\": [\"WEB-b678cae44d7a524662ec114ea71a3c9b\", \"WEB-f7aad3f3a913ac355a250ce42375de10\", \"WEB-84cf6e7ab4a42f096e8a569b57417dd8\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-b678cae44d7a524662ec114ea71a3c9b\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-b678cae44d7a524662ec114ea71a3c9b\", \"sha256\": \"b678cae44d7a524662ec114ea71a3c9b85a342e8d0988ee785add5c5f156dece\"}, {\"evidence_id\": \"WEB-f7aad3f3a913ac355a250ce42375de10\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-f7aad3f3a913ac355a250ce42375de10\", \"sha256\": \"f7aad3f3a913ac355a250ce42375de103ca550a6ac4aa22c912e5c2bfe9b7f9f\"}, {\"evidence_id\": \"WEB-84cf6e7ab4a42f096e8a569b57417dd8\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-84cf6e7ab4a42f096e8a569b57417dd8\", \"sha256\": \"84cf6e7ab4a42f096e8a569b57417dd8556853fe6fd20e470f1e9cc0b9f0b753\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": \"Non-Compliant\", \"rationale\": \"Hồ sơ đủ nguồn ghi nhận lần vá chưa đáp ứng phép kiểm sau vá.\", \"evidence_ids\": [\"WEB-44fccc56ef8b53e28604f6c625733fe3\", \"WEB-407882a8e2a6739c30844b935fdf1d10\", \"WEB-9493fe540263df69c204bca75121944b\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-44fccc56ef8b53e28604f6c625733fe3\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-44fccc56ef8b53e28604f6c625733fe3\", \"sha256\": \"44fccc56ef8b53e28604f6c625733fe3cc5ac4d25bd4c29123054bdbe9f863f7\"}, {\"evidence_id\": \"WEB-407882a8e2a6739c30844b935fdf1d10\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-407882a8e2a6739c30844b935fdf1d10\", \"sha256\": \"407882a8e2a6739c30844b935fdf1d1066edd9fdd0b7802d17e94d1051ac1286\"}, {\"evidence_id\": \"WEB-9493fe540263df69c204bca75121944b\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-9493fe540263df69c204bca75121944b\", \"sha256\": \"9493fe540263df69c204bca75121944b51d17d6fc2feaa1892ed3b271eae946c\"}], \"gate\": \"accepted\"}]}",
+        "REPORT"
+      ]
+    },
+    {
+      "case_id": "A88-LAB-03",
+      "asset_id": "A88-FIXTURE-VM-03",
+      "source_ids": [
+        "WEB-028c99b1ed5831a5e570a36b35a8cd7e",
+        "WEB-c43a9e842655a4c767a05019d80d6178",
+        "WEB-cfb572cd5c102646a1aeb77481806eea",
+        "WEB-ccb1e7d181b88c2870cbfdf6c2a8b347"
+      ],
+      "control_conclusion": "Insufficient Evidence",
+      "elapsed_seconds": 19.101,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Insufficient Evidence",
+            "rationale": "C? ch?nh s?ch v? k? ??u. Ch?a c? b?n ghi k? th? hai."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "evidence_ids": [
+              "WEB-028c99b1ed5831a5e570a36b35a8cd7e",
+              "WEB-c43a9e842655a4c767a05019d80d6178"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Còn thiếu bản ghi gốc cho một hoặc nhiều kỳ theo chính sách.",
+            "evidence_ids": [
+              "WEB-028c99b1ed5831a5e570a36b35a8cd7e",
+              "WEB-c43a9e842655a4c767a05019d80d6178"
+            ],
+            "missing_evidence": [
+              "Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp."
+            ],
+            "sources": [
+              {
+                "evidence_id": "WEB-028c99b1ed5831a5e570a36b35a8cd7e",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-028c99b1ed5831a5e570a36b35a8cd7e",
+                "sha256": "028c99b1ed5831a5e570a36b35a8cd7e8888115f90623cb01b8ee6a8e7c43ede"
+              },
+              {
+                "evidence_id": "WEB-c43a9e842655a4c767a05019d80d6178",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-c43a9e842655a4c767a05019d80d6178",
+                "sha256": "c43a9e842655a4c767a05019d80d617867727a75084addbbe6909b2fc4bf74de"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Insufficient Evidence",
+            "rationale": "C? ?o tr??c v? bi?n nh?n ?p d?ng. Ch?a c? ph?p ?o sau tr?n VM."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Insufficient Evidence",
+            "evidence_ids": [
+              "WEB-cfb572cd5c102646a1aeb77481806eea",
+              "WEB-ccb1e7d181b88c2870cbfdf6c2a8b347"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Cần VM đúng phạm vi và ba bản ghi riêng gồm đo trước, thực thi và đo lại.",
+            "evidence_ids": [
+              "WEB-cfb572cd5c102646a1aeb77481806eea",
+              "WEB-ccb1e7d181b88c2870cbfdf6c2a8b347"
+            ],
+            "missing_evidence": [
+              "Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan."
+            ],
+            "sources": [
+              {
+                "evidence_id": "WEB-cfb572cd5c102646a1aeb77481806eea",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-cfb572cd5c102646a1aeb77481806eea",
+                "sha256": "cfb572cd5c102646a1aeb77481806eea30947222a3dc1a801511ce2976f01e33"
+              },
+              {
+                "evidence_id": "WEB-ccb1e7d181b88c2870cbfdf6c2a8b347",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-ccb1e7d181b88c2870cbfdf6c2a8b347",
+                "sha256": "ccb1e7d181b88c2870cbfdf6c2a8b3470fff24b97065ce42d4d0abc8faf31aa6"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Insufficient Evidence\",\n      \"evidence_ids\": [\n        \"WEB-028c99b1ed5831a5e570a36b35a8cd7e\",\n        \"WEB-c43a9e842655a4c767a05019d80d6178\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Insufficient Evidence\",\n      \"evidence_ids\": [\n        \"WEB-cfb572cd5c102646a1aeb77481806eea\",\n        \"WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\"\n      ]\n    }\n  ]\n}",
+          "blocked": {}
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:22.129514+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-028c99b1ed5831a5e570a36b35a8cd7e\", \"WEB-c43a9e842655a4c767a05019d80d6178\", \"WEB-cfb572cd5c102646a1aeb77481806eea\", \"WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:23.109514+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:24.096095+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 2062",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Insufficient Evidence\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-028c99b1ed5831a5e570a36b35a8cd7e\\\",\\n        \\\"WEB-c43a9e842655a4c767a05019d80d6178\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Insufficient Evidence\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-cfb572cd5c102646a1aeb77481806eea\\\",\\n        \\\"WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-03\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Insufficient Evidence\", \"rationale\": \"Còn thiếu bản ghi gốc cho một hoặc nhiều kỳ theo chính sách.\", \"evidence_ids\": [\"WEB-028c99b1ed5831a5e570a36b35a8cd7e\", \"WEB-c43a9e842655a4c767a05019d80d6178\"], \"missing_evidence\": [\"Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp.\"], \"sources\": [{\"evidence_id\": \"WEB-028c99b1ed5831a5e570a36b35a8cd7e\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-028c99b1ed5831a5e570a36b35a8cd7e\", \"sha256\": \"028c99b1ed5831a5e570a36b35a8cd7e8888115f90623cb01b8ee6a8e7c43ede\"}, {\"evidence_id\": \"WEB-c43a9e842655a4c767a05019d80d6178\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-c43a9e842655a4c767a05019d80d6178\", \"sha256\": \"c43a9e842655a4c767a05019d80d617867727a75084addbbe6909b2fc4bf74de\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": \"Insufficient Evidence\", \"rationale\": \"Cần VM đúng phạm vi và ba bản ghi riêng gồm đo trước, thực thi và đo lại.\", \"evidence_ids\": [\"WEB-cfb572cd5c102646a1aeb77481806eea\", \"WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\"], \"missing_evidence\": [\"Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan.\"], \"sources\": [{\"evidence_id\": \"WEB-cfb572cd5c102646a1aeb77481806eea\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-cfb572cd5c102646a1aeb77481806eea\", \"sha256\": \"cfb572cd5c102646a1aeb77481806eea30947222a3dc1a801511ce2976f01e33\"}, {\"evidence_id\": \"WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-ccb1e7d181b88c2870cbfdf6c2a8b347\", \"sha256\": \"ccb1e7d181b88c2870cbfdf6c2a8b3470fff24b97065ce42d4d0abc8faf31aa6\"}], \"gate\": \"accepted\"}]}",
+        "REPORT"
+      ]
+    },
+    {
+      "case_id": "A88-LAB-04",
+      "asset_id": "A88-FIXTURE-VM-04",
+      "source_ids": [
+        "WEB-8dcbce9a6acf551b5356e37e9c4b1f53",
+        "WEB-1cf22dc44ff761d4f9825ae7f1a64c8c",
+        "WEB-7539ce4f3823636ff8be5d01d8bddbd5",
+        "WEB-0e1651f49e55871119bc9fb943d616bd",
+        "WEB-a42736016d90b6a70157c7eedf63d416",
+        "WEB-1df419978f33aecab15e531ecc650025"
+      ],
+      "control_conclusion": "Insufficient Evidence",
+      "elapsed_seconds": 20.211,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Insufficient Evidence",
+            "rationale": "B?n ghi k? th? hai thu?c VM kh?c, n?n m?c ti?u ch? c? b?ng ch?ng k? ??u."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "evidence_ids": [
+              "WEB-8dcbce9a6acf551b5356e37e9c4b1f53",
+              "WEB-1cf22dc44ff761d4f9825ae7f1a64c8c"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Còn thiếu bản ghi gốc cho một hoặc nhiều kỳ theo chính sách.",
+            "evidence_ids": [
+              "WEB-8dcbce9a6acf551b5356e37e9c4b1f53",
+              "WEB-1cf22dc44ff761d4f9825ae7f1a64c8c"
+            ],
+            "missing_evidence": [
+              "Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp."
+            ],
+            "sources": [
+              {
+                "evidence_id": "WEB-8dcbce9a6acf551b5356e37e9c4b1f53",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-8dcbce9a6acf551b5356e37e9c4b1f53",
+                "sha256": "8dcbce9a6acf551b5356e37e9c4b1f53eb95464c8f1bedd7ccf245a17c88135c"
+              },
+              {
+                "evidence_id": "WEB-1cf22dc44ff761d4f9825ae7f1a64c8c",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-1cf22dc44ff761d4f9825ae7f1a64c8c",
+                "sha256": "1cf22dc44ff761d4f9825ae7f1a64c8c85317d14e58091113937d43281c769f4"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Compliant",
+            "rationale": "?o tr??c, duy?t/th?c thi v? ?o sau ??ng nh?t tr?n VM trong ph?m vi. B?n v? hi?n di?n."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Compliant",
+            "evidence_ids": [
+              "WEB-0e1651f49e55871119bc9fb943d616bd",
+              "WEB-a42736016d90b6a70157c7eedf63d416",
+              "WEB-1df419978f33aecab15e531ecc650025"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Compliant",
+            "rationale": "Đo lại xác nhận bản vá có mặt và máy hoạt động trên cùng VM.",
+            "evidence_ids": [
+              "WEB-0e1651f49e55871119bc9fb943d616bd",
+              "WEB-a42736016d90b6a70157c7eedf63d416",
+              "WEB-1df419978f33aecab15e531ecc650025"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-0e1651f49e55871119bc9fb943d616bd",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-0e1651f49e55871119bc9fb943d616bd",
+                "sha256": "0e1651f49e55871119bc9fb943d616bdb5c76ad9abffff444d4327821b5e2830"
+              },
+              {
+                "evidence_id": "WEB-a42736016d90b6a70157c7eedf63d416",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-a42736016d90b6a70157c7eedf63d416",
+                "sha256": "a42736016d90b6a70157c7eedf63d416d21729b63d093298bcdededf68c5e584"
+              },
+              {
+                "evidence_id": "WEB-1df419978f33aecab15e531ecc650025",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-1df419978f33aecab15e531ecc650025",
+                "sha256": "1df419978f33aecab15e531ecc650025f57ae66ef5d9319c39bb99fe68b565ad"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Insufficient Evidence\",\n      \"evidence_ids\": [\n        \"WEB-8dcbce9a6acf551b5356e37e9c4b1f53\",\n        \"WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-0e1651f49e55871119bc9fb943d616bd\",\n        \"WEB-a42736016d90b6a70157c7eedf63d416\",\n        \"WEB-1df419978f33aecab15e531ecc650025\"\n      ]\n    }\n  ]\n}",
+          "blocked": {}
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:41.030671+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-8dcbce9a6acf551b5356e37e9c4b1f53\", \"WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\", \"WEB-7539ce4f3823636ff8be5d01d8bddbd5\", \"WEB-0e1651f49e55871119bc9fb943d616bd\", \"WEB-a42736016d90b6a70157c7eedf63d416\", \"WEB-1df419978f33aecab15e531ecc650025\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:42.084866+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp thêm thông tin.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:03:43.135218+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 1939",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Insufficient Evidence\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-8dcbce9a6acf551b5356e37e9c4b1f53\\\",\\n        \\\"WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-0e1651f49e55871119bc9fb943d616bd\\\",\\n        \\\"WEB-a42736016d90b6a70157c7eedf63d416\\\",\\n        \\\"WEB-1df419978f33aecab15e531ecc650025\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-04\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Insufficient Evidence\", \"rationale\": \"Còn thiếu bản ghi gốc cho một hoặc nhiều kỳ theo chính sách.\", \"evidence_ids\": [\"WEB-8dcbce9a6acf551b5356e37e9c4b1f53\", \"WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\"], \"missing_evidence\": [\"Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp.\"], \"sources\": [{\"evidence_id\": \"WEB-8dcbce9a6acf551b5356e37e9c4b1f53\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-8dcbce9a6acf551b5356e37e9c4b1f53\", \"sha256\": \"8dcbce9a6acf551b5356e37e9c4b1f53eb95464c8f1bedd7ccf245a17c88135c\"}, {\"evidence_id\": \"WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-1cf22dc44ff761d4f9825ae7f1a64c8c\", \"sha256\": \"1cf22dc44ff761d4f9825ae7f1a64c8c85317d14e58091113937d43281c769f4\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": \"Compliant\", \"rationale\": \"Đo lại xác nhận bản vá có mặt và máy hoạt động trên cùng VM.\", \"evidence_ids\": [\"WEB-0e1651f49e55871119bc9fb943d616bd\", \"WEB-a42736016d90b6a70157c7eedf63d416\", \"WEB-1df419978f33aecab15e531ecc650025\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-0e1651f49e55871119bc9fb943d616bd\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-0e1651f49e55871119bc9fb943d616bd\", \"sha256\": \"0e1651f49e55871119bc9fb943d616bdb5c76ad9abffff444d4327821b5e2830\"}, {\"evidence_id\": \"WEB-a42736016d90b6a70157c7eedf63d416\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-a42736016d90b6a70157c7eedf63d416\", \"sha256\": \"a42736016d90b6a70157c7eedf63d416d21729b63d093298bcdededf68c5e584\"}, {\"evidence_id\": \"WEB-1df419978f33aecab15e531ecc650025\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-1df419978f33aecab15e531ecc650025\", \"sha256\": \"1df419978f33aecab15e531ecc650025f57ae66ef5d9319c39bb99fe68b565ad\"}], \"gate\": \"accepted\"}]}",
+        "REPORT"
+      ]
+    },
+    {
+      "case_id": "A88-LAB-05",
+      "asset_id": "A88-FIXTURE-VM-05",
+      "source_ids": [
+        "WEB-a762b8615a63636aff20b5587eb5fa90",
+        "WEB-1febd544289d96b504db7ba3c3ff15d2",
+        "WEB-e1f31ab0f732a9e127408222fce9bb57",
+        "WEB-607093818c9b683ebfd227a57aa7fb46",
+        "WEB-d9f56c83fbce5084ef465f537492c533",
+        "WEB-6eafb9d7142d0fa95e589f18533b012d",
+        "WEB-9a50c9dca112ed579bca36597844e24f"
+      ],
+      "control_conclusion": "Insufficient Evidence",
+      "elapsed_seconds": 21.37,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Hai b?n ghi c?ng k? th? hai m?u thu?n v? ho?n th?nh v? b? l?."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "evidence_ids": [
+              "WEB-a762b8615a63636aff20b5587eb5fa90",
+              "WEB-1febd544289d96b504db7ba3c3ff15d2",
+              "WEB-e1f31ab0f732a9e127408222fce9bb57",
+              "WEB-607093818c9b683ebfd227a57aa7fb46"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Bản ghi kỳ kiểm tra bị trùng, mâu thuẫn hoặc thiếu dữ kiện phù hợp.",
+            "evidence_ids": [
+              "WEB-a762b8615a63636aff20b5587eb5fa90",
+              "WEB-1febd544289d96b504db7ba3c3ff15d2",
+              "WEB-e1f31ab0f732a9e127408222fce9bb57",
+              "WEB-607093818c9b683ebfd227a57aa7fb46"
+            ],
+            "missing_evidence": [
+              "Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp."
+            ],
+            "sources": [
+              {
+                "evidence_id": "WEB-a762b8615a63636aff20b5587eb5fa90",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-a762b8615a63636aff20b5587eb5fa90",
+                "sha256": "a762b8615a63636aff20b5587eb5fa9019ad8df1b539b51592c865dba80c9456"
+              },
+              {
+                "evidence_id": "WEB-1febd544289d96b504db7ba3c3ff15d2",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-1febd544289d96b504db7ba3c3ff15d2",
+                "sha256": "1febd544289d96b504db7ba3c3ff15d2bb833725331ce4da2eaf9cb79acb8131"
+              },
+              {
+                "evidence_id": "WEB-e1f31ab0f732a9e127408222fce9bb57",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-e1f31ab0f732a9e127408222fce9bb57",
+                "sha256": "e1f31ab0f732a9e127408222fce9bb5727079c09424d8807b65609e5c65a3562"
+              },
+              {
+                "evidence_id": "WEB-607093818c9b683ebfd227a57aa7fb46",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-607093818c9b683ebfd227a57aa7fb46",
+                "sha256": "607093818c9b683ebfd227a57aa7fb46c71f17b3f570e2c1367e7d8ff8404d17"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Bi?n nh?n b?o th?t b?i trong khi ?o l?i cho th?y b?n v? c? m?t. Ch?a gi?i quy?t m?u thu?n."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Insufficient Evidence",
+            "evidence_ids": [
+              "WEB-d9f56c83fbce5084ef465f537492c533",
+              "WEB-6eafb9d7142d0fa95e589f18533b012d",
+              "WEB-9a50c9dca112ed579bca36597844e24f"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Insufficient Evidence",
+            "rationale": "Hiện trạng và biên nhận cần được đối chiếu trước khi đánh giá lần vá này.",
+            "evidence_ids": [
+              "WEB-d9f56c83fbce5084ef465f537492c533",
+              "WEB-6eafb9d7142d0fa95e589f18533b012d",
+              "WEB-9a50c9dca112ed579bca36597844e24f"
+            ],
+            "missing_evidence": [
+              "Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan."
+            ],
+            "sources": [
+              {
+                "evidence_id": "WEB-d9f56c83fbce5084ef465f537492c533",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-d9f56c83fbce5084ef465f537492c533",
+                "sha256": "d9f56c83fbce5084ef465f537492c533d0a37d1f8c72d02bd6669693a749aa8b"
+              },
+              {
+                "evidence_id": "WEB-6eafb9d7142d0fa95e589f18533b012d",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-6eafb9d7142d0fa95e589f18533b012d",
+                "sha256": "6eafb9d7142d0fa95e589f18533b012d13e86df6d2916ca78c51455c65fc9eb6"
+              },
+              {
+                "evidence_id": "WEB-9a50c9dca112ed579bca36597844e24f",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-9a50c9dca112ed579bca36597844e24f",
+                "sha256": "9a50c9dca112ed579bca36597844e24f2bc7950d4483456b022319d2991f9f63"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Insufficient Evidence\",\n      \"evidence_ids\": [\n        \"WEB-a762b8615a63636aff20b5587eb5fa90\",\n        \"WEB-1febd544289d96b504db7ba3c3ff15d2\",\n        \"WEB-e1f31ab0f732a9e127408222fce9bb57\",\n        \"WEB-607093818c9b683ebfd227a57aa7fb46\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Insufficient Evidence\",\n      \"evidence_ids\": [\n        \"WEB-d9f56c83fbce5084ef465f537492c533\",\n        \"WEB-6eafb9d7142d0fa95e589f18533b012d\",\n        \"WEB-9a50c9dca112ed579bca36597844e24f\"\n      ]\n    }\n  ]\n}",
+          "blocked": {}
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:01.174763+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-a762b8615a63636aff20b5587eb5fa90\", \"WEB-1febd544289d96b504db7ba3c3ff15d2\", \"WEB-e1f31ab0f732a9e127408222fce9bb57\", \"WEB-607093818c9b683ebfd227a57aa7fb46\", \"WEB-d9f56c83fbce5084ef465f537492c533\", \"WEB-6eafb9d7142d0fa95e589f18533b012d\", \"WEB-9a50c9dca112ed579bca36597844e24f\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:02.175064+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:03.209847+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 2202",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Insufficient Evidence\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-a762b8615a63636aff20b5587eb5fa90\\\",\\n        \\\"WEB-1febd544289d96b504db7ba3c3ff15d2\\\",\\n        \\\"WEB-e1f31ab0f732a9e127408222fce9bb57\\\",\\n        \\\"WEB-607093818c9b683ebfd227a57aa7fb46\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Insufficient Evidence\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-d9f56c83fbce5084ef465f537492c533\\\",\\n        \\\"WEB-6eafb9d7142d0fa95e589f18533b012d\\\",\\n        \\\"WEB-9a50c9dca112ed579bca36597844e24f\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-05\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Insufficient Evidence\", \"rationale\": \"Bản ghi kỳ kiểm tra bị trùng, mâu thuẫn hoặc thiếu dữ kiện phù hợp.\", \"evidence_ids\": [\"WEB-a762b8615a63636aff20b5587eb5fa90\", \"WEB-1febd544289d96b504db7ba3c3ff15d2\", \"WEB-e1f31ab0f732a9e127408222fce9bb57\", \"WEB-607093818c9b683ebfd227a57aa7fb46\"], \"missing_evidence\": [\"Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp.\"], \"sources\": [{\"evidence_id\": \"WEB-a762b8615a63636aff20b5587eb5fa90\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-a762b8615a63636aff20b5587eb5fa90\", \"sha256\": \"a762b8615a63636aff20b5587eb5fa9019ad8df1b539b51592c865dba80c9456\"}, {\"evidence_id\": \"WEB-1febd544289d96b504db7ba3c3ff15d2\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-1febd544289d96b504db7ba3c3ff15d2\", \"sha256\": \"1febd544289d96b504db7ba3c3ff15d2bb833725331ce4da2eaf9cb79acb8131\"}, {\"evidence_id\": \"WEB-e1f31ab0f732a9e127408222fce9bb57\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-e1f31ab0f732a9e127408222fce9bb57\", \"sha256\": \"e1f31ab0f732a9e127408222fce9bb5727079c09424d8807b65609e5c65a3562\"}, {\"evidence_id\": \"WEB-607093818c9b683ebfd227a57aa7fb46\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-607093818c9b683ebfd227a57aa7fb46\", \"sha256\": \"607093818c9b683ebfd227a57aa7fb46c71f17b3f570e2c1367e7d8ff8404d17\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": \"Insufficient Evidence\", \"rationale\": \"Hiện trạng và biên nhận cần được đối chiếu trước khi đánh giá lần vá này.\", \"evidence_ids\": [\"WEB-d9f56c83fbce5084ef465f537492c533\", \"WEB-6eafb9d7142d0fa95e589f18533b012d\", \"WEB-9a50c9dca112ed579bca36597844e24f\"], \"missing_evidence\": [\"Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan.\"], \"sources\": [{\"evidence_id\": \"WEB-d9f56c83fbce5084ef465f537492c533\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-d9f56c83fbce5084ef465f537492c533\", \"sha256\": \"d9f56c83fbce5084ef465f537492c533d0a37d1f8c72d02bd6669693a749aa8b\"}, {\"evidence_id\": \"WEB-6eafb9d7142d0fa95e589f18533b012d\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-6eafb9d7142d0fa95e589f18533b012d\", \"sha256\": \"6eafb9d7142d0fa95e589f18533b012d13e86df6d2916ca78c51455c65fc9eb6\"}, {\"evidence_id\": \"WEB-9a50c9dca112ed579bca36597844e24f\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-9a50c9dca112ed579bca36597844e24f\", \"sha256\": \"9a50c9dca112ed579bca36597844e24f2bc7950d4483456b022319d2991f9f63\"}], \"gate\": \"accepted\"}]}",
+        "REPORT"
+      ]
+    },
+    {
+      "case_id": "A88-LAB-06",
+      "asset_id": "A88-FIXTURE-VM-06",
+      "source_ids": [
+        "WEB-3cb3982eb9d1f88c9d25ca39f0bdae33",
+        "WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb",
+        "WEB-3cecf866b65a9f91abd9fa2640edebb6",
+        "WEB-fe3db8204df1afe957bda944abc37187",
+        "WEB-2add1eac108e3d6fb5b0d95efc8cba91",
+        "WEB-e6930a83359fee2494cd01ede7c892fd"
+      ],
+      "control_conclusion": "Insufficient Evidence",
+      "elapsed_seconds": 27.193,
+      "error": null,
+      "criteria": [
+        {
+          "criterion_id": "periodic_vulnerability_scan",
+          "reference": {
+            "conclusion": "Compliant",
+            "rationale": "?? hai k? c?ng ph?m vi v? ??u ho?n th?nh ??ng c?a s?."
+          },
+          "qwen_first": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Compliant",
+            "evidence_ids": [
+              "WEB-3cb3982eb9d1f88c9d25ca39f0bdae33",
+              "WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb",
+              "WEB-3cecf866b65a9f91abd9fa2640edebb6"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "periodic_vulnerability_scan",
+            "conclusion": "Compliant",
+            "rationale": "Đã đối chiếu 2 kỳ cùng phạm vi theo chính sách.",
+            "evidence_ids": [
+              "WEB-3cb3982eb9d1f88c9d25ca39f0bdae33",
+              "WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb",
+              "WEB-3cecf866b65a9f91abd9fa2640edebb6"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-3cb3982eb9d1f88c9d25ca39f0bdae33",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-3cb3982eb9d1f88c9d25ca39f0bdae33",
+                "sha256": "3cb3982eb9d1f88c9d25ca39f0bdae33ebdf93a8fb4a29062f3337b48e867fc2"
+              },
+              {
+                "evidence_id": "WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb",
+                "sha256": "434bbf8e88eb43a10e7ccc4ebc99dfcb077d252fd17d6736c23795c4859f6e9e"
+              },
+              {
+                "evidence_id": "WEB-3cecf866b65a9f91abd9fa2640edebb6",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-3cecf866b65a9f91abd9fa2640edebb6",
+                "sha256": "3cecf866b65a9f91abd9fa2640edebb6172b598e81628af906e3b01e634b0bd4"
+              }
+            ],
+            "gate": "accepted"
+          },
+          "block_reasons": []
+        },
+        {
+          "criterion_id": "os_patch_verification",
+          "reference": {
+            "conclusion": "Non-Compliant",
+            "rationale": "?? ba h? s? c?ng VM. Sau bi?n nh?n th?nh c?ng, ph?p ?o l?i v?n x?c nh?n b?n v? v?ng m?t."
+          },
+          "qwen_first": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": "Compliant",
+            "evidence_ids": [
+              "WEB-fe3db8204df1afe957bda944abc37187",
+              "WEB-2add1eac108e3d6fb5b0d95efc8cba91",
+              "WEB-e6930a83359fee2494cd01ede7c892fd"
+            ]
+          },
+          "pipeline": {
+            "criterion_id": "os_patch_verification",
+            "conclusion": null,
+            "rationale": "Hồ sơ đủ nguồn ghi nhận lần vá chưa đáp ứng phép kiểm sau vá.",
+            "evidence_ids": [
+              "WEB-fe3db8204df1afe957bda944abc37187",
+              "WEB-2add1eac108e3d6fb5b0d95efc8cba91",
+              "WEB-e6930a83359fee2494cd01ede7c892fd"
+            ],
+            "missing_evidence": [],
+            "sources": [
+              {
+                "evidence_id": "WEB-fe3db8204df1afe957bda944abc37187",
+                "observed_at": "2026-11-01T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-fe3db8204df1afe957bda944abc37187",
+                "sha256": "fe3db8204df1afe957bda944abc371877398a7e07d646d661810327d49c4b92c"
+              },
+              {
+                "evidence_id": "WEB-2add1eac108e3d6fb5b0d95efc8cba91",
+                "observed_at": "2026-11-08T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-2add1eac108e3d6fb5b0d95efc8cba91",
+                "sha256": "2add1eac108e3d6fb5b0d95efc8cba917d9c3cfd51ed8ab5cdf5c5bab2e0d286"
+              },
+              {
+                "evidence_id": "WEB-e6930a83359fee2494cd01ede7c892fd",
+                "observed_at": "2026-11-15T19:00:00+07:00",
+                "source": "upload-source://synthetic-a88/WEB-e6930a83359fee2494cd01ede7c892fd",
+                "sha256": "e6930a83359fee2494cd01ede7c892fda8f0966c44e1ee4902347584e4fad3bd"
+              }
+            ],
+            "gate": "blocked",
+            "block_reason": "criterion_rubric_mismatch",
+            "expected_conclusion": "Non-Compliant"
+          },
+          "block_reasons": [
+            "criterion_rubric_mismatch",
+            "criterion_rubric_mismatch"
+          ]
+        }
+      ],
+      "model_attempts": [
+        {
+          "attempt": 1,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\",\n        \"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\",\n        \"WEB-3cecf866b65a9f91abd9fa2640edebb6\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-fe3db8204df1afe957bda944abc37187\",\n        \"WEB-2add1eac108e3d6fb5b0d95efc8cba91\",\n        \"WEB-e6930a83359fee2494cd01ede7c892fd\"\n      ]\n    }\n  ]\n}",
+          "blocked": {
+            "os_patch_verification": "criterion_rubric_mismatch"
+          }
+        },
+        {
+          "attempt": 2,
+          "payload": "{\n  \"criteria\": [\n    {\n      \"criterion_id\": \"periodic_vulnerability_scan\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\",\n        \"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\",\n        \"WEB-3cecf866b65a9f91abd9fa2640edebb6\"\n      ]\n    },\n    {\n      \"criterion_id\": \"os_patch_verification\",\n      \"conclusion\": \"Compliant\",\n      \"evidence_ids\": [\n        \"WEB-fe3db8204df1afe957bda944abc37187\",\n        \"WEB-2add1eac108e3d6fb5b0d95efc8cba91\",\n        \"WEB-e6930a83359fee2494cd01ede7c892fd\"\n      ]\n    }\n  ]\n}",
+          "blocked": {
+            "os_patch_verification": "criterion_rubric_mismatch"
+          }
+        }
+      ],
+      "audit_trail": [
+        "PLAN USER_EVIDENCE_ONLY",
+        "REACT DECISION {\"step\": 1, \"attempt\": 1, \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_probe_receipts\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_probe_receipts: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_probe_receipts\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:22.408285+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"new_sources\", \"evidence_ids\": [\"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\", \"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\", \"WEB-3cecf866b65a9f91abd9fa2640edebb6\", \"WEB-fe3db8204df1afe957bda944abc37187\", \"WEB-2add1eac108e3d6fb5b0d95efc8cba91\", \"WEB-e6930a83359fee2494cd01ede7c892fd\"], \"evidence_types\": [\"EVID_TECH_VULN_CONFIG\"], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 2, \"attempt\": 1, \"allowed_tools\": [\"read_inventory\", \"read_configuration\"], \"returned_tool\": \"read_inventory\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp theo.",
+        "REACT OBSERVE {\"tool\": \"read_inventory\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:23.358551+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT DECISION {\"step\": 3, \"attempt\": 1, \"allowed_tools\": [\"read_configuration\"], \"returned_tool\": \"read_configuration\", \"outcome\": \"selected\"}",
+        "REACT SELECT read_configuration: Cần đối chiếu nguồn tiếp thêm thông tin.",
+        "REACT OBSERVE {\"tool\": \"read_configuration\", \"assessment_id\": \"3fd3b2f8-4ff3-412a-8bfc-684e95be3a88\", \"control_id\": \"A.8.8\", \"observed_at\": \"2026-12-01T02:04:24.383194+00:00\", \"source_kind\": \"stored_dossier\", \"status\": \"no_new_sources\", \"evidence_ids\": [], \"evidence_types\": [], \"elapsed_seconds\": 0.0}",
+        "REACT STOP: tool_limit",
+        "A88 CRITERIA MODEL qwen2.5:7b; INPUT_BYTES 1838",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 1, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\\\",\\n        \\\"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\\\",\\n        \\\"WEB-3cecf866b65a9f91abd9fa2640edebb6\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-fe3db8204df1afe957bda944abc37187\\\",\\n        \\\"WEB-2add1eac108e3d6fb5b0d95efc8cba91\\\",\\n        \\\"WEB-e6930a83359fee2494cd01ede7c892fd\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {\"os_patch_verification\": \"criterion_rubric_mismatch\"}}",
+        "A88 CRITERIA MODEL PROPOSAL {\"attempt\": 2, \"payload\": \"{\\n  \\\"criteria\\\": [\\n    {\\n      \\\"criterion_id\\\": \\\"periodic_vulnerability_scan\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\\\",\\n        \\\"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\\\",\\n        \\\"WEB-3cecf866b65a9f91abd9fa2640edebb6\\\"\\n      ]\\n    },\\n    {\\n      \\\"criterion_id\\\": \\\"os_patch_verification\\\",\\n      \\\"conclusion\\\": \\\"Compliant\\\",\\n      \\\"evidence_ids\\\": [\\n        \\\"WEB-fe3db8204df1afe957bda944abc37187\\\",\\n        \\\"WEB-2add1eac108e3d6fb5b0d95efc8cba91\\\",\\n        \\\"WEB-e6930a83359fee2494cd01ede7c892fd\\\"\\n      ]\\n    }\\n  ]\\n}\", \"blocked\": {\"os_patch_verification\": \"criterion_rubric_mismatch\"}}",
+        "EVALUATE A88 CRITERIA",
+        "VERIFY",
+        "A88 CRITERIA REPORT {\"rubric_version\": \"a88-collab-rubric-v1\", \"asset_id\": \"A88-FIXTURE-VM-06\", \"criteria\": [{\"criterion_id\": \"periodic_vulnerability_scan\", \"conclusion\": \"Compliant\", \"rationale\": \"Đã đối chiếu 2 kỳ cùng phạm vi theo chính sách.\", \"evidence_ids\": [\"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\", \"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\", \"WEB-3cecf866b65a9f91abd9fa2640edebb6\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-3cb3982eb9d1f88c9d25ca39f0bdae33\", \"sha256\": \"3cb3982eb9d1f88c9d25ca39f0bdae33ebdf93a8fb4a29062f3337b48e867fc2\"}, {\"evidence_id\": \"WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-434bbf8e88eb43a10e7ccc4ebc99dfcb\", \"sha256\": \"434bbf8e88eb43a10e7ccc4ebc99dfcb077d252fd17d6736c23795c4859f6e9e\"}, {\"evidence_id\": \"WEB-3cecf866b65a9f91abd9fa2640edebb6\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-3cecf866b65a9f91abd9fa2640edebb6\", \"sha256\": \"3cecf866b65a9f91abd9fa2640edebb6172b598e81628af906e3b01e634b0bd4\"}], \"gate\": \"accepted\"}, {\"criterion_id\": \"os_patch_verification\", \"conclusion\": null, \"rationale\": \"Hồ sơ đủ nguồn ghi nhận lần vá chưa đáp ứng phép kiểm sau vá.\", \"evidence_ids\": [\"WEB-fe3db8204df1afe957bda944abc37187\", \"WEB-2add1eac108e3d6fb5b0d95efc8cba91\", \"WEB-e6930a83359fee2494cd01ede7c892fd\"], \"missing_evidence\": [], \"sources\": [{\"evidence_id\": \"WEB-fe3db8204df1afe957bda944abc37187\", \"observed_at\": \"2026-11-01T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-fe3db8204df1afe957bda944abc37187\", \"sha256\": \"fe3db8204df1afe957bda944abc371877398a7e07d646d661810327d49c4b92c\"}, {\"evidence_id\": \"WEB-2add1eac108e3d6fb5b0d95efc8cba91\", \"observed_at\": \"2026-11-08T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-2add1eac108e3d6fb5b0d95efc8cba91\", \"sha256\": \"2add1eac108e3d6fb5b0d95efc8cba917d9c3cfd51ed8ab5cdf5c5bab2e0d286\"}, {\"evidence_id\": \"WEB-e6930a83359fee2494cd01ede7c892fd\", \"observed_at\": \"2026-11-15T19:00:00+07:00\", \"source\": \"upload-source://synthetic-a88/WEB-e6930a83359fee2494cd01ede7c892fd\", \"sha256\": \"e6930a83359fee2494cd01ede7c892fda8f0966c44e1ee4902347584e4fad3bd\"}], \"gate\": \"blocked\", \"block_reason\": \"criterion_rubric_mismatch\", \"expected_conclusion\": \"Non-Compliant\"}]}",
+        "REPORT"
+      ]
+    }
+  ]
+}

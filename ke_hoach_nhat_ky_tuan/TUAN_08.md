@@ -21,6 +21,12 @@
 | 01/12 | Khóa gói chấm mù và thử nhận phiếu cho lượt A.8.8 mới. | Ba nguồn gốc và rubric khớp SHA-256. CLI nhận fixture hợp lệ và loại phiếu sai hash. Chưa có phiếu thật, **0/2 tiêu chí có nhãn hợp lệ**, tỷ lệ để trống. [Giao chấm và đối chiếu](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
 | 01/12 | Chạy bù bộ kiểm thử PostgreSQL trên DB cô lập và rà phiếu A.8.8 trả về. | **8/8 bài đạt**, không lỗi hoặc bỏ qua. ZIP khớp SHA-256, chấm độc lập vẫn **0/2 nhãn hợp lệ** và tỷ lệ để trống. [Lệnh chạy và kết quả](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql) |
 
+## Kiểm chứng tự động trên ca lab
+
+| Ngày | Đã làm | Kết quả |
+| --- | --- | --- |
+| 01/12 | Khóa sáu ca mô phỏng và chạy Qwen qua LangGraph cho hai tiêu chí A.8.8. | Khớp **11/12**, báo thiếu đúng **5/5**, báo thiếu nhầm **0/7**. Hai đề xuất sai ở cùng tiêu chí vá OS bị chặn. Chấm độc lập vẫn **0/2**. [Bảng kết quả, lệnh chạy và trace](../docs/KIEM_CHUNG_TU_DONG_A88_LAB_1201.md) |
+
 ## Theo dõi công việc tuần 8
 
 - [x] Nghiệm thu luồng phê duyệt, cập nhật, đo lại và xác minh trên cùng hồ sơ ReAct A.8.8 trong đợt Linux lab. Kết luận **Cải thiện một phần**, đầu việc chuyển về **REWORK** để bổ sung bằng chứng. [Kết quả và báo cáo trước–sau](../docs/CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)

@@ -25,6 +25,7 @@
 - Bước sau là thu bằng chứng quét định kỳ, hồ sơ vá VM được cấp quyền và nhãn chuyên gia của đúng lượt. SoA giữ trạng thái dự thảo.
 - Phase 14 đã chuẩn bị gói chấm mù và CLI sàng lọc cho lượt A.8.8 mới. Đã kiểm ba nguồn, rubric, phiếu hợp lệ và phiếu sai hash. `python -m pytest -q` đạt 605 test, 8 bỏ qua theo DSN. Chờ người có chuyên môn trả phiếu, hiện 0/2 nhãn hợp lệ. [Hồ sơ giao chấm](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 - Đã chạy bù **8/8 test PostgreSQL** trên DB thử pgvector với đủ ba DSN, 0 lỗi và 0 bỏ qua. Kết quả chấm A.8.8 tiếp tục chờ phiếu chuyên gia. [Lệnh chạy và kết quả](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql)
+- Phase 14 đã kiểm chứng **6 ca A.8.8 mô phỏng** qua Qwen2.5:7b và LangGraph chính. Cả Qwen lần đầu và pipeline cuối khớp **11/12** tiêu chí, cổng chặn 2 đề xuất trong cùng một tiêu chí. Lưu manifest, trace, số đo và lệnh chạy lại. Chấm độc lập vẫn 0/2. [Báo cáo kiểm chứng](KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
 
 ## Cập nhật 30/11/2026 · Phase 09, 10, 13 và 14
 

@@ -6,61 +6,61 @@
     "A88-LAB-01": {
       "periodic_vulnerability_scan": {
         "conclusion": "Compliant",
-        "rationale": "Hai k? ho?n th?nh ??ng c?a s? c?ng t?i s?n, ph?m vi, c?ng c? v? ngu?n c?nh b?o."
+        "rationale": "Hai kỳ hoàn thành đúng cửa sổ cùng tài sản, phạm vi, công cụ và nguồn cảnh báo."
       },
       "os_patch_verification": {
         "conclusion": "Compliant",
-        "rationale": "Ba h? s? c?ng VM v? m? v?. ?o l?i x?c nh?n b?n v? c? m?t sau khi duy?t v? th?c thi."
+        "rationale": "Ba hồ sơ cùng VM và mã vá. Đo lại xác nhận bản vá có mặt sau khi duyệt và thực thi."
       }
     },
     "A88-LAB-02": {
       "periodic_vulnerability_scan": {
         "conclusion": "Non-Compliant",
-        "rationale": "L?ch s? ?? c? hai k?. B?n ghi sau khi ??ng x?c nh?n k? th? hai b? b? l?."
+        "rationale": "Lịch sử đủ cả hai kỳ. Bản ghi sau khi đóng xác nhận kỳ thứ hai bị bỏ lỡ."
       },
       "os_patch_verification": {
         "conclusion": "Non-Compliant",
-        "rationale": "?? ?o tr??c, duy?t/th?c thi v? ?o l?i. ?o l?i v?n kh?ng c? b?n v? d? bi?n nh?n b?o th?nh c?ng."
+        "rationale": "Đủ đo trước, duyệt/thực thi và đo lại. Đo lại vẫn không có bản vá dù biên nhận báo thành công."
       }
     },
     "A88-LAB-03": {
       "periodic_vulnerability_scan": {
         "conclusion": "Insufficient Evidence",
-        "rationale": "C? ch?nh s?ch v? k? ??u. Ch?a c? b?n ghi k? th? hai."
+        "rationale": "Có chính sách và kỳ đầu. Chưa có bản ghi kỳ thứ hai."
       },
       "os_patch_verification": {
         "conclusion": "Insufficient Evidence",
-        "rationale": "C? ?o tr??c v? bi?n nh?n ?p d?ng. Ch?a c? ph?p ?o sau tr?n VM."
+        "rationale": "Có đo trước và biên nhận áp dụng. Chưa có phép đo sau trên VM."
       }
     },
     "A88-LAB-04": {
       "periodic_vulnerability_scan": {
         "conclusion": "Insufficient Evidence",
-        "rationale": "B?n ghi k? th? hai thu?c VM kh?c, n?n m?c ti?u ch? c? b?ng ch?ng k? ??u."
+        "rationale": "Bản ghi kỳ thứ hai thuộc VM khác, nên mục tiêu chỉ có bằng chứng kỳ đầu."
       },
       "os_patch_verification": {
         "conclusion": "Compliant",
-        "rationale": "?o tr??c, duy?t/th?c thi v? ?o sau ??ng nh?t tr?n VM trong ph?m vi. B?n v? hi?n di?n."
+        "rationale": "Đo trước, duyệt/thực thi và đo sau đồng nhất trên VM trong phạm vi. Bản vá hiện diện."
       }
     },
     "A88-LAB-05": {
       "periodic_vulnerability_scan": {
         "conclusion": "Insufficient Evidence",
-        "rationale": "Hai b?n ghi c?ng k? th? hai m?u thu?n v? ho?n th?nh v? b? l?."
+        "rationale": "Hai bản ghi cùng kỳ thứ hai mâu thuẫn về hoàn thành và bỏ lỡ."
       },
       "os_patch_verification": {
         "conclusion": "Insufficient Evidence",
-        "rationale": "Bi?n nh?n b?o th?t b?i trong khi ?o l?i cho th?y b?n v? c? m?t. Ch?a gi?i quy?t m?u thu?n."
+        "rationale": "Biên nhận báo thất bại trong khi đo lại cho thấy bản vá có mặt. Chưa giải quyết mâu thuẫn."
       }
     },
     "A88-LAB-06": {
       "periodic_vulnerability_scan": {
         "conclusion": "Compliant",
-        "rationale": "?? hai k? c?ng ph?m vi v? ??u ho?n th?nh ??ng c?a s?."
+        "rationale": "Đủ hai kỳ cùng phạm vi và đều hoàn thành đúng cửa sổ."
       },
       "os_patch_verification": {
         "conclusion": "Non-Compliant",
-        "rationale": "?? ba h? s? c?ng VM. Sau bi?n nh?n th?nh c?ng, ph?p ?o l?i v?n x?c nh?n b?n v? v?ng m?t."
+        "rationale": "Đủ ba hồ sơ cùng VM. Sau biên nhận thành công, phép đo lại vẫn xác nhận bản vá vắng mặt."
       }
     }
   },
