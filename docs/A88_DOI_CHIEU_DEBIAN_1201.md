@@ -60,7 +60,7 @@ Ngày **01/12/2026 lúc 12:48 (UTC+7)**, đã nộp báo cáo vào control A.8.8
 
 ### Nháp cập nhật để duyệt
 
-Nháp `fed60ac3-99e4-407b-b636-af2db17a4e93` đang **Chờ duyệt kế hoạch**. Đích là container `08b11382ce92` cùng ID đầy đủ và image trong báo cáo. Phạm vi là `zlib1g:amd64` từ `1:1.2.13.dfsg-1` tới `1:1.2.13.dfsg-1+deb12u1` theo DLA-4951-1.
+Nháp ban đầu `fed60ac3-99e4-407b-b636-af2db17a4e93` được lập ở trạng thái **Chờ duyệt kế hoạch**. Đích là container `08b11382ce92` cùng ID đầy đủ và image trong báo cáo. Phạm vi là `zlib1g:amd64` từ `1:1.2.13.dfsg-1` tới `1:1.2.13.dfsg-1+deb12u1` theo DLA-4951-1. [Mở mốc đang trình duyệt](#nháp-mới-trên-bộ-nguồn-hiện-hành)
 
 - Ở lần rà ban đầu, `apt-cache policy` chỉ thấy phiên bản đang cài và `dpkg --verify` báo thiếu hai tệp changelog tài liệu. Kết quả kiểm chỉ mục, mô phỏng và phục hồi được ghi bên dưới.
 - Phép đo dự kiến sau khi được duyệt và thực thi gồm phiên bản gói nhị phân và gói nguồn, kiến trúc, trạng thái cài, kiểm tra thư viện và dịch vụ phụ thuộc trên cùng tài sản. Lưu thời điểm, SHA-256 và biên nhận. Đến lúc bàn giao, phiên bản đo được vẫn là `1:1.2.13.dfsg-1`.
@@ -88,7 +88,7 @@ Minh chứng cục bộ nằm trong `work/a88-debian-tracker-1201/` của worktr
 
 - Đã đọc lại container `08b11382ce92`. Phiên bản đang cài và SHA-256 của cơ sở gói khớp đầu vào mô phỏng, chỉ mục trên container gốc vẫn trống. Trên bản sao tắt mạng, `gpgv` xác minh `InRelease` bằng keyring Debian, SHA-256 của chỉ mục amd64 khớp giá trị trong tệp đã ký. Chạy lại `apt-get -s` cho kết quả **1 gói nâng, 0 gói thêm, 0 gói gỡ**. Log cục bộ tại `work/a88-debian-tracker-1201/zlib-offline-recheck-2199858/recheck.log`.
 - Hai mã nguồn đã lưu trong DB nhưng API tải bản gốc trả HTTP 404 do hai tệp còn nằm trong kho của worktree. Đã khôi phục đúng hai tệp có SHA-256 khớp vào kho của backend tại cổng 8000. API trả HTTP 200 và Edge tải được cả hai bằng nút **Bản gốc**. Kết quả kiểm nằm trong `recheck-originals-2199858.json` và `kiem-tra-edge-a88-2199858.json` cùng thư mục minh chứng. Giữ nguyên mã nguồn, nháp **Chờ duyệt** và đầu việc trước **REWORK**.
-- Toàn hoặc chuyên viên có quyền mở phát hiện, tìm nháp `fed60ac3-99e4-407b-b636-af2db17a4e93`, so đích và dòng trình duyệt rồi dùng **Duyệt và giao thực hiện** khi đồng ý. Trước khi áp dụng, người thực hiện kiểm lại nguồn đang hiệu lực, cửa sổ thao tác và phương án phục hồi. Ca vá OS trên VM vẫn chờ quản lý lab cấp mã VM, quyền truy cập, mã bản vá, phiếu duyệt và checkpoint. [Mở đúng phát hiện A.8.8](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e)
+- Nháp `fed60ac3-99e4-407b-b636-af2db17a4e93` lưu lịch sử kiểm trước. Chuyên viên xem xét nháp mới trên mốc nguồn hiện hành ở phần cuối hồ sơ. Ca vá OS trên VM vẫn chờ quản lý lab cấp mã VM, quyền truy cập, mã bản vá, phiếu duyệt và checkpoint. [Mở phát hiện cũ](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e)
 
 ### Kiểm trạng thái phê duyệt và điều kiện thực thi
 
@@ -97,3 +97,29 @@ Lúc **19:32 ngày 01/12/2026 (giờ Việt Nam)**, API cổng 8000 trả đúng
 - Bộ nguồn hiện hành đã khác mốc nguồn của phát hiện. Luồng phê duyệt hiện tại yêu cầu chuyên viên lập phát hiện trên mốc nguồn hiện hành trước khi duyệt. Thao tác A.8.8 đã đăng ký chỉ thay ứng dụng mẫu `iso-demo-inventory`. Ca nâng gói Debian cần quy trình lab được phép cho đúng gói và tài sản.
 - Đã đọc lại đúng container `08b11382ce92`. Container healthy, `zlib1g:amd64` vẫn ở `1:1.2.13.dfsg-1`, SHA-256 cơ sở gói khớp mốc lưu. Cả hai nguồn đã nộp tải được và khớp hash. Chữ ký Debian và hash chỉ mục khớp. APT trên bản sao tắt mạng tiếp tục báo **1 nâng, 0 thêm, 0 gỡ**. Bản sao phục hồi từ ảnh gốc có cùng hash cơ sở gói và kiểm nén/giải nén đạt.
 - Trạng thái thực thi là **Chưa chạy**. Chưa có biên nhận cập nhật, mã nguồn đo sau hoặc kết luận xác minh cho nháp này. Lưu biên bản kiểm cục bộ tại `work/a88-debian-tracker-1201/zlib-preexecution-status-1201.json`. Đầu việc cũ `82fe9cee-ccba-4606-a2e0-c2e70152082d` vẫn **REWORK**. Kỳ kiểm kê và ca vá OS trên VM được theo dõi riêng.
+
+### Nháp mới trên bộ nguồn hiện hành
+
+Tại cổng 8000, bộ nguồn của phát hiện cũ có 1 tệp. Bộ hiện hành có 6 tệp. Nguồn cũ giữ nguyên mã và SHA-256, rubric giữ nguyên. Năm nguồn bổ sung làm mốc bằng chứng thay đổi. API vẫn đối chiếu mốc này khi duyệt.
+
+| Nguồn bổ sung | Vai trò |
+| --- | --- |
+| `WEB-2c408716b50408e37e611a04b666634a` | Biên nhận ứng dụng mẫu `iso-demo-inventory`. |
+| `WEB-d755782d3355988b69fce1647d8b5abf`, `WEB-440b397e35f5d03faf2775e62147402a` | Bản kiểm kê gốc và lượt kiểm kê lại của lab. |
+| `WEB-9c1580733fc5c1f422b4ba898e357ac9`, `WEB-b0745a38230ce7ab3d5c00957649ea3f` | Hai phần đối chiếu Debian 01/12, căn cứ trực tiếp của nháp nâng gói. |
+
+Đã lập phát hiện `6a61e24e-0779-4342-8fcd-7c39697b9707` và nháp **`1a57e315-eeb9-42e9-84ce-4a7dc021420c`** bằng luồng Tư vấn & khắc phục. Nháp **Chờ duyệt kế hoạch**, có đủ sáu mã nguồn và hash trên mốc mới. Trong phát hiện và lý do của nháp có ghi lại mã phát hiện và nháp trước để truy lịch sử. [Mở phát hiện mới](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707) · [Mở phát hiện trước](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e)
+
+**Phạm vi duyệt** — Debian 12 Bookworm amd64 lab `08b11382ce92` · `zlib1g:amd64` · thực đo `1:1.2.13.dfsg-1` → đề xuất `1:1.2.13.dfsg-1+deb12u1` · Debian `bookworm-security/main` · mô phỏng **1 nâng, 0 thêm, 0 gỡ**. Lần đọc lại xác nhận ID, image, sức khỏe container và hash cơ sở gói vẫn khớp biên bản APT và thử phục hồi.
+
+#### Thực hiện thủ công sau khi duyệt
+
+1. Chuyên viên mở nháp mới, chọn người vận hành lab, hạn hoàn thành và ghi phạm vi gồm ID đầy đủ, gói, hai phiên bản, cửa sổ thực hiện và phương án phục hồi trước khi bấm **Duyệt và giao thực hiện**. Người vận hành đối chiếu bản duyệt đã lưu với mốc nguồn và tình trạng đích ngay trước thao tác. Dừng khi bất kỳ thông tin nào đã thay đổi.
+2. Trên bản sao cô lập, người vận hành xác minh lại chỉ mục còn hiệu lực bằng Debian archive keyring. Khóa đúng tệp `.deb` amd64 và đối chiếu SHA-256 trong chỉ mục đã ký. Giữ container đích ở cấu hình mạng hiện tại. Trước khi áp dụng, bảo toàn dữ liệu và cấu hình bind mount liên quan, lưu danh sách toàn bộ gói và thử mô phỏng APT với phiên bản chính xác, chế độ chỉ nâng gói đã cài và cấm gỡ gói. Phải còn đúng một gói nâng, không thêm hoặc gỡ gói nào.
+3. Người có quyền dùng quy trình APT đã duyệt của lab với gói đã xác minh. Ghi người chạy, cửa sổ thực tế, log và mã thoát. Nếu cần phục hồi theo quy trình đã duyệt, dùng ảnh gốc đã thử và dữ liệu đã lưu. Container dựng lại có ID mới phải lập mốc riêng. Nút **Chạy cập nhật ứng dụng mẫu** chỉ dùng trong ca `iso-demo-inventory`.
+4. Đọc lại bằng `dpkg-query` từ một lượt riêng trên cùng ID. Ghi phiên bản nhị phân và gói nguồn, kiến trúc, trạng thái cài, chênh lệch danh sách gói, health và phép thử nén/giải nén. Lưu số đo thực tế kể cả khi khác dự kiến.
+5. Biên nhận JSON ghi mã đợt, phát hiện, đầu việc và thông tin sự kiện duyệt gồm người duyệt, giờ duyệt. Kèm ID/image, nguồn chỉ mục và SHA-256 gói, thời điểm và SHA-256 của phép đo trước–sau, log thực thi và mã thoát. Người vận hành nộp trong **Hồ sơ bằng chứng A.8.8** của đúng đợt, rồi mở nháp đã giao để **gắn mã nguồn**, hoàn thành các bước và **gửi xác minh**. Chuyên viên xác minh độc lập đối chiếu cùng đích và phạm vi gói trước khi ghi kết luận.
+
+Edge mở đúng phát hiện mới ở cổng 8000, hiển thị nút duyệt, tải được hai bản gốc khớp SHA-256 và mở lại đúng phát hiện sau khi tải lại trang. Thẻ nâng gói dùng luồng thực hiện thủ công. Phát hiện cũ vẫn mở được với đầu việc **REWORK**.
+
+Minh chứng cục bộ ở `work/a88-debian-tracker-1201/` gồm `zlib-source-delta-1201.json`, `zlib-rebind-target-1201.log`, `zlib-followup-1201.json` và `zlib-followup-edge-1201.json`. Ca này đang chờ phê duyệt mới. Lịch kiểm kê, đầu việc **REWORK** và hồ sơ vá OS trên VM tiếp tục theo dõi riêng.
