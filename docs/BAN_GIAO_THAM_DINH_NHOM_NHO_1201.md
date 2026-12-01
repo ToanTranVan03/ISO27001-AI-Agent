@@ -27,3 +27,18 @@ Khi nhận bộ nguồn mới, người tiếp nhận ghi mã tài sản hoặc 
 - Đã xuất SoA mới từ API vào `work/soa56-review-draft-1201.json` để rà nội bộ. Dự thảo có 56 dòng, 19 control có nguồn ngoài preset, 18 có nguồn đạt kiểm tra khả năng đọc, 0 quyết định áp dụng và 0 thẩm định hiện hành. Fingerprint trước và sau rà khớp. [Ma trận yêu cầu nguồn](PHIEU_THU_NGUON_38_2911.md)
 - **A.6.2** còn dùng nguồn trích được một ký tự và có lỗi `too_little_extracted_text`. Thư mục tiếp nhận mới chỉ có manifest trống và hướng dẫn. Nhân sự/ATTT cần bản hợp đồng hoặc phụ lục được phép dùng, có điều khoản ATTT, ngày hiệu lực, phạm vi và căn cứ ký. Giữ bản có dữ liệu nhân sự trong kho nội bộ.
 - **A.8.8** chờ phiếu độc lập **0/2**, tỷ lệ để trống. Toàn gửi riêng ZIP hai tiêu chí cho người có chuyên môn chưa xem kết quả Agent. Tiếp tục kỳ kiểm kê **06/12 lúc 19:15 (UTC+7)**. Ca vá OS chờ quản lý lab xác nhận VM, bản vá và phiếu duyệt. Thời lượng demo chờ Toàn bấm giờ cả lời nói và thao tác. [Quy trình nhận phiếu](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md) · [Lịch và ca vá OS](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
+
+### Yêu cầu nguồn ưu tiên ngày 01/12
+
+Connector đã kiểm chỉ đọc sáu control bên dưới. Cả sáu chưa có nguồn mới; kho đợt chính vẫn có 56 manifest trống và chưa có tệp gốc mới. Ưu tiên ba hồ sơ đã có nguồn lab để đối chiếu nguồn vận hành, song song xin bản thay thế A.6.2. Hai control A.8.4 và A.8.25 có thể lấy hồ sơ từ hệ thống quản lý mã hoặc CI ngay khi người phụ trách xác nhận kho, pipeline, kỳ và quyền sử dụng nguồn.
+
+| Control | Một yêu cầu nguồn có thể giao ngay | Người cung cấp |
+| --- | --- | --- |
+| A.6.2 | Bản sao hợp đồng hoặc phụ lục đã ký của nhóm nhân sự thuộc đợt, được phép dùng, đọc rõ điều khoản ATTT, ngày hiệu lực, phạm vi và căn cứ ký. | Nhân sự/ATTT, lưu nội bộ. |
+| A.8.13 | Một gói log sao lưu và biên bản thử khôi phục cùng mã lần thử, của hệ thống và kỳ gần nhất trong phạm vi, kèm căn cứ RPO/RTO. | IT vận hành xác nhận hệ thống và kỳ. |
+| A.8.15 | Một xuất bản ghi từ máy thu log thật, khớp mã sự kiện, hệ thống nguồn và giờ gửi trong kỳ, kèm cấu hình đích và chính sách lưu giữ. | IT/SOC. |
+| A.8.19 | Một gói gồm danh mục được duyệt đang hiệu lực, kiểm kê cùng tài sản, phạm vi quyền và log hoặc phiếu thay đổi của lần cài đặt đối chiếu. | IT quản trị phần mềm. |
+| A.8.4 | Một bản xuất quyền và cấu hình bảo vệ nhánh của kho mã thuộc phạm vi, ghi tên kho, nhánh và thời điểm lấy. | Chủ kho mã/IT. |
+| A.8.25 | Một bản ghi kiểm tra bảo mật đã chạy từ CI của pipeline trong phạm vi, kèm mã lần chạy, ngày và tham chiếu quy trình SDLC được duyệt. | Chủ pipeline/IT. |
+
+Người đánh giá đối chiếu bản gốc và thẩm định trên đúng đợt. Người phụ trách ISMS ghi quyết định áp dụng riêng. Với các control còn lại, dùng từng yêu cầu đã có trong [ma trận thu nguồn](PHIEU_THU_NGUON_38_2911.md). Giữ SoA dự thảo.

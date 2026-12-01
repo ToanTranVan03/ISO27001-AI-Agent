@@ -29,6 +29,8 @@
 | 01/12 | Chốt trang bảo vệ, đối chiếu minh chứng và chạy bù PostgreSQL tại `b32b024`. | **8/8 bài đạt** trên DB cô lập. Trang đầu mối có kịch bản 5 phút, báo cáo ReAct, ca đối chiếu và chặn sai, SoA dự thảo và đầu vào còn chờ. [Trang bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md) |
 | 01/12 | Kiểm lại bộ giao chấm A.8.8, đường demo Edge và báo cáo dự phòng. | ZIP đúng nguồn và phiếu trống. Hiện có **0/2 nhãn độc lập hợp lệ**. Edge mở đúng hồ sơ **REWORK**, các tệp dự phòng khớp hồ sơ. **11 bài kiểm thử** giao chấm và kiểm kê đạt. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) |
 | 01/12 | Rà chỉ đọc đợt chính và chuẩn bị kỳ kiểm kê 06/12. | Docker khớp baseline. Đợt chính vẫn **37/56 thiếu nguồn ngoài preset**, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành. Chờ hồ sơ A.6.2, A.8.13, A.8.15 và A.8.19 từ chủ nguồn. [Bảng bàn giao](../docs/CHOT_BAO_VE_A88_A819_A816.md#đã-xong--minh-chứng--còn-chờ-ai) |
+| 01/12 | Thu thêm một lượt A.8.8 và chuẩn bị lịch kiểm kê hằng ngày riêng. | Đo **105 mục gói** trên đúng container lúc **12:25**, lưu JSON và SHA-256. Lượt thử dùng cảnh báo mô phỏng. Chuỗi ngày bắt đầu **02/12 lúc 13:00**, kỳ Chủ nhật **06/12 lúc 19:15** giữ nguyên. [Bản thu và lịch thử](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab) |
+| 01/12 | Chạy thử tiếp nhận hồ sơ vá OS và rà nguồn cho sáu control ưu tiên. | Connector đọc **3/3 tệp fixture**, **4/4 test đạt**. Hyper-V chờ cấp quyền và hồ sơ vá. Sáu control chưa có nguồn mới, đã ghi yêu cầu cụ thể cho chủ nguồn. SoA dự thảo, chấm độc lập A.8.8 **0/2**, demo chờ số đo nói và thao tác. [Yêu cầu nguồn](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md#yêu-cầu-nguồn-ưu-tiên-ngày-0112) |
 
 ## Kiểm chứng tự động trên ca lab
 

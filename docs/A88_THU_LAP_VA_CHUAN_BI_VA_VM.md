@@ -20,6 +20,30 @@ Tệp JSON và sidecar SHA-256 được đặt theo múi giờ UTC và thời đ
 
 **Lịch Toàn xác nhận ngày 29/11/2026** — Toàn phụ trách kiểm kê gói trên tài sản Docker Debian 12 `08b11382ce92`, profile `mixed`, theo đúng phạm vi và nguồn cảnh báo trong baseline `work/a88-container-inventory-initial-2911.json`. Nguồn cảnh báo là dữ liệu mô phỏng của lab (`LAB-ADVISORY-001-NOT-A-CVE`). Lịch là mỗi Chủ nhật lúc **19:15 giờ Việt Nam (UTC+7)**. Kỳ tiếp theo là **06/12/2026 lúc 19:15**.
 
+## Chuỗi kiểm kê hằng ngày trong lab
+
+Ngày **01/12/2026 lúc 12:25:37 (UTC+7)**, bộ thu chỉ đọc lấy **105 dòng phiên bản gói** từ đúng container Debian `08b11382ce92` bằng `dpkg-query 1.21.23`, profile `mixed`. ID container, image, công cụ, hash probe và hash baseline khớp. Danh mục mô phỏng có mã `LAB-ADVISORY-001-NOT-A-CVE` và SHA-256 `eb1f2a22e83f8345d8318527c1d194e31663b0bba702daf4795885ef3a706bb8`.
+
+- Bản gốc cục bộ `work/a88-daily-1201/a88-inventory-08b11382ce92-20261201T052537359690Z.json` có SHA-256 `843c73cd5407d5f44fd5be39ee48335a90b7790630a4c3b2f34042fe92ee70b4`, khớp tệp `.sha256`.
+- Đã chuẩn bị manifest tại `work/a88-daily-1201/intake-review-only/781f9732-aab8-46ec-9399-d2f51d201d9e/A.8.8/manifest.json`. Connector kiểm được **1 nguồn, 0 lỗi**. Đây là hồ sơ để rà một phép đo ngoài lịch, lưu cục bộ ngoài kho nộp vào ứng dụng. Baseline truy về phát hiện `5b87815a-fe78-40bd-9a95-cbdc395f302e`.
+- Các `scanner.log` tìm thấy thuộc bộ replay hoặc ca ứng viên đã dựng. Hai lượt thu lặp ngày 29/11 được ghi mục đích `smoke`. Lượt 01/12 cũng là `smoke`, chưa có chuỗi đúng kỳ đủ căn cứ.
+
+Chuỗi thử riêng `A88-DAILY-1201` dự kiến thu lúc **13:00 (UTC+7), từ 02/12 đến 05/12/2026**. Toàn chạy thủ công, trong khoảng 12:45–13:15, và ghi một kết quả cho mỗi ngày. Kỳ Chủ nhật **06/12 lúc 19:15** tiếp tục dùng `work/a88-repeat-2911` tại thư mục gốc của dự án theo lịch đã chốt.
+
+Chạy từ worktree `main-tuan8-1201` vào giờ của chuỗi thử hằng ngày.
+
+```powershell
+..\..\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_repeat_inventory --baseline work/a88-container-inventory-initial-2911.json --output-dir work/a88-daily-1201 --purpose collection
+```
+
+Mỗi kỳ, đối chiếu giờ quan sát với lịch và tính lại SHA-256 của JSON so với tệp cùng tên. Chỉ ghi một kỳ đủ dữ kiện khi nguồn khớp tài sản, image, phạm vi, phiên bản công cụ và hash danh mục. Ghi giờ trễ, kỳ bỏ lỡ hoặc đích đổi theo thực tế. Nếu thu đủ các kỳ đúng lịch thì kết luận trong phạm vi **tính định kỳ của kiểm kê gói lab**. Tiêu chí quét lỗ hổng cần chính sách cùng báo cáo quét thực tế và nguồn cảnh báo phù hợp.
+
+### Tiếp nhận hồ sơ vá OS ngày 01/12
+
+Hyper-V vẫn từ chối liệt kê VM trong phiên đã kiểm tra. Quản lý lab cần cấp đường đọc và cung cấp **GUID/mã tài sản VM, OS/build, mã bản vá hoặc tên gói, phiếu duyệt và checkpoint phục hồi**. Hồ sơ thật chờ đủ đầu vào trước khi thu, áp dụng hoặc ghi kết luận mới.
+
+Đã chạy CLI `os_patch_preflight` trên fixture `SYNTHETIC-VM`: ba tệp trước–áp dụng–sau có cùng VM và mã bản vá, thời gian đúng thứ tự, hash khớp. CLI xuất manifest và connector đọc **3/3 tệp mô phỏng, 0 lỗi**. [Định dạng hồ sơ](NOP_BANG_CHUNG_BAN_VA_A88.md). Kết quả cục bộ tại `work/a88-os-patch-intake-fixture-1201/preflight-result.json`. Kiểm thử `tests/test_os_patch_preflight.py` đạt **4/4**, gồm ca sai VM, sai trình tự, tệp bị đổi và thiếu phép đo độc lập. REWORK và biên nhận **1.0.0 → 1.1.0** đã lưu vẫn là mốc của hồ sơ xác minh.
+
 ## Phiếu đề nghị Toàn xác nhận ca vá hệ điều hành
 
 **Chuẩn bị VM Debian riêng:** Toàn đã cho phép tạo VM thử nghiệm. Dịch vụ Hyper-V `vmms` đang chạy, nhưng `Get-VM` bị từ chối với tài khoản Windows hiện tại. Quản trị viên Windows có thể mở Hyper-V Manager bằng quyền quản trị để tạo VM hoặc cấp quyền qua nhóm cục bộ **Hyper-V Administrators**, sau đó đăng xuất và đăng nhập lại để cập nhật quyền. Tên và mã tài sản đề xuất là `A88-DEBIAN-VM-01`. Lưu GUID do Hyper-V cấp, mã tài sản, nguồn ISO Debian chính thức đã đối chiếu checksum có chữ ký và tên checkpoint trước vá. Dùng VM riêng trong mạng lab được phép.
