@@ -59,4 +59,17 @@ Khi có phiếu hợp lệ, ghi từng tiêu chí, kết luận hai bên, nguồ
 
 Người chấm gửi bản CSV đã điền và ghi kèm mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận chưa xem kết quả Agent của đúng lượt này. Với mỗi tiêu chí, cần kết luận, tên tệp và trường viện dẫn, lý do áp dụng rubric. **Chưa đủ bằng chứng** là một kết luận hợp lệ nếu chỉ rõ nguồn còn thiếu và lý do. Nếu có số đo, gửi giờ bắt đầu, giờ nộp và múi giờ. Điều phối viên giữ nguyên phiếu gốc, đối chiếu hash nguồn với manifest và ghi rõ trường cần bổ sung trước khi đưa dòng vào mẫu số. Theo dõi bộ bốn ca trong [hồ sơ riêng](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md).
 
+## Đối chiếu AI tham khảo · Codex
+
+Ngày 01/12/2026, **Codex (AI)** đã điền bản sao phiếu dựa trên ba nguồn và rubric `a88-collab-rubric-v1` của gói `A88-SAME-ASSET-EDGE-2911`. Codex đã biết kết quả Agent từ các lượt trước. Sau khi lưu phiếu, nhóm đối chiếu với báo cáo Edge gốc `032917c6-262d-4d02-af28-88ed8adfa387`. Phiếu CSV và mẫu gốc được lưu riêng. Bản điền cục bộ là `work/phieu-cham-codex-edge-a88-1201.csv`, SHA-256 `2001735dd0859294d30858ea2884b62fea8d005962554db8ba0d027eec7f4bb7`.
+
+| Tiêu chí | Kết luận và căn cứ của Codex | Căn cứ Agent trong kết luận cấp control | Đối chiếu |
+| --- | --- | --- | --- |
+| Quét lỗ hổng định kỳ (`periodic_vulnerability_scan`) | **Chưa đủ bằng chứng**. Tệp `WEB-d755782d3355988b69fce1647d8b5abf.json` có `validated_history_runs=1`, `periodicity_confirmed=false` và `real_vulnerability_feed=false`. Rubric cần chính sách tần suất và báo cáo gốc các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp. | Lý do của Agent ghi thiếu báo cáo quét định kỳ. Nguồn WEB thể hiện một lượt kiểm kê với cảnh báo mô phỏng. Hai bản LIVE bổ sung hiện trạng container. | Khớp nhận định thiếu lịch sử quét và bằng chứng phù hợp. |
+| Vá hệ điều hành (`os_patch_verification`) | **Chưa đủ bằng chứng**. Trường `output` của `LIVE-A88-b9a1e48809249f38de5f.json` cho biết phiên bản gói đang cài. Trường `output` của `LIVE-A88-8603d879ae3fe24b2790.json` nhận diện Debian 12. Thiếu mã VM, gói vá cụ thể, kiểm kê trước–sau cùng VM và biên nhận áp dụng đã duyệt. Cần trạng thái khởi động lại nếu liên quan. | Lý do của Agent ghi thiếu bằng chứng vá OS trên VM. Hai nguồn LIVE chỉ thể hiện phiên bản gói và hệ điều hành của container ở thời điểm thu. | Khớp nhận định thiếu hồ sơ vá trên VM. |
+
+**Codex đã chấm 2/2 tiêu chí. Hai trên hai tiêu chí so được về căn cứ thiếu bằng chứng** vì báo cáo Edge nêu riêng cả hai khoảng trống. Báo cáo lưu một kết luận **Chưa đủ bằng chứng** ở cấp control. Vì vậy, số cặp nhãn cấp tiêu chí so trực tiếp là **0**. Kết luận tổng hợp cho phạm vi ca khớp **1/1** khi áp dụng quy tắc tổng hợp của rubric. [Báo cáo Edge dùng đối chiếu](a8-results/a88-react-ui-acceptance-2911.json)
+
+Chấm độc lập bởi người có chuyên môn vẫn **0/2 tiêu chí có nhãn hợp lệ**. Số khớp và tỷ lệ chuyên gia để trống. Bộ bốn ca A.8.8 trước đây được theo dõi riêng.
+
 Nếu chuẩn bị lượt kỹ thuật mới, cần bản sao lab được phép, phiên bản công cụ và profile có phép kiểm khớp trực tiếp tiêu chí. Chốt ánh xạ trước khi chạy. Với hai tiêu chí hiện tại, muốn có tham chiếu đầy đủ cần lịch sử quét cùng đích và bộ hồ sơ vá trên VM. Cài công cụ chỉ để lấy thêm thông tin cấu hình hoặc phiên bản hiện hành vẫn để mẫu số so sánh hai tiêu chí ở 0.
