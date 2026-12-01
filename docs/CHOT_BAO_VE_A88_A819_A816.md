@@ -24,6 +24,8 @@ Sáu ca mô phỏng A.8.8, 12 tiêu chí đã khóa đáp án trước khi chạ
 
 Sau khi tách biên nhận, phép đo sau và tính hợp lệ, Qwen trả **Không đạt** cho A88-LAB-06 ngay lần đầu, đúng với phép đo lại `patch_present: false`. Trên bộ cũ, Qwen lần đầu và pipeline cuối cùng khớp **10/12**, hai tiêu chí thiếu hoặc mâu thuẫn chuyển rà. Trên bốn ca mới, cả hai giai đoạn khớp **7/8** và một tiêu chí thiếu phép đo chuyển rà. [Bảng trước–sau và trace theo ca](KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
 
+Bản hồi quy cuối `106584e` chốt trực tiếp các tiêu chí A.8.8 khi rubric xác định hồ sơ chưa đủ. Qwen lần đầu khớp **7/7** tiêu chí được giao ở bộ cũ và **5/5** ở bộ mới. Rubric chốt lần lượt **5** và **3** tiêu chí. Pipeline khớp **12/12** và **8/8**, giữ ca 06 đúng, 0 đề xuất bị chặn và 0 tiêu chí chuyển rà. Hồi quy tải báo cáo trên Edge đã đạt. Đề xuất dùng bản này cho demo lab mô phỏng. [Bảng hồi quy và nguồn gốc từng quyết định](HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
+
 ## A.8.19 · Bảng đã kiểm với báo cáo gốc
 
 Ba ca dùng cùng bản sao Debian `9ba9bb4b1851`. Hash trạng thái gói và OS giữ nguyên qua lượt đo. Đã đối chiếu hash danh mục đã khóa, mã tài sản, phiên bản thực đo, mã nguồn Agent viện dẫn và kết quả của cả hai bên.
