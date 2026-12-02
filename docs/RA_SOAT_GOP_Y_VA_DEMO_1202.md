@@ -1,0 +1,108 @@
+# Rà soát góp ý giảng viên và kịch bản demo · 02/12/2026
+
+Mốc đối chiếu `24c59d0` trên `Tuan8-thu-nguon-1201`, cùng mốc `origin/main` khi bắt đầu. Khi bắt đầu chốt, worktree `main-tuan8-1201` có 15 tệp đã sửa và 2 tệp mới. Phần truy vết và tài liệu do Codex cập nhật được tách khỏi chỉnh sửa nhật ký có sẵn.
+
+## Nguồn và cách hiểu
+
+| Nguồn | Ý cần đối chiếu |
+| --- | --- |
+| Thoại 045 · 01:46–03:59 | Hỏi sau khi phát hiện ứng dụng chưa cập nhật, Agent kiểm tra và đề xuất xử lý thế nào. Nếu thiếu căn cứ, hệ thống cần phân biệt trạng thái thiếu bằng chứng với trạng thái chưa đạt. |
+| Thoại 045 · 04:23–06:23 | Ví dụ PCCC minh họa việc xử lý từng điểm thiếu và đưa ra minh chứng trước–sau. Nội dung demo của nhóm vẫn nằm trong phạm vi kiểm soát ISO của đồ án. |
+| Thoại 045 · 07:09–09:33 | Hỏi công cụ nào làm, người xem có hiểu vai trò trên giao diện, và xử lý các thiết bị/hệ điều hành khác nhau ra sao. Tên thiết bị trong bản chép còn nhiễu. Cần xác nhận đích, phép kiểm và quyền với giảng viên. |
+| Báo cáo 28/11 · 00:54–03:08 | Hỏi cách đo lại, phát hiện kết luận sai và ai xác minh. Yêu cầu có căn cứ đối chiếu từ chuyên gia hoặc đối chứng phù hợp. Phiên bản mô hình đối chứng còn chưa nghe rõ. |
+| Báo cáo 28/11 · 03:16–05:46 | Ưu tiên demo hoạt động, thấy được quyết định và hành động. Bản chép ở đoạn phạm vi doanh nghiệp và từ nghe như “React” chưa rõ. Tin nhắn mới xác định rõ là vòng lặp ReAct trong LangGraph chính. |
+| Tin nhắn trực tiếp cho Nhóm 11 | Công nhận ca Linux có phê duyệt và biên nhận. Yêu cầu đưa ReAct vào đồ thị chính để chọn công cụ và quay lại thu khi thiếu. Đối chiếu trên cùng đối tượng, báo mức khớp, số control đúng/sai, tỷ lệ báo thiếu đúng lúc và thời gian. Thu gọn demo còn 5 phút, chia commit theo việc, nhật ký nêu việc và kết quả. |
+| Prompt triển khai của Toàn | Hai phép đọc khác loại, chọn ca A.8.8/A.8.19/A.8.16, phương án MFA/bàn giao, SoA và VM là cách triển khai hoặc bổ sung bằng chứng. Mốc demo 7–10 phút trong prompt cũ được thay bằng 5 phút theo tin nhắn mới. Lynis/OpenSCAP chỉ có ý nghĩa khi phép kiểm cùng tài sản, phạm vi và hiện trạng. |
+
+Đã đọc bản chép `giang-vien-045.txt` và `chieu281126-tai-doi-chieu-1201.txt` trong thư mục `work` của cây dự án gốc, tin nhắn trong cuộc trao đổi và các prompt đã lưu. Đã mở lại `chieu281126.m4a` và chép cục bộ ba đoạn 00:54–01:27, 02:19–02:59 và 03:16–04:27. Đoạn 03:53–04:02 dùng 3B/1,5B để minh họa thay mô hình. Các mức tham số trong bản chép chưa xác định được tên hay phiên bản model đối chứng. Bản chép lại lưu ở `work/chieu281126-doi-chieu-1202.txt`. Thoại 045 dùng bản chép lưu tại máy vì chưa tìm thấy tệp âm thanh gốc. Các mốc trên là tóm ý theo bản chép, tên thiết bị và mô hình giữ ở trạng thái cần xác nhận.
+
+## Yêu cầu, kết quả và điều kiện để hoàn tất
+
+| Yêu cầu | Hiện trạng và bằng chứng | Đầu vào hoặc tiêu chí hoàn tất |
+| --- | --- | --- |
+| Agent tự chọn công cụ và thu bổ sung | **Đã chạy xác minh** với React → POST việc đánh giá → FastAPI → `agent_core/graph_builder.py` → công cụ đọc giới hạn theo control và đích → lưu báo cáo. A.8.8 có kiểm kê và đọc cấu hình Debian. A.8.19 đọc phiên bản một gói. [Trace và báo cáo](CHOT_BAO_VE_A88_A819_A816.md) | Mỗi thiết bị mới cần định danh, nguồn quan sát, rubric và công cụ đọc phù hợp. |
+| Khắc phục sau phát hiện, có nguồn đầu, duyệt và đo lại | **Đã chạy xác minh trong lab.** A.8.8 chuyển từ baseline đã khóa sang nháp. Tư vấn duyệt, công cụ cập nhật `iso-demo-inventory` 1.0.0 → 1.1.0 trên đích lab, người thực hiện gắn nguồn sau, Agent đề nghị `REQUEST_REVIEW`. Người xác minh ghi **Cải thiện một phần / REWORK**. [Biên nhận và lịch sử](CHOT_BAO_VE_A88_A819_A816.md#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt) | Tiêu chí quét định kỳ cần các lượt đủ kỳ. Tiêu chí vá OS cần VM được cấp phép, bản vá, phiếu duyệt, trước–sau cùng đích. |
+| Tách vai trò, thao tác lỗi và báo thành công nhưng vẫn chưa đạt | **Đã triển khai và có kiểm thử.** `backend/remediation_api.py` ràng buộc thành viên, đích, trạng thái và mốc nguồn. `backend/remediation.py` chặn người thực hiện tự xác minh, đòi thẩm định hiện hành và viện dẫn nguồn sau khi kết luận đạt. Ở bản này, nguồn sau có đúng nhãn phiên bản vẫn phải khớp hash gói đã duyệt và trạng thái biên nhận. Giao diện hiển thị riêng kết quả thực thi, đo lại và người xác minh. | Khi dùng với tài sản thật, cần người đủ quyền duyệt thao tác và một người khác thẩm định trên bằng chứng hợp lệ. |
+| MFA và bàn giao thiết bị | **MFA lab đã chạy xác minh**, dùng chính sách mô phỏng với phép đăng nhập loopback thật, tài khoản cố định và nguồn trước–sau. **A.6.5 mô phỏng đã nghiệm thu**, có người nhận việc, mã laptop, biên nhận và xác minh riêng. [MFA](DEMO_MFA_LAB.md) · [Bàn giao](NGHIEM_THU_BAN_GIAO_A65.md) | MFA doanh nghiệp cần bộ tích hợp IAM, tài khoản lab và quyền đã duyệt. Bàn giao thật cần biên nhận tài sản và người giữ kho cùng người xác minh có thẩm quyền. |
+| Nhiều thiết bị và hệ điều hành | **Đã làm một phần.** Công cụ ứng dụng mẫu có đích Windows cục bộ và Linux Docker, mỗi đích đo lại bằng nguồn phù hợp. Mẫu cập nhật gói `zlib1g` là thao tác riêng trên Debian lab, có phép đo trước–sau và chờ xác minh nghiệp vụ theo lần kiểm 01/12. [Biên nhận Debian](A88_DOI_CHIEU_DEBIAN_1201.md#biên-nhận-nâng-một-gói-đã-duyệt-ngày-0112) | Chưa đủ điều kiện kiểm chứng VM vá OS, server/router/switch cụ thể hoặc IAM doanh nghiệp. Cần xác nhận danh mục mục tiêu và quyền thực hiện. |
+| Đối chiếu mức đúng và giải thích sai | **Đã làm một phần.** A.8.19 khớp 3/3 trong phép kiểm một gói với `dpkg-query` và danh mục, thiếu đúng 1/1, thiếu nhầm 0/2. A.8.16 có hai lượt của cùng một ca bị chặn bởi `RubricConclusionMismatch`. Lịch sử 214/216 trên 108 ca có đáp án thiết kế, AI 4/4 là đối chiếu tham khảo. [Đối chiếu kỹ thuật](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) · [Ca bị chặn](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) | Gói 2 tiêu chí mới có 0/2 nhãn chuyên gia hợp lệ, gói bốn ca có 0/4. Chờ phiếu đúng hash/rubric và chưa xem kết quả. Chỉ tính số control đúng/sai khi đủ tiêu chí và so thời gian khi cùng phạm vi. |
+| Báo cáo trước–sau và SoA | **Đã xuất kiểm chứng.** Báo cáo có biên nhận, nguồn và người xác minh. Excel thêm sheet **Dấu vết Agent** khi hồ sơ có quyết định đã lưu. SoA 56 dòng còn ở bản dự thảo. [SoA thử](NGHIEM_THU_SOA_BA_CONTROL_1201.md) | Đợt chính cần bổ sung 37 control thiếu nguồn ngoài preset, thay nguồn A.6.2, chốt quyết định áp dụng và thẩm định hiện hành. |
+| Báo cáo phải truy ngược đến đúng người, hành động và nguồn | **Đã chạy xác minh trên Edge.** PDF/Excel mới có người duyệt, người được giao, người gửi, công cụ, người chạy, kết quả và giờ đo và người xác minh theo đúng mã đầu việc. Lịch sử lưu ID và SHA-256 các nguồn đã gắn tại từng lần xác minh mới. Nguồn được viện dẫn khi kết luận đạt có trường riêng. | Hồ sơ giữ lại từ tháng 11 ghi rõ lượt cũ chưa lưu bản chụp nguồn. Mã nguồn gắn với `REQUEST_REVIEW` vẫn truy về được bằng biên nhận cũ. Kiểm thử lượt mới chứng minh các lần thẩm định lại giữ đúng bộ nguồn của từng lần. |
+| Demo 5 phút, nhật ký và quản lý thay đổi | **Đã cập nhật và đo thao tác.** Edge mở đúng mã lượt, tải báo cáo, kiểm nguồn và quay về cùng lượt. Ngày 02/12 vẫn một hàng trong tuần 8. | Toàn cần bấm giờ từ lời mở đầu đến lời kết để xác nhận tổng thời lượng. Phần cập nhật này được chốt cục bộ, tách khỏi chỉnh sửa nhật ký có sẵn. |
+
+### Hai ca A.8.8 có trạng thái riêng
+
+| Ca | Dữ liệu kiểm lại | Trạng thái và bước còn chờ |
+| --- | --- | --- |
+| Ứng dụng mẫu, cổng 57628, đầu việc `08fff1c9…` | React mở báo cáo ReAct `17260523…` rồi sang phát hiện `fc582718…`. Biên nhận cùng đích Linux đo `1.0.0 → 1.1.0`, nguồn `WEB-92942e62584127e6f50cd206ea21c177` tải từ API và khớp SHA-256. Báo cáo mới khớp ID người duyệt, người làm/gửi, công cụ, giờ đo và người xác minh riêng. | `REQUEST_REVIEW` là đề nghị của Agent. Lịch sử người xác minh trên tài khoản thử ghi **Cải thiện một phần / REWORK** vì thiếu lịch sử quét định kỳ và hồ sơ vá OS. |
+| Gói `zlib1g:amd64`, đầu việc `1a57e315…` của hồ sơ cổng 8000 | Đọc chỉ đọc từ PostgreSQL lúc **09:29 ngày 02/12 (UTC+7)**, dùng lại lần đo bằng `dpkg-query` trên đúng container `08b11382ce92`. Phiên bản cài vẫn `1:1.2.13.dfsg-1+deb12u1`, lịch sử giữ biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và thao tác gửi lúc 19:55:44 ngày 01/12. | **Chờ xác minh**, lịch sử xác minh rỗng. Người xác minh độc lập cần kiểm biên nhận, gói và đích, rồi tự ghi kết luận. |
+
+### Đối chiếu kỹ thuật và nguồn đang chờ
+
+- Đã mở lại hai báo cáo gốc A.8.19. `asset_id` và hash chính sách hai bên cùng giá trị, snapshot `/var/lib/dpkg/status` và `/etc/os-release` giữ nguyên. Kết luận khớp **3/3** cặp ở phép kiểm `base-files`, báo thiếu đúng **1/1** và báo thiếu nhầm **0/2**, không có bất đồng cấp gói. Agent chạy cả đồ thị, tham chiếu chỉ chạy `dpkg-query` qua Docker. Ba cặp thời gian giữ riêng **7,875 / 0,109 s**, **3,094 / 0,094 s**, **3,078 / 0,063 s**. Chưa đủ mẫu số cấp control. [Hai báo cáo gốc](a8-results/a819-debian-comparison-2911/comparison.json)
+- A.8.16 là **hai lượt của cùng một ca**. Qwen đọc được `threshold=0` và `delivery=failed` nhưng đề xuất Chưa đủ bằng chứng, trong khi rubric có đủ dữ kiện xác định hai tiêu chí không đạt. Cổng `RubricConclusionMismatch` giữ lỗi và kết luận trống. Mốc 214/216 là số khớp đáp án thiết kế trên 108 ca. [Ca bị chặn và bảng 216 lượt](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
+- Đã kiểm lại hash ZIP lượt `a8cb2edc…`, thư mục chỉ có phiếu AI tham khảo hoặc phiếu thử, **0/2 nhãn độc lập**. Tỷ lệ khớp chuyên gia để trống. Toàn chuyển riêng ZIP cho người có chuyên môn chưa xem kết quả, dùng nhận phiếu để kiểm mã lượt, rubric, hash nguồn, căn cứ và thời gian rồi mới tính. [Quy trình nhận phiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+- DB đợt chính có **19** control có nguồn ngoài preset, còn **37/56** thiếu. Kho có 56 manifest và **0** có nguồn khai báo. Không có bản ghi quyết định áp dụng, thẩm định hoặc duyệt SoA trong hồ sơ đợt chính. Nhân sự/ATTT cung cấp bản A.6.2 đọc được, có điều khoản, hiệu lực, phạm vi và căn cứ ký. IT vận hành, SOC và IT quản trị phần mềm cung cấp lần lượt hồ sơ khôi phục A.8.13, log nhận A.8.15 và danh mục/phiếu thay đổi A.8.19. Người đánh giá kiểm hash, đối tượng, kỳ và phạm vi, sau đó thẩm định trên nguồn hiện hành. Rà lúc 09:29, chưa có nguồn mới để nộp. [Ma trận và yêu cầu nguồn](PHIEU_THU_NGUON_38_2911.md)
+- Quản lý lab cung cấp mã VM, quyền đọc, mã vá, phiếu duyệt và checkpoint để đối chiếu trước–sau trên cùng VM. Quản trị IAM cung cấp đích thử và quyền thay đổi chính sách để đọc lại cả ca có và thiếu MFA. Giảng viên xác nhận tên thiết bị, hệ điều hành, phép kiểm và tên/phiên bản model đối chứng. Lynis/OpenSCAP cần phép kiểm tương đương và cùng phạm vi trước khi đưa vào bảng.
+
+## Demo 5 phút trên hồ sơ A.8.8 đã giữ
+
+[Mở báo cáo demo trên máy](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Đã kiểm lại đường đi hai chiều trên Edge và đối chiếu nguồn sau `WEB-92942e62584127e6f50cd206ea21c177`, biên nhận và lịch sử xác minh với hồ sơ đã giữ. Kết quả kiểm chỉ đọc lưu tại `work/a88-defense-edge-1202.json`.
+
+| Thời gian | Thao tác và lời trình bày |
+| --- | --- |
+| 0:00–0:45 | Mở báo cáo A.8.8 của lượt `17260523…` từ trang bảo vệ. Chỉ đúng đợt, tài sản lab, nguồn trước và phiên bản 1.0.0 trong khi rubric lab yêu cầu 1.1.0. |
+| 0:45–1:40 | Mở nhật ký ReAct, chỉ công cụ Agent chọn và nguồn mới khi cần thu thêm. Chuyển **Mở phát hiện của lượt này** để thấy tiêu chí và nháp cập nhật. |
+| 1:40–2:50 | Trong **Tư vấn & khắc phục**, mở đầu việc `08fff1c9…`. Chỉ người duyệt, người thực hiện, phiên bản sau 1.1.0, nguồn/hash và đề nghị `REQUEST_REVIEW`. Mở **Lịch sử xác minh**, giải thích còn thiếu quét định kỳ và vá OS nên giữ **Cải thiện một phần / REWORK**. |
+| 2:50–3:55 | Tải **Tải Excel XLSX** và **Tải PDF**. Trong bản Excel mới, mở **Dấu vết Agent** để chỉ căn cứ trước–sau. Chỉ bảng xác minh riêng do con người ghi. |
+| 3:55–5:00 | Dùng A.8.19 để giải thích 3/3 cho một gói. Dùng A.8.16 để chỉ cổng rubric chặn đề xuất sai. Nêu phạm vi và số phiếu chuyên gia còn chờ. |
+
+Lời nói và thao tác thực tế sau diễn tập: _____ phút _____ giây. Có thể lược thao tác tải tệp nếu quá giờ và dùng bản đã mở sẵn. [Cách mở lại hồ sơ, PDF/Excel dự phòng](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
+
+Lượt đo bổ sung trên Edge với hồ sơ đã lưu mất **2,506 giây** từ bấm mở báo cáo đến quay lại đúng báo cáo. Trong đó **1,466 giây** là tải PDF và Excel. Đồng hồ loại đăng nhập, lời nói và thời gian chạy mô hình. Mốc **23,448 giây** của lượt chạy có đánh giá giữ riêng. Bản PDF 4 trang và Excel tải lại được lưu trong `work/a88-exports-recheck-1202/`. Biên bản đo và đối chiếu vai trò ở `work/a88-trace-edge-1202.json`.
+
+## Kiểm chứng ngày 02/12
+
+Các lần chạy dùng tài khoản thử, FastAPI thật và PostgreSQL riêng. Runner đã dọn DB thử, các số đếm theo dõi ở đợt chính giữ nguyên. Một số bước chuẩn bị và kiểm quyền chạy qua API trong bài Edge.
+
+| Lượt | Kết quả đã quan sát | Tệp cục bộ trong `work/` |
+| --- | --- | --- |
+| React → Qwen → LangGraph → báo cáo → nháp | Đạt. Lượt `87efb1c3…` chọn đọc hồ sơ và hai phép đọc trực tiếp. Xuất PDF/Excel, tạo nháp `7a5255e1…` và API chặn chạy trước duyệt với HTTP 409. Kết luận A.8.8 vẫn thiếu bằng chứng. | `a88-react-review-1202.json` và `iso_acceptance_2790d657ddb5/a88-react-remediation-link.json` |
+| MFA loopback và ứng dụng mẫu Windows | Đạt. MFA thiếu mã trả 200 trước và 403 sau, có mã hợp lệ trả 200. Qwen tạo một nháp, ca thực thi sử dụng kế hoạch riêng đã duyệt bằng vai trò thử. Chặn chạy trước duyệt, chạy sai vai trò và tự xác minh. Ứng dụng mẫu Windows đo 1.0.0 → 1.1.0. | `mfa-review-1202.json` |
+| Khắc phục ứng dụng mẫu trên Linux | Đạt. Sau duyệt, đo 1.0.0 → 1.1.0, lưu nguồn, Agent đề nghị `REQUEST_REVIEW`, tài khoản khác xác minh một phần rồi trả `REWORK`. Mở đọc PDF và Excel tải từ Edge. Sheet **Dấu vết Agent** có hai dòng `PROPOSE_UPDATE` và `REQUEST_REVIEW`. | `linux-remediation-final-1202.json` và các báo cáo tải từ Edge trong thư mục `browser-results/` của lượt |
+| Công cụ báo thành công, ứng dụng vẫn 1.0.0 | Fixture không thay ứng dụng trong Linux lab. Công cụ báo `SUCCEEDED`, đọc lại `VERIFIED_NOT_MET`, Agent giữ `KEEP_OPEN`. Nút gửi bị khóa và API trả 409. Lần đầu bài Edge đọc trước khi API lưu xong nguồn, lần chạy lại đợi phản hồi gắn nguồn và đạt. PDF và Excel khớp căn cứ của Agent. | `linux-remediation-noop-final-1202.json` |
+| Bàn giao thiết bị | Đạt trên dữ liệu mô phỏng. Vai trò người giao, người nhận và người xác minh riêng. Chặn sai mã tài sản, kiểm biên nhận và báo cáo. | `handover-review-1202.json` |
+| Công cụ báo lỗi | Pytest tiêm lỗi vào adapter cập nhật và MFA. Biên nhận giữ lỗi và quy tắc xác minh chặn kết luận đạt. Kịch bản này chạy ở lớp kiểm thử tự động. | `tests/test_software_update_demo.py` và `tests/test_mfa_remediation_demo.py` ở gốc dự án |
+
+`pytest -q --tb=short` đạt **682 bài**, 8 bài chuyên biệt cần DSN riêng. Chạy bù `tests/test_postgres.py` trên container pgvector tạm, cấu hình vai trò tách biệt và migration đầu nhánh, **8/8 bài đạt**. Frontend lint và build đạt, build cảnh báo kích thước bundle.
+
+### Rà lại sau khi bổ sung truy vết
+
+- Lượt Edge trên DB thử `linux-trace-review-1202.json` lưu một bộ nguồn ID/SHA-256 theo lần xác minh A.8.8. Ca MFA có hai lần xác minh, lần bổ sung giữ được bộ nguồn cũ và lưu mã viện dẫn của lần đạt riêng.
+- `linux-trace-noop-1202.json` xác nhận lại trạng thái `KEEP_OPEN`, phép đo 1.0.0, nút gửi bị khóa và backend trả 409 nếu gọi gửi trực tiếp. Bài `test_a88_lab_decision.py` kiểm phiên bản đúng nhưng SHA-256 sai, thiếu hash gói đã duyệt hoặc biên nhận không đạt. Tất cả đều bị chặn chuyển xác minh.
+- PDF/Excel tải lại từ hồ sơ demo cũ khớp trình tự và mã vai trò, công cụ, giờ đo, mã nguồn và hash. **43 bài hồi quy tập trung** và **684 bài Python toàn bộ** đạt. Lần toàn bộ bỏ qua 8 bài PostgreSQL chuyên biệt vì không cấu hình DSN trong lần đó. Dùng kết quả 8/8 trên DB thử ở lượt trước trong ngày và hai lượt Edge/FastAPI có DB thật ở lượt này. Frontend lint/build đạt.
+
+### Chốt truy vết và rà đầu vào ngày 02/12
+
+- **8/8 bài PostgreSQL đạt** trên bản mã `4350b0f`, chạy container pgvector tạm, ba vai trò riêng và `alembic upgrade head`. Lệnh kiểm `python -m pytest -q tests/test_postgres.py` dùng ba DSN `TEST_*_DATABASE_URL` cùng trỏ tới DB thử. Nhật ký tại `work/postgres-trace-release-1202.log`. Bộ mặc định đạt **684** bài, 8 bài cần DSN được tính riêng. Frontend lint/build đạt, build còn cảnh báo kích thước bundle.
+- PDF ghi mã đầu việc kể cả khi hồ sơ chưa có lượt ReAct, và ghi mã quyết định cạnh diễn giải sau đo lại. Lượt demo đã giữ vẫn **Cải thiện một phần / REWORK**, hiển thị **Lượt cũ chưa lưu bản chụp nguồn**. Link demo đã mở trên Edge; PDF/Excel dự phòng đã đọc và đối chiếu mã lượt, phát hiện, đầu việc và kết luận. Bản tải lại để kiểm truy vết lưu tại `work/a88-exports-closeout-1202/`.
+- Hai lượt Edge/FastAPI trên DB thử đạt. Đã mở PDF và Excel, đối chiếu với trạng thái màn hình và báo cáo JSON, gồm riêng người duyệt, người làm, người gửi, người xác minh, phép đo, kết luận và năm lần xác minh có ID/SHA-256 theo từng lần. Ca báo thành công mà đo lại còn 1.0.0 giữ `KEEP_OPEN`, khóa gửi trên Edge và trả 409 qua API. Ca đo đúng 1.1.0 nhưng SHA-256 sai bị chặn trong pytest; tệp tải từ Edge vẫn lưu rõ phép đo và quyết định. Kết quả ở `work/linux-trace-release-checked-1202.json`, `work/linux-trace-release-checked-noop-1202.json` và `work/a88-pdf-xlsx-comparison-1202.json`.
+- Kỳ **02/12 lúc 13:00 (giờ Việt Nam)** chưa đến cửa sổ thu **12:45–13:15** khi kiểm. Trình theo dõi giữ bốn kỳ 02–05/12 và lượt 01/12 ngoài lịch. Kỳ 06/12 lúc 19:15 theo lịch riêng. [Lệnh và lịch kiểm kê](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#chuỗi-kiểm-kê-hằng-ngày-trong-lab)
+- Hộp tiếp nhận chưa có nguồn mới cho A.6.2, A.8.13, A.8.15 và A.8.19. Chấm độc lập lượt `a8cb2edc…` giữ **0/2**, tỷ lệ để trống. Ca `zlib1g` còn **Chờ xác minh** nên tiếp tục dùng báo cáo đã có. [Nguồn và thao tác còn chờ](#đối-chiếu-kỹ-thuật-và-nguồn-đang-chờ)
+
+### Chạy lại từ worktree hiện tại
+
+Docker lab, PostgreSQL và Ollama cục bộ cần đang chạy. Chọn tên mới cho tệp kết quả. Các lệnh này dùng cấu hình cục bộ của dự án gốc, tài khoản thử và đợt dữ liệu tạm.
+
+```powershell
+npm.cmd --prefix frontend-react run build
+$env:OLLAMA_HOST = 'http://127.0.0.1:11434'
+$env:OLLAMA_MODEL = 'qwen2.5:7b'
+$runner = "import runpy; from dotenv import load_dotenv; load_dotenv('../../.env'); runpy.run_path('run_isolated_acceptance.py', run_name='__main__')"
+& ..\..\.venv\Scripts\python.exe -X utf8 -c $runner --execute --a88-react-only --a88-react-remediation --output work/a88-run-new.json
+$env:ISO_TEST_LINUX_LAB = '1'
+& ..\..\.venv\Scripts\python.exe -X utf8 -c $runner --execute --remediation --remediation-only --output work/linux-run-new.json
+$env:ISO_TEST_A88_NOOP = '1'
+& ..\..\.venv\Scripts\python.exe -X utf8 -c $runner --execute --remediation --remediation-only --output work/linux-noop-new.json
+Remove-Item Env:ISO_TEST_A88_NOOP, Env:ISO_TEST_LINUX_LAB
+```

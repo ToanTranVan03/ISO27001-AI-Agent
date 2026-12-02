@@ -66,6 +66,8 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
+[Cập nhật 02/12 · Rà góp ý, kiểm chứng và kịch bản theo giao diện mới](RA_SOAT_GOP_Y_VA_DEMO_1202.md#demo-5-phút-trên-hồ-sơ-a88-đã-giữ)
+
 Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` trong ABC Linux lab. Bấm giờ ở câu mở đầu. Khi trình bày ngoại tuyến, dùng trace lúc tạo nháp cho bước thu nguồn, biên nhận cho phép đo lại và PDF trang 3 hoặc sheet **Verification** cho kết luận **Cải thiện một phần / REWORK**. Trên giao diện, xem `REQUEST_REVIEW` ở quyết định sau đo lại của đầu việc. [Trace A.8.8](a8-results/a88-react-retained-draft-1130.json) · [Biên nhận](a8-results/a88-react-remediation-receipt-1130.json) · [PDF](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](a8-results/a88-react-remediation-verified-1130.xlsx)
 
 ### 0:00–0:30 · Mở ca A.8.8
@@ -165,7 +167,7 @@ Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng 
 
 1. **Đối chiếu chuyên gia.** Toàn gửi riêng gói hai tiêu chí của lượt `a8cb2edc` cho người chưa xem kết quả. CLI đã xuất được số khớp, số báo thiếu đúng/nhầm và thời gian tách riêng sau khi nhận phiếu hợp lệ. Hiện **0/2** nhãn thật. [Gói và lệnh nhận phiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 2. **Chốt demo một lượt.** Mở báo cáo ReAct trước, sang phát hiện và biên nhận của cùng lượt, rồi dùng A.8.19 và A.8.16 để trình bày đối chiếu và lỗi bị chặn. Toàn diễn tập có lời nói và ghi giờ thực tế vào cuối kịch bản.
-3. **Thu hồ sơ vận hành.** Nhân sự cung cấp nguồn thay A.6.2. Các chủ nguồn cung cấp bằng chứng A.8.13, A.8.15, A.8.19 trước để thẩm định và ghi quyết định áp dụng. A.8.8 theo dõi riêng chuỗi kiểm kê, nháp cập nhật gói Debian và ca vá OS trên VM. Hai phần đối chiếu Debian đã có ở đợt lab, nháp `zlib1g` đang **Chờ duyệt** và đầu việc cũ vẫn **REWORK**. [Bàn giao nhóm nhỏ](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) · [Kết quả Debian và nháp](A88_DOI_CHIEU_DEBIAN_1201.md)
+3. **Thu hồ sơ vận hành.** Nhân sự cung cấp nguồn thay A.6.2. Các chủ nguồn cung cấp bằng chứng A.8.13, A.8.15, A.8.19 trước để thẩm định và ghi quyết định áp dụng. A.8.8 theo dõi riêng chuỗi kiểm kê, nháp cập nhật gói Debian và ca vá OS trên VM. Hai phần đối chiếu Debian đã có ở đợt lab, ca nâng một gói `zlib1g` đã có biên nhận và lần đo lại ngày 01/12, hồ sơ **Chờ xác minh** tại lần kiểm gần nhất. Đầu việc cũ vẫn **REWORK**. [Bàn giao nhóm nhỏ](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) · [Kết quả Debian và nháp](A88_DOI_CHIEU_DEBIAN_1201.md)
 
 ### Kiểm tra lại sau khởi động ngày 01/12
 
