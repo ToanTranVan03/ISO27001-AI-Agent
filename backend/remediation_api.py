@@ -472,11 +472,8 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
         if req.command=='attach' and doc.get('agent_before'):
             item=next(a for a in updated['actions'] if a['action_id']==str(action_id))
             if item.get('agent_proposal'):
-                from agent_core.a88_lab_decision import decide
-                execution=(observed.get('execution') or {}).get('status')
-                item['agent_after']=decide(doc['software_target'],observed.get('after'),stage='after',
-                    evidence_id=req.evidence_id,execution=execution,
-                    expected_hash=observed.get('plan',{}).get('candidate_sha256') if observed.get('status')=='VERIFIED_MET' else None)
+                from agent_core.a88_lab_decision import decide_after_receipt
+                item['agent_after']=decide_after_receipt(doc['software_target'],observed,req.evidence_id)
         from backend.remediation_notifications import notify_event
         notify_event(cur,assessment_id,updated,str(action_id),req.command,user['user_id'],version+1)
         return save(cur,assessment_id,finding_id,version,updated)
@@ -484,10 +481,10 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
 
 def store_lab_observation(aid,user,filename,payload,observed_at,control_id="A.8.5"):
     from evidence_collectors import source_intake,control_packages
-    evidence_type,origin,note={
-        'A.8.5':('EVID_TECH_IAM_AUTH','Lab MFA tổng hợp - phép thử xác thực loopback',
+    evidence_type,origin,evidence_origin,note={
+        'A.8.5':('EVID_TECH_IAM_AUTH','Lab MFA tổng hợp - phép thử xác thực loopback','SERVER_MFA_LAB',
                  'Chỉ đại diện tài khoản thử. Cần chuyên viên thẩm định.'),
-        'A.8.8':('EVID_TECH_VULN_CONFIG','Lab tổng hợp - đo ứng dụng mẫu trong thư mục tạm',
+        'A.8.8':('EVID_TECH_VULN_CONFIG','Lab tổng hợp - đo ứng dụng mẫu trong thư mục tạm','SERVER_SOFTWARE_LAB',
                  'Chỉ xác minh phiên bản ứng dụng mẫu. Không xác minh bản vá hệ điều hành.'),
     }[control_id]
     raw=json.dumps(payload,ensure_ascii=False,sort_keys=True).encode('utf-8')
@@ -495,7 +492,7 @@ def store_lab_observation(aid,user,filename,payload,observed_at,control_id="A.8.
         item=source_intake.prepare(str(aid),control_id,filename,raw,evidence_type,origin,observed_at,note)
         source_intake.preserve(str(aid),raw)
         result=control_packages.store(str(aid),control_id,user['user_id'],{'items':[item],'issues':[]},
-                                      origin='SERVER_SOFTWARE_LAB' if control_id=='A.8.8' else 'USER_PROVIDED_PACKAGE')
+                                      origin=evidence_origin)
     except ValueError as exc:
         raise HTTPException(409,str(exc)) from exc
     except OSError as exc:

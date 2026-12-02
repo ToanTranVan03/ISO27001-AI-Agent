@@ -35,6 +35,9 @@ def test_full_lifecycle_preserves_baseline_and_does_not_auto_pass_control():
     with pytest.raises(ValueError):move(d,aid,'verify',c,outcome='accepted')
     c.update(human_review_current=True,human_review={'conclusion':'Compliant','evidence_ids':['after'],'reviewed_by':'consultant'})
     d=move(d,aid,'verify',c,outcome='accepted')
+    verified=d['actions'][0]['verifications'][-1]
+    assert verified['cited_evidence_ids']==['after']
+    assert verified['evidence_at_verification']==[dict(evidence_id='after',sha256_hash='after-hash')]
     d=move(d,aid,'close',c)
     assert d['actions'][0]['state']=='CLOSED' and d['baseline']==baseline
     assert c['conclusion']=='Non-Compliant' and len(d['history'])==8
@@ -91,3 +94,22 @@ def test_rejection_is_logged_without_promoting_control(outcome,state):
     result=move(d,aid,'verify',c,outcome=outcome)
     assert result['actions'][0]['state']==state and result['actions'][0]['verifications'][0]['outcome']==outcome
     assert result['baseline']==d['baseline']
+
+
+def test_rework_keeps_sources_available_at_each_verification():
+    c,d,aid=case()
+    ref={'evidence_id':'first','sha256_hash':'hash-first'}
+    new_ref={'evidence_id':'second','sha256_hash':'hash-second'}
+    c['evidence'].extend([{**source,'is_synthetic':False} for source in (ref,new_ref)])
+    item=d['actions'][0]
+    for task in item['tasks']:
+        task['done']=True
+    item.update(state='AWAITING_VERIFICATION',assignee='operator',submitted_token=c['review_token'],evidence=[ref])
+    d=move(d,aid,'verify',c,outcome='partial')
+    d=move(d,aid,'attach',c,'operator','operator',evidence_id='second')
+    d=move(d,aid,'submit',c,'operator','operator')
+    d=move(d,aid,'verify',c,outcome='rework')
+    first,second=d['actions'][0]['verifications']
+    assert first['evidence_at_verification']==[ref]
+    assert second['evidence_at_verification']==[ref,new_ref]
+    assert first['cited_evidence_ids'] is None

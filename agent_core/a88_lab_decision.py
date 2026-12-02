@@ -29,3 +29,17 @@ def decide(binding, observation, *, stage, evidence_id=None, execution=None, exp
     else:
         decision,reason='KEEP_OPEN','Phiên bản chưa khớp rubric lab. Kiểm tra gói đã duyệt rồi đo lại.'
     return {**result,'decision':decision,'reason':reason}
+
+
+def decide_after_receipt(binding, receipt, evidence_id):
+    measurement = receipt.get('after') or {}
+    approved_hash = (receipt.get('plan') or {}).get('candidate_sha256')
+    result = decide(
+        binding, measurement, stage='after', evidence_id=evidence_id,
+        execution=(receipt.get('execution') or {}).get('status'),
+        expected_hash=approved_hash if measurement.get('version') == REQUIRED_VERSION else None,
+    )
+    if result['decision'] == 'REQUEST_REVIEW' and (receipt.get('status') != 'VERIFIED_MET' or not approved_hash):
+        return {**result, 'decision': 'CHECK_CONFLICT',
+                'reason': 'Phiên bản khớp nhưng biên nhận chưa xác nhận gói đã duyệt. Kiểm tra lại phép đo.'}
+    return result
