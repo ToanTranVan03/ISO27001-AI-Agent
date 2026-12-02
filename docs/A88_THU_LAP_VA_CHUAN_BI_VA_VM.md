@@ -38,15 +38,17 @@ Push-Location .\work\main-tuan8-1201; try { & ..\..\.venv\Scripts\python.exe -X 
 
 Lệnh lưu JSON gốc và tệp `.sha256` tại `work/main-tuan8-1201/work/a88-daily-1201` tính từ thư mục gốc. Lệnh in SHA-256 và bảng theo dõi sau khi lưu. Đổi `collect` thành `status` để đọc lại bảng và tính lại SHA-256 của từng tệp mà không cần bật Docker. Công cụ báo lỗi nếu Docker chưa sẵn sàng, container tắt, tài sản hoặc image khác baseline, hoặc kỳ này đã có báo cáo hợp lệ. Giờ đo lấy từ phép thu thực tế. Nếu bắt đầu trong cửa sổ nhưng giờ đo vượt cửa sổ, báo cáo được xếp **Ngoài lịch**.
 
-| Kỳ dự kiến (UTC+7) | Giờ thu thực tế (UTC+7) | Mã tài sản | Báo cáo | Trạng thái tại 01/12 |
+| Kỳ dự kiến (UTC+7) | Giờ thu thực tế (UTC+7) | Mã tài sản | Báo cáo | Trạng thái khi kiểm |
 | --- | --- | --- | --- | --- |
-| — | 01/12/2026 12:25:37 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261201T052537359690Z.json` | Ngoài lịch · cảnh báo mô phỏng |
-| 02/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+| — | 01/12/2026 12:25:37 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261201T052537359690Z.json` | Ngoài lịch · 105 dòng gói · cảnh báo mô phỏng |
+| 02/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ lúc 10:21 ngày 02/12 |
 | 03/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
 | 04/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
 | 05/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
 
 Bảng chuyển sang **Chờ thu** khi cửa sổ mở và chưa có báo cáo, đồng thời ghi chú nếu đã qua cửa sổ. Một báo cáo hợp lệ đo trong cửa sổ được ghi **Đúng kỳ**. Tệp trùng, sai tài sản hoặc sai hash được ghi **Bị loại**, kèm lý do. Chỉ dùng các lượt thực tế phù hợp để chứng minh tính định kỳ của kiểm kê gói lab. Tiêu chí quét lỗ hổng cần chính sách, báo cáo quét thực tế và nguồn cảnh báo phù hợp.
+
+Báo cáo ngoài lịch ngày 01/12 lúc 12:25:37 có SHA-256 `843c73cd5407d5f44fd5be39ee48335a90b7790630a4c3b2f34042fe92ee70b4`, khớp tệp kiểm đi kèm. Bản kiểm kê ghi `zlib1g` phiên bản `1:1.2.13.dfsg-1` và danh mục mô phỏng `LAB-ADVISORY-001-NOT-A-CVE`. Chưa có phép đo đúng kỳ 02/12 để so phiên bản giữa hai bản thu.
 
 Đã dùng báo cáo gốc 01/12 để chạy `status` và lệnh `collect` ngày 01/12 đã dừng ngoài cửa sổ trước khi thu. Các ca đúng kỳ, ngoài lịch, tệp trùng, SHA-256 sai, sai tài sản và sự cố Docker dùng fixture riêng. `python -m pytest -q tests/test_a88_daily_inventory.py tests/test_a88_repeat_inventory.py tests/test_os_patch_preflight.py` đạt **14/14**.
 
