@@ -116,11 +116,38 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### Lệnh mở demo
 
-Khi API thử đang chạy, [mở báo cáo ReAct đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Bấm **Mở báo cáo lượt này** rồi **Mở phát hiện của lượt này**. Ngày 01/12 đã kiểm lại đường đi hai chiều trên Edge, tải được báo cáo và biên nhận đúng mã, thấy nguồn sau và kết luận **Cải thiện một phần / REWORK**. Phép kiểm tự động chỉ đo thao tác mở hồ sơ lưu. Thời lượng nói và thao tác đủ bài vẫn chờ người trình bày bấm giờ. Nếu cổng `57628` tắt, dùng bộ tài liệu dự phòng hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+Bấm **Mở báo cáo lượt này** → **Mở phát hiện của lượt này** → **Cập nhật ứng dụng mẫu Linux theo rubric lab**. Trong lịch sử, chỉ lần duyệt, nguồn đo lại cùng đích Linux và kết luận **Cải thiện một phần / REWORK**. Ngày 02/12 đã mở lại đúng hồ sơ trên Edge từ worktree sạch ở `7584861`. Thời gian mở, tải và quay về báo cáo là **2,393 giây**. Ô thời lượng nói và thao tác của buổi diễn tập còn trống. [Demo từ worktree sạch ở cổng 57629](http://127.0.0.1:57629/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff)
+
+Ở máy đã lưu hồ sơ, phiên demo gốc dùng [cổng 57628](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Khi mở từ một worktree khác, cần PostgreSQL cục bộ còn DB thử của biên nhận, tệp `work/a88-react-handoff-1130.json`, kho `evidence-originals` của DB thử trong thư mục dự án gốc và tài khoản demo đã cấp. Bản demo cần frontend đã build. Bộ [PDF](a8-results/a88-react-remediation-verified-1130.pdf#page=3) và [Excel](a8-results/a88-react-remediation-verified-1130.xlsx) trong Git đều mở được trực tiếp và dùng cùng ba mã truy vết.
+
+Từ worktree nằm ngay dưới `work/` của dự án gốc, chọn một cổng trống. Lệnh đọc cấu hình DB từ `.env` của dự án gốc và đặt cổng trên bản sao biên nhận trong worktree. Kho bản gốc được sao chép vào đúng vị trí mà runner kiểm tra.
 
 ```powershell
-.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
+$demoRepo = (Resolve-Path ../..).Path
+$demoPython = Join-Path $demoRepo '.venv/Scripts/python.exe'
+$demoPort = 57629
+$demoReceipt = Get-Content -LiteralPath (Join-Path $demoRepo 'work/a88-react-handoff-1130.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($demoReceipt.database -notmatch '^iso_acceptance_[a-f0-9]{12}$') { throw 'Sai mã DB thử' }
+$demoOriginals = Join-Path $demoRepo "work/$($demoReceipt.database)/evidence-originals"
+$demoStorage = New-Item -ItemType Directory -Path (Join-Path 'work' $demoReceipt.database) -Force
+if (!(Test-Path -LiteralPath (Join-Path $demoStorage.FullName 'evidence-originals') -PathType Container)) {
+    Copy-Item -LiteralPath $demoOriginals -Destination $demoStorage.FullName -Recurse
+}
+$demoReceipt.retained_a88_draft.port = $demoPort
+$demoJson = $demoReceipt | ConvertTo-Json -Depth 100
+[IO.File]::WriteAllText((Join-Path (Get-Location) 'work/a88-react-handoff-1130.json'), $demoJson, [Text.UTF8Encoding]::new($false))
+
+if (!(Test-Path -LiteralPath 'frontend-react/node_modules' -PathType Container)) {
+    npm.cmd --prefix frontend-react ci
+    if ($LASTEXITCODE) { throw 'Cài dependency frontend thất bại' }
+}
+npm.cmd --prefix frontend-react run build
+if ($LASTEXITCODE) { throw 'Build frontend thất bại' }
+$demoRunner = "import runpy; from dotenv import load_dotenv; load_dotenv('../../.env', override=True); runpy.run_path('run_isolated_acceptance.py', run_name='__main__')"
+& $demoPython -X utf8 -c $demoRunner --resume-a88-draft work/a88-react-handoff-1130.json
 ```
+
+Lần kiểm 02/12 tái sử dụng dependency đã cài từ worktree bên cạnh cùng lockfile và build mới tại worktree sạch. Khi đổi `$demoPort`, mở đường dẫn demo với cổng tương ứng.
 
 Để tái hiện riêng bước đánh giá qua Edge trên mã `106584e`, chạy từ checkout đã cài dependency, build frontend và cấu hình PostgreSQL cục bộ, Docker lab và Ollama. Runner tạo lượt và DB thử mới. Mở trace đã lưu nếu cần trình bày đúng các mã nêu trong kịch bản.
 
@@ -245,12 +272,7 @@ DB thử của lượt `eda376fd` đã được dọn. Ngày 30/11, nhóm chạy
 | Đã kiểm bằng fixture | Thiếu phép đo yêu cầu bổ sung, còn 1.0.0 giữ việc mở, nguồn hợp lệ ở 1.1.0 đề nghị chuyên viên xác minh. |
 | Trạng thái sau đó | Cùng đầu việc đã được duyệt, đo lại, gửi và xác minh. Kết luận **Cải thiện một phần / REWORK** nằm trong biên nhận và báo cáo ở trên. |
 
-**Tiếp tục trên máy lab.** Mở đường dẫn hồ sơ sau. Khi API thử đã dừng, chạy lệnh mở lại từ thư mục repo.
-
-```powershell
-.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
-```
-
+**Tiếp tục trên máy lab.** [Xem cách chuẩn bị worktree và mở lại API thử](#lệnh-mở-demo). Link sau dùng cổng của phiên demo gốc.
 ```text
 http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff
 ```
