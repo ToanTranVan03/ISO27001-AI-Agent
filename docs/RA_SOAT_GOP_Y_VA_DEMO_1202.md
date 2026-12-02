@@ -16,6 +16,50 @@ Mốc đối chiếu `24c59d0` trên `Tuan8-thu-nguon-1201`, cùng mốc `origin
 
 Đã đọc bản chép `giang-vien-045.txt` và `chieu281126-tai-doi-chieu-1201.txt` trong thư mục `work` của cây dự án gốc, tin nhắn trong cuộc trao đổi và các prompt đã lưu. Đã mở lại `chieu281126.m4a` và chép cục bộ ba đoạn 00:54–01:27, 02:19–02:59 và 03:16–04:27. Đoạn 03:53–04:02 dùng 3B/1,5B để minh họa thay mô hình. Các mức tham số trong bản chép chưa xác định được tên hay phiên bản model đối chứng. Bản chép lại lưu ở `work/chieu281126-doi-chieu-1202.txt`. Thoại 045 dùng bản chép lưu tại máy vì chưa tìm thấy tệp âm thanh gốc. Các mốc trên là tóm ý theo bản chép, tên thiết bị và mô hình giữ ở trạng thái cần xác nhận.
 
+## Rà lại trên bản bàn giao hiện tại
+
+Ngày 02/12/2026, worktree `main-tuan8-1201` ở `ac674fc` khi bắt đầu kiểm. Đã đọc lại bản chép Thoại 045 và chép cục bộ từ tệp gốc `chieu281126.m4a` ở 00:55–01:26, 02:19–02:59 và 03:16–04:26. Đoạn 02:19–02:59 nhấn mạnh đối chiếu và người kiểm định. Đoạn 03:16–04:26 ưu tiên demo có hành động và mô tả cách đối chiếu. Các mức tham số nghe được là ví dụ. Tên thiết bị và model đối chứng cụ thể vẫn cần giảng viên xác nhận. Dùng tin nhắn Nhóm 11 cho bốn yêu cầu đã rõ gồm ReAct trong đồ thị chính, đối chiếu trên cùng đối tượng, demo 5 phút và chia việc khi commit.
+
+### Đồ thị trong mã hiện hành
+
+Luồng ban đầu đi qua `PLAN → COLLECT → EVALUATE → VERIFY → REPORT`. Nhánh ReAct hiện được chọn khi đã bật ReAct, có mã đợt và yêu cầu dùng nguồn của hồ sơ. LangGraph nhận quan sát rồi quay lại quyết định có đọc tiếp hay đánh giá.
+
+```mermaid
+flowchart LR
+    P["PLAN"] -->|Đủ điều kiện ReAct| D["REACT_DECIDE"]
+    P -->|Luồng thu thường| C["COLLECT"]
+    D -->|Chọn công cụ| O["REACT_OBSERVE"]
+    O -->|Quan sát trả về| D
+    D -->|Dừng thu| E["EVALUATE"]
+    C --> E
+    E --> V["VERIFY"]
+    V --> R["REPORT"]
+```
+
+Lượt A.8.8 đã khóa đọc hồ sơ, kiểm phiên bản gói rồi đọc cấu hình Debian. Lượt A.8.19 đọc danh mục và đo `base-files`. Hành động thay đổi tài sản đi qua luồng khắc phục có người duyệt. [Trace A.8.8](a8-results/a88-criterion-edge-1201.json) · [Trace A.8.19](a8-results/a819-react-ui-1130.json)
+
+### Bốn chỉ số giảng viên yêu cầu
+
+| Chỉ số | Kết quả có thể báo từ nguồn đã kiểm |
+| --- | --- |
+| Khớp với chuyên gia | A.8.8 lượt `a8cb2edc…` có **0/2 tiêu chí có nhãn hợp lệ**. Để trống số khớp và tỷ lệ. Hai CSV tìm thấy là fixture. |
+| Đúng và sai | A.8.19 khớp **3/3 tình huống** ở phép kiểm một gói `base-files` trên cùng tài sản và snapshot. Số control đúng/sai còn thiếu mẫu số ở cấp control. |
+| Báo thiếu bằng chứng | A.8.19 báo thiếu đúng **1/1**, báo thiếu nhầm **0/2**, cùng phạm vi một gói. A.8.8 còn chờ các mẫu số từ chuyên gia. |
+| Thời gian | A.8.19 ghi **7,875 / 0,109 s**, **3,094 / 0,094 s**, **3,078 / 0,063 s** theo từng cặp Agent / lệnh tham chiếu. Phạm vi đo của đồ thị và lệnh khác nhau. Thời gian A.8.8 của chuyên gia và thời lượng diễn tập đủ bài còn trống. |
+
+Giữ **214/216 lượt trên 108 ca** ở mốc khớp đáp án thiết kế. Dùng hai lượt của cùng ca A.8.16 để giải thích cổng rubric đã chặn mô hình khi đề xuất thiếu bằng chứng dù nguồn đủ để kết luận tiêu chí không đạt. [Ca A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) · [Bảng kỹ thuật A.8.19](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) · [Cách kiểm phiếu A.8.8](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+
+### Việc cần làm để chốt nghiệm thu
+
+| Ưu tiên | Người phụ trách và kết quả cần có |
+| --- | --- |
+| P0 · Chấm độc lập | Toàn chuyển riêng ZIP đã kiểm cho người có chuyên môn chưa xem kết quả. Nhận CSV có kết luận, viện dẫn, lý do và thời gian. Người điều phối xác minh điều kiện chấm trước khi đưa vào mẫu số. [Gói và hướng dẫn](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
+| P0 · Demo và xác minh đã có nguồn | Toàn tập toàn bộ lời nói và thao tác trong 5 phút. Người có quyền mở đầu việc `1a57e315…`, đối chiếu biên nhận rồi ghi kết luận `zlib1g`. API lúc 10:27 còn Chờ xác minh. Ca ứng dụng mẫu `08fff1c9…` giữ Cải thiện một phần / REWORK. [Lệnh và tệp dự phòng](CHOT_BAO_VE_A88_A819_A816.md#lệnh-mở-demo) |
+| P0 · Nguồn đợt chính | Nhân sự/ATTT thay nguồn A.6.2. IT vận hành, SOC và IT quản trị phần mềm cung cấp lần lượt hồ sơ khôi phục, log nhận và danh mục/phạm vi quyền/hồ sơ thay đổi. Người đánh giá thẩm định. Người phụ trách ISMS chốt rubric và quyết định áp dụng. API kiểm lúc 10:27 ghi **19/56** có nguồn ngoài preset, **18/56** qua kiểm tra khả năng đọc, **0** thẩm định hiện hành và **0** quyết định áp dụng. Kho 56 manifest chưa có tệp mới, SoA là bản dự thảo. [Ma trận nguồn](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) |
+| P1 · Mở rộng minh chứng | Toàn thu A.8.8 đúng kỳ trong lịch thử. Lúc rà sáng 02/12 kỳ 13:00 chưa đến. Quản lý lab cung cấp VM được cấp quyền, mã bản vá, phiếu duyệt và checkpoint. Phiên hiện tại vẫn nhận Access denied khi liệt kê Hyper-V. Giảng viên xác nhận thiết bị, OS, phép kiểm và nếu cần, model đối chứng cụ thể. [Lịch và yêu cầu VM](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md) |
+
+Đã rà API chỉ đọc, đối chiếu lại báo cáo khóa A.8.19 và tính số nhãn A.8.8 bằng trình đối chiếu hiện có. Biên bản cục bộ ở `work/ra-soat-dau-vao-gop-y-1202.json`. Ba nhóm test giao chấm, lịch thu và quyết định sau đo lại đạt **27/27**.
+
 ## Yêu cầu, kết quả và điều kiện để hoàn tất
 
 | Yêu cầu | Hiện trạng và bằng chứng | Đầu vào hoặc tiêu chí hoàn tất |
