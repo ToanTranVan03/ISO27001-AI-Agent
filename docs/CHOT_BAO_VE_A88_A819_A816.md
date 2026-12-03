@@ -20,7 +20,7 @@
 | **Đối chiếu AI tham khảo · Hai tiêu chí Edge A.8.8** | Codex đã biết kết quả Agent. Đã chấm **2/2 tiêu chí**, khớp căn cứ thiếu bằng chứng **2/2** khi đối chiếu lý do cấp control. Agent có **0 cặp nhãn cấp tiêu chí** để so trực tiếp. [Bảng từng tiêu chí](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) |
 | **A.8.8 · Kết luận từng tiêu chí, lượt mới** | Lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` lưu hai kết luận **Chưa đủ bằng chứng**, viện dẫn lần lượt bản kiểm kê dùng cảnh báo mô phỏng và hai phép đọc hiện trạng Debian. Đề xuất **Không đạt** cho vá OS ở lần đầu bị chặn. Qwen sửa ở lần thử lại. Chưa có phiếu chuyên gia của lượt mới. [Bảng nghiệm thu](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md) · [JSON](a8-results/a88-criterion-edge-1201.json) |
 | **Chấm độc lập · Lượt A.8.8 mới** | ZIP đã khóa ba nguồn và rubric của chính lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`. Đã thử tiếp nhận phiếu hợp lệ và sai hash bằng fixture. Hiện **0/2 tiêu chí có nhãn hợp lệ**, số khớp và tỷ lệ để trống. [Hướng dẫn nhận phiếu và bảng đối chiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
-| **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `b32b024`, **8/8 bài đạt** trong 9,42 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
+| **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `2199858`, **8/8 bài đạt** trong 11,64 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
 | **Đối chiếu AI tham khảo · A.8.8** | Codex khớp **4/4** với luật và **4/4** với pipeline Qwen trên bộ bốn ca. Codex đã xem kết quả máy. [Bảng đối chiếu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88) |
 | **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Đây là kết quả của toàn pipeline, gồm cổng và Qwen. [Bảng kết quả lịch sử](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
 
@@ -62,23 +62,27 @@ Ba ca dùng cùng bản sao Debian `9ba9bb4b1851`. Hash trạng thái gói và O
 | Ngoài danh mục | `12.4+deb12u15` | `12.4+deb12u14` | Không đạt / Không đạt | 3,094 s | 0,094 s |
 | Thiếu danh mục | `12.4+deb12u15` | Thiếu | Chưa đủ bằng chứng / Chưa đủ bằng chứng | 3,078 s | 0,063 s |
 
+Ba tình huống khớp **3/3**. Agent báo thiếu đúng **1/1**, báo thiếu nhầm **0/2**. Để truy vết ca **Được duyệt**, tìm `LAB-72cf7d3ce3491d5f9a8b` trong `cases[0].agent.validated_evidence_ids`. Bản thu Agent ghi `Status: install ok installed` và `Version: 12.4+deb12u15`. `cases[0].reference.raw` ghi cùng gói và phiên bản qua `dpkg-query`. Hai bên dùng bản sao `9ba9bb4b1851` và cùng hash danh mục. [Báo cáo gốc hai bên](a8-results/a819-debian-comparison-2911/comparison.json) · [Bản thu Agent](a8-results/a819-debian-comparison-2911/approved-agent-source.json)
+
 Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày thời gian từng bên trong phạm vi đo tương ứng. [Quy tắc ánh xạ và lệnh chạy lại](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md)
 
 ## Kịch bản 5 phút
+
+[Cập nhật 02/12 · Rà góp ý, kiểm chứng và kịch bản theo giao diện mới](RA_SOAT_GOP_Y_VA_DEMO_1202.md#demo-5-phút-trên-hồ-sơ-a88-đã-giữ)
 
 Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` trong ABC Linux lab. Bấm giờ ở câu mở đầu. Khi trình bày ngoại tuyến, dùng trace lúc tạo nháp cho bước thu nguồn, biên nhận cho phép đo lại và PDF trang 3 hoặc sheet **Verification** cho kết luận **Cải thiện một phần / REWORK**. Trên giao diện, xem `REQUEST_REVIEW` ở quyết định sau đo lại của đầu việc. [Trace A.8.8](a8-results/a88-react-retained-draft-1130.json) · [Biên nhận](a8-results/a88-react-remediation-receipt-1130.json) · [PDF](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](a8-results/a88-react-remediation-verified-1130.xlsx)
 
 ### 0:00–0:30 · Mở ca A.8.8
 
-**Thao tác** — Mở lượt ReAct đã lưu và chỉ mã lượt cùng đích Linux. Trong trace, chỉ nguồn đo riêng của ứng dụng mẫu ở 1.0.0.
+**Thao tác** — Trong **Tổng quan 56 control → A.8.8 → Đọc tiêu chí & bổ sung bằng chứng**, chỉ nút **Agent đánh giá hồ sơ đã thu** mà người thao tác đã dùng để tạo lượt. Khi bảo vệ, mở [đúng lượt đã lưu trên Edge](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) và bấm **Mở báo cáo lượt này**. Chỉ mã lượt, đích Linux và nguồn đo ban đầu của ứng dụng mẫu ở 1.0.0.
 
 **Nói** — “Em sẽ trình bày ba việc. Đầu tiên là Agent thu thêm nguồn cho A.8.8. Tiếp theo là kết quả kiểm kê phần mềm A.8.19. Cuối cùng là một ví dụ hệ thống chặn kết luận sai. Ở ca đầu, em sẽ dùng cùng mã lượt để nối thao tác trên màn hình, dấu vết thu nguồn và báo cáo.”
 
 ### 0:30–2:15 · Chỉ vòng lặp ReAct và bằng chứng A.8.8
 
-**Thao tác** — Trong báo cáo, bung **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ `read_probe_receipts` → `live_package_versions` → `live_os_configuration`. Sau đó bấm **Mở phát hiện của lượt này** và chỉ lần lượt mã phát hiện, mã đầu việc và nút **Mở lượt ReAct** để đối chiếu đường về.
+**Thao tác** — Bung **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ chuỗi LangGraph `REACT_DECIDE → REACT_OBSERVE → REACT_DECIDE` và ba lựa chọn `read_probe_receipts` → `live_package_versions` → `live_os_configuration`. Chỉ tên công cụ, đích và mã nguồn trả về ở hai lần thu trực tiếp. Bấm **Mở phát hiện của lượt này**, chỉ mã phát hiện và mở thẻ đầu việc **Cập nhật ứng dụng mẫu Linux theo rubric lab**.
 
-**Nối sang khắc phục** — Trong cùng đầu việc, chỉ dòng phê duyệt, hai phép đo 1.0.0 → 1.1.0, nguồn sau đã gắn và kết luận **Cải thiện một phần / REWORK**. Mở PDF ở trang có biên nhận và kết luận để chốt chuỗi truy vết. [Ba mã và kết quả xác minh](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
+**Nối sang khắc phục** — Bung **Lịch sử phát hiện và chuyển trạng thái**, chỉ dòng `approve` với người duyệt và thời điểm. Trong **Tải biên nhận cập nhật JSON**, chỉ `execution.tool`, `before.version`, `after.version`, `before.platform` và thời điểm đo. Quay về đầu việc, chỉ **Bằng chứng sau khắc phục** và dòng **Agent sau đo lại** với cùng nguồn `WEB-92942e62584127e6f50cd206ea21c177`. Trong **Lịch sử phát hiện và chuyển trạng thái**, chỉ người gửi ở dòng `submit`, người xác minh ở dòng `verify` và trạng thái **REWORK**. Bung **Lịch sử xác minh** để chỉ kết quả `partial` và lý do người xác minh ghi. Để đối chiếu nhanh, mở **Tải PDF** hoặc **Tải Excel XLSX** đã chuẩn bị. [Ba mã và kết quả xác minh](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
 
 **Nói** — “LangGraph đọc hồ sơ đã lưu. Qwen chọn đo phiên bản gói rồi đọc thông tin nhận diện Debian. Hai phép đọc cung cấp hiện trạng container. Nguồn ứng dụng mẫu ghi riêng phiên bản 1.0.0. Từ chính lượt này, hệ thống lập đầu việc để chuyên viên phê duyệt. Công cụ chạy qua API rồi đo lại được 1.1.0 trên cùng đích. Khi người thực hiện gắn nguồn sau, rubric đề nghị chuyển xác minh. Một người khác ghi cải thiện một phần và trả về REWORK. Phép đo xác nhận phiên bản ứng dụng mẫu. Hồ sơ vẫn thiếu lịch sử quét lỗ hổng định kỳ và bản vá hệ điều hành trên VM.”
 
@@ -86,7 +90,7 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### 2:15–3:30 · Nêu kết quả A.8.19 ở cấp gói
 
-**Thao tác** — Chỉ bản đo `base-files`, phiên bản `12.4+deb12u15`, rồi đối chiếu phiên bản trong danh mục đã khóa. Chuyển sang bảng ba tình huống ở trên.
+**Thao tác** — Mở [bảng ba tình huống](#a819--bảng-đã-kiểm-với-báo-cáo-gốc) và đi theo ca **Được duyệt** đến ID nguồn Agent, dòng `Version` và kết quả `reference.raw`.
 
 **Nói** — “A.8.19 chạy qua cùng nút đánh giá. Agent đọc danh mục rồi đo trực tiếp phiên bản gói. Ở lượt trên Edge, phiên bản đo khớp phiên bản được duyệt. Trong bộ đối chiếu kỹ thuật riêng, kết quả khớp 3 trên 3 tình huống: phiên bản được duyệt, phiên bản ngoài danh mục và thiếu danh mục. Mẫu số này thuộc một phép kiểm gói. Báo cáo vẫn ghi thiếu bằng chứng ở cấp toàn bộ A.8.19.”
 
@@ -94,7 +98,7 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### 3:30–4:30 · Giải thích cổng rubric ở A.8.16
 
-**Thao tác** — Mở bảng truy vết và chỉ ngưỡng `0`, log `delivery=failed`, rồi chỉ `RubricConclusionMismatch`.
+**Thao tác** — Mở [trace hai lượt](a8-results/a816-truy-vet-2911-excerpt.json). Chỉ `cases[].case.evidence.artifacts` với ngưỡng `0` và `delivery=failed`, `raw_responses` với đề xuất `Insufficient Evidence`, rồi `result` với `RubricConclusionMismatch`. Hai mã lượt `A.8.16-nonconforming@3` và `@7` cùng một ca thiết kế.
 
 **Nói** — “Đây là hai lượt của cùng một ca. Nguồn cho thấy ngưỡng đang là 0 và sự kiện gửi cảnh báo thất bại. Rubric yêu cầu ngưỡng trong khoảng 1 đến 5 và có log gửi thành công, nên hai tiêu chí được thử đều không đạt. Qwen đề xuất thiếu bằng chứng. Cổng rubric phát hiện đề xuất trái với hai dữ kiện, chặn kết luận và lưu lỗi để người đánh giá truy vết.”
 
@@ -114,30 +118,46 @@ Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780f
 
 ### Lệnh mở demo
 
-Khi API thử đang chạy, [mở hồ sơ Linux lab đã giữ lại](http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff). Ngày 01/12 đã bấm lại trên Edge và mở đúng báo cáo, phát hiện, biên nhận và trạng thái REWORK. Nếu cổng `57628` tắt, dùng bộ tài liệu dự phòng hoặc mở lại API bằng lệnh dưới đây, tại thư mục dự án đã tạo biên nhận cục bộ `work/a88-react-handoff-1130.json`.
+Bản đã nghiệm thu từ thư mục gốc `main` đang mở trên cổng 57631. Bản xuất mới từ Edge nằm trong `work/main-a88-1203/final-files`. Hồi quy ghi hồ sơ mới trong DB thử riêng và lưu PDF/Excel tại `work/main-a88-1203/isolated-verified`. [Mở demo trên main](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) · [Biên bản nghiệm thu](RA_SOAT_GOP_Y_VA_DEMO_1202.md#nghiệm-thu-a88-trực-tiếp-từ-main)
+
+Bấm **Mở báo cáo lượt này** → **Mở phát hiện của lượt này** → **Cập nhật ứng dụng mẫu Linux theo rubric lab**. Trong lịch sử, chỉ lần duyệt, nguồn đo lại cùng đích Linux và kết luận **Cải thiện một phần / REWORK**. Ngày 02/12 đã mở lại đúng hồ sơ trên Edge từ worktree sạch ở `7584861`. Thời gian mở, tải và quay về báo cáo là **2,393 giây**. Ngày 03/12 đã mở lại trên Edge, tải PDF/Excel và quay về đúng lượt. Lần mở lại đo **3,099 giây thao tác UI** và **2,199 giây tải PDF/Excel** theo script kiểm tra. Ô thời lượng nói và thao tác của buổi diễn tập còn trống.
+
+Bộ [PDF](a8-results/a88-react-remediation-verified-1130.pdf#page=3) và [Excel](a8-results/a88-react-remediation-verified-1130.xlsx) trong Git đều mở được trực tiếp và dùng cùng ba mã truy vết.
+
+Khi API demo chưa chạy, mở PowerShell tại thư mục gốc `D:/AI_Agent_ISO27001`. Cần PostgreSQL cục bộ giữ DB thử, cấu hình `.env`, biên nhận và kho bằng chứng gốc của DB thử, cùng tài khoản demo đã có. Nếu chưa cài dependency frontend, chạy `npm.cmd --prefix frontend-react ci`. Giữ cửa sổ chạy lệnh khi mở demo.
 
 ```powershell
-.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
+$demoPort = 57631
+$receipt = Get-Content -LiteralPath 'work/a88-react-handoff-1130.json' -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json
+if ($receipt.database -notmatch '^iso_acceptance_[a-f0-9]{12}$') { throw 'Sai mã DB thử.' }
+if (!(Test-Path -LiteralPath "work/$($receipt.database)/evidence-originals" -PathType Container)) { throw 'Thiếu kho bằng chứng DB thử.' }
+if (!(Test-Path -LiteralPath 'frontend-react/dist/index.html' -PathType Leaf)) {
+  npm.cmd --prefix frontend-react run build
+  if ($LASTEXITCODE -ne 0) { throw 'Build frontend thất bại.' }
+}
+$receipt.retained_a88_draft.port = $demoPort
+$copy = "work/a88-react-handoff-resume-$demoPort-$(Get-Date -Format yyyyMMdd-HHmmssfff).json"
+$json = $receipt | ConvertTo-Json -Depth 100
+[IO.File]::WriteAllText((Join-Path (Get-Location) $copy), $json, [Text.UTF8Encoding]::new($false))
+& .\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --resume-a88-draft $copy
 ```
 
-Để tái hiện riêng bước đánh giá qua Edge trên mã `106584e`, chạy từ checkout đã cài dependency, build frontend và cấu hình PostgreSQL cục bộ, Docker lab và Ollama. Runner tạo lượt và DB thử mới. Mở trace đã lưu nếu cần trình bày đúng các mã nêu trong kịch bản.
-
-```powershell
-python -X utf8 run_isolated_acceptance.py --execute --a88-react-only --headed --output work/a88-week8-demo-replay.json
-```
+Nếu chọn cổng khác, đổi số cổng trong URL demo. Để chạy lượt thử mới với Docker lab, PostgreSQL và Ollama, dùng [lệnh nghiệm thu cô lập từ thư mục gốc](RA_SOAT_GOP_Y_VA_DEMO_1202.md#lệnh-tái-hiện-từ-thư-mục-gốc).
 
 ## Kiểm thử PostgreSQL bản demo
 
 Ngày 01/12/2026, chạy lại tại HEAD `b32b024cac79f53c87c156969f4439167040dced`. Dùng container `pgvector/pgvector:pg16` tạm, dữ liệu trên tmpfs và cổng loopback động. Cấu hình ba biến `TEST_*_DATABASE_URL` cho các vai trò migration, app và evaluator trong DB `compliance_ai_test`.
 
 ```powershell
-..\..\.venv\Scripts\python.exe -X utf8 -m alembic upgrade head
-..\..\.venv\Scripts\python.exe -X utf8 -m pytest -v -ra tests/test_postgres.py
+& .\.venv\Scripts\python.exe -X utf8 -m alembic upgrade head
+& .\.venv\Scripts\python.exe -X utf8 -m pytest -v -ra tests/test_postgres.py
 ```
 
 Alembic hoàn tất. **8 bài đạt trong 9,42 giây**, 0 lỗi, 0 bỏ qua. Container thử đã dọn. Log lưu cục bộ tại `work/postgres-week8-b32b024-1201.log`. Dùng lại kết quả đã lưu trên cùng mốc mã gồm 655 bài pytest mặc định, frontend lint/build và hai ca Edge A.8.13/ba control đều đạt. [Biên bản kiểm thử giao diện](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md)
 
 Mốc kiểm thử trước đó `7061fd2` đạt 8/8 trong 9,47 giây. Log tương ứng ở `work/postgres-week8-demo-final-1201.log`.
+
+Đã chạy bù trên bản `21998584abfcf80d59d77ad6bf7227e94392050d` với cùng cấu hình DB thử. Lệnh `python -X utf8 -m pytest -q --tb=short tests/test_postgres.py` trả **8 đạt trong 11,64 giây**. DB thử đã dọn. Log mới tại `work/postgres-week8-2199858-1201.log`.
 
 ## Đã xong · Minh chứng · Còn chờ ai
 
@@ -157,7 +177,21 @@ Mốc kiểm thử trước đó `7061fd2` đạt 8/8 trong 9,47 giây. Log tư�
 
 > Thầy muốn nhóm trình diễn trên thiết bị và hệ điều hành nào, dùng phép kiểm cụ thể nào và chốt phạm vi ở cấp tiêu chí hay control ạ? Về đối chứng, nhóm đã có phép kiểm gói Debian cùng tài sản. Thầy muốn thêm Lynis/OpenSCAP hay một model cụ thể ạ? Nếu dùng model, nhờ thầy xác nhận tên và phiên bản giúp nhóm.
 
-Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng tài sản, phạm vi và hiện trạng. Lượt chạy model đối chứng còn chờ tên, phiên bản và quyền dùng bộ nguồn đã khóa.
+Lynis/OpenSCAP còn chờ xác nhận phép kiểm tương đương trên cùng tài sản, phạm vi và hiện trạng. Bản nhận dạng lại ghi âm 28/11 có nhắc 3B/7B và cách kiểm chứng quyết định, nhưng chưa xác định được tên/tag mô hình đối chứng. Lượt đối chứng còn chờ xác nhận tên, phiên bản và quyền dùng bộ nguồn đã khóa. Thoại 045 được rà theo bản chép đã lưu, đoạn thiết bị 08:43–09:35 còn nhiễu.
+
+### Ba việc cần chốt tiếp
+
+1. **Đối chiếu chuyên gia.** Toàn gửi riêng gói hai tiêu chí của lượt `a8cb2edc` cho người chưa xem kết quả. CLI đã xuất được số khớp, số báo thiếu đúng/nhầm và thời gian tách riêng sau khi nhận phiếu hợp lệ. Hiện **0/2** nhãn thật. [Gói và lệnh nhận phiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+2. **Chốt demo một lượt.** Mở báo cáo ReAct trước, sang phát hiện và biên nhận của cùng lượt, rồi dùng A.8.19 và A.8.16 để trình bày đối chiếu và lỗi bị chặn. Toàn diễn tập có lời nói và ghi giờ thực tế vào cuối kịch bản.
+3. **Thu hồ sơ vận hành.** Nhân sự cung cấp nguồn thay A.6.2. Các chủ nguồn cung cấp bằng chứng A.8.13, A.8.15, A.8.19 trước để thẩm định và ghi quyết định áp dụng. A.8.8 theo dõi riêng chuỗi kiểm kê, nháp cập nhật gói Debian và ca vá OS trên VM. Hai phần đối chiếu Debian đã có ở đợt lab, ca nâng một gói `zlib1g` đã có biên nhận và lần đo lại ngày 01/12, hồ sơ **Chờ xác minh** tại lần kiểm gần nhất. Đầu việc cũ vẫn **REWORK**. [Bàn giao nhóm nhỏ](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) · [Kết quả Debian và nháp](A88_DOI_CHIEU_DEBIAN_1201.md)
+
+### Kiểm tra lại sau khởi động ngày 01/12
+
+- **Hồ sơ đã giữ lại.** Edge tải JSON của lượt `17260523`, mở đúng phát hiện, tải biên nhận **1.0.0 → 1.1.0** và xem lịch sử **Cải thiện một phần / REWORK**. Điều hướng về đúng báo cáo. Lệnh kiểm dùng dữ liệu đã lưu trong DB demo.
+- **Kiểm lại liên kết trên mốc `2199858`.** Edge mở đúng mã lượt, tải JSON và biên nhận, xác nhận `REQUEST_REVIEW` và người xác minh khác người thực hiện. Từ phát hiện quay lại đúng báo cáo. Kết quả lưu nội bộ tại `work/a88-closeout-edge-1201.json`. Thời lượng cả lời nói và thao tác chờ Toàn bấm giờ.
+- **Lượt mới.** Lần đầu Qwen chọn đúng hai công cụ đọc nhưng chúng trả lỗi vì container cũ dừng khi thiếu tệp `backup_restore.py`. Container dùng cấu hình mount cũ, còn [Compose hiện tại](../docker-compose.a8.yml) đã khai báo `backup_restore.py` và `logging_trial.py`. Đã bổ sung hai tệp hỗ trợ vào đúng container lab và xác nhận cùng ID/image, trạng thái healthy, hash probe và phiên bản công cụ khớp baseline.
+- **Chạy lại thật.** Lượt `9599b6dc-aaac-4cfe-9917-c29978db48cf` qua Edge, FastAPI, PostgreSQL thử và Qwen2.5:7b đạt **1/1**. LangGraph đọc hồ sơ rồi chọn thêm hai phép đọc trực tiếp. Báo cáo viện dẫn hai nguồn LIVE và rubric trả **Chưa đủ bằng chứng** cho cả hai tiêu chí. Thời gian thu công cụ **0,328 giây**, đồ thị **3,469 giây**, mở và tải báo cáo **0,373 giây**, toàn đoạn thao tác được đo **5,816 giây**. Lượt này lưu riêng với gói chấm mù và kịch bản có lời nói.
+- **Bản lưu cục bộ.** `work/a88-feedback-edge-1201.json` ghi phép kiểm hồ sơ đã lưu. `work/a88-feedback-live-1201.json` và `work/a88-feedback-live-retry-1201.json` ghi hai lần chạy thử. DB mới đã dọn, số lượng bản ghi đợt chính khớp trước–sau. API đợt chính xác nhận **37/56** thiếu nguồn ngoài preset, **56** chờ quyết định áp dụng và **0** thẩm định hiện hành.
 
 **Hồi quy 29/11:** Lượt Edge `10feae20-5623-41ce-aa40-a4c2c8f3e55b` thu hai nguồn LIVE, mở và tải báo cáo cùng mã lượt. Đồ thị 19,032 giây, thao tác Edge 20,821 giây. [Báo cáo](a8-results/a88-edge-after-a819-2911.json) · [Biên nhận](a8-results/a88-edge-after-a819-receipt-2911.json)
 
@@ -227,14 +261,9 @@ DB thử của lượt `eda376fd` đã được dọn. Ngày 30/11, nhóm chạy
 | Đã kiểm bằng fixture | Thiếu phép đo yêu cầu bổ sung, còn 1.0.0 giữ việc mở, nguồn hợp lệ ở 1.1.0 đề nghị chuyên viên xác minh. |
 | Trạng thái sau đó | Cùng đầu việc đã được duyệt, đo lại, gửi và xác minh. Kết luận **Cải thiện một phần / REWORK** nằm trong biên nhận và báo cáo ở trên. |
 
-**Tiếp tục trên máy lab.** Mở đường dẫn hồ sơ sau. Khi API thử đã dừng, chạy lệnh mở lại từ thư mục repo.
-
-```powershell
-.\.venv\Scripts\python.exe run_isolated_acceptance.py --resume-a88-draft work/a88-react-handoff-1130.json
-```
-
+**Tiếp tục trên máy lab.** [Mở lại API thử từ thư mục gốc](#lệnh-mở-demo). URL bên dưới mở thẳng phát hiện trên cổng 57631.
 ```text
-http://127.0.0.1:57628/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff
+http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=fc582718-ac39-4cff-ad04-d0d3242bfc89&job=17260523-43c4-4b3b-b8da-63e8c7b780ff
 ```
 
 Trên hồ sơ đã lưu, mở **Tư vấn & khắc phục → Cập nhật ứng dụng mẫu Linux theo rubric lab**. Xem dòng duyệt và giao việc trong lịch sử, biên nhận cập nhật, nguồn người thực hiện đã gắn và kết luận của người xác minh. Trình diễn bằng cách đọc lại hồ sơ hiện có.

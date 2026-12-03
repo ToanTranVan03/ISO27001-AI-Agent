@@ -40,6 +40,7 @@ def campaign_evidence(assessment_id):
             'is_synthetic': synthetic, 'software_lab': software_lab, 'revision': payload.get('revision'),
             'facts': payload.get('facts', {}), 'entity_refs': payload.get('entity_refs', {}),
             'snapshot_hash': payload.get('snapshot_hash'), 'origin': 'lab' if synthetic else 'uploaded_or_imported',
+            'evidence_origin': origin,
             'source_quality': source_quality(assessment_id,cid,eid,kind,source,text,digest)})
     return grouped
 

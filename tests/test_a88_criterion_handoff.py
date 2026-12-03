@@ -47,7 +47,19 @@ def test_valid_fixture_keeps_return_and_comparison_denominators(returned):
     assert not issues and path.read_bytes() == before
     result = handoff.comparison(run, accepted)
     assert (result["valid_labels"], result["matched"], result["match_rate"]) == (2, 2, 1)
-    assert handoff.comparison(run, {})["match_rate"] is None
+    assert result["missing_evidence"] == {
+        "correct_missing": 2, "reference_missing": 2, "correct_missing_rate": 1,
+        "false_missing": 0, "reference_sufficient": 0, "false_missing_rate": None,
+    }
+    assert result["timing"]["reviewer_elapsed_seconds"] == 180
+    assert result["timing"]["agent_job_seconds"] == pytest.approx(22.961083)
+    assert result["timing"]["comparable"] is False
+    assert result["control_comparison"] is None
+    empty = handoff.comparison(run, {})
+    assert empty["match_rate"] is None
+    assert empty["missing_evidence"]["correct_missing"] is None
+    assert empty["missing_evidence"]["false_missing"] is None
+    assert empty["timing"]["reviewer_elapsed_seconds"] is None
 
 
 @pytest.mark.parametrize("field,value", [
@@ -76,9 +88,25 @@ def test_difference_contains_both_bases(returned):
     assert "không tồn tại" in issues[CRITERIA[0]]
     result = handoff.comparison(run, labels)
     assert (result["valid_labels"], result["matched"], result["match_rate"]) == (1, 0, 0)
+    assert result["missing_evidence"] == {
+        "correct_missing": 0, "reference_missing": 0, "correct_missing_rate": None,
+        "false_missing": 1, "reference_sufficient": 1, "false_missing_rate": 1,
+    }
     difference = result["rows"][1]
     assert difference["match"] is False and difference["reviewer_citations"] == rows[1]["citations"]
     assert difference["agent_sources"] and difference["rubric_requirement"]
+
+
+def test_reviewer_wall_clock_does_not_sum_overlapping_intervals(returned):
+    run, manifest, sources, path, rows = returned
+    rows[1].update(started_at="2026-12-01T02:01:00+00:00",
+                   submitted_at="2026-12-01T02:04:00+00:00")
+    save_fixture(path, rows)
+    labels, issues = handoff.validate_return(path, manifest, sources)
+    assert not issues
+    result = handoff.comparison(run, labels)
+    assert [row["reviewer_elapsed_seconds"] for row in result["rows"]] == [180, 180]
+    assert result["timing"]["reviewer_elapsed_seconds"] == 240
 
 
 def test_zip_with_extra_trace_is_rejected(tmp_path):

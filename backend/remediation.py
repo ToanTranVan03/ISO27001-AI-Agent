@@ -159,6 +159,7 @@ def transition(document,action_id,command,payload,actor,role,control):
             e=current.get(ref['evidence_id'])
             if not e or e['sha256_hash']!=ref['sha256_hash'] or e.get('source_quality',{}).get('usable') is False:
                 raise ValueError('Bằng chứng sau khắc phục thiếu, đổi hoặc không dùng được.')
+        cited_ids = None
         if outcome=='accepted':
             review=control['human_review']
             if not control['human_review_current']:
@@ -176,9 +177,11 @@ def transition(document,action_id,command,payload,actor,role,control):
                     raise ValueError('Tiêu chí của hành động chưa được thẩm định đạt.')
                 cited=set(criterion['evidence_ids'])
             if str(review.get('reviewed_by'))!=str(actor):raise ValueError('Người xác minh phải tự thẩm định hiện hành, không dùng xác nhận của người thực hiện.')
-            if not cited.intersection(e['evidence_id'] for e in item['evidence']):raise ValueError('Thẩm định phải viện dẫn nguồn sau khắc phục.')
+            cited_ids = sorted(cited.intersection(e['evidence_id'] for e in item['evidence']))
+            if not cited_ids:raise ValueError('Thẩm định phải viện dẫn nguồn sau khắc phục.')
         item['state']={'accepted':'VERIFIED','rework':'REWORK','partial':'REWORK','more_information':'NEEDS_INFORMATION'}[outcome]
         item['verifications'].append(dict(outcome=outcome,reviewer_id=actor,note=payload['note'],at=now(),
+            evidence_at_verification=deepcopy(item['evidence']),cited_evidence_ids=cited_ids,
             criterion=doc['baseline']['criteria'][doc['criterion_index']] if doc.get('criterion_index') is not None else None,
             human_review_signature=review_signature(control),
             human_reviewed_at=control['human_review'].get('reviewed_at') if control['human_review_current'] else None,

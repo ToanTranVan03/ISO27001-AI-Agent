@@ -23,6 +23,38 @@ def excel_text(value):
     return value
 
 
+def action_activity(document, action):
+    last_events = {}
+    for event in document.get('history', []):
+        if event.get('action_id') == action['action_id']:
+            last_events[event['command']] = event
+    receipt = action.get('software_lab_receipt') or action.get('mfa_lab_receipt') or {}
+    workflow_approval = receipt.get('workflow_approval') or {}
+    approval = last_events.get('approve', {})
+    submission = last_events.get('submit', {})
+    execution = receipt.get('execution') or {}
+    return {
+        'approver': approval.get('actor') or action.get('approved_by') or workflow_approval.get('actor'),
+        'approved_at': approval.get('at') or workflow_approval.get('at'),
+        'submitted_by': submission.get('actor'),
+        'submitted_at': submission.get('at'),
+        'tool': execution.get('tool'),
+        'tool_runner': (receipt.get('approval') or {}).get('operator_declared'),
+        'execution': execution.get('status'),
+        'measurement': receipt.get('status'),
+        'measured_at': (receipt.get('after') or {}).get('observed_at'),
+    }
+
+
+def verification_sources(verification):
+    if 'evidence_at_verification' not in verification:
+        return 'Lượt cũ chưa lưu bản chụp nguồn'
+    return '\n'.join(
+        text(ref.get('evidence_id')) + ' | ' + text(ref.get('sha256_hash'))
+        for ref in verification['evidence_at_verification']
+    )
+
+
 def xlsx_report(report):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment,Font,PatternFill
@@ -61,10 +93,29 @@ def xlsx_report(report):
             summary.append(['Company: '+key,context['document'].get(key,'')])
     sheet('Summary',['Field','Recorded value'],summary)
     findings=[];actions=[];tasks=[];verifications=[]
+    agent_decisions = []
+
+    def record_agent_decision(decision, stage, finding_id, control_id, job_id, evidence, action_id=None):
+        if not decision:
+            return
+        source_id = decision.get('evidence_id')
+        source_hash = next(
+            (source.get('sha256_hash') for source in evidence if source_id and source.get('evidence_id') == source_id),
+            None,
+        )
+        agent_decisions.append([
+            finding_id, action_id, control_id, job_id, stage, decision.get('target'), decision.get('application'),
+            decision.get('criterion'), decision.get('rubric'), decision.get('decision'), decision.get('reason'),
+            decision.get('observed_version'), decision.get('required_version'), source_id, source_hash,
+            decision.get('observed_sha256'),decision.get('execution'),
+        ])
+
     for row in report['records']:
         doc=row['document'];fid=row.get('record_id',doc.get('finding_id',''))
         baseline=doc['baseline']
         capture=doc.get('a8_capture') or {}
+        job_id = (doc.get('react_run') or {}).get('job_id')
+        record_agent_decision(doc.get('agent_before'), 'Trước khắc phục', fid, doc['control_id'], job_id, baseline['evidence'])
         findings.append([fid,doc['control_id'],doc['description'],doc['location'],doc['root_cause'],doc.get('risk'),
             baseline['conclusion'],row.get('current_conclusion'),row.get('current_human_conclusion'),
             baseline['review_token'],row.get('current_review_token'),row.get('verification_stale',False),
@@ -73,17 +124,21 @@ def xlsx_report(report):
             baseline['criteria'][doc['criterion_index']] if doc.get('criterion_index') is not None else '',
             (baseline.get('human_review') or {}).get('rationale'),
             capture.get('run_id'),capture.get('report_sha256'),capture.get('asset_id'),capture.get('evidence_id'),
-            (doc.get('react_run') or {}).get('job_id')])
+            job_id])
         for a in doc['actions']:
             aid=a['action_id']
+            record_agent_decision(a.get('agent_after'), 'Sau thực hiện', fid, doc['control_id'], job_id, a['evidence'], aid)
             actions.append([fid,doc['control_id'],aid,a['title'],a['state'],a.get('department'),a.get('assignee'),
                 a.get('due_date'),a.get('priority'),a['steps'],a['acceptance'],a.get('resources'),a.get('proposal_origin'),
                 '\n'.join(text(e.get('evidence_id'))+' | '+text(e.get('sha256_hash')) for e in a['evidence']),', '.join(a.get('collaborator_ids',[])),a.get('objective'),a.get('possible_causes'),a.get('rationale'),a.get('target_location'),a.get('estimated_effort'),a.get('required_evidence'),a.get('recheck_method'),'\n'.join(a.get('clarification_questions',[]))])
+            actions[-1].extend(action_activity(doc,a).values())
             for index,task in enumerate(a['tasks'],1):tasks.append([fid,aid,index,task['task_id'],task['title'],task['done'],task.get('assignee')])
             for v in a['verifications']:verifications.append([fid,aid,v.get('at'),v.get('reviewer_id'),v['outcome'],
-                v['note'],v.get('review_token'),v.get('conclusion'),v.get('human_review_signature'),v.get('criterion')])
+                v['note'],v.get('review_token'),v.get('conclusion'),v.get('human_review_signature'),v.get('criterion'),verification_sources(v),', '.join(v.get('cited_evidence_ids') or [])])
     sheet('Findings',['Finding ID','Control','Finding','Location','Reported cause','Risk proposed','Initial result','Current machine','Current human','Baseline token','Current token','Verification stale','Initial evidence ID / hash','Criteria','Tiêu chí cần khắc phục','Căn cứ thẩm định ban đầu','Lượt A.8','Hash báo cáo A.8','Đối tượng bản thu A.8','Mã nguồn A.8','Mã lượt ReAct'],findings)
-    sheet('Actions',['Finding ID','Control','Action ID','Action','Workflow state','Department','Assignee ID','Due date','Priority','Instructions','Acceptance evidence','Resources','Proposal origin','After evidence ID / hash','Collaborators','Objective','Possible causes - unconfirmed','Why','Where','Estimated effort - proposed','Required evidence','Recheck method','Clarification questions'],actions)
+    sheet('Actions',['Finding ID','Control','Action ID','Action','Workflow state','Department','Assignee ID','Due date','Priority','Instructions','Acceptance evidence','Resources','Proposal origin','After evidence ID / hash','Collaborators','Objective','Possible causes - unconfirmed','Why','Where','Estimated effort - proposed','Required evidence','Recheck method','Clarification questions',
+        'Người duyệt (ID)','Giờ duyệt','Người gửi (ID)','Giờ gửi','Công cụ thực thi','Người chạy công cụ (ID)',
+        'Kết quả thực thi','Kết quả đo độc lập','Giờ đo'],actions)
     sheet('Tasks',['Finding ID','Action ID','Sequence','Task ID','Task','Done by executor','Assigned step owner'],tasks)
     lab_rows=[]
     for row in report['records']:
@@ -101,7 +156,7 @@ def xlsx_report(report):
         sheet('Cập nhật lab',['Mã hành động','Kết quả kỹ thuật','Biên nhận trước–sau'],software_rows)
     if lab_rows:
         sheet('MFA lab',['Mã hành động','Kết quả kỹ thuật','Biên nhận trước–sau'],lab_rows)
-    sheet('Verification',['Finding ID','Action ID','Time','Reviewer ID','Outcome','Rationale','Review token','Human conclusion','Review signature','Tiêu chí xác minh'],verifications)
+    sheet('Verification',['Finding ID','Action ID','Time','Reviewer ID','Outcome','Rationale','Review token','Human conclusion','Review signature','Tiêu chí xác minh','Nguồn đính lúc xác minh (ID | SHA-256)','Mã nguồn viện dẫn khi xác minh đạt'],verifications)
     if dashboard:
         sheet('Control worklist',['Control','Name','Current machine result','Required work','Findings','Actions','Usable sources'],
             [[c['control_id'],c['name'],c['conclusion'],'; '.join(c['flags']),c['findings'],c['actions'],c['usable_sources']] for c in dashboard['worklist']])
@@ -110,6 +165,12 @@ def xlsx_report(report):
             [[r['record_id'],r['document']['title'],', '.join(r['document']['control_ids']),r['document']['status'],r['document'].get('inherent_score'),r['document'].get('residual_score'),r['document']['treatment_plan'],r['document']['owner_id'],r['document']['due_date'],r['document']['rationale']] for r in report['governance'] if r['kind']=='risk'])
         sheet('Requirements',['ID','Reference','Title','Source','Source version','Rights basis','Scope','Controls','Status'],
             [[r['record_id'],r['document']['reference'],r['document']['title'],r['document']['source_reference'],r['document']['source_version'],r['document']['rights_basis'],r['document']['applicability_scope'],', '.join(r['document']['control_ids']),r['document']['status']] for r in report['governance'] if r['kind']=='requirement'])
+    if agent_decisions:
+        sheet('Dấu vết Agent', [
+            'Mã phát hiện', 'Mã đầu việc', 'Control', 'Mã lượt ReAct', 'Giai đoạn', 'Đích lab', 'Ứng dụng',
+            'Tiêu chí', 'Rubric', 'Quyết định Agent', 'Căn cứ', 'Phiên bản quan sát', 'Phiên bản yêu cầu',
+            'Mã nguồn', 'SHA-256 nguồn', 'SHA-256 gói quan sát', 'Kết quả thực thi của công cụ',
+        ], agent_decisions)
     stream=BytesIO();workbook.save(stream);return stream.getvalue()
 
 
@@ -199,10 +260,18 @@ def pdf_report(report):
         if row.get('verification_stale'):paragraph('CẢNH BÁO: xác minh đã cũ, cần rà trên nguồn và thẩm định hiện hành.')
         for a in doc['actions']:
             paragraph(a['title']+' — '+a['state'],'heading')
-            if doc.get('react_run'):
-                paragraph('Mã đầu việc: '+text(a['action_id']),'small')
+            paragraph('Mã đầu việc: '+text(a['action_id']),'small')
             paragraph('Bộ phận: '+text(a.get('department'))+' | Người thực hiện: '+text(a.get('assignee') or 'Chưa giao')+
                 ' | Hạn: '+text(a.get('due_date') or 'Chưa ghi')+' | Ưu tiên: '+text(a.get('priority')))
+            activity=action_activity(doc,a)
+            paragraph('Người duyệt: '+text(activity['approver'] or 'Chưa ghi nhận')+
+                      (' | '+text(activity['approved_at']) if activity['approved_at'] else ''))
+            if activity['submitted_by']:
+                paragraph('Người gửi xác minh: '+text(activity['submitted_by'])+' | '+text(activity['submitted_at']))
+            if activity['tool']:
+                paragraph('Công cụ thực thi: '+text(activity['tool'])+' | '+text(activity['execution'])+
+                          ' | Người chạy: '+text(activity['tool_runner']))
+                paragraph('Đo độc lập sau thao tác: '+text(activity['measurement'])+' | '+text(activity['measured_at']))
             if a.get('collaborator_ids'):paragraph('Người phối hợp: '+', '.join(a['collaborator_ids']))
             if a.get('mfa_lab_receipt'):
                 paragraph('Biên nhận MFA lab: '+json.dumps(a['mfa_lab_receipt'],ensure_ascii=False),'small')
@@ -211,7 +280,7 @@ def pdf_report(report):
             if proposal:=a.get('agent_proposal'):
                 paragraph('Đề xuất gốc của Agent: '+proposal['steps']+' | '+proposal['acceptance'])
             if decision:=a.get('agent_after'):
-                paragraph('Agent sau đo lại: '+decision['reason']+' | '+text(decision['evidence_id']))
+                paragraph('Agent sau đo lại: '+text(decision.get('decision'))+' | '+decision['reason']+' | '+text(decision.get('evidence_id')))
             paragraph(a['steps']);paragraph('Điều kiện nghiệm thu: '+a['acceptance'])
             paragraph('Nguồn lực: '+text(a.get('resources')))
             for key,label in [('objective','Mục tiêu'),('rationale','Vì sao'),('possible_causes','Nguyên nhân có thể, cần xác minh'),('target_location','Vị trí'),('estimated_effort','Ước lượng cần chuyên viên xem xét'),('required_evidence','Bằng chứng cần nộp'),('recheck_method','Cách kiểm tra lại')]:
@@ -222,6 +291,11 @@ def pdf_report(report):
             for v in a['verifications']:
                 paragraph('Xác minh: '+text(v.get('at'))+' | '+text(v.get('reviewer_id'))+' | '+text(v['outcome']))
                 paragraph(v['note']);paragraph('Token xác minh: '+text(v.get('review_token')),'small')
+                refs = verification_sources(v)
+                if refs:
+                    paragraph('Nguồn đính lúc xác minh: '+refs,'small')
+                if v.get('cited_evidence_ids'):
+                    paragraph('Nguồn viện dẫn khi xác minh đạt: '+', '.join(v['cited_evidence_ids']),'small')
         flow.append(Spacer(1,8))
     def footer(canvas,document):
         canvas.saveState();canvas.setFont(font,8);canvas.setFillColor(colors.HexColor('#526575'))

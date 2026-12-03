@@ -1,4 +1,4 @@
-from agent_core.a88_lab_decision import decide
+from agent_core.a88_lab_decision import decide, decide_after_receipt
 from lab_a8.software_update_demo import run_demo
 import pytest
 
@@ -28,3 +28,16 @@ def test_proposal_before_and_false_success_after():
     after=decide(binding,receipt['after'],stage='after',evidence_id='remeasure',
                  execution=receipt['execution']['status'])
     assert after['decision']=='KEEP_OPEN' and after['operation'] is None
+
+
+@pytest.mark.parametrize('version, measured_hash, approved_hash, status, decision', [
+    ('1.1.0', 'a'*64, 'a'*64, 'VERIFIED_MET', 'REQUEST_REVIEW'),
+    ('1.1.0', 'a'*64, 'b'*64, 'VERIFIED_NOT_MET', 'CHECK_CONFLICT'),
+    ('1.1.0', 'a'*64, None, 'VERIFIED_MET', 'CHECK_CONFLICT'),
+    ('1.1.0', 'a'*64, 'a'*64, 'VERIFIED_NOT_MET', 'CHECK_CONFLICT'),
+    ('1.0.0', 'a'*64, 'b'*64, 'VERIFIED_NOT_MET', 'KEEP_OPEN'),
+])
+def test_saved_receipt_requires_matching_approved_artifact(version, measured_hash, approved_hash, status, decision):
+    receipt = dict(after={**SOURCE, 'version': version, 'sha256': measured_hash},
+                   plan={'candidate_sha256': approved_hash}, status=status, execution={'status': 'SUCCEEDED'})
+    assert decide_after_receipt(BINDING, receipt, 'new')['decision'] == decision

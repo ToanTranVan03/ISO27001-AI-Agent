@@ -1,3 +1,7 @@
+from datetime import datetime, timezone
+from unittest.mock import MagicMock
+
+from backend import compliance_report
 from backend.compliance_report import build_dossier, newer_evidence
 
 
@@ -59,3 +63,27 @@ def test_dossier_route_rejects_other_campaign_before_reading(monkeypatch):
             assert client.get('/api/assessments/7f7c009b-bdcd-5b33-934e-15251ad2c976/enterprise/compliance-report').status_code == 403
     finally:
         app.dependency_overrides.pop(require_user, None)
+
+
+def test_campaign_evidence_exposes_stored_origin_and_preserves_legacy_fields(monkeypatch):
+    connection = MagicMock()
+    cursor = connection.__enter__.return_value.cursor.return_value.__enter__.return_value
+    created_at = datetime(2026, 11, 27, tzinfo=timezone.utc)
+    source = 'upload-source://A.8.5/mfa-lab-baseline.json'
+    cursor.fetchall.return_value = [
+        ('A.8.5', 'tool', 'EVID_TECH_IAM_AUTH', source, 'a' * 64,
+         created_at, False, '{}', 'SERVER_MFA_LAB'),
+        ('A.8.5', 'package', 'EVID_TECH_IAM_AUTH', source, 'b' * 64,
+         created_at, False, '{}', 'USER_PROVIDED_PACKAGE'),
+    ]
+    monkeypatch.setattr(compliance_report, 'get_connection', lambda: connection)
+    monkeypatch.setattr(compliance_report, 'source_quality', lambda *_: {'usable': True})
+
+    tool, package = compliance_report.campaign_evidence('test-campaign')['A.8.5']
+
+    assert tool['evidence_origin'] == 'SERVER_MFA_LAB'
+    assert package['evidence_origin'] == 'USER_PROVIDED_PACKAGE'
+    for evidence in (tool, package):
+        assert evidence['origin'] == 'uploaded_or_imported'
+        assert evidence['is_synthetic'] is False
+        assert evidence['source_quality']['usable']

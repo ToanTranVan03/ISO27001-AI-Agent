@@ -2,7 +2,7 @@
 
 ## Gói dành cho người chấm
 
-Gửi riêng tệp cục bộ `work/Goi-cham-mu-A88-a8cb2edc-1201.zip` của worktree cho người có chuyên môn chưa xem kết quả Agent của lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`.
+Gửi riêng tệp cục bộ `work/Goi-cham-mu-A88-a8cb2edc-1201.zip` tại thư mục dự án gốc cho người có chuyên môn chưa xem kết quả Agent của lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`.
 
 | Thông tin khóa | Giá trị |
 | --- | --- |
@@ -16,20 +16,24 @@ Gửi riêng tệp cục bộ `work/Goi-cham-mu-A88-a8cb2edc-1201.zip` của wor
 
 ## Tiếp nhận dành cho điều phối viên
 
-Giữ bản CSV trả về nguyên trạng ở thư mục cục bộ. Chạy bước sàng lọc dưới đây tại thư mục gốc worktree. Thay đường dẫn `work/phieu-da-dien.csv` bằng đường dẫn phiếu đã nhận.
+Giữ bản CSV trả về nguyên trạng ở thư mục cục bộ. Chạy bước sàng lọc dưới đây tại thư mục gốc `D:/AI_Agent_ISO27001` trên `main`. Thay đường dẫn `work/phieu-da-dien.csv` bằng đường dẫn phiếu đã nhận.
 
 ```powershell
-python -X utf8 prepare_a88_criterion_handoff.py check work/Goi-cham-mu-A88-a8cb2edc-1201.zip --returned work/phieu-da-dien.csv
+& .\.venv\Scripts\python.exe -X utf8 prepare_a88_criterion_handoff.py check work/Goi-cham-mu-A88-a8cb2edc-1201.zip --returned work/phieu-da-dien.csv
 ```
 
 Lệnh kiểm lại tệp ZIP, các SHA-256 và phiên bản rubric. Với từng dòng, lệnh kiểm mã lượt, mã tiêu chí, hash gói, rubric, tên tệp và trường viện dẫn, lý do, thời điểm có múi giờ và khai báo chưa xem trước. Dòng sai bị loại và hiện lý do. Dòng đã chấm hợp lệ vẫn được giữ nếu dòng khác cần bổ sung. Một dòng để toàn bộ ô trả lời trống có nghĩa là chưa chấm. Sàng lọc cấu trúc không xác nhận danh tính hoặc chuyên môn của người chấm.
 
 Sau khi điều phối viên xác nhận danh tính, chuyên môn, căn cứ và điều kiện chấm của phiếu thật, chạy lại với `--reviewer-confirmed`. Kết quả JSON in số nhãn hợp lệ trên 2, số kết luận khớp trên số nhãn hợp lệ và từng dòng viện dẫn/lý do của hai bên. Khi có bất đồng, đối chiếu dữ kiện được viện dẫn với đoạn quy tắc trong rubric trước khi ghi nguyên nhân. Dùng riêng một phiếu cho mỗi người chấm. Phiếu gốc và dữ liệu đối chiếu theo người lưu cục bộ.
 
+Thời lượng từng tiêu chí bằng giờ nộp trừ giờ bắt đầu, sau khi đọc múi giờ của hai mốc. Thời lượng toàn phiếu là khoảng từ giờ bắt đầu sớm nhất đến giờ nộp muộn nhất. Thời gian job của Agent có cửa sổ đo riêng.
+
+Ngày 03/12, chạy CLI trên `main` với phiếu thử riêng có hai khoảng chấm chồng nhau và ghi theo UTC lẫn UTC+7. Từng tiêu chí là **180 giây**, cả phiếu là **240 giây**. Khi chỉ sàng lọc mà người chấm chưa được xác nhận, trường thời lượng chuyên gia và tỷ lệ khớp để trống. Rà phiếu mới của đúng lượt `a8cb2edc…` chỉ thấy fixture, hồ sơ thật giữ **0/2**. Kết quả thử nằm riêng ở `work/a88-kiem-thu-doi-chieu-1203/test-only-timing.json`.
+
 Có thể dựng lại ZIP vào một tên mới từ nguồn đã lưu, không cần một lượt Agent mới.
 
 ```powershell
-python -X utf8 prepare_a88_criterion_handoff.py export work/Goi-cham-mu-A88-a8cb2edc-kiem-lai.zip work/a88-container-inventory-initial-2911.json ../../work/Goi-doi-chieu-A88-cung-tai-san-2911.zip
+& .\.venv\Scripts\python.exe -X utf8 prepare_a88_criterion_handoff.py export work/Goi-cham-mu-A88-a8cb2edc-kiem-lai.zip work/a88-container-inventory-initial-2911.json work/Goi-doi-chieu-A88-cung-tai-san-2911.zip
 ```
 
 Đường dẫn ZIP cuối lệnh lấy rubric đã khóa từ gói cục bộ của lượt trước. Hash ZIP của lần đóng gói lại có thể khác do metadata nén. `packet_sha256` khóa mã lượt, tập hash nguồn, rubric và hướng dẫn, dùng để kiểm phiếu.

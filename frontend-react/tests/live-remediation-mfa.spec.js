@@ -160,6 +160,15 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  const verified=await verifyResponse;
  expect(verified.status(),await verified.text()).toBe(200);
  record=await verified.json();
+ const mfaHistory=record.document.actions[actionIndex].verifications;
+ expect(mfaHistory[0].evidence_at_verification.map(ref=>ref.evidence_id)).toEqual([eid]);
+ expect(mfaHistory[0].cited_evidence_ids).toBeNull();
+ expect(mfaHistory[1].evidence_at_verification.map(ref=>ref.evidence_id)).toEqual([eid,corrected]);
+ expect(mfaHistory[1].cited_evidence_ids).toEqual([corrected]);
+ const mfaHistoryPanel=actionCard.locator('details').filter({has:page.locator('summary').filter({hasText:'Lịch sử xác minh'})});
+ await mfaHistoryPanel.locator('summary').click();
+ await expect(mfaHistoryPanel.getByText('Mã nguồn viện dẫn khi xác minh đạt: '+corrected,{exact:true})).toBeVisible();
+ await expect(mfaHistoryPanel.getByText('Nguồn đã gắn tại lần xác minh',{exact:true})).toHaveCount(2);
  await event('close');
  expect(record.document.baseline).toEqual(originalBaseline);
  expect(record.document.actions[actionIndex].state).toBe('CLOSED');
@@ -334,11 +343,25 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
     note:'Thử gửi khi chưa gắn nguồn đo lại.'},operator,409);
   }
   await card.getByRole('combobox',{name:/Bằng chứng sau thực hiện/}).selectOption(softwareSource);
+  const attachment=worker.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST'&&r.request().postDataJSON().command==='attach');
   await card.getByRole('button',{name:'Gắn nguồn vào hành động',exact:true}).click();
-  const submission=worker.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST'&&r.request().postDataJSON().command==='submit');
-  await card.getByRole('button',{name:'Gửi xác minh — chưa kết luận đạt',exact:true}).click();
-  const submitted=await submission;expect(submitted.status(),await submitted.text()).toBe(noOp?409:200);
-  software=noOp?(await call('GET',path)).records.find(row=>row.record_id===trackedId):await submitted.json();
+  const attached=await attachment;
+  expect(attached.status(),await attached.text()).toBe(200);
+  const submitButton=card.getByRole('button',{name:'Gửi xác minh — chưa kết luận đạt',exact:true});
+  await expect(card.getByText('Thao tác hoàn tất',{exact:true})).toBeVisible();
+  if(noOp){
+   await expect(card.getByText('Phép đo sau chưa đáp ứng tiêu chí thử',{exact:true})).toBeVisible();
+   await expect(submitButton).toBeDisabled();
+   software=await attached.json();
+   await call('POST',softwareEvents,{command:'submit',expected_version:software.version,
+    note:'Thử gửi dù phần mềm chưa đáp ứng phiên bản.'},operator,409);
+  }else{
+   await expect(card.getByText('Phép đo sau đáp ứng tiêu chí thử',{exact:true})).toBeVisible();
+   const submission=worker.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST'&&r.request().postDataJSON().command==='submit');
+   await submitButton.click();
+   const submitted=await submission;expect(submitted.status(),await submitted.text()).toBe(200);
+   software=await submitted.json();
+  }
   if(linuxLab)expect(software.document.actions[0].agent_after.decision).toBe(noOp?'KEEP_OPEN':'REQUEST_REVIEW');
   if(noOp)expect(software.document.actions[0].state).toBe('IN_PROGRESS');
  }finally{await workContext.close();}
@@ -350,7 +373,14 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
   await softwareCard.getByLabel(/Ghi chú thao tác/).fill('Đã đối chiếu phiên bản ứng dụng mẫu. Phạm vi bản vá hệ điều hành còn thiếu bằng chứng.');
   const decision=page.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST');
   await softwareCard.getByRole('button',{name:'Cải thiện một phần',exact:true}).click();
-  expect((await decision).status()).toBe(200);
+  const verificationResponse=await decision;
+  expect(verificationResponse.status()).toBe(200);
+  const verifiedSoftware=(await verificationResponse.json()).document.actions[0];
+  expect(verifiedSoftware.verifications.at(-1).evidence_at_verification).toEqual(verifiedSoftware.evidence);
+  expect(verifiedSoftware.verifications.at(-1).reviewer_id).not.toBe(verifiedSoftware.assignee);
+  const historyPanel=softwareCard.locator('details').filter({has:page.locator('summary').filter({hasText:'Lịch sử xác minh'})});
+  await historyPanel.locator('summary').click();
+  await expect(historyPanel.getByText(new RegExp(softwareSource))).toBeVisible();
  }else await expect(softwareCard.getByText(/Phiên bản chưa khớp rubric lab/)).toBeVisible();
 
  await marker.getByRole('button',{name:'Thực nghiệm A.8 · phát hiện',exact:true}).click();
