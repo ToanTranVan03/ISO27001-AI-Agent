@@ -32,3 +32,5 @@ Cả hai nguồn qua kiểm tra đọc nội dung và toàn vẹn. Chưa thấy 
 3. Tú mở **Mở tiêu chí và bằng chứng để thẩm định**, đọc hai nguồn mới và lưu kết luận thực tế. Sau khi có kết luận mới, xuất lại PDF/Excel và kiểm tra cả lần **Cải thiện một phần** lẫn lần xác minh lại, với nguồn và phạm vi của từng lần.
 
 [PDF mốc cải thiện một phần](../work/a88-bao-cao-sau-xac-minh-2911.pdf) · [Excel mốc cải thiện một phần](../work/a88-bao-cao-sau-xac-minh-2911.xlsx)
+
+Ngày 01/12 đã nộp hai phần báo cáo đối chiếu Debian tại một thời điểm và lưu nháp cập nhật `zlib1g:amd64` chờ duyệt. Lịch sử kiểm tra theo kỳ và biên nhận vá OS trên VM vẫn còn chờ. [Mã nguồn, kết quả rà và nháp](A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói)
