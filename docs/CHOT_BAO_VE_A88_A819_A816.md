@@ -68,6 +68,8 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
+**Video demo ghi trên Edge** · Bản `0142986` · **4 phút 49,32 giây** · Phụ đề tiếng Việt. Bản MP4 đã mở và tua kiểm trên Edge, gồm A.8.8 từ 0:00, `zlib1g` từ 2:10 và A.8.19/A.8.16 từ khoảng 3:15. Video và kết quả kiểm lưu cục bộ trong `work/a88-demo-bao-ve-0142986/`. Thời lượng Toàn tự diễn tập vẫn để trống ở cuối kịch bản.
+
 Mở sẵn hai tab Edge, bảng A.8.19, trace A.8.16 và bản dự phòng. Trình bày từ hồ sơ đã lưu. [Bắt đầu ở báo cáo ReAct của ứng dụng mẫu](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) · [Tab đầu việc zlib1g](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707)
 
 | Mốc | Bấm ở đâu | Nói gì | Mở bằng chứng nào |
