@@ -85,6 +85,8 @@ Giữ phạm vi **56 control** của đồ án (8 A.6 con người, 14 A.7 vật
 - **Đã làm:** Rà báo cáo gốc A.8.19, xác minh ZIP A.8.8 và chạy hồi quy Edge sau thay đổi LangGraph.
 - **Kết quả:** Xác nhận 3/3 ca cấp gói và 0/2 nhãn chuyên gia. Lượt Edge hồi quy xuất đúng mã và hai nguồn LIVE (`edee52e`). [Trang bảo vệ](../docs/CHOT_BAO_VE_A88_A819_A816.md)
 
+**04/12/2026 · Làm:** Đối chiếu góp ý và ghi âm, bổ sung vòng thu sau VERIFY, hiển thị dấu vết trong báo cáo. **Kết quả:** 583 kiểm thử Python đạt, Edge hiển thị được vòng thu bổ sung bằng dữ liệu thử. Đối chiếu A.8.8 còn chờ phiếu độc lập. [Tổng hợp](../docs/NHOM_11_TONG_HOP_GOP_Y_THAY.md)
+
 ## Đồng bộ GitHub
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |

@@ -166,3 +166,9 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 
 - Phase 07 / IN_PROGRESS. Đã chạy CLI kiểm kê chỉ đọc trên đúng container và lưu JSON kèm SHA-256. Danh mục cảnh báo mô phỏng, lượt mới là smoke. [Lệnh và bàn giao](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
 - Phase 12 / BLOCKED cho ca vá OS. Docker có container Debian 12, WSL chỉ liệt kê docker-desktop. Cần VM đúng phạm vi, mã bản vá và phê duyệt. Mốc đối chiếu 16db49b.
+
+## Phản hồi Nhóm 11 · 2026-12-04
+
+- Phase 09 / IN_PROGRESS. Sau khi Agent chủ động dừng thu, kết luận thiếu ở `VERIFY` có thể mở lại nhánh ReAct một lần trong ngân sách đang dùng. Vòng bổ sung tránh công cụ đã thử và chỉ chấm lại khi có nguồn mới.
+- Phase 13 / PASS cho bản React và kiểm tra Edge với dữ liệu thử. Báo cáo hiển thị bước quay lại thu, công cụ, thời gian và mã bằng chứng.
+- Phase 14 / IN_PROGRESS. 583 kiểm thử Python đạt trên PostgreSQL pgvector dùng một lần. Ruff, mypy và build frontend đạt. Đối chiếu lại hồ sơ A.8.19 xác nhận 3/3 ca cùng tài sản ở cấp một gói. A.8.8 còn chờ hai nhãn chuyên gia. [Tổng hợp góp ý và kịch bản 5 phút](NHOM_11_TONG_HOP_GOP_Y_THAY.md)
