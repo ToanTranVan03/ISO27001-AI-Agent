@@ -1,6 +1,6 @@
-# A.8.8 · Đối chiếu bản kiểm kê ngày 01/12 với Debian Security Tracker
+# A.8.8 · Đối chiếu bản kiểm kê ngày 01/12 và 04/12 với Debian Security Tracker
 
-Tài sản Docker Debian 12 **Bookworm** `08b11382ce92`, đợt ABC Linux Lab – ReAct A88 acceptance 2911. Bản kiểm kê thu lúc **12:25:37 ngày 01/12/2026 (UTC+7)**, mục đích `smoke`. Lượt đối chiếu chạy lúc **12:41:12** cùng ngày. [Hồ sơ A.8.8 và lịch thu](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
+Tài sản Docker Debian 12 **Bookworm** `08b11382ce92`, đợt ABC Linux Lab – ReAct A88 acceptance 2911. Bản kiểm kê đầu thu lúc **12:25:37 ngày 01/12/2026 (UTC+7)**, mục đích `smoke`. Lượt đối chiếu đầu chạy lúc **12:41:12** cùng ngày. [Kết quả trước–sau ngày 04/12](#đối-chiếu-kỳ-0412-trên-cùng-snapshot-tracker) · [Hồ sơ A.8.8 và lịch thu](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
 
 ## Dữ liệu và kết quả
 
@@ -67,6 +67,43 @@ Get-FileHash -LiteralPath $out -Algorithm SHA256
 Kiểm lại SHA-256 của bản kiểm kê, Tracker, ánh xạ gói nguồn và báo cáo lịch sử; cùng ID container và image Debian Bookworm. Ghép thành công **105/105** dòng theo tên và phiên bản nhị phân sang gói nguồn, phiên bản nguồn và kiến trúc. So trực tiếp từng dòng với bản ngày 01/12, **0/105 dòng khác**, tất cả trường báo cáo khớp trừ giờ đối chiếu. Kết quả **53 / 49 / 3** giữ nguyên. Số **53** đếm dòng kiểm kê có gói nguồn khớp quy tắc. Ba dòng thiếu bản ghi Bookworm là **1** (`adduser`), **4** (`base-passwd`), **99** (`sysvinit-utils` → `sysvinit`).
 
 Báo cáo mới `work/a88-debian-tracker-1201/doi-chieu-a88-debian-main-1203.json` có SHA-256 `3507623003ee85ced4cbd9b957215b36aae7a229fa814c694a4113c1072a8432`. Dùng bộ dữ liệu ngày 01/12 đã lưu. Kỳ thu 03/12 được theo dõi riêng theo giờ lịch.
+
+## Đối chiếu kỳ 04/12 trên cùng snapshot Tracker
+
+Đã xác minh SHA-256 của hai JSON kiểm kê với sidecar, snapshot Tracker và báo cáo lịch sử. Cả hai mốc dùng cùng tài sản, image Debian Bookworm, snapshot Tracker tải ngày **01/12 lúc 12:39:36 (UTC+7)** và quy tắc so phiên bản của `a88_debian_tracker`. Chạy lại mốc 01/12 cho kết quả trùng báo cáo đã lưu ngoài giờ chạy. Lượt 04/12 đo lúc **13:00:01.371026**, JSON gốc có SHA-256 `4eab850e2a3924c98509cafc8329414c8ac88be52b72985648d6a96c6c0cef3b`.
+
+Ánh xạ 04/12 đọc bằng `dpkg-query` lúc **13:08:18 (UTC+7)**, sau giờ kiểm kê. Đã đối chiếu tên và phiên bản của đủ **105/105 dòng**, mỗi cặp có đúng một ánh xạ. Các cặp giữ nguyên phiên bản có ánh xạ giống ngày 01/12. SHA-256 của `debian-source-map.tsv` mới là `4e4006da93f22436f84de19539de7f3b63044304ca65dceaa7f38c1ffcc2ac0d`. SHA-256 của snapshot Tracker dùng ở cả hai mốc là `5d34973152f079ec92845a2ffdab5b5efcd76305dabf653d7d2e0ac94287e028`.
+
+| Dòng 105 · `zlib1g:amd64` | Mốc sửa Bookworm trong snapshot | 01/12 · nguồn `zlib` `1:1.2.13.dfsg-1` | 04/12 · nguồn `zlib` `1:1.2.13.dfsg-1+deb12u1` |
+| --- | --- | --- | --- |
+| `CVE-2026-27171` | `1:1.2.13.dfsg-1+deb12u1` | Phiên bản thực đo dưới mốc sửa, khớp cảnh báo. | Phiên bản thực đo bằng mốc sửa, cảnh báo được loại theo quy tắc. |
+| `CVE-2026-85091` | `1:1.2.13.dfsg-1+deb12u1` | Phiên bản thực đo dưới mốc sửa, khớp cảnh báo. | Phiên bản thực đo bằng mốc sửa, cảnh báo được loại theo quy tắc. |
+| `CVE-2023-45853` | `open`, chưa có `fixed_version` | Khớp phiên bản kho Bookworm đã ghi, còn ứng viên ở cấp gói nguồn. | Khớp phiên bản `bookworm-security` đã ghi, còn ứng viên ở cấp gói nguồn. |
+
+Cả hai mốc đo phiên bản gói nhị phân bằng phiên bản gói nguồn tương ứng ở bảng trên. Tổng **53 dòng có cảnh báo khớp quy tắc / 49 dòng chưa thấy cảnh báo áp dụng / 3 dòng thiếu dữ kiện Bookworm** giữ nguyên. Dòng 105 giảm từ **3 còn 1** cảnh báo khớp, vẫn nằm trong nhóm 53 vì `CVE-2023-45853` còn `open` ở cấp gói nguồn. Đây là kết quả ghép của snapshot ngày 01/12. [Rà phạm vi ảnh hưởng trên gói nhị phân ngày 04/12](#xác-định-phạm-vi-cve-2023-45853-trên-gói-nhị-phân)
+
+Báo cáo cục bộ giữ riêng `work/a88-debian-tracker-1201/doi-chieu-a88-debian.json` cho 01/12 và `work/a88-debian-tracker-1201/20261204/doi-chieu-a88-debian-1204.json` cho 04/12. SHA-256 báo cáo 04/12 là `fb0e2ba7f16c19315bf95cb28bb445934217e6350e23f79ef4e1155e5b2dc164`. Tệp `doi-chieu-zlib1g-1201-1204.json` cùng thư mục lưu kết quả từng CVE ở hai mốc, gồm các cảnh báo đã loại.
+
+Chạy lại từ thư mục gốc bằng snapshot và ánh xạ 04/12 đã lưu. Dùng tên đầu ra mới.
+
+```powershell
+$out = "work/a88-debian-tracker-1201/20261204/doi-chieu-$(Get-Date -Format yyyyMMdd-HHmmss).json"
+& .\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_debian_tracker `
+  --inventory work/a88-daily-1201/a88-inventory-08b11382ce92-20261204T060001371026Z.json `
+  --tracker work/a88-debian-tracker-1201/20261204/tracker-http1.json `
+  --tracker-sha256 5d34973152f079ec92845a2ffdab5b5efcd76305dabf653d7d2e0ac94287e028 `
+  --output $out
+```
+
+### Xác định phạm vi CVE-2023-45853 trên gói nhị phân
+
+**Ngày 04/12/2026 (UTC+7)** đối chiếu riêng phạm vi thành phần. Snapshot Tracker ngày 01/12 vẫn ghi `open` với `zlib` Bookworm, đồng thời ghi `nodsa_reason=ignored` vì `contrib/minizip` không được build. Trang Debian tra lại ngày 04/12 xác nhận CVE thuộc MiniZip. Debian Bookworm đóng gói thư viện MiniZip là `libminizip1` từ nguồn `minizip`. Bản báo cáo nguồn 01/12 và 04/12 giữ nguyên phép đếm **53/49/3** theo quy tắc đã khóa. [Debian Security Tracker](https://security-tracker.debian.org/tracker/CVE-2023-45853) · [Gói libminizip1 Bookworm](https://packages.debian.org/bookworm/libminizip1)
+
+Trên `08b11382ce92`, `dpkg-query` xác nhận `zlib1g:amd64` đang cài, gói nhị phân và nguồn `zlib` đều ở `1:1.2.13.dfsg-1+deb12u1`. Danh mục chính thức và `.deb` đã kiểm SHA-256 từ chỉ mục Bookworm Security cùng kê hai đường dẫn `libz.so.1`, `libz.so.1.2.13` và ba tệp tài liệu. SHA-256 của thư viện đang cài trùng bản trong `.deb` (`ace5150912a174a4db94f1f8a92e201ded2cce24b50d535ef4617cb569efbb93`). `dpkg -V` ghi thiếu hai tệp changelog. Kết luận giới hạn ở gói nhị phân đang kiểm và thư viện runtime đã đối chiếu. [Phiên bản amd64 do Debian công bố](https://packages.debian.org/bookworm/zlib1g) · [Danh sách tệp Debian](https://packages.debian.org/bookworm/amd64/zlib1g/filelist)
+
+**Kết luận kỹ thuật:** `CVE-2023-45853` không áp dụng cho `zlib1g:amd64` phiên bản trên ở container lab, vì gói không chứa thành phần MiniZip bị ảnh hưởng. Kết luận áp dụng cho cấu phần phân phối đã kiểm. Nguồn cục bộ `work/a88-debian-tracker-1201/20261204/a88-zlib1g-minizip-scope-1204.json` lưu đường dẫn, phiên bản, phạm vi, giờ đọc và hash.
+
+Trên đầu việc `1a57e315-eeb9-42e9-84ce-4a7dc021420c`, mở **Bằng chứng sau khắc phục** để tải biên nhận gốc `WEB-c754c18490a80adb7a2b717223c674bf`. Ngay bên dưới, **Tài liệu tham chiếu · 6** có bảng từng CVE, bản rà MiniZip, hai báo cáo Tracker và hai JSON kiểm kê gốc. Đã dùng Edge để tải cả bảy tệp, kiểm SHA-256 và xác nhận lần nộp trùng dùng lại tệp. API vẫn ghi **Chờ xác minh** (`AWAITING_VERIFICATION`) và lịch sử xác minh chưa có kết luận. Hồ sơ tham chiếu chỉ phục vụ đối chiếu. Phiên bản bộ bằng chứng đã gửi, biên nhận và lịch sử phê duyệt giữ nguyên. [Mở đầu việc zlib1g trên Edge](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707)
 
 ## Nộp vào hồ sơ A.8.8 và rà một gói
 

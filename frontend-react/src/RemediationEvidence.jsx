@@ -22,14 +22,56 @@ function sourceLabel(source) {
   return 'Nguồn trong hồ sơ đánh giá';
 }
 
-export function EvidenceReferences({references, current = []}) {
+export function EvidenceReferences({references, current = [], onDownload}) {
   return <ul className="space-y-1">
     {references.map(ref => {
       const match = current.find(source => source.evidence_id === ref.evidence_id && source.sha256_hash === ref.sha256_hash);
       return <li key={ref.evidence_id} className="break-all text-xs">
         {ref.evidence_id} · SHA-256 {ref.sha256_hash}<br/>
         {match ? `${sourceLabel(match)} · ${match.source}` : 'Nguồn hiện hành chưa khớp bản đã lưu.'}
+        {onDownload && match?.source?.startsWith('upload-source://') &&
+          <button type="button" className="ml-2 text-teal-200 underline" onClick={() => onDownload(match)}>
+            Tải bản gốc {match.source.split('/').at(-1)}
+          </button>}
       </li>;
     })}
   </ul>;
+}
+import {useState} from 'react';
+
+
+export function ReferenceFiles({files, canAdd, busy, onAdd, onDownload}) {
+  const [file, setFile] = useState(null);
+  const [note, setNote] = useState('');
+  if (!files.length && !canAdd) return null;
+  async function submit(event) {
+    event.preventDefault();
+    if (!file || note.trim().length < 10) return;
+    const form = new FormData();
+    form.append('file', file);
+    form.append('note', note.trim());
+    if (await onAdd(form)) {
+      event.target.reset();
+      setFile(null);
+      setNote('');
+    }
+  }
+  return <details open={files.length > 0 || undefined} className="space-y-3 rounded border border-slate-700 p-3 text-sm">
+    <summary className="font-semibold">Tài liệu tham chiếu · {files.length}</summary>
+    <p className="text-xs text-slate-400">Dùng để đối chiếu bên cạnh bộ bằng chứng đã gửi xác minh.</p>
+    <ul className="space-y-2">{files.map(ref => <li key={ref.sha256}>
+      <button type="button" disabled={busy} className="break-all text-teal-200 underline"
+        onClick={() => onDownload(ref)}>Tải {ref.filename}</button>
+      <p className="whitespace-pre-wrap">{ref.note}</p>
+      <small className="break-all text-slate-400">SHA-256 {ref.sha256}</small>
+    </li>)}</ul>
+    {canAdd && <form onSubmit={submit} className="grid gap-2">
+      <label>Tệp tham chiếu JSON <input type="file" accept=".json" required disabled={busy}
+        onChange={event => setFile(event.target.files?.[0] || null)}/></label>
+      <label>Mô tả tài liệu tham chiếu<textarea value={note} onChange={event => setNote(event.target.value)}
+        required minLength={10} maxLength={2000} className="block w-full rounded border border-slate-600 bg-slate-950 p-2"/></label>
+      <button className="justify-self-start rounded border border-slate-600 px-3 py-2 disabled:opacity-40"
+        disabled={busy || !file || note.trim().length < 10}>Lưu tài liệu tham chiếu</button>
+    </form>}
+  </details>;
 }

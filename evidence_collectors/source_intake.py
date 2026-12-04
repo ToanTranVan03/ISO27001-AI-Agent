@@ -63,6 +63,13 @@ def preserve(assessment_id,raw):
     return path
 
 
+def verified_original(assessment_id, digest):
+    path=original_path(assessment_id,digest)
+    if not path.is_file() or path.stat().st_size>MAX_BYTES or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+        raise ValueError('Bản gốc thiếu hoặc không khớp hash; chưa thể xác minh.')
+    return path
+
+
 def retrieve(assessment_id,control_id,evidence_id):
     from backend.database import get_connection
     with get_connection() as con,con.cursor() as cur:
@@ -71,7 +78,5 @@ def retrieve(assessment_id,control_id,evidence_id):
             (assessment_id,control_id,evidence_id))
         row=cur.fetchone()
     if row is None:raise ValueError('Không có bản gốc thuộc control và đợt đánh giá này.')
-    payload=json.loads(row[0]);path=original_path(assessment_id,row[1])
-    if not path.is_file() or path.stat().st_size>MAX_BYTES or hashlib.sha256(path.read_bytes()).hexdigest()!=row[1]:
-        raise ValueError('Bản gốc thiếu hoặc không khớp hash; chưa thể xác minh.')
-    return path,payload['file']
+    payload=json.loads(row[0])
+    return verified_original(assessment_id,row[1]),payload['file']

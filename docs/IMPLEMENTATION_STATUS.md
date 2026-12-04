@@ -18,6 +18,12 @@
 | 14 | IN_PROGRESS | Benchmark M1–M4 |
 | 15 | IN_PROGRESS | Đóng gói và nghiệm thu |
 
+## Cập nhật 04/12/2026 · Tài liệu tham chiếu trong Phase 11
+
+- Nghiệm thu trên `main`, HEAD `17e02b7` và bản làm việc hiện tại. Trên Edge với FastAPI và PostgreSQL thử, chuyên viên thêm tệp JSON sau khi người thực hiện đã gửi biên nhận. Người xác minh tải lại trang và tải được cả hai tệp. Bộ bằng chứng đã gửi, lịch sử duyệt, trạng thái **Chờ xác minh** và số kết luận (**0**) giữ nguyên. Hai lần nộp cùng SHA-256 tạo **1 tệp và 1 sự kiện**. Hồ sơ MFA đã đóng có **0 tài liệu tham chiếu**, mở lại vẫn tải đúng tệp gốc và thấy **2 lần xác minh**. [Bản ghi trước–sau trên DB thử](../work/iso_acceptance_6120461e0cbd/browser-results/tests-live-remediation-mfa-52064--verify-preserve-and-export/a88-reference-acceptance.json)
+- `python -m pytest -q --tb=short` đạt **685 bài**. Chạy riêng `python -m pytest -v -ra tests/test_postgres.py` trên container pgvector tạm với ba DSN thử đạt **8/8**. Lượt tập trung `python -m pytest -q tests -k 'remediation or source_intake'` đạt **72 bài**. `npm --prefix frontend-react run lint` và `build` đạt. `python run_isolated_acceptance.py --execute --remediation --remediation-only --output work/a88-reference-edge-legacy-1204.json` đạt **1/1 kịch bản Edge**, kiểm tra hồ sơ sau khi khởi động lại API và dọn DB thử. [Log PostgreSQL](../work/a88-reference-postgres-1204.log) · [Log Edge](../work/iso_acceptance_6120461e0cbd/browser.log)
+- Đầu việc `zlib1g` ở cổng 8000 còn **Chờ xác minh**. Đã tải lại biên nhận và hai JSON dùng trong kịch bản để kiểm SHA-256. [Kịch bản và đường dẫn demo](CHOT_BAO_VE_A88_A819_A816.md#đoạn-nói-30-giây-về-zlib1g)
+
 ## Cập nhật 01/12/2026 · Phase 09 và 13
 
 - Commit `116eba9` xuất kết luận hai tiêu chí A.8.8 qua LangGraph, lưu trace theo lượt và hiển thị trong báo cáo React/JSON. Cổng kiểm tra giới hạn theo đợt, tài sản và nguồn của từng tiêu chí. Lượt Qwen thật `a8cb2edc-38c2-4595-94d0-6187422a44f5` cho thấy một đề xuất bị chặn và một lần sửa hợp lệ.

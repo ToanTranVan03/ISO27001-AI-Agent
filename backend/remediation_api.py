@@ -1,10 +1,13 @@
 """Campaign-scoped consulting and corrective actions, stored transactionally."""
+import hashlib
 import json
 import os
+import re
 import subprocess
 from uuid import UUID,uuid4
 from typing import Literal
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,File,Form,HTTPException,UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel,Field,ConfigDict,field_validator,StrictBool
 from pydantic import AwareDatetime
 from psycopg.types.json import Jsonb
@@ -439,6 +442,80 @@ def edit_finding(assessment_id:UUID,finding_id:UUID,req:FindingEdit,user=Depends
         doc['history'].append(dict(command='edit_finding',at=engine.now(),actor=user['user_id'],before=before,
             after={key:doc[key] for key in fields},note=req.note))
         return save(cur,assessment_id,finding_id,version,doc)
+
+
+def reference_action(document, action_id, role, user_id):
+    action = next((a for a in document['actions'] if a['action_id'] == str(action_id)), None)
+    if action is None or (role == 'operator' and str(user_id) not in {
+        str(action.get('assignee')), *map(str, action.get('collaborator_ids', [])),
+    }):
+        raise HTTPException(404, 'Không có hành động thuộc phạm vi xem.')
+    return action
+
+
+@router.post('/findings/{finding_id}/actions/{action_id}/reference-files', status_code=201)
+async def add_reference_file(assessment_id: UUID, finding_id: UUID, action_id: UUID,
+                             note: str = Form(..., min_length=10, max_length=2000),
+                             file: UploadFile = File(...), user=Depends(require_user)):
+    from evidence_collectors import source_intake
+    role = membership(assessment_id, user)
+    require_consultant(role)
+    name = file.filename or ''
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,194}\.json', name):
+        raise HTTPException(422, 'Cần tên tệp JSON hợp lệ.')
+    raw = await file.read(source_intake.MAX_BYTES + 1)
+    if len(raw) > source_intake.MAX_BYTES:
+        raise HTTPException(413, 'Tệp quá 15MB.')
+    try:
+        if not isinstance(json.loads(raw.decode('utf-8-sig')), dict):
+            raise ValueError('JSON object required')
+    except (ValueError, RecursionError) as exc:
+        raise HTTPException(422, 'Tài liệu tham chiếu phải là một đối tượng JSON UTF-8.') from exc
+    note = note.strip()
+    if len(note) < 10:
+        raise HTTPException(422, 'Mô tả tài liệu cần ít nhất 10 ký tự.')
+    digest = hashlib.sha256(raw).hexdigest()
+    with get_connection() as con, con.cursor() as cur:
+        version, document = read(cur, assessment_id, finding_id)
+        item = reference_action(document, action_id, role, user['user_id'])
+        files = item.setdefault('reference_files', [])
+        existing = next((ref for ref in files if ref['sha256'] == digest), None)
+        try:
+            source_intake.preserve(assessment_id, raw)
+        except (ValueError, OSError) as exc:
+            raise HTTPException(409, 'Không lưu được bản gốc khớp SHA-256.') from exc
+        if existing is not None:
+            return {'reference': existing, 'reused': True}
+        reference = dict(filename=name, sha256=digest, note=note, added_at=engine.now(),
+                         added_by=user['user_id'])
+        files.append(reference)
+        document['history'].append(dict(command='add_reference_file', at=reference['added_at'],
+            actor=user['user_id'], action_id=str(action_id), note=f'{name} · SHA-256 {digest}'))
+        save(cur, assessment_id, finding_id, version, document)
+        return {'reference': reference, 'reused': False}
+
+
+@router.get('/findings/{finding_id}/actions/{action_id}/reference-files/{digest}')
+def download_reference_file(assessment_id: UUID, finding_id: UUID, action_id: UUID,
+                            digest: str, user=Depends(require_user)):
+    from evidence_collectors import source_intake
+    role = membership(assessment_id, user)
+    with get_connection() as con, con.cursor() as cur:
+        cur.execute('SELECT document FROM remediation_records WHERE assessment_id=%s AND record_id=%s AND kind=%s',
+                    (assessment_id, finding_id, 'finding'))
+        row = cur.fetchone()
+    if row is None:
+        raise HTTPException(404, 'Không có phát hiện trong đợt này.')
+    item = reference_action(row[0], action_id, role, user['user_id'])
+    reference = next((ref for ref in item.get('reference_files', []) if ref['sha256'] == digest), None)
+    if reference is None:
+        raise HTTPException(404, 'Không có tài liệu tham chiếu thuộc hành động này.')
+    try:
+        path = source_intake.verified_original(assessment_id, digest)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(409, 'Bản gốc tài liệu tham chiếu thiếu hoặc sai SHA-256.') from exc
+    return FileResponse(path, filename=reference['filename'], media_type='application/octet-stream',
+                        headers={'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
 
 @router.post('/findings/{finding_id}/actions/{action_id}/events')

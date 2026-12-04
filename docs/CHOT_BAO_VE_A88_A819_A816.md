@@ -22,7 +22,7 @@
 | **Chấm độc lập · Lượt A.8.8 mới** | ZIP đã khóa ba nguồn và rubric của chính lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`. Đã thử tiếp nhận phiếu hợp lệ và sai hash bằng fixture. Hiện **0/2 tiêu chí có nhãn hợp lệ**, số khớp và tỷ lệ để trống. [Hướng dẫn nhận phiếu và bảng đối chiếu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) |
 | **Kiểm thử PostgreSQL · Bản chốt tuần 8** | Chạy bù tại `2199858`, **8/8 bài đạt** trong 11,64 giây trên DB thử cô lập. [Lệnh chạy và kết quả](#kiểm-thử-postgresql-bản-demo) |
 | **Đối chiếu AI tham khảo · A.8.8** | Codex khớp **4/4** với luật và **4/4** với pipeline Qwen trên bộ bốn ca. Codex đã xem kết quả máy. [Bảng đối chiếu](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#đối-chiếu-ai-tham-khảo-trên-4-ca-a88) |
-| **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Đây là kết quả của toàn pipeline, gồm cổng và Qwen. [Bảng kết quả lịch sử](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md) |
+| **Lịch sử nghiên cứu** | **214/216 lượt trên 108 ca** khớp đáp án thiết kế. Có **17/18 mã có đủ 12/12 lượt khớp**. A.8.16 đạt **10/12**, hai lượt còn lại bị chặn và để trống kết luận. Mẫu gồm pipeline với cổng rubric và Qwen. [Cách đếm và CSV gốc](RA_SOAT_GOP_Y_VA_DEMO_1202.md#đối-chiếu-và-chốt-bước-tiếp-theo-ngày-0412) |
 
 ## A.8.13 · Thẩm định khi thêm nguồn
 
@@ -68,53 +68,26 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-[Cập nhật 02/12 · Rà góp ý, kiểm chứng và kịch bản theo giao diện mới](RA_SOAT_GOP_Y_VA_DEMO_1202.md#demo-5-phút-trên-hồ-sơ-a88-đã-giữ)
+Mở sẵn hai tab Edge, bảng A.8.19, trace A.8.16 và bản dự phòng. Trình bày từ hồ sơ đã lưu. [Bắt đầu ở báo cáo ReAct của ứng dụng mẫu](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) · [Tab đầu việc zlib1g](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707)
 
-Mở sẵn hồ sơ đã lưu của lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` trong ABC Linux lab. Bấm giờ ở câu mở đầu. Khi trình bày ngoại tuyến, dùng trace lúc tạo nháp cho bước thu nguồn, biên nhận cho phép đo lại và PDF trang 3 hoặc sheet **Verification** cho kết luận **Cải thiện một phần / REWORK**. Trên giao diện, xem `REQUEST_REVIEW` ở quyết định sau đo lại của đầu việc. [Trace A.8.8](a8-results/a88-react-retained-draft-1130.json) · [Biên nhận](a8-results/a88-react-remediation-receipt-1130.json) · [PDF](a8-results/a88-react-remediation-verified-1130.pdf) · [Excel](a8-results/a88-react-remediation-verified-1130.xlsx)
+| Mốc | Bấm ở đâu | Nói gì | Mở bằng chứng nào |
+| --- | --- | --- | --- |
+| **0:00–0:40 · A.8.8, thu thêm nguồn** | Bấm **Mở báo cáo lượt này** → **Nguồn viện dẫn và dấu vết gọi công cụ** → **Mở phát hiện của lượt này**. | “ReAct đọc nguồn đã lưu, rồi chọn đo phiên bản gói và đọc nhận diện Debian. Phát hiện ghi ứng dụng mẫu ở 1.0.0. Từ cùng lượt này, hệ thống lập đầu việc để chuyên viên duyệt.” | [Trace lượt 17260523](a8-results/a88-react-retained-draft-1130.json). Chỉ ba lệnh gọi và mã nguồn trả về. |
+| **0:40–2:10 · A.8.8, duyệt đến REWORK** | Mở thẻ **Cập nhật ứng dụng mẫu Linux theo rubric lab**. Chỉ dòng `approve`, bấm **Tải biên nhận cập nhật JSON**, rồi mở **Lịch sử xác minh**. | “Chuyên viên duyệt. Công cụ lab cập nhật và đo lại trên cùng đích Linux, từ 1.0.0 lên 1.1.0. Agent ghi REQUEST_REVIEW. Người xác minh khác người thực hiện ghi Cải thiện một phần và trả về REWORK vì thiếu lịch sử quét định kỳ và hồ sơ vá OS trên VM.” | [Biên nhận ứng dụng mẫu](a8-results/a88-react-remediation-receipt-1130.json). Chỉ `before.version`, `after.version`, đích đo, nguồn sau và dòng `verify`. [PDF trang 3](a8-results/a88-react-remediation-verified-1130.pdf#page=3) · [Excel, trang Verification](a8-results/a88-react-remediation-verified-1130.xlsx). |
+| **2:10–3:15 · zlib1g, hai cấp đối chiếu** | Chuyển tab **zlib1g**. Bung **Bằng chứng sau khắc phục** để tải biên nhận gốc, rồi mở **Tài liệu tham chiếu · 6**. | “Cùng container, zlib1g sau cập nhật chạm mốc sửa của hai CVE, nên cảnh báo khớp giảm từ 3 còn 1. CVE MiniZip vẫn mở trong snapshot ở cấp gói nguồn, nên dòng zlib1g vẫn thuộc nhóm 53 và tổng giữ 53/49/3. Với đúng gói nhị phân đã đo, thư viện khớp hash và gói không chứa MiniZip. Đầu việc đang chờ xác minh.” | Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf`, bảng từng CVE và căn cứ MiniZip trong [mục ngay dưới](#đoạn-nói-30-giây-về-zlib1g). |
+| **3:15–4:00 · A.8.19, Agent khớp ở đâu** | Mở bảng ba tình huống. Chọn dòng **Được duyệt**, đối chiếu bản thu Agent với `reference.raw`. | “Cùng tài sản và danh mục, Agent khớp phép đọc dpkg-query và bộ đối chiếu trong 3/3 tình huống của một gói base-files.” | [Bảng và báo cáo A.8.19](#a819--bảng-đã-kiểm-với-báo-cáo-gốc) · [Nguồn đo phiên bản](a8-results/a819-debian-comparison-2911/approved-agent-source.json). |
+| **4:00–4:45 · A.8.16, Agent sai ở đâu** | Mở trace. Chỉ ngưỡng `0`, `delivery=failed`, đề xuất `Insufficient Evidence` và lỗi `RubricConclusionMismatch`. | “Rubric xác định hai tiêu chí được thử không đạt. Qwen báo thiếu bằng chứng, nên cổng chặn hai lượt của cùng một ca và để trống kết luận.” | [Trace A.8.16](a8-results/a816-truy-vet-2911-excerpt.json). |
+| **4:45–5:00 · Chốt** | Quay về bảng kết quả đầu trang. | “Mốc lịch sử là 214/216 lượt khớp đáp án thiết kế. Hai tiêu chí A.8.8 của lượt đã khóa còn chờ nhãn chuyên gia.” | [Hồ sơ giao chấm độc lập](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). |
 
-### 0:00–0:30 · Mở ca A.8.8
+Nếu sắp hết giờ, chỉ tên hai JSON trong mục zlib1g và mở bảng từng CVE. Giữ phép đo trước–sau, kết luận REWORK, mốc 3/3 và lý do chặn ở A.8.16.
 
-**Thao tác** — Trong **Tổng quan 56 control → A.8.8 → Đọc tiêu chí & bổ sung bằng chứng**, chỉ nút **Agent đánh giá hồ sơ đã thu** mà người thao tác đã dùng để tạo lượt. Khi bảo vệ, mở [đúng lượt đã lưu trên Edge](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) và bấm **Mở báo cáo lượt này**. Chỉ mã lượt, đích Linux và nguồn đo ban đầu của ứng dụng mẫu ở 1.0.0.
+**Dự phòng** — Ứng dụng mẫu mở lần lượt [trace](a8-results/a88-react-retained-draft-1130.json) → [biên nhận](a8-results/a88-react-remediation-receipt-1130.json) → [PDF trang 3](a8-results/a88-react-remediation-verified-1130.pdf#page=3) hoặc [Excel, trang Verification](a8-results/a88-react-remediation-verified-1130.xlsx). Với zlib1g, dùng [bảng trước–sau và căn cứ MiniZip](A88_DOI_CHIEU_DEBIAN_1201.md#đối-chiếu-kỳ-0412-trên-cùng-snapshot-tracker).
 
-**Nói** — “Em sẽ trình bày ba việc. Đầu tiên là Agent thu thêm nguồn cho A.8.8. Tiếp theo là kết quả kiểm kê phần mềm A.8.19. Cuối cùng là một ví dụ hệ thống chặn kết luận sai. Ở ca đầu, em sẽ dùng cùng mã lượt để nối thao tác trên màn hình, dấu vết thu nguồn và báo cáo.”
+**Bấm giờ diễn tập** — Toàn bấm từ câu mở đầu đến hết câu kết, gồm cả đổi tab và mở bằng chứng. Ngày ______ · Thời lượng nói và thao tác ______ phút ______ giây · Đoạn cần lược ______. Mốc **23,448 giây** đã lưu là thời gian thao tác từ bấm đánh giá đến tải JSON của lượt ReAct.
 
-### 0:30–2:15 · Chỉ vòng lặp ReAct và bằng chứng A.8.8
+### Đoạn nói 30 giây về zlib1g
 
-**Thao tác** — Bung **Nguồn viện dẫn và dấu vết gọi công cụ**. Chỉ chuỗi LangGraph `REACT_DECIDE → REACT_OBSERVE → REACT_DECIDE` và ba lựa chọn `read_probe_receipts` → `live_package_versions` → `live_os_configuration`. Chỉ tên công cụ, đích và mã nguồn trả về ở hai lần thu trực tiếp. Bấm **Mở phát hiện của lượt này**, chỉ mã phát hiện và mở thẻ đầu việc **Cập nhật ứng dụng mẫu Linux theo rubric lab**.
-
-**Nối sang khắc phục** — Bung **Lịch sử phát hiện và chuyển trạng thái**, chỉ dòng `approve` với người duyệt và thời điểm. Trong **Tải biên nhận cập nhật JSON**, chỉ `execution.tool`, `before.version`, `after.version`, `before.platform` và thời điểm đo. Quay về đầu việc, chỉ **Bằng chứng sau khắc phục** và dòng **Agent sau đo lại** với cùng nguồn `WEB-92942e62584127e6f50cd206ea21c177`. Trong **Lịch sử phát hiện và chuyển trạng thái**, chỉ người gửi ở dòng `submit`, người xác minh ở dòng `verify` và trạng thái **REWORK**. Bung **Lịch sử xác minh** để chỉ kết quả `partial` và lý do người xác minh ghi. Để đối chiếu nhanh, mở **Tải PDF** hoặc **Tải Excel XLSX** đã chuẩn bị. [Ba mã và kết quả xác minh](#hồ-sơ-giữ-lại-để-chuyên-viên-duyệt)
-
-**Nói** — “LangGraph đọc hồ sơ đã lưu. Qwen chọn đo phiên bản gói rồi đọc thông tin nhận diện Debian. Hai phép đọc cung cấp hiện trạng container. Nguồn ứng dụng mẫu ghi riêng phiên bản 1.0.0. Từ chính lượt này, hệ thống lập đầu việc để chuyên viên phê duyệt. Công cụ chạy qua API rồi đo lại được 1.1.0 trên cùng đích. Khi người thực hiện gắn nguồn sau, rubric đề nghị chuyển xác minh. Một người khác ghi cải thiện một phần và trả về REWORK. Phép đo xác nhận phiên bản ứng dụng mẫu. Hồ sơ vẫn thiếu lịch sử quét lỗ hổng định kỳ và bản vá hệ điều hành trên VM.”
-
-**Có thể lược nếu quá giờ** — Bỏ thao tác quay lại báo cáo và phần đọc SHA-256. Giữ phép đo trước–sau, người duyệt và kết luận xác minh.
-
-### 2:15–3:30 · Nêu kết quả A.8.19 ở cấp gói
-
-**Thao tác** — Mở [bảng ba tình huống](#a819--bảng-đã-kiểm-với-báo-cáo-gốc) và đi theo ca **Được duyệt** đến ID nguồn Agent, dòng `Version` và kết quả `reference.raw`.
-
-**Nói** — “A.8.19 chạy qua cùng nút đánh giá. Agent đọc danh mục rồi đo trực tiếp phiên bản gói. Ở lượt trên Edge, phiên bản đo khớp phiên bản được duyệt. Trong bộ đối chiếu kỹ thuật riêng, kết quả khớp 3 trên 3 tình huống: phiên bản được duyệt, phiên bản ngoài danh mục và thiếu danh mục. Mẫu số này thuộc một phép kiểm gói. Báo cáo vẫn ghi thiếu bằng chứng ở cấp toàn bộ A.8.19.”
-
-**Có thể lược nếu quá giờ** — Bỏ hai chỉ số phụ báo thiếu đúng 1/1 và báo thiếu nhầm 0/2. Giữ kết quả 3/3 cùng phạm vi một gói.
-
-### 3:30–4:30 · Giải thích cổng rubric ở A.8.16
-
-**Thao tác** — Mở [trace hai lượt](a8-results/a816-truy-vet-2911-excerpt.json). Chỉ `cases[].case.evidence.artifacts` với ngưỡng `0` và `delivery=failed`, `raw_responses` với đề xuất `Insufficient Evidence`, rồi `result` với `RubricConclusionMismatch`. Hai mã lượt `A.8.16-nonconforming@3` và `@7` cùng một ca thiết kế.
-
-**Nói** — “Đây là hai lượt của cùng một ca. Nguồn cho thấy ngưỡng đang là 0 và sự kiện gửi cảnh báo thất bại. Rubric yêu cầu ngưỡng trong khoảng 1 đến 5 và có log gửi thành công, nên hai tiêu chí được thử đều không đạt. Qwen đề xuất thiếu bằng chứng. Cổng rubric phát hiện đề xuất trái với hai dữ kiện, chặn kết luận và lưu lỗi để người đánh giá truy vết.”
-
-**Có thể lược nếu quá giờ** — Bỏ chi tiết lượt xử lý thứ hai. Giữ dữ kiện, quy tắc và lý do chặn.
-
-### 4:30–5:00 · Chốt số liệu và dừng giờ
-
-**Thao tác** — Quay lại bảng kết quả đầu trang. Dừng đồng hồ sau câu cuối.
-
-**Nói** — “Trên hai bộ ca mô phỏng A.8.8, pipeline khớp 12 trên 12 và 8 trên 8 tiêu chí. Một phép đo hợp lệ xác nhận bản vá vắng mặt dẫn đến Không đạt. Thiếu phép đo hợp lệ dẫn đến Chưa đủ bằng chứng. Mốc lịch sử riêng là 214 trên 216 lượt khớp đáp án thiết kế. Nhóm vẫn chờ nghiệm thu trên VM thật và phiếu chuyên gia cho hai tiêu chí đã khóa.”
-
-**Thời gian thao tác Edge đã đo** — **23,448 giây** từ bấm đánh giá đến tải JSON của lượt chính. Thời gian đồ thị **21,672 giây** nằm trong khoảng này. Phê duyệt, thực thi và xác minh diễn ra sau đó.
-
-**Bấm giờ diễn tập** — Mở sẵn các tab, rồi bắt đầu đồng hồ ngay ở câu “Em sẽ trình bày ba việc”. Giữ đồng hồ chạy khi đổi tab và dừng sau câu kết về phiếu chuyên gia và VM. Nếu vượt 5 phút, lược các đoạn đã đánh dấu ở từng mốc. Ngày ______ · Thời lượng nói và thao tác ______ phút ______ giây · Dùng giao diện hay báo cáo đã lưu ______ · Đoạn đã lược ______.
-
-**Thứ tự mở tài liệu dự phòng đã kiểm** — [Trace của lượt `17260523`](a8-results/a88-react-retained-draft-1130.json) → [Biên nhận của đầu việc `08fff1c9`](a8-results/a88-react-remediation-receipt-1130.json) → [PDF trang 3](a8-results/a88-react-remediation-verified-1130.pdf#page=3) hoặc trang **Verification** trong [Excel](a8-results/a88-react-remediation-verified-1130.xlsx) → [Bảng A.8.19](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) → [Truy vết hai lượt A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md#2-hai-lượt-a816-của-cùng-một-ca). Hai bản xuất ghi `partial` cho **Cải thiện một phần**. PDF trang 3 hiển thị đề xuất chuyển xác minh bằng lời và hồ sơ trên Edge/API lưu mã `REQUEST_REVIEW`.
+Dùng lời ở mốc **2:10–3:15**. Trong **Tài liệu tham chiếu · 6**, mở `doi-chieu-zlib1g-1201-1204.json` để chỉ hai CVE chạm mốc sửa và `CVE-2023-45853` còn mở ở cấp nguồn. Mở `a88-zlib1g-minizip-scope-1204.json` để chỉ phạm vi đúng gói nhị phân `zlib1g:amd64` bản `1:1.2.13.dfsg-1+deb12u1`. Hai báo cáo Tracker và hai bản kiểm kê gốc cũng nằm trong mục này. [Căn cứ gói nhị phân](A88_DOI_CHIEU_DEBIAN_1201.md#xác-định-phạm-vi-cve-2023-45853-trên-gói-nhị-phân)
 
 ### Lệnh mở demo
 

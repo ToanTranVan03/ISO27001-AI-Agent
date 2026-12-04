@@ -28,9 +28,9 @@ Ngày **01/12/2026 lúc 12:25:37 (UTC+7)**, bộ thu chỉ đọc lấy **105 d�
 - Đã chuẩn bị manifest tại `work/a88-daily-1201/intake-review-only/781f9732-aab8-46ec-9399-d2f51d201d9e/A.8.8/manifest.json`. Connector kiểm được **1 nguồn, 0 lỗi**. Đây là hồ sơ để rà một phép đo ngoài lịch, lưu cục bộ ngoài kho nộp vào ứng dụng. Baseline truy về phát hiện `5b87815a-fe78-40bd-9a95-cbdc395f302e`.
 - Các `scanner.log` tìm thấy thuộc bộ replay hoặc ca ứng viên đã dựng. Hai lượt thu lặp ngày 29/11 được ghi mục đích `smoke`. Lượt 01/12 cũng là `smoke`, chưa có chuỗi đúng kỳ đủ căn cứ.
 
-Chuỗi thử riêng `A88-DAILY-1201` dự kiến thu lúc **13:00 (UTC+7), từ 02/12 đến 05/12/2026**. Mỗi kỳ chấp nhận một báo cáo trong khoảng 12:45–13:15. Kỳ 03/12 đã có tác vụ Windows chạy một lần; các kỳ còn lại dùng lệnh thủ công dưới đây. Kỳ Chủ nhật **06/12 lúc 19:15** tiếp tục dùng `work/a88-repeat-2911` tại thư mục gốc của dự án theo lịch đã chốt.
+Chuỗi thử riêng `A88-DAILY-1201` dự kiến thu lúc **13:00 (UTC+7), từ 02/12 đến 05/12/2026**. Mỗi kỳ chấp nhận một báo cáo trong khoảng 12:45–13:15. Các kỳ 03/12, 04/12 và 05/12 dùng tác vụ Windows riêng, mỗi tác vụ chạy một lần. Kỳ Chủ nhật **06/12 lúc 19:15** tiếp tục dùng `work/a88-repeat-2911` tại thư mục gốc của dự án theo lịch đã chốt.
 
-Vào lúc 13:00 giờ Việt Nam mỗi ngày từ 02 đến 05/12, Toàn chạy dòng PowerShell sau từ thư mục gốc `D:\AI_Agent_ISO27001`.
+Với kỳ thu thủ công, chạy dòng PowerShell sau từ thư mục gốc `D:\AI_Agent_ISO27001` trong cửa sổ đã chốt. Nếu tác vụ có lỗi, chạy `status` để kiểm kết quả trước khi thử lại trong cửa sổ.
 
 ```powershell
 & .\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_daily_inventory collect
@@ -42,11 +42,15 @@ Lệnh lưu JSON gốc và tệp `.sha256` tại `work/a88-daily-1201` tính t�
 | --- | --- | --- | --- | --- |
 | — | 01/12/2026 12:25:37 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261201T052537359690Z.json` | Ngoài lịch · 105 dòng gói · cảnh báo mô phỏng |
 | 02/12/2026 13:00 | — | `08b11382ce92` | — | Chờ thu · Đã lỡ cửa sổ, chưa có báo cáo hợp lệ |
-| 03/12/2026 13:00 | — | `08b11382ce92` | — | Đã đặt lịch một lần · Chưa có báo cáo thu |
-| 04/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
-| 05/12/2026 13:00 | — | `08b11382ce92` | — | Chưa đến kỳ |
+| 03/12/2026 13:00 | — | `08b11382ce92` | — | Đã lỡ kỳ. Tác vụ chạy lúc 13:00, mã thoát 1 vì container tắt. |
+| 04/12/2026 13:00 | 04/12/2026 13:00:01 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261204T060001371026Z.json` | Đúng kỳ · 105 dòng gói · cảnh báo mô phỏng · SHA-256 khớp. |
+| 05/12/2026 13:00 | — | `08b11382ce92` | — | Đã đặt lịch một lần, `Ready`. Chưa đến kỳ. |
 
-Tác vụ `ISO27001-A88-Inventory-20261203` ở trạng thái `Ready`, đặt chạy **13:00 ngày 03/12/2026 (UTC+7)** từ `D:/AI_Agent_ISO27001`. Tác vụ dùng tài khoản Windows đang đăng nhập, Docker phải sẵn sàng và container phải khớp baseline. Log tác vụ ở `work/a88-daily-1201/task-20261203.log`. Xác nhận đã thu bằng `status` và cặp JSON/SHA-256 của kỳ.
+Log của tác vụ 03/12 ở `work/a88-daily-1201/task-20261203.log`. Ngày 04/12, phép kiểm lúc **12:57:19** đọc được 105 dòng trên đúng container. Tác vụ `ISO27001-A88-Inventory-20261204` tự chạy lúc **13:00:00** từ thư mục gốc và trả mã thoát **0**. Mở JSON gốc và tệp `.sha256` trong `work/a88-daily-1201/` xác nhận phép đo lúc **13:00:01.371026 (UTC+7)**, đúng tài sản và đúng cửa sổ. SHA-256 là `4eab850e2a3924c98509cafc8329414c8ac88be52b72985648d6a96c6c0cef3b`. Log gốc là `task-20261204.log`. Bản `task-20261204-readable.log` chỉ chuyển mã để đọc tiếng Việt.
+
+So với bản ngoài lịch lúc **12:25:37 ngày 01/12** trên cùng container, cả hai báo cáo có **105 dòng gói**. Có **0 gói thêm, 0 gói bớt, 1 gói đổi phiên bản**. Dòng `zlib1g` trong phép kiểm kê đổi từ `1:1.2.13.dfsg-1` sang `1:1.2.13.dfsg-1+deb12u1`. Lệnh đọc riêng `dpkg-query -W zlib1g:amd64` xác nhận gói `amd64` ở phiên bản sau. Cả hai bản thu dùng cùng danh mục cảnh báo mô phỏng và có phạm vi kiểm kê gói Debian trên container lab. [Đối chiếu riêng với snapshot Debian Tracker](A88_DOI_CHIEU_DEBIAN_1201.md#đối-chiếu-kỳ-0412-trên-cùng-snapshot-tracker)
+
+Tác vụ `ISO27001-A88-Inventory-20261205` ở trạng thái `Ready`, giờ chạy kế tiếp **05/12/2026 13:00 (UTC+7)**. Tác vụ chạy một lần từ `D:/AI_Agent_ISO27001` và ghi log vào `work/a88-daily-1201/task-20261205.log`. Đến giờ thu, phiên Windows cần còn đăng nhập, Docker và container `iso-a8-lab` cần đang chạy.
 
 Bảng chuyển sang **Chờ thu** khi cửa sổ mở và chưa có báo cáo, đồng thời ghi chú nếu đã qua cửa sổ. Một báo cáo hợp lệ đo trong cửa sổ được ghi **Đúng kỳ**. Tệp trùng, sai tài sản hoặc sai hash được ghi **Bị loại**, kèm lý do. Chỉ dùng các lượt thực tế phù hợp để chứng minh tính định kỳ của kiểm kê gói lab. Tiêu chí quét lỗ hổng cần chính sách, báo cáo quét thực tế và nguồn cảnh báo phù hợp.
 

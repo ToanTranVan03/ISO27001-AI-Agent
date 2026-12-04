@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
 test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',video:process.env.ISO_DEMO_VIDEO==='1'?'on':'off',launchOptions:{slowMo:process.env.ISO_DEMO_SLOW==='1'?1800:0}});
 test.setTimeout(360000);
 
@@ -369,6 +370,105 @@ test('real remediation: approve, assign, evidence, reject, recheck, verify, pres
  await call('POST',softwareEvents,{command:'verify',expected_version:software.version,note:'Thử chặn người thực hiện tự xác minh.',outcome:'partial'},operator,403);
  await page.getByRole('button',{name:'Làm mới khắc phục',exact:true}).click();
  const softwareCard=page.locator('article').filter({has:page.getByRole('heading',{name:softwareTitle,exact:true})}).last();
+ if(!noOp) await test.step('Retain the submitted receipt and history when a reference file is added',async()=>{
+  const submittedRecord=software;
+  const submittedAction=submittedRecord.document.actions[0];
+  expect(submittedAction.state).toBe('AWAITING_VERIFICATION');
+  expect(submittedAction.submitted_token).toBeTruthy();
+  expect(submittedAction.verifications).toEqual([]);
+  expect(submittedAction.evidence.map(e=>e.evidence_id)).toEqual([softwareSource]);
+  expect(submittedAction).not.toHaveProperty('reference_files');
+  const reviewer=await call('POST','/api/team/users',{
+   username:'remediation_reference_verifier',display_name:'SYNTHETIC reference verifier',password:process.env.ISO_ASSESSOR_PASSWORD
+  },admin,201);
+  await call('PUT',path+'/roles',{user_id:reviewer.user_id,role:'verifier'});
+  expect(reviewer.user_id).not.toBe(submittedAction.assignee);
+  const reviewerContext=await page.context().browser().newContext({baseURL:process.env.UI_BASE_URL});
+  try {
+   const reviewPage=await reviewerContext.newPage();
+   await reviewPage.goto(findingLink);
+   await reviewPage.getByLabel('Tên đăng nhập',{exact:true}).fill('remediation_reference_verifier');
+   await reviewPage.getByLabel('Mật khẩu',{exact:true}).fill(process.env.ISO_ASSESSOR_PASSWORD);
+   await reviewPage.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
+   const reviewCard=reviewPage.locator('article').filter({has:reviewPage.getByRole('heading',{name:softwareTitle,exact:true})}).last();
+   const evidencePanel=reviewCard.getByText('Bằng chứng sau khắc phục · 1',{exact:true});
+   const receiptName='software-lab-'+softwareReceipt.plan.id+'.json';
+   const download=async(name)=>{
+    const [file]=await Promise.all([reviewPage.waitForEvent('download'),reviewCard.getByRole('button',{name,exact:true}).click()]);
+    return readFile(await file.path());
+   };
+   await expect(reviewCard.getByText('Chờ xác minh',{exact:true})).toBeVisible();
+   await expect(reviewCard.getByText(/Tài liệu tham chiếu/)).toHaveCount(0);
+   await evidencePanel.click();
+   await expect(reviewCard.getByText(new RegExp(softwareSource))).toBeVisible();
+   const original=await download('Tải bản gốc '+receiptName);
+   expect(JSON.parse(original).after.version).toBe('1.1.0');
+   expect(createHash('sha256').update(original).digest('hex')).toBe(submittedAction.evidence[0].sha256_hash);
+   const filename='a88-reference-test.json';
+   const buffer=Buffer.from(JSON.stringify({test_data:true, scope:'One disposable lab application', observation:'Supplementary comparison'}));
+   const digest=createHash('sha256').update(buffer).digest('hex');
+   const uploadReference=async(name)=>{
+    await softwareCard.getByLabel('Tệp tham chiếu JSON').setInputFiles({name,mimeType:'application/json',buffer});
+    await softwareCard.getByLabel('Mô tả tài liệu tham chiếu').fill('Bản đối chiếu thử bổ sung sau khi gửi xác minh.');
+    const [response]=await Promise.all([
+     page.waitForResponse(r=>r.url().endsWith('/'+appAction+'/reference-files')&&r.request().method()==='POST'),
+     softwareCard.getByRole('button',{name:'Lưu tài liệu tham chiếu',exact:true}).click()
+    ]);
+    expect(response.status(),await response.text()).toBe(201);
+    return response.json();
+   };
+   await softwareCard.getByText('Tài liệu tham chiếu · 0',{exact:true}).click();
+   const first=await uploadReference(filename);
+   expect(first).toMatchObject({reused:false,reference:{filename,sha256:digest}});
+   await expect(softwareCard.getByText('Tài liệu tham chiếu · 1',{exact:true})).toBeVisible();
+   expect(await uploadReference('a88-reference-duplicate.json')).toEqual({...first,reused:true});
+   await reviewPage.reload();
+   await expect(reviewCard.getByText('Chờ xác minh',{exact:true})).toBeVisible();
+   await expect(reviewCard.getByText('Tài liệu tham chiếu · 1',{exact:true})).toBeVisible();
+   await expect(reviewCard.getByRole('button',{name:'Tải '+filename,exact:true})).toHaveCount(1);
+   await expect(reviewCard.getByRole('button',{name:/duplicate.json/})).toHaveCount(0);
+   await expect(reviewCard.getByRole('button',{name:'Lưu tài liệu tham chiếu',exact:true})).toHaveCount(0);
+   expect(await download('Tải '+filename)).toEqual(buffer);
+   await evidencePanel.click();
+   await expect(reviewCard.getByText(new RegExp(softwareSource))).toBeVisible();
+   expect(await download('Tải bản gốc '+receiptName)).toEqual(original);
+   await reviewPage.getByText(/Lịch sử phát hiện và chuyển trạng thái/).click();
+   const referenceEvent=reviewPage.getByText(/ · add_reference_file · /);
+   await expect(referenceEvent).toHaveCount(1);
+   await expect(referenceEvent).toContainText(digest);
+   const reviewerToken=await login('remediation_reference_verifier',process.env.ISO_ASSESSOR_PASSWORD);
+   software=(await call('GET',path,undefined,reviewerToken)).records.find(row=>row.record_id===trackedId);
+   const {reference_files:references,...actionAfterUpload}=software.document.actions[0];
+   expect(actionAfterUpload).toEqual(submittedAction);
+   expect(references).toEqual([first.reference]);
+   expect(software.version).toBe(submittedRecord.version+1);
+   const historyBefore=submittedRecord.document.history;
+   const historyAfter=software.document.history;
+   expect(historyBefore.some(row=>row.command==='approve')).toBe(true);
+   expect(historyBefore.some(row=>row.command==='submit')).toBe(true);
+   expect(historyAfter.slice(0,-1)).toEqual(historyBefore);
+   expect(historyAfter.at(-1)).toMatchObject({command:'add_reference_file',action_id:appAction});
+   const summary={finding:trackedId,action:appAction,reviewer:reviewer.user_id,reference:first.reference,
+    before:{state:submittedAction.state,evidence:submittedAction.evidence,verifications:submittedAction.verifications,history:historyBefore},
+    after:{state:actionAfterUpload.state,evidence:actionAfterUpload.evidence,verifications:actionAfterUpload.verifications,history:historyAfter}};
+   await reviewPage.goto('/#view=scope56&control=A.8.5&assessment='+aid+'&finding='+rid);
+   await reviewPage.reload();
+   const legacyCard=reviewPage.locator('article').filter({has:reviewPage.getByRole('heading',{name:action.title,exact:true})}).last();
+   await expect(legacyCard.getByText('Đã đóng',{exact:true})).toBeVisible();
+   await expect(legacyCard.getByText(/Tài liệu tham chiếu/)).toHaveCount(0);
+   await legacyCard.getByText('Bằng chứng sau khắc phục · 2',{exact:true}).click();
+   const [legacyFile]=await Promise.all([reviewPage.waitForEvent('download'),
+    legacyCard.getByRole('button',{name:'Tải bản gốc mfa-incomplete.txt',exact:true}).click()]);
+   const legacyDigest=createHash('sha256').update(await readFile(await legacyFile.path())).digest('hex');
+   expect(legacyDigest).toBe(record.document.actions[actionIndex].evidence[0].sha256_hash);
+   await legacyCard.getByText('Lịch sử xác minh',{exact:true}).click();
+   await expect(legacyCard.getByText('Nguồn đã gắn tại lần xác minh',{exact:true})).toHaveCount(2);
+   await expect(legacyCard.getByText('Mã nguồn viện dẫn khi xác minh đạt: '+corrected,{exact:true})).toBeVisible();
+   await writeFile(testInfo.outputPath('a88-reference-acceptance.json'),JSON.stringify({
+    ...summary,legacy:{finding:rid,action:act,state:'CLOSED',reference_count:0,download_sha256:legacyDigest,verifications:2}
+   },null,2));
+  } finally { await reviewerContext.close(); }
+ });
  if(!noOp){
   await softwareCard.getByLabel(/Ghi chú thao tác/).fill('Đã đối chiếu phiên bản ứng dụng mẫu. Phạm vi bản vá hệ điều hành còn thiếu bằng chứng.');
   const decision=page.waitForResponse(r=>r.url().endsWith('/'+appAction+'/events')&&r.request().method()==='POST');
