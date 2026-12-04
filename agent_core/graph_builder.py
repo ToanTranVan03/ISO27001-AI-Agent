@@ -55,6 +55,9 @@ class AgentState(TypedDict):
     react_tool: NotRequired[str]
     react_deadline: NotRequired[float]
     react_observations: NotRequired[list[dict[str, Any]]]
+    react_finished: NotRequired[bool]
+    react_feedback: NotRequired[str]
+    react_retry_from: NotRequired[int]
 
 # ==========================================
 # 2. ĐỊNH NGHĨA CÁC NODE
@@ -253,7 +256,7 @@ def node_report(state: AgentState):
 # 3. BUILD GRAPH
 # ==========================================
 def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
-    from agent_core.react_collection import react_decide, react_observe
+    from agent_core.react_collection import react_decide, react_observe, reconsider_evidence
 
     builder = StateGraph(AgentState)
     if (lab_collector is None) != (lab_rubric is None):
@@ -275,17 +278,30 @@ def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
     builder.add_edge(START, "PLAN")
     builder.add_node("REACT_DECIDE", react_decide)
     builder.add_node("REACT_OBSERVE", react_observe)
+    builder.add_node("REACT_RECONSIDER", reconsider_evidence)
     builder.add_conditional_edges("PLAN", lambda state: (
         "react" if state.get("react_enabled") and state.get("assessment_id")
         and state.get("source_mode") == "user_evidence_only" else "legacy"
     ), {"react": "REACT_DECIDE", "legacy": "COLLECT"})
-    builder.add_conditional_edges("REACT_DECIDE", lambda state: (
-        "observe" if state.get("react_tool") else "evaluate"
-    ), {"observe": "REACT_OBSERVE", "evaluate": "EVALUATE"})
+    def after_decision(state):
+        if state.get("react_tool"):
+            return "observe"
+        if state.get("react_retry_from") == len(state["collected_evidences"]):
+            return "report"
+        return "evaluate"
+
+    builder.add_conditional_edges("REACT_DECIDE", after_decision, {
+        "observe": "REACT_OBSERVE", "evaluate": "EVALUATE", "report": "REPORT",
+    })
     builder.add_edge("REACT_OBSERVE", "REACT_DECIDE")
     builder.add_edge("COLLECT", "EVALUATE")
     builder.add_edge("EVALUATE", "VERIFY")
-    builder.add_edge("VERIFY", "REPORT")
+    builder.add_conditional_edges("VERIFY", lambda state: (
+        "reconsider" if state.get("react_finished") else "report"
+    ), {"reconsider": "REACT_RECONSIDER", "report": "REPORT"})
+    builder.add_conditional_edges("REACT_RECONSIDER", lambda state: (
+        "retry" if state.get("react_finished") else "report"
+    ), {"retry": "REACT_DECIDE", "report": "REPORT"})
     builder.add_edge("REPORT", END)
     
     return builder.compile()

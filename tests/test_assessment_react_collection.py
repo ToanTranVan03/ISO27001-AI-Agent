@@ -85,3 +85,40 @@ def test_graph_stops_when_first_tool_supplies_evidence(monkeypatch):
     result = run("A.8.8")
     assert len(result["react_observations"]) == 1
     assert result["validated_evidence_ids"] == ["E1"]
+
+
+@pytest.mark.parametrize("has_configuration", [True, False])
+def test_verification_can_request_another_read_once(monkeypatch, has_configuration):
+    receipt = {"evidence_id": "E1", "evidence_type": "PROBE", "content": "fixture"}
+    configuration = {"evidence_id": "E2", "evidence_type": "CONFIG", "content": "fixture"}
+    sources = [receipt, configuration] if has_configuration else [receipt]
+    monkeypatch.setattr(database, "collect_user_evidence", lambda *_: (sources, {}))
+    choices = iter(["read_probe_receipts", "finish", "read_configuration", "finish"])
+    evaluations = []
+
+    def choose(state, remaining, _timeout):
+        choice = next(choices)
+        if choice == "read_configuration":
+            assert state["react_feedback"] == "Thiếu cấu hình."
+            assert choice in remaining and "read_probe_receipts" not in remaining
+        return react_collection.Decision(tool=choice, reason="fixture decision")
+
+    def evaluate(state):
+        ids = [evidence["evidence_id"] for evidence in state["collected_evidences"]]
+        evaluations.append(ids)
+        complete = "E2" in ids
+        return dict(
+            state, compliance_status="Compliant" if complete else "Insufficient Evidence",
+            confidence=1.0 if complete else 0.0, rationale="Đủ nguồn." if complete
+            else "Thiếu cấu hình.", proposed_evidence_ids=ids,
+        )
+
+    monkeypatch.setattr(react_collection, "select_tool", choose)
+    monkeypatch.setattr(graph_builder, "node_evaluate", evaluate)
+    result = run("A.8.5")
+    assert evaluations == ([["E1"], ["E1", "E2"]] if has_configuration else [["E1"]])
+    assert result["compliance_status"] == (
+        "Compliant" if has_configuration else "Insufficient Evidence"
+    )
+    assert result["audit_trail"].count("REACT RESUME: verified evidence is insufficient") == 1
+    assert result["audit_trail"][-1] == "REPORT"

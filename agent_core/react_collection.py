@@ -40,6 +40,7 @@ def select_tool(state, remaining, timeout):
             "objective": state["objective"],
             "tools": remaining,
             "observations": state.get("react_observations", []),
+            "assessment_feedback": state.get("react_feedback"),
             "response_example": {"tool": remaining[0], "reason": "Cần đối chiếu nguồn tiếp theo."},
         }, ensure_ascii=False)},
     ]
@@ -63,16 +64,22 @@ def source_tool(source):
     return "read_configuration"
 
 
-def react_decide(state):
-    state.setdefault("react_deadline", time.monotonic() + DEADLINE_SECONDS)
-    observed = state.setdefault("react_observations", [])
+def remaining_tools(state):
+    observed = state.get("react_observations", [])
     tools = TOOLS
     if (a88_live_reads.available(state.get("assessment_id"), state.get("control_id"))
             and any(row.get("source_kind") == "stored_dossier" for row in observed)):
         tools = tuple(a88_live_reads.COMMANDS)
-    remaining = [tool for tool in tools if all(row["tool"] != tool for row in observed)]
+    return [tool for tool in tools if all(row["tool"] != tool for row in observed)]
+
+
+def react_decide(state):
+    state.setdefault("react_deadline", time.monotonic() + DEADLINE_SECONDS)
+    observed = state.setdefault("react_observations", [])
+    remaining = remaining_tools(state)
     timeout = state["react_deadline"] - time.monotonic()
     state["react_tool"] = ""
+    state["react_finished"] = False
     reason = "tool_limit"
     if timeout <= 0:
         reason = "time_limit"
@@ -83,6 +90,7 @@ def react_decide(state):
                 state["react_tool"] = decision.tool
                 reason = decision.reason
             elif decision.tool == "finish" and state["collected_evidences"]:
+                state["react_finished"] = True
                 reason = "model_finished: " + decision.reason
             elif decision.tool == "finish":
                 reason = "missing_evidence: " + decision.reason
@@ -93,6 +101,24 @@ def react_decide(state):
     state["audit_trail"].append(
         f"REACT {'SELECT ' + state['react_tool'] if state['react_tool'] else 'STOP'}: {reason}"
     )
+    return state
+
+
+def reconsider_evidence(state):
+    if (
+        state.get("react_finished")
+        and "react_feedback" not in state
+        and state["compliance_status"] == "Insufficient Evidence"
+        and len(state["react_observations"]) < MAX_STEPS
+        and time.monotonic() < state["react_deadline"]
+        and "EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION" not in state["audit_trail"]
+        and remaining_tools(state)
+    ):
+        state["react_feedback"] = state["rationale"][:400]
+        state["react_retry_from"] = len(state["collected_evidences"])
+        state["audit_trail"].append("REACT RESUME: verified evidence is insufficient")
+    else:
+        state["react_finished"] = False
     return state
 
 
