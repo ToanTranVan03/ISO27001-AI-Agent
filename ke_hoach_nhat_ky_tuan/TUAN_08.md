@@ -37,4 +37,4 @@
 | 01/12 | 08:17, 10:05, khoảng 13:01, 20:31:53 | Trần Văn Toàn | `main` | Kịch bản bảo vệ, gói chấm và hồ sơ nguồn (`9c6390c`). Demo tuần 8 và nghiệm thu lab A.8.8/A.8.13/A.8.15/A.8.19 (`97a7166`). Nghiệm thu SoA dự thảo, đối chiếu Debian, mô phỏng cập nhật `zlib1g` và gộp nhật ký tuần 8 (`8a88ca8`). Cập nhật kết quả xác minh kỹ thuật `zlib1g` và trình bày nhật ký theo ngày. CI Ubuntu và Windows đều đạt. |
 | 02/12 | Khoảng 10:31 | Trần Văn Toàn | `main` | Đồng bộ truy vết xác minh, hướng dẫn mở demo, kết quả rà góp ý và nhật ký kỳ thu A.8.8. |
 | 03/12 | 11:10 | Trần Văn Toàn | `main` | Đồng bộ hồ sơ demo, truy vết xác minh A.8.8, đối chiếu Debian Tracker, kiểm tra phiếu chấm và nhật ký tuần 8. |
-| 04/12 | 19:32:33 | Trần Văn Toàn | `main` | Đồng bộ Tài liệu tham chiếu và kịch bản bảo vệ (`0142986`), cùng kết quả nghiệm thu và thời lượng video trong nhật ký tuần 8 (`e047bd6`). |
+| 04/12 | 19:32:33, 19:35:11 | Trần Văn Toàn | `main` | Đồng bộ Tài liệu tham chiếu và kịch bản bảo vệ (`0142986`), kết quả nghiệm thu trong nhật ký (`e047bd6`), bảng đối chiếu góp ý và kết quả video demo (`c28f950`). |
