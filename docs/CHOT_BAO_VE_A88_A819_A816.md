@@ -68,7 +68,9 @@ Hai cột thời gian đo các đoạn khác nhau. Báo cáo chỉ trình bày t
 
 ## Kịch bản 5 phút
 
-**Video demo ghi trên Edge** · Bản `0142986` · **4 phút 49,32 giây** · Phụ đề tiếng Việt. Bản MP4 đã mở và tua kiểm trên Edge, gồm A.8.8 từ 0:00, `zlib1g` từ 2:10 và A.8.19/A.8.16 từ khoảng 3:15. Video và kết quả kiểm lưu cục bộ trong `work/a88-demo-bao-ve-0142986/`. Thời lượng Toàn tự diễn tập vẫn để trống ở cuối kịch bản.
+**Video demo có thuyết minh tiếng Việt · 4 phút 54,36 giây.** [Xem trên YouTube](https://youtu.be/jIyFGoDJbEg) · [Bản dự phòng trên Google Drive](https://drive.google.com/file/d/18v1c_B6pmHSr5DdQAtPMwNYQdbphmwf3/view?usp=sharing)
+
+Đoạn **Các bước thu bằng chứng** từ **0:33,60 đến 0:57,60** trình bày hai lượt A.8.8. Video tiếp tục với ca khắc phục ứng dụng mẫu, đầu việc `zlib1g`, đối chiếu A.8.19 và ca chặn sai A.8.16. Bản ghi gốc dài **4 phút 49,32 giây** và kết quả kiểm được giữ cục bộ trong `work/a88-demo-bao-ve-0142986/`. Thời lượng Toàn tự diễn tập vẫn để trống ở cuối kịch bản.
 
 Mở sẵn hai tab Edge, bảng A.8.19, trace A.8.16 và bản dự phòng. Trình bày từ hồ sơ đã lưu. [Bắt đầu ở báo cáo ReAct của ứng dụng mẫu](http://127.0.0.1:57631/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&job=17260523-43c4-4b3b-b8da-63e8c7b780ff) · [Tab đầu việc zlib1g](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707)
 
@@ -91,7 +93,7 @@ Nếu sắp hết giờ, chỉ tên hai JSON trong mục zlib1g và mở bảng 
 
 > Ở ca thử có hướng dẫn dừng sớm, Agent đọc biên nhận rồi chuyển sang VERIFY. Khi VERIFY báo thiếu, Agent gọi thêm công cụ đo phiên bản gói Debian. Nguồn LIVE bổ sung cho biết gói đang cài. Hai tiêu chí vẫn chưa đủ bằng chứng vì còn thiếu lịch sử quét đúng kỳ và hồ sơ đo trước sau khi vá trên cùng máy ảo.
 
-Bản lưu mở trực tiếp sau khi DB thử đã dọn. Lượt Edge cấu hình mặc định `80e8b9f4-290c-4dc7-b6e2-d4dd50bf4df9` dùng cả ba phép đọc trước VERIFY và dừng vì hết lượt đọc. Trong hai lượt nghiệm thu này, chỉ lượt có hướng dẫn dừng sớm cho thấy vòng quay lại. Video demo 4 phút 49 giây và đường trình bày chính dùng hồ sơ khắc phục đã giữ lại. [Bảng đối chiếu hai trace](IMPLEMENTATION_STATUS.md#đối-chiếu-hai-lượt-edge-a88)
+Bản lưu mở trực tiếp sau khi DB thử đã dọn. Lượt Edge cấu hình mặc định `80e8b9f4-290c-4dc7-b6e2-d4dd50bf4df9` dùng cả ba phép đọc trước VERIFY và dừng vì hết lượt đọc. Trong hai lượt nghiệm thu này, chỉ lượt có hướng dẫn dừng sớm cho thấy vòng quay lại. Video có thuyết minh trình bày riêng hai lượt nghiệm thu trước khi chuyển sang hồ sơ khắc phục ứng dụng mẫu. [Bảng đối chiếu hai trace](IMPLEMENTATION_STATUS.md#đối-chiếu-hai-lượt-edge-a88)
 
 **Cách nói về mẫu số.** Tỷ lệ khớp chuyên gia tính trên số tiêu chí có phiếu hợp lệ, hiện **0/2** nên tỷ lệ để trống. Báo thiếu đúng tính trên các ca tham chiếu xác nhận thiếu, **1/1** ở phép kiểm gói A.8.19. Báo thiếu nhầm tính trên các ca tham chiếu xác nhận đủ, **0/2** trong cùng phép kiểm. **3/3** là số tình huống khớp trong phạm vi một gói.
 

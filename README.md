@@ -2,6 +2,12 @@
 
 **Đề tài:** Xây dựng hệ thống AI Agent đánh giá tuân thủ an toàn thông tin theo tiêu chuẩn ISO/IEC 27001:2022.
 
+## Video demo
+
+[Xem video demo có thuyết minh trên YouTube](https://youtu.be/jIyFGoDJbEg) · [Bản dự phòng trên Google Drive](https://drive.google.com/file/d/18v1c_B6pmHSr5DdQAtPMwNYQdbphmwf3/view?usp=sharing)
+
+[Kịch bản 5 phút và hồ sơ bảo vệ](docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
+
 ## Phạm vi
 
 Đồ án quản lý **56 control: 8 A.6 con người, 14 A.7 vật lý/phần cứng và 34 A.8 kỹ thuật/phần mềm**. Nhóm **18 A.8** được ưu tiên thực nghiệm sâu theo góp ý giảng viên, không thay thế 38 control còn lại.
