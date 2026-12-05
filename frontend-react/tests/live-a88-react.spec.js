@@ -69,6 +69,27 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     graph_seconds:Number(report.audit_trail.find(line=>line.startsWith('GRAPH_ELAPSED_SECONDS '))?.split(' ')[1]),
     export_seconds:(performance.now()-exportStarted)/1000,demo_seconds:(performance.now()-started)/1000};
   await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,packageLab?'a819-react-ui-report.json':'a88-react-ui-report.json'),JSON.stringify(receipt,null,2));
+  const steps=section.getByRole('region',{name:'Các bước thu bằng chứng'});
+  const toolRows=steps.locator('li[data-tool]');
+  await expect(toolRows).toHaveCount(reads.length);
+  const resultLabels={new_sources:'Có nguồn mới',no_new_sources:'Không có nguồn mới',
+    tool_error:'Lỗi khi đọc nguồn'};
+  for(const [index,row] of reads.entries()){
+    const line=toolRows.nth(index);
+    await expect(line).toHaveAttribute('data-tool',row.tool);
+    await expect(line.locator('time')).toHaveAttribute('datetime',row.observed_at);
+    await expect(line).toContainText(resultLabels[row.status]);
+    for(const id of row.evidence_ids)await expect(line).toContainText(id);
+  }
+  if(packageLab)await expect(steps).toContainText('Đo phiên bản gói base-files · A.8.19');
+  const resumes=report.audit_trail.filter(line=>line.startsWith('REACT RESUME '))
+    .map(line=>JSON.parse(line.slice('REACT RESUME '.length)));
+  const resumed=resumes.some(row=>row.event==='started');
+  if(resumed){
+    await expect(steps).toContainText('VERIFY · Quay lại thu bằng chứng');
+    await expect(steps).toContainText('VERIFY vẫn kết luận chưa đủ bằng chứng.');
+  }
+  await section.screenshot({path:join(process.env.ISO_ISOLATED_DIRECTORY,'evidence-steps.png')});
   expect(report.rationale).not.toMatch(/chậm hơn 7 ngày/i);
   if(!packageLab){
     const criteria=report.criterion_report;
@@ -94,7 +115,12 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     expect(raw.asset_id).toMatch(/^08b11382ce92/);
     expect(Date.parse(raw.observed_at)).toBeGreaterThan(0);
   }
-  expect(sources).toHaveLength(packageLab?1:2);
+  if(!packageLab&&resumed){
+    expect(sources.length).toBeGreaterThanOrEqual(1);
+    expect(sources.length).toBeLessThanOrEqual(2);
+  }else{
+    expect(sources).toHaveLength(packageLab?1:2);
+  }
   expect(download.suggestedFilename()).toBe(`iso27001-${job_id}.json`);
   const decisions=report.audit_trail.filter(line=>line.startsWith('REACT DECISION ')).map(line=>JSON.parse(line.slice(15)));
   expect(decisions.filter(row=>row.outcome==='selected').map(row=>row.returned_tool)).toEqual(reads.map(row=>row.tool));
@@ -119,6 +145,17 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     await expect(section).toContainText('Lượt này lưu kết luận cấp control.');
     await expect(section).toContainText(legacy.rationale);
     await expect(section.getByRole('article',{name:'Quét lỗ hổng định kỳ'})).toHaveCount(0);
+    await page.unrouteAll();
+    const withoutTrace={...legacy};
+    delete withoutTrace.audit_trail;
+    await page.route(`**/api/jobs/${job_id}/report`,route=>route.fulfill({
+      json:{...withoutTrace,job_id,assessment_id:assessment},
+    }));
+    await page.reload();
+    await open.click();
+    await expect(section).toContainText(legacy.rationale);
+    await expect(steps).toHaveCount(0);
+    await expect(section.getByText('Nguồn viện dẫn và dấu vết gọi công cụ')).toBeVisible();
   }
   if(remediation){
     const path=base+'/react-runs/'+job_id;

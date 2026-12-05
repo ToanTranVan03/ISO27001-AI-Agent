@@ -2,6 +2,8 @@ import os
 import logging
 import json
 import math
+import time
+import httpx
 import ollama
 from typing import List, Dict, Any, Literal
 from typing_extensions import NotRequired, TypedDict
@@ -56,6 +58,9 @@ class AgentState(TypedDict):
     react_tool: NotRequired[str]
     react_deadline: NotRequired[float]
     react_observations: NotRequired[list[dict[str, Any]]]
+    react_finished: NotRequired[bool]
+    react_feedback: NotRequired[str]
+    react_recheck: NotRequired[bool]
     criterion_report: NotRequired[dict[str, Any]]
 
 # ==========================================
@@ -213,7 +218,7 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
 
     # Gọi mô hình Ollama (Phần này giữ nguyên như cũ)
     ollama_client = ollama.Client(
-        host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=45
+        host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=evaluation_timeout(state)
     )
     resp = ollama_client.chat(
         model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b"),
@@ -291,6 +296,15 @@ def evaluate_a88_criteria(state: AgentState):
     return state
 
 
+def evaluation_timeout(state):
+    if not state.get("react_recheck"):
+        return 45
+    remaining = state["react_deadline"] - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("ReAct evaluation deadline expired")
+    return remaining
+
+
 def evaluate_a88_model(state, rubric_version, rows):
     from agent_core.model_input import InputBudgetExceeded, validate_budget
 
@@ -334,8 +348,10 @@ def evaluate_a88_model(state, rubric_version, rows):
 
     model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
     state["audit_trail"].append(f"A88 CRITERIA MODEL {model}; INPUT_BYTES {input_size}")
-    client = ollama.Client(host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=45)
     for attempt in (1, 2):
+        client = ollama.Client(
+            host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=evaluation_timeout(state)
+        )
         response = client.chat(model=model, messages=messages, format="json",
                                options={"temperature": 0.0, "num_predict": 512, "num_ctx": 16384})
         payload = response["message"]["content"]
@@ -398,7 +414,7 @@ def node_report(state: AgentState):
 # 3. BUILD GRAPH
 # ==========================================
 def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
-    from agent_core.react_collection import react_decide, react_observe
+    from agent_core.react_collection import react_decide, react_observe, reconsider_evidence, resume_trace
 
     builder = StateGraph(AgentState)
     if (lab_collector is None) != (lab_rubric is None):
@@ -407,10 +423,28 @@ def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
     def evaluate_lab(state):
         return node_evaluate(state, rubric_override=lab_rubric)
 
+    evaluator = evaluate_lab if lab_rubric is not None else node_evaluate
+
+    def evaluate_again(state):
+        try:
+            evaluation_timeout(state)
+            result = evaluator(dict(state))
+            evaluation_timeout(state)
+        except (ValueError, ollama.ResponseError, httpx.HTTPError, ConnectionError, TimeoutError) as exc:
+            reason = "time_limit" if isinstance(exc, (TimeoutError, httpx.TimeoutException)) else "evaluation_error"
+            resume_trace(state, "stopped", reason)
+            state["react_recheck"] = False
+            return state
+        if "EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION" in result["audit_trail"]:
+            resume_trace(state, "stopped", "input_budget")
+            state["react_recheck"] = False
+            return state
+        return result
+
     nodes = {
         "PLAN": node_plan,
         "COLLECT": lab_collector or node_collect,
-        "EVALUATE": evaluate_lab if lab_rubric is not None else node_evaluate,
+        "EVALUATE": evaluator,
         "VERIFY": node_verify,
         "REPORT": node_report,
     }
@@ -420,17 +454,31 @@ def build_iso_agent_graph(*, lab_collector=None, lab_rubric=None):
     builder.add_edge(START, "PLAN")
     builder.add_node("REACT_DECIDE", react_decide)
     builder.add_node("REACT_OBSERVE", react_observe)
+    builder.add_node("REACT_RECONSIDER", reconsider_evidence)
+    builder.add_node("REACT_REEVALUATE", evaluate_again)
     builder.add_conditional_edges("PLAN", lambda state: (
         "react" if state.get("react_enabled") and state.get("assessment_id")
         and state.get("source_mode") == "user_evidence_only" else "legacy"
     ), {"react": "REACT_DECIDE", "legacy": "COLLECT"})
     builder.add_conditional_edges("REACT_DECIDE", lambda state: (
-        "observe" if state.get("react_tool") else "evaluate"
-    ), {"observe": "REACT_OBSERVE", "evaluate": "EVALUATE"})
-    builder.add_edge("REACT_OBSERVE", "REACT_DECIDE")
+        "observe" if state.get("react_tool") else "report" if state.get("react_feedback") else "evaluate"
+    ), {"observe": "REACT_OBSERVE", "evaluate": "EVALUATE", "report": "REPORT"})
+    builder.add_conditional_edges("REACT_OBSERVE", lambda state: (
+        "reevaluate" if state.get("react_recheck") else
+        "report" if state.get("react_feedback") else "decide"
+    ), {"reevaluate": "REACT_REEVALUATE", "report": "REPORT", "decide": "REACT_DECIDE"})
     builder.add_edge("COLLECT", "EVALUATE")
     builder.add_edge("EVALUATE", "VERIFY")
-    builder.add_edge("VERIFY", "REPORT")
+    builder.add_conditional_edges("VERIFY", lambda state: (
+        "reconsider" if state.get("react_finished") and not state.get("react_feedback")
+        and state["compliance_status"] == "Insufficient Evidence" else "report"
+    ), {"reconsider": "REACT_RECONSIDER", "report": "REPORT"})
+    builder.add_conditional_edges("REACT_RECONSIDER", lambda state: (
+        "decide" if state.get("react_feedback") else "report"
+    ), {"decide": "REACT_DECIDE", "report": "REPORT"})
+    builder.add_conditional_edges("REACT_REEVALUATE", lambda state: (
+        "verify" if state.get("react_recheck") else "report"
+    ), {"verify": "VERIFY", "report": "REPORT"})
     builder.add_edge("REPORT", END)
     
     return builder.compile()

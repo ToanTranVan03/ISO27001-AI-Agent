@@ -16,6 +16,100 @@ const BLOCK_REASONS={
   input_budget_exceeded:'Dữ liệu vượt ngân sách đầu vào của mô hình.',
 };
 
+const TOOL_LABELS={
+  read_probe_receipts:'Đọc biên nhận kiểm tra',
+  read_inventory:'Đọc hồ sơ kiểm kê',
+  read_configuration:'Đọc hồ sơ cấu hình',
+  live_package_versions:'Đo phiên bản gói Debian · A.8.8',
+  live_os_configuration:'Đọc thông tin hệ điều hành · A.8.8',
+  live_a819_package:'Đo phiên bản gói base-files · A.8.19',
+};
+const READ_RESULTS={
+  new_sources:'Có nguồn mới',
+  no_new_sources:'Không có nguồn mới',
+  tool_error:'Lỗi khi đọc nguồn',
+};
+const RESUME_LABELS={
+  started:'VERIFY · Quay lại thu bằng chứng',
+  skipped:'VERIFY · Kết thúc lượt kiểm tra',
+  stopped:'Dừng thu bổ sung',
+  reevaluate:'Đánh giá lại với nguồn mới',
+};
+const STOP_REASONS={
+  verify_insufficient:'VERIFY vẫn kết luận chưa đủ bằng chứng.',
+  time_limit:'Đã hết thời gian của lượt.',
+  tool_limit:'Đã hết số lượt đọc công cụ.',
+  input_budget:'Nguồn vượt ngân sách đánh giá.',
+  no_eligible_tools:'Hết công cụ phù hợp trong phạm vi.',
+  verification_block:'Kết quả cần rà soát theo cổng kiểm tra.',
+  duplicate_sources:'Nguồn trả về đã có trong lượt.',
+  no_new_sources:'Công cụ không trả thêm nguồn.',
+  no_relevant_sources:'Nguồn mới chưa phù hợp với tiêu chí đang thiếu.',
+  tool_error:'Công cụ gặp lỗi khi thu bổ sung.',
+  provider_error:'Không lấy được quyết định từ mô hình.',
+  invalid_payload:'Phản hồi của mô hình sai định dạng.',
+  rejected:'Mô hình chọn công cụ ngoài danh sách cho phép.',
+  finish:'Mô hình chọn kết thúc.',
+  evaluation_error:'Lượt đánh giá lại gặp lỗi. Báo cáo giữ kết quả đã kiểm tra.',
+};
+const traceTime=new Intl.DateTimeFormat('vi-VN',{
+  timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'medium',
+});
+
+function EvidenceSteps({trail}) {
+  let readNumber=0;
+  const steps=(Array.isArray(trail)?trail:[]).flatMap(event=>{
+    if(typeof event!=='string')return [];
+    if(event.startsWith('REACT STOP: ')){
+      const reason=event.slice('REACT STOP: '.length);
+      const [code,...detail]=reason.split(': ');
+      const summary=['model_finished','missing_evidence'].includes(code)
+        ? ['Mô hình chọn kết thúc.',detail.join(': ')].filter(Boolean).join(' ')
+        : STOP_REASONS[code]||reason;
+      return [{label:'Dừng chọn công cụ',summary}];
+    }
+    const isRead=event.startsWith('REACT OBSERVE ');
+    const prefix=isRead?'REACT OBSERVE ':'REACT RESUME ';
+    if(!event.startsWith(prefix))return [];
+    try{
+      const row=JSON.parse(event.slice(prefix.length));
+      if(isRead&&typeof row?.tool==='string')return [{
+        tool:row.tool,number:++readNumber,label:TOOL_LABELS[row.tool]||row.tool,at:row.observed_at,
+        summary:[READ_RESULTS[row.status],Number.isFinite(row.elapsed_seconds)
+          ? `${row.elapsed_seconds.toFixed(3)} giây` : null,row.status==='tool_error'?row.error:null]
+          .filter(Boolean).join(' · '),
+        ids:row.evidence_ids,duplicates:row.duplicate_evidence_ids,
+      }];
+      const label=RESUME_LABELS[row?.event];
+      if(!isRead&&label)return [{
+        label,at:row.at,ids:row.evidence_ids,
+        summary:[STOP_REASONS[row.reason],row.feedback].filter(Boolean).join(' '),
+      }];
+    }catch{return [];}
+    return [];
+  });
+  if(!steps.length)return null;
+  return <section aria-label="Các bước thu bằng chứng" className="space-y-2">
+    <h3 className="font-semibold">Các bước thu bằng chứng</h3>
+    <ol className="space-y-2">
+      {steps.map(({tool,number,label,at,summary,ids,duplicates},index)=>{
+        const time=typeof at==='string'?Date.parse(at):NaN;
+        const evidence=Array.isArray(ids)?ids.filter(id=>typeof id==='string'):[];
+        const repeated=Array.isArray(duplicates)?duplicates.filter(id=>typeof id==='string'):[];
+        return <li key={index} data-tool={tool} className={tool?'pl-4':'rounded border border-teal-800 p-2'}>
+          <span>{number?`${number}. `:''}{label}</span>
+          {Number.isFinite(time)&&<time dateTime={at} className="ml-2 text-xs">
+            {traceTime.format(time)} (UTC+7)
+          </time>}
+          {summary&&<p className="text-sm">{summary}</p>}
+          {evidence.length>0&&<p className="break-all text-xs"><code>{evidence.join(' · ')}</code></p>}
+          {repeated.length>0&&<p className="break-all text-xs">Trùng nguồn · <code>{repeated.join(' · ')}</code></p>}
+        </li>;
+      })}
+    </ol>
+  </section>;
+}
+
 function CriterionReport({report}) {
   return <div className="space-y-2">
     <h4>Kết quả từng tiêu chí · <code>{report.rubric_version}</code></h4>
@@ -91,6 +185,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
       {report.criterion_report&&<CriterionReport report={report.criterion_report}/>}
       {controlId==='A.8.8'&&!report.criterion_report&&<p>Lượt này lưu kết luận cấp control.</p>}
+      <EvidenceSteps trail={report.audit_trail}/>
       <details><summary>Nguồn viện dẫn và dấu vết gọi công cụ</summary><pre className="whitespace-pre-wrap break-all text-xs">{JSON.stringify({evidence_ids:report.evidence_ids,audit_trail:report.audit_trail},null,2)}</pre></details>
       {link?.baseline&&<p className="break-all">Nguồn ứng dụng mẫu đã đọc: {link.baseline.evidence_id} · {link.baseline.tool}. {link.baseline.decision.reason} Nháp theo luật lab, chờ chuyên viên duyệt.</p>}
       {link?.finding_id?<button type="button" onClick={()=>onOpenFinding(link.finding_id)}>Mở phát hiện của lượt này</button>:
