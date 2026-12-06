@@ -5,7 +5,7 @@
 **Thời gian thực hiện đồ án: 12/10/2026–20/12/2026 (10 tuần).**
 Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 
-**Cập nhật ngày 29/11/2026.** Đã tổng kết tuần 7 và chuẩn bị tuần 8.
+**Cập nhật ngày 06/12/2026.** Đã ghi kết quả tuần 8 và chuẩn bị nhật ký tuần 9.
 
 | Tuần | Thời gian (thứ Hai–Chủ nhật) | Nội dung / trạng thái |
 |---|---|---|
@@ -16,11 +16,12 @@ Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 | [Tuần 5](TUAN_05.md) | 09/11/2026–15/11/2026 | Đã tổng hợp; tồn đọng được theo dõi tiếp ở tuần 6 |
 | [Tuần 6](TUAN_06.md) | 16/11/2026–22/11/2026 | Đã tổng hợp, có việc chuyển tiếp |
 | [Tuần 7](TUAN_07.md) | 23/11/2026–29/11/2026 | Đã tổng kết ReAct, đối chiếu kỹ thuật và hồ sơ bảo vệ |
-| [Tuần 8](TUAN_08.md) | 30/11/2026–06/12/2026 | Đã chuẩn bị các việc chuyển tiếp |
+| [Tuần 8](TUAN_08.md) | 30/11/2026–06/12/2026 | Đã ghi kết quả kiểm kê và nghiệm thu demo |
+| [Tuần 9](TUAN_09.md) | 07/12/2026–13/12/2026 | Đã chuẩn bị nhật ký và các việc chuyển tiếp |
 
 ## Cách sử dụng
 
-- Từ tuần 8, mỗi file có một dòng ngày cập nhật, bảng **Ngày · Đã làm · Kết quả** và danh sách việc còn chờ. Gộp các ý trùng và dẫn minh chứng khi cần.
+- Từ tuần 8, mỗi file mở đầu bằng ba dòng **Thời gian · Trạng thái · Cập nhật**, rồi đến bảng **Ngày · Đã làm · Kết quả** và danh sách việc còn chờ. Gộp các ý trùng và dẫn minh chứng khi cần.
 - Đánh dấu `[x]` khi có kết quả và minh chứng; `[ ]` là việc chưa hoàn thành hoặc chưa xác nhận.
 - Nhật ký ghi ngày, các ý chính của công việc đã làm, kết quả và minh chứng cần thiết.
 - Ghi push trong mục **Đồng bộ GitHub** cuối tuần: thời gian thực tế (UTC+7), người push **Trần Văn Toàn**, nhánh và nội dung chính. Cùng ngày/cùng nhánh gộp một dòng, liệt kê giờ push; không lặp lại chi tiết công việc.
@@ -29,4 +30,4 @@ Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 - Các mục tuần 1–3 được tổng hợp từ tài liệu/mã hiện có, không thay thế nhật ký gốc của nhóm.
 - Phân biệt kết quả mô phỏng, số liệu benchmark lịch sử và kiểm tra thực tế mới chạy.
 
-Tạo nhật ký tuần 9 và 10 khi gần đến từng tuần.
+Tạo nhật ký tuần 10 khi gần đến tuần thực hiện.
