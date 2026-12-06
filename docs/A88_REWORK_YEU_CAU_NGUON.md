@@ -18,6 +18,11 @@
 
 Cả hai nguồn qua kiểm tra đọc nội dung và toàn vẹn. Chưa thấy báo cáo quét hoặc gói bản vá OS trong hồ sơ A.8.8 của đợt, thư mục nhập của đợt hay tệp bàn giao có tên phù hợp trong Downloads.
 
+## Minh chứng lab bổ sung
+
+- Kỳ 06/12 đã thu đúng giờ và xác minh SHA-256. Phạm vi là kiểm kê gói trên container Debian lab với danh mục cảnh báo mô phỏng. Hồ sơ REWORK vẫn chờ lịch sử quét đúng phạm vi và bộ minh chứng vá OS trên VM. [Bảng theo dõi kỳ thu](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#kỳ-riêng-ngày-06122026)
+- Đầu việc `zlib1g:amd64` có biên nhận trước–sau trên container. Trạng thái ở lần kiểm gần nhất là **Chờ xác minh**, với phạm vi cập nhật một gói. [Biên nhận nâng gói](A88_DOI_CHIEU_DEBIAN_1201.md#biên-nhận-nâng-một-gói-đã-duyệt-ngày-0112)
+
 ## Hai hồ sơ cần bổ sung
 
 | Mục | Người cung cấp | Bằng chứng và tiêu chí nhận |
@@ -31,6 +36,4 @@ Cả hai nguồn qua kiểm tra đọc nội dung và toàn vẹn. Chưa thấy 
 2. Trước khi gửi lại, kiểm luồng gắn nguồn vào đầu việc. Hành động hiện tại có binding riêng cho ứng dụng mẫu; API gắn nguồn của hành động này yêu cầu biên nhận sau do công cụ lab tạo cho cùng hành động. Hồ sơ quét và bản vá OS cần được ghi ở hồ sơ control và có đường liên kết riêng trước khi dùng để gửi lại. Nếu cần đầu việc bổ sung riêng, gắn đúng tiêu chí và giữ dấu vết về phát hiện này.
 3. Tú mở **Mở tiêu chí và bằng chứng để thẩm định**, đọc hai nguồn mới và lưu kết luận thực tế. Sau khi có kết luận mới, xuất lại PDF/Excel và kiểm tra cả lần **Cải thiện một phần** lẫn lần xác minh lại, với nguồn và phạm vi của từng lần.
 
-[PDF mốc cải thiện một phần](../work/a88-bao-cao-sau-xac-minh-2911.pdf) · [Excel mốc cải thiện một phần](../work/a88-bao-cao-sau-xac-minh-2911.xlsx)
-
-Ngày 01/12 đã nộp hai phần báo cáo đối chiếu Debian tại một thời điểm và lưu nháp cập nhật `zlib1g:amd64` chờ duyệt. Lịch sử kiểm tra theo kỳ và biên nhận vá OS trên VM vẫn còn chờ. [Mã nguồn, kết quả rà và nháp](A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói)
+Báo cáo tại mốc cải thiện một phần lưu cục bộ ở `work/a88-bao-cao-sau-xac-minh-2911.pdf` và `work/a88-bao-cao-sau-xac-minh-2911.xlsx`.
