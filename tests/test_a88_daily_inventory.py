@@ -68,6 +68,28 @@ def test_tracking_real_time_schedule_and_smoke(tmp_path, baseline):
     assert rows[-3].status == daily.WAITING
 
 
+@pytest.mark.parametrize(
+    ("observed", "status"),
+    [
+        ("2026-12-06T11:59:59Z", daily.OUTSIDE),
+        ("2026-12-06T12:00:00Z", daily.ON_TIME),
+        ("2026-12-06T12:15:00Z", daily.ON_TIME),
+        ("2026-12-06T12:30:00Z", daily.ON_TIME),
+        ("2026-12-06T12:30:01Z", daily.OUTSIDE),
+        ("2026-12-06T06:00:00Z", daily.OUTSIDE),
+    ],
+)
+def test_sunday_schedule_classifies_observed_time_separately(tmp_path, baseline, observed, status):
+    path, _ = inventory.save_report(report_for(baseline, observed), tmp_path)
+    period = daily.SUNDAY_PERIODS[0]
+    now = period + timedelta(hours=1)
+    rows = daily.tracking(tmp_path, baseline, now, daily.SUNDAY_PERIODS)
+    by_file = {row.report: row for row in rows}
+    assert by_file[path.name].status == status
+    assert by_file[path.name].period == (period if status == daily.ON_TIME else None)
+    assert daily.read_row(path, baseline, now).status == daily.OUTSIDE
+
+
 def test_tracking_rejects_duplicate_observation_extra_report_and_wrong_asset(tmp_path, baseline):
     first = report_for(baseline, "2026-12-02T05:50:00Z")
     original, digest = inventory.save_report(first, tmp_path)
@@ -101,22 +123,23 @@ def test_rejects_hash_mismatch_and_keeps_corrupt_report(tmp_path, baseline):
     assert any("SHA-256" in row.note for row in rows)
 
 
-def test_collect_one_report_and_refuse_second_before_docker(tmp_path, baseline, monkeypatch):
+@pytest.mark.parametrize("periods", [daily.PERIODS, daily.SUNDAY_PERIODS])
+def test_collect_refuses_second_report_before_docker(tmp_path, baseline, monkeypatch, periods):
     class FixedClock(datetime):
         @classmethod
         def now(cls, zone):
-            return daily.PERIODS[0].astimezone(zone)
+            return periods[0].astimezone(zone)
 
     checks = []
     monkeypatch.setattr(daily, "datetime", FixedClock)
     monkeypatch.setattr(daily, "check_docker", checks.append)
     monkeypatch.setattr(inventory, "collect", lambda base, purpose: report_for(
-        base, "2026-12-02T06:00:00Z", purpose=purpose,
+        base, periods[0].isoformat(), purpose=purpose,
     ))
-    path, digest = daily.collect_daily(tmp_path, baseline)
+    path, digest = daily.collect_daily(tmp_path, baseline, periods)
     assert path.with_suffix(".sha256").read_text().split() == [digest, path.name]
     with pytest.raises(ValueError, match="bỏ lượt thu trùng"):
-        daily.collect_daily(tmp_path, baseline)
+        daily.collect_daily(tmp_path, baseline, periods)
     assert checks == [baseline]
     assert list(tmp_path.glob(".collect-*.lock")) == []
 

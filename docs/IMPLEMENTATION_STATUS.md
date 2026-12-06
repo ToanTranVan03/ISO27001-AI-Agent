@@ -244,6 +244,10 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 - Phase 14 / IN_PROGRESS. Trên `main`, phép đối chiếu Tracker từ snapshot ngày 01/12 khớp từng dòng **105/105** với báo cáo lịch sử. Phiếu thử xác nhận thời lượng 240 giây khi hai khoảng chấm 180 giây chồng nhau. Chấm độc lập thực tế vẫn **0/2**. Pytest tập trung **30 đạt**, lượt mặc định **684 đạt, 8 bỏ qua** do cần DSN thử riêng. [Kết quả và lệnh chạy](RA_SOAT_GOP_Y_VA_DEMO_1202.md#tái-kiểm-tracker-và-thời-lượng-phiếu-trên-main)
 - Rà bàn giao trên main: lệnh Tracker kiểm hash và tái hiện 105 dòng, lệnh mở demo từ gốc đạt HTTP 200 và bundle khớp. Full pytest chạy mới 684 đạt, 8 bỏ qua do DSN thử; kết quả PostgreSQL 8/8 và Edge 3/3 dùng lại. [Kiểm tra đường dẫn](RA_SOAT_GOP_Y_VA_DEMO_1202.md#kiểm-tra-đường-dẫn-bàn-giao-trên-main)
 
+## Kỳ thu A.8.8 ngày 06/12/2026
+
+- Phase 07 / IN_PROGRESS trên `main`. Thêm `--schedule 2026-12-06` cho kỳ riêng lúc 19:15 UTC+7. Tác vụ Windows chạy một lần, trả mã thoát **0** và `status` xác nhận **Đúng kỳ**. Chạy `python -X utf8 -m pytest -q tests/test_a88_daily_inventory.py tests/test_a88_repeat_inventory.py tests/test_os_patch_preflight.py` đạt **21/21 bài**. Danh mục cảnh báo của phép kiểm kê Debian dùng dữ liệu mô phỏng. [Cấu hình, bảng theo dõi và đối chiếu JSON gốc](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md#kỳ-riêng-ngày-06122026)
+
 ## Tích hợp chọn lọc ReAct ngày 05/12/2026
 
 - Phase 09 / IN_PROGRESS trên `main`, mốc `3dd4a83`. Tham khảo `98718d8` và `6304ad2` của `tu/tuan8`. LangGraph cho phép một phép đọc sau khi mô hình chọn dừng và VERIFY vẫn báo thiếu. Giới hạn chung là ba lượt đọc và ngân sách thời gian của vòng thu. Nguồn trùng, ngoài tiêu chí đang thiếu, lỗi công cụ hoặc hết thời gian đều có sự kiện dừng. Kiểm thử dữ liệu thử xác nhận cùng kết luận cũ khi thiếu nguồn mới, giữ kết luận Không đạt có viện dẫn hợp lệ và chỉ đánh giá lại khi có nguồn mới phù hợp.

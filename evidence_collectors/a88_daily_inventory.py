@@ -1,4 +1,4 @@
-"""Collect and track the 02–05 December A.8.8 lab inventory series."""
+"""Collect and track scheduled read-only A.8.8 lab inventories."""
 
 import argparse
 import hashlib
@@ -16,6 +16,11 @@ WINDOW = timedelta(minutes=15)
 WORK = Path(__file__).resolve().parents[1] / "work"
 BASELINE = WORK / "a88-container-inventory-initial-2911.json"
 OUTPUT = WORK / "a88-daily-1201"
+SUNDAY_PERIODS = (datetime(2026, 12, 6, 19, 15, tzinfo=LOCAL_ZONE),)
+SCHEDULES = {
+    "daily-trial": (PERIODS, OUTPUT, "A88-DAILY-1201"),
+    "2026-12-06": (SUNDAY_PERIODS, WORK / "a88-repeat-2911", "A88-REPEAT-2911"),
+}
 
 UPCOMING = "Chưa đến kỳ"
 WAITING = "Chờ thu"
@@ -41,8 +46,8 @@ def observation_time(value: str) -> datetime:
     return observed.astimezone(LOCAL_ZONE)
 
 
-def period_for(when: datetime) -> datetime | None:
-    return next((period for period in PERIODS if abs(when - period) <= WINDOW), None)
+def period_for(when: datetime, periods: tuple[datetime, ...] = PERIODS) -> datetime | None:
+    return next((period for period in periods if abs(when - period) <= WINDOW), None)
 
 
 def check_report(report: dict, baseline: dict, now: datetime) -> None:
@@ -73,7 +78,8 @@ def check_report(report: dict, baseline: dict, now: datetime) -> None:
         raise ValueError("Kết quả kiểm kê thiếu dữ kiện hoặc danh mục cảnh báo không khớp.")
 
 
-def read_row(path: Path, baseline: dict, now: datetime) -> InventoryRow:
+def read_row(path: Path, baseline: dict, now: datetime,
+             periods: tuple[datetime, ...] = PERIODS) -> InventoryRow:
     row = InventoryRow(None, None, "", path.name, REJECTED, "")
     try:
         sidecar = path.with_suffix(".sha256")
@@ -82,7 +88,7 @@ def read_row(path: Path, baseline: dict, now: datetime) -> InventoryRow:
         content = path.read_bytes()
         report = json.loads(content)
         observed = observation_time(report["raw_probe"]["observed_at"])
-        row = replace(row, observed_at=observed, period=period_for(observed),
+        row = replace(row, observed_at=observed, period=period_for(observed, periods),
                       asset_id=report["raw_probe"]["asset_id"])
         if sidecar.read_text(encoding="ascii").split() != [
             hashlib.sha256(content).hexdigest(), path.name,
@@ -96,16 +102,19 @@ def read_row(path: Path, baseline: dict, now: datetime) -> InventoryRow:
     if report["purpose"] == "smoke":
         return replace(row, period=None, status=OUTSIDE, note="Lượt thử dùng cảnh báo mô phỏng.")
     if row.period is None:
-        return replace(row, status=OUTSIDE, note="Giờ quan sát ngoài cửa sổ của chuỗi thử.")
+        return replace(row, status=OUTSIDE, note="Giờ quan sát ngoài cửa sổ của lịch đã chọn.")
     return replace(row, status=ON_TIME, note="Kiểm kê gói lab với cảnh báo mô phỏng.")
 
 
-def tracking(directory: Path, baseline: dict, now: datetime) -> list[InventoryRow]:
+def tracking(directory: Path, baseline: dict, now: datetime,
+             periods: tuple[datetime, ...] = PERIODS) -> list[InventoryRow]:
     def order(row: InventoryRow) -> tuple[datetime, bool, str]:
         observed = row.observed_at or now
         return observed, row.report != inventory.report_filename(row.asset_id, observed), row.report
 
-    checked = [read_row(path, baseline, now) for path in directory.glob("a88-inventory-*.json")]
+    checked = [
+        read_row(path, baseline, now, periods) for path in directory.glob("a88-inventory-*.json")
+    ]
     checked.sort(key=order)
     filled = {}
     extras = []
@@ -124,7 +133,7 @@ def tracking(directory: Path, baseline: dict, now: datetime) -> list[InventoryRo
             extras.append(row)
 
     planned = []
-    for period in PERIODS:
+    for period in periods:
         if period in filled:
             planned.append(filled[period])
             continue
@@ -161,11 +170,13 @@ def check_docker(baseline: dict) -> None:
         raise ValueError("Container Debian iso-a8-lab đang tắt.")
 
 
-def collect_daily(directory: Path, baseline: dict) -> tuple[Path, str]:
+def collect_daily(
+    directory: Path, baseline: dict, periods: tuple[datetime, ...] = PERIODS,
+) -> tuple[Path, str]:
     now = datetime.now(LOCAL_ZONE)
-    period = period_for(now)
+    period = period_for(now, periods)
     if period is None:
-        raise ValueError("Ngoài lịch thử 02–05/12 lúc 13:00 (UTC+7), cửa sổ 12:45–13:15.")
+        raise ValueError("Ngoài cửa sổ thu của lịch đã chọn (UTC+7).")
 
     directory.mkdir(parents=True, exist_ok=True)
     lock = directory / f".collect-{period.date().isoformat()}.lock"
@@ -175,7 +186,7 @@ def collect_daily(directory: Path, baseline: dict) -> tuple[Path, str]:
         raise ValueError("Kỳ này đang được thu. Kiểm tra tiến trình trước khi chạy lại.") from exc
     try:
         if any(row.period == period and row.status == ON_TIME
-               for row in tracking(directory, baseline, now)):
+               for row in tracking(directory, baseline, now, periods)):
             raise ValueError("Kỳ này đã có báo cáo đúng kỳ, bỏ lượt thu trùng.")
         check_docker(baseline)
         report = inventory.collect(baseline, "collection")
@@ -185,12 +196,12 @@ def collect_daily(directory: Path, baseline: dict) -> tuple[Path, str]:
         lock.rmdir()
 
 
-def markdown(rows: list[InventoryRow]) -> str:
+def markdown(rows: list[InventoryRow], label: str = "A88-DAILY-1201") -> str:
     def timestamp(value: datetime | None) -> str:
         return value.strftime("%d/%m/%Y %H:%M:%S") if value else "—"
 
     lines = [
-        "Giờ Việt Nam (UTC+7) · A88-DAILY-1201",
+        f"Giờ Việt Nam (UTC+7) · {label}",
         "",
         "| Kỳ dự kiến | Giờ thu thực tế | Mã tài sản | Báo cáo | Trạng thái | Ghi chú |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -204,15 +215,17 @@ def markdown(rows: list[InventoryRow]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Thu và theo dõi kiểm kê A.8.8 hằng ngày.")
+    parser = argparse.ArgumentParser(description="Thu và theo dõi kiểm kê A.8.8 theo lịch.")
+    parser.add_argument("--schedule", choices=SCHEDULES, default="daily-trial")
     parser.add_argument("command", choices=("collect", "status"))
     args = parser.parse_args()
+    periods, output, label = SCHEDULES[args.schedule]
     try:
         baseline = inventory.load_baseline(BASELINE)
         if args.command == "collect":
-            path, digest = collect_daily(OUTPUT, baseline)
+            path, digest = collect_daily(output, baseline, periods)
             print(f"Đã lưu {path} · SHA-256 {digest}\n")
-        print(markdown(tracking(OUTPUT, baseline, datetime.now(LOCAL_ZONE))))
+        print(markdown(tracking(output, baseline, datetime.now(LOCAL_ZONE), periods), label))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         parser.exit(1, f"A.8.8 — {exc}\n")
 

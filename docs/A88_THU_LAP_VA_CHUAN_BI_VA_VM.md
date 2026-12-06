@@ -18,7 +18,28 @@ python -m evidence_collectors.a88_repeat_inventory --baseline work/a88-container
 
 Tệp JSON và sidecar SHA-256 được đặt theo múi giờ UTC và thời điểm quan sát. Công cụ kiểm tra hash nguồn gốc trước khi đọc, dùng ID container đầy đủ để gọi probe, đối chiếu asset, image, phiên bản công cụ và hash danh mục. Đổi container hoặc danh mục cần lập mốc mới. Mỗi báo cáo vẫn cần đối chiếu với lịch độc lập để xác định tính định kỳ.
 
-**Lịch Toàn xác nhận ngày 29/11/2026** — Toàn phụ trách kiểm kê gói trên tài sản Docker Debian 12 `08b11382ce92`, profile `mixed`, theo đúng phạm vi và nguồn cảnh báo trong baseline `work/a88-container-inventory-initial-2911.json`. Nguồn cảnh báo là dữ liệu mô phỏng của lab (`LAB-ADVISORY-001-NOT-A-CVE`). Lịch là mỗi Chủ nhật lúc **19:15 giờ Việt Nam (UTC+7)**. Kỳ tiếp theo là **06/12/2026 lúc 19:15**.
+**Lịch Toàn xác nhận ngày 29/11/2026** — Toàn phụ trách kiểm kê gói trên tài sản Docker Debian 12 `08b11382ce92`, profile `mixed`, theo đúng phạm vi và nguồn cảnh báo trong baseline `work/a88-container-inventory-initial-2911.json`. Nguồn cảnh báo là dữ liệu mô phỏng của lab (`LAB-ADVISORY-001-NOT-A-CVE`). Lịch là mỗi Chủ nhật lúc **19:15 giờ Việt Nam (UTC+7)**. [Kết quả kỳ riêng ngày 06/12](#kỳ-riêng-ngày-06122026)
+
+### Kỳ riêng ngày 06/12/2026
+
+Tác vụ Windows `ISO27001-A88-Inventory-20261206` được đặt chạy một lần lúc **19:15:00 UTC+7**. Tác vụ dùng Python trong `.venv`, chạy từ `D:/AI_Agent_ISO27001` và cần phiên Windows đã đăng nhập cùng Docker Desktop và container `iso-a8-lab` đang hoạt động.
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_daily_inventory --schedule 2026-12-06 collect
+& .\.venv\Scripts\python.exe -X utf8 -m evidence_collectors.a88_daily_inventory --schedule 2026-12-06 status
+```
+
+Dòng `collect` là lệnh của tác vụ đã đặt. Dùng `status` để kiểm tra kết quả. Kỳ riêng áp dụng cửa sổ **19:00–19:30 UTC+7** quanh mốc 19:15, gồm cả hai đầu mốc. Một bản được xếp **Đúng kỳ** khi có mục đích `collection`, đúng thời điểm, tài sản và phạm vi baseline, có dữ liệu gói đọc được, khớp SHA-256 và là bản hợp lệ duy nhất đã được chấp nhận cho kỳ đó. Kết quả JSON và tệp `.sha256` vào `work/a88-repeat-2911`, log tác vụ vào `work/a88-repeat-2911/task-20261206.log`.
+
+Kiểm tra chuẩn bị ngày 05/12 xác nhận đúng container, image, hash probe và phiên bản công cụ. Lệnh đọc thử trả **105 dòng gói**. Chạy lại **21 bài kiểm thử** ngày 06/12 đều đạt, gồm ca đúng mốc, hai biên cửa sổ, trước giờ, sau giờ, nhầm mốc 13:00 và thu trùng.
+
+| Kỳ dự kiến (UTC+7) | Giờ thu thực tế (UTC+7) | Mã tài sản | Báo cáo | Trạng thái |
+| --- | --- | --- | --- | --- |
+| 06/12/2026 19:15 | 06/12/2026 19:15:03.409570 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261206T121503409570Z.json` | **Đúng kỳ** · 105 dòng gói · SHA-256 khớp. |
+
+Tác vụ tự chạy và trả mã thoát **0**. Task Scheduler ghi `LastRunTime` **19:15:15 (UTC+7)**. Phân loại ở bảng dùng thời điểm quan sát trong JSON. Đã tính lại SHA-256 của JSON gốc và đối chiếu sidecar, kết quả `02e21b987ca4546ab320d593fbd5c35e6a52b0575b9d9fd7db5d653ad3431889`. JSON, sidecar và log gốc `task-20261206.log` ở `work/a88-repeat-2911/`.
+
+So với bản thu **05/12**, cùng container có **105 dòng ở mỗi mốc**, **0 gói thêm, 0 gói bớt, 0 gói đổi phiên bản**. `zlib1g:amd64` vẫn là `1:1.2.13.dfsg-1+deb12u1`, đã kiểm tra lại chỉ đọc bằng `dpkg-query`. Đây là kỳ riêng của kiểm kê gói Debian trong lab với danh mục cảnh báo mô phỏng `LAB-ADVISORY-001-NOT-A-CVE`. Chuỗi thử 02–05/12 giữ kết quả **2/4 kỳ hợp lệ**.
 
 ## Chuỗi kiểm kê hằng ngày trong lab
 
@@ -41,16 +62,18 @@ Lệnh lưu JSON gốc và tệp `.sha256` tại `work/a88-daily-1201` tính t�
 | Kỳ dự kiến (UTC+7) | Giờ thu thực tế (UTC+7) | Mã tài sản | Báo cáo | Trạng thái khi kiểm |
 | --- | --- | --- | --- | --- |
 | — | 01/12/2026 12:25:37 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261201T052537359690Z.json` | Ngoài lịch · 105 dòng gói · cảnh báo mô phỏng |
-| 02/12/2026 13:00 | — | `08b11382ce92` | — | Chờ thu · Đã lỡ cửa sổ, chưa có báo cáo hợp lệ |
+| 02/12/2026 13:00 | — | `08b11382ce92` | — | Đã lỡ kỳ, chưa có báo cáo hợp lệ. |
 | 03/12/2026 13:00 | — | `08b11382ce92` | — | Đã lỡ kỳ. Tác vụ chạy lúc 13:00, mã thoát 1 vì container tắt. |
 | 04/12/2026 13:00 | 04/12/2026 13:00:01 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261204T060001371026Z.json` | Đúng kỳ · 105 dòng gói · cảnh báo mô phỏng · SHA-256 khớp. |
-| 05/12/2026 13:00 | — | `08b11382ce92` | — | Đã đặt lịch một lần, `Ready`. Chưa đến kỳ. |
+| 05/12/2026 13:00 | 05/12/2026 13:00:03 | `08b11382ce92` | `a88-inventory-08b11382ce92-20261205T060003120161Z.json` | Đúng kỳ · 105 dòng gói · cảnh báo mô phỏng · SHA-256 khớp. |
 
 Log của tác vụ 03/12 ở `work/a88-daily-1201/task-20261203.log`. Ngày 04/12, phép kiểm lúc **12:57:19** đọc được 105 dòng trên đúng container. Tác vụ `ISO27001-A88-Inventory-20261204` tự chạy lúc **13:00:00** từ thư mục gốc và trả mã thoát **0**. Mở JSON gốc và tệp `.sha256` trong `work/a88-daily-1201/` xác nhận phép đo lúc **13:00:01.371026 (UTC+7)**, đúng tài sản và đúng cửa sổ. SHA-256 là `4eab850e2a3924c98509cafc8329414c8ac88be52b72985648d6a96c6c0cef3b`. Log gốc là `task-20261204.log`. Bản `task-20261204-readable.log` chỉ chuyển mã để đọc tiếng Việt.
 
 So với bản ngoài lịch lúc **12:25:37 ngày 01/12** trên cùng container, cả hai báo cáo có **105 dòng gói**. Có **0 gói thêm, 0 gói bớt, 1 gói đổi phiên bản**. Dòng `zlib1g` trong phép kiểm kê đổi từ `1:1.2.13.dfsg-1` sang `1:1.2.13.dfsg-1+deb12u1`. Lệnh đọc riêng `dpkg-query -W zlib1g:amd64` xác nhận gói `amd64` ở phiên bản sau. Cả hai bản thu dùng cùng danh mục cảnh báo mô phỏng và có phạm vi kiểm kê gói Debian trên container lab. [Đối chiếu riêng với snapshot Debian Tracker](A88_DOI_CHIEU_DEBIAN_1201.md#đối-chiếu-kỳ-0412-trên-cùng-snapshot-tracker)
 
-Tác vụ `ISO27001-A88-Inventory-20261205` ở trạng thái `Ready`, giờ chạy kế tiếp **05/12/2026 13:00 (UTC+7)**. Tác vụ chạy một lần từ `D:/AI_Agent_ISO27001` và ghi log vào `work/a88-daily-1201/task-20261205.log`. Đến giờ thu, phiên Windows cần còn đăng nhập, Docker và container `iso-a8-lab` cần đang chạy.
+Tác vụ `ISO27001-A88-Inventory-20261205` tự chạy lúc **13:00:00 (UTC+7)** và trả mã thoát **0**. Phép đo lúc **13:00:03.120161 (UTC+7)** nằm trong cửa sổ, trên đúng container `08b11382ce92`. Tính lại SHA-256 từ JSON gốc cho kết quả `5f52e126d8e07b17650c15bfc0beb71c794bbca7fa1d8d07f80ae2059f18c453`, khớp tệp `.sha256` đi kèm. Log gốc ở `work/a88-daily-1201/task-20261205.log`, bản `task-20261205-readable.log` chỉ chuyển mã để đọc tiếng Việt.
+
+Đối chiếu kỳ **04/12 → 05/12** trên cùng container và cùng danh mục cảnh báo mô phỏng `LAB-ADVISORY-001-NOT-A-CVE`. Cả hai bản có **105 dòng gói**, gồm **0 gói thêm, 0 gói bớt và 0 gói đổi phiên bản**. Dòng `zlib1g` ở hai bản đều là `1:1.2.13.dfsg-1+deb12u1`. Phép đọc riêng `dpkg-query -W zlib1g:amd64` sau kỳ thu xác nhận kiến trúc `amd64` và đúng phiên bản đó. Chuỗi thử 02–05/12 có **2/4 kỳ hợp lệ**, vào 04 và 05/12.
 
 Bảng chuyển sang **Chờ thu** khi cửa sổ mở và chưa có báo cáo, đồng thời ghi chú nếu đã qua cửa sổ. Một báo cáo hợp lệ đo trong cửa sổ được ghi **Đúng kỳ**. Tệp trùng, sai tài sản hoặc sai hash được ghi **Bị loại**, kèm lý do. Chỉ dùng các lượt thực tế phù hợp để chứng minh tính định kỳ của kiểm kê gói lab. Tiêu chí quét lỗ hổng cần chính sách, báo cáo quét thực tế và nguồn cảnh báo phù hợp.
 
@@ -80,7 +103,7 @@ Sau khi VM khởi động, ghi phiên bản Debian và gói đang cài, đối c
 
 **Rà lại môi trường ngày 29/11/2026:** WSL chỉ liệt kê `docker-desktop`, Hyper-V từ chối quyền liệt kê VM và cấu hình repo chỉ có đích Windows minh họa đang tắt. Chưa xác minh được VM Linux được cấp quyền, mã gói hay phiếu duyệt. Bộ kiểm tra hồ sơ vá đạt 4 test. Chưa có bản kiểm kê trên VM để nộp.
 
-Nguồn `WEB-440b397e35f5d03faf2775e62147402a` là kiểm kê ngoài lịch lúc 19:38:38 trên container Debian 12, dùng danh mục cảnh báo mô phỏng. Lưu riêng với hồ sơ vá OS. Kỳ kiểm kê theo lịch vẫn là **06/12/2026 lúc 19:15 giờ Việt Nam**. Kết luận **Cải thiện một phần** của Tú tiếp tục được lưu trong lịch sử đầu việc **REWORK**.
+Nguồn `WEB-440b397e35f5d03faf2775e62147402a` là kiểm kê ngoài lịch lúc 19:38:38 trên container Debian 12, dùng danh mục cảnh báo mô phỏng. Lưu riêng với hồ sơ vá OS và [kết quả kỳ theo lịch ngày 06/12](#kỳ-riêng-ngày-06122026). Kết luận **Cải thiện một phần** của Tú tiếp tục được lưu trong lịch sử đầu việc **REWORK**.
 
 | Nội dung | Cần cung cấp |
 | --- | --- |
