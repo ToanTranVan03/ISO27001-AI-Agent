@@ -1,6 +1,8 @@
 ﻿# Tuần 7 — Từ đánh giá đến khắc phục và xác minh
 
-**Cập nhật ngày 29/11/2026.**
+- **Thời gian:** 23/11/2026–29/11/2026 (thứ Hai–Chủ nhật).
+- **Trạng thái:** Đã tổng kết. Các việc còn chờ chuyển sang tuần 8.
+- **Cập nhật:** 30/11/2026.
 
 ## Việc đã làm và kết quả
 
