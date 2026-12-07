@@ -12,11 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      # Evidence readers and exporters used by the existing FastAPI tests.
-      - run: >-
-          python -m pip install -r requirements.lock
-          ollama==0.6.1 pypdf==5.1.0 pdfplumber==0.11.4
-          python-docx==1.1.2 openpyxl==3.1.5 reportlab==5.1.0
+      - run: python -m pip install -r requirements-dev.txt
       - run: python -m pip install --no-deps -e .
       - name: Ruff correctness checks across the repository
         run: python -m ruff check . --select F63,F7,F82
@@ -30,6 +26,37 @@ jobs:
           cache-dependency-path: frontend-react/package-lock.json
       - run: npm ci
         working-directory: frontend-react
+      - run: npm run lint
+        working-directory: frontend-react
+      - run: npm run test:unit
+        working-directory: frontend-react
       - run: npm run build
         working-directory: frontend-react
       - run: python -m pytest -q
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install --no-deps -e .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend-react/package-lock.json
+      - run: npm ci
+        working-directory: frontend-react
+      - run: npm run build
+        working-directory: frontend-react
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend-react
+      - run: python scripts/check_disposable.py postgres --output work/ci-postgres
+      - run: python scripts/check_disposable.py demo --output work/ci-demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-integration
+          path: work/ci-*

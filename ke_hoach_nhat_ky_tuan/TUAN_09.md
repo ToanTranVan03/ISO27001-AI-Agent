@@ -1,13 +1,14 @@
 # Tuần 9 — Hoàn thiện thẩm định và hồ sơ bảo vệ
 
 - **Thời gian** — 07/12/2026–13/12/2026 (thứ Hai–Chủ nhật).
-- **Trạng thái** — Đã chuẩn bị nhật ký. Tuần 9 chưa bắt đầu.
-- **Cập nhật** — 06/12/2026.
+- **Trạng thái** — Đang thực hiện. Đã nghiệm thu nhóm việc kỹ thuật tuần 9.
+- **Cập nhật** — 08/12/2026.
 
 ## Việc đã làm và kết quả
 
 | Ngày | Đã làm | Kết quả |
 | --- | --- | --- |
+| 08/12 | Chuẩn hóa cài mới, bổ sung CI tích hợp, nghiệm thu bàn giao laptop trên React và chạy lại lượt gián đoạn. Tách dự đoán M2 và M3, chạy bộ đối chiếu M1–M4. | Tái hiện 10 lỗi nạp module với hướng dẫn cũ. Bản cài mới đạt **701 bài Python**, **8/8 PostgreSQL** chạy riêng và **16/16 JavaScript**. Edge tải được báo cáo trên DB trắng, kiểm đúng biên nhận A.6.5, giữ lượt gián đoạn và dẫn tới một lượt chạy lại có nguồn mới. Sáu ca tổng hợp chỉ đo quan sát. M1–M4 khớp trạng thái **6/6 · 4/6 · 4/6 · 5/6**. Đo hành động và xác minh sau hành động còn mở. GitHub Ubuntu và Windows đạt ở HEAD `9c68acc`. CI tích hợp của diff còn chờ. [Ca lệch](../docs/EXPERIMENT.md#ca-lệch-trong-bộ-sáu-ca) [Kết quả và lệnh chạy lại](../docs/IMPLEMENTATION_STATUS.md#tuần-9--08122026) · [AC01–AC15](../docs/ACCEPTANCE.md) |
 
 ## Theo dõi công việc tuần 9
 

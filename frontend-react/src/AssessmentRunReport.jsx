@@ -129,7 +129,7 @@ function CriterionReport({report}) {
   </div>;
 }
 
-export default function AssessmentRunReport({jobId,assessmentId,controlId,request,onOpenFinding}) {
+export default function AssessmentRunReport({jobId,assessmentId,controlId,request,onOpenFinding,onOpenJob}) {
   const [job,setJob]=useState(null),[report,setReport]=useState(null),[error,setError]=useState('');
   const [link,setLink]=useState(null),[busy,setBusy]=useState(false);
   const remediationPath=`/api/assessments/${assessmentId}/remediation/react-runs/${jobId}`;
@@ -175,10 +175,25 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  async function retry(){
+    setBusy(true);
+    setError('');
+    try{
+      const next=await request(`/api/jobs/${jobId}/retry`,{method:'POST'});
+      onOpenJob(next.job_id);
+    }catch(e){setError(e.message);}
+    finally{setBusy(false);}
+  }
   return <section aria-label="Lượt Agent vừa chạy" className="space-y-2 rounded border border-teal-700 p-3">
     <p>Mã lượt <code>{jobId}</code> · {job?.status||'Đang tải'}</p>
     {error&&<p role="alert">{error}</p>}
-    {job?.error_message&&<p role="alert">{job.error_message}</p>}
+    {job?.status==='INTERRUPTED'?
+      <p role="alert">API khởi động lại khi đang đánh giá. Control đã mở khóa. {job.can_retry?
+        'Lượt chạy lại sẽ kiểm tra các nguồn hiện hành.':
+        'Hãy mở control và tạo lượt mới từ các nguồn hiện hành.'}</p>:
+      job?.error_message&&<p role="alert">{job.error_message}</p>}
+    {job?.can_retry&&onOpenJob&&<button type="button" onClick={retry} disabled={busy}>Chạy lại từ nguồn hiện hành</button>}
+    {job?.retried_from&&onOpenJob&&<button type="button" onClick={()=>onOpenJob(job.retried_from)}>Xem lượt bị gián đoạn</button>}
     {job?.status==='SUCCEEDED'&&<button type="button" onClick={open}>Mở báo cáo lượt này</button>}
     {report&&<>
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>

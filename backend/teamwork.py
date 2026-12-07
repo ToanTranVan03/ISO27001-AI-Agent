@@ -140,6 +140,10 @@ def init_teamwork() -> None:
             cur.execute('ALTER TABLE evaluations ADD COLUMN IF NOT EXISTS assessment_id UUID')
             cur.execute('ALTER TABLE evaluations ADD COLUMN IF NOT EXISTS evaluated_by UUID')
             cur.execute('ALTER TABLE evaluations ADD COLUMN IF NOT EXISTS agent_job_id UUID')
+            cur.execute('ALTER TABLE agent_jobs ADD COLUMN IF NOT EXISTS evidence_only BOOLEAN')
+            cur.execute('ALTER TABLE agent_jobs ADD COLUMN IF NOT EXISTS input_sources JSONB')
+            cur.execute('ALTER TABLE agent_jobs ADD COLUMN IF NOT EXISTS retried_from UUID REFERENCES agent_jobs(job_id)')
+            cur.execute('CREATE UNIQUE INDEX IF NOT EXISTS agent_jobs_one_retry ON agent_jobs(retried_from)')
             cur.execute('''INSERT INTO assessment_campaigns (assessment_id, name)
                            VALUES (%s, 'ISO Enterprise Lab — Đánh giá nhóm 11')
                            ON CONFLICT DO NOTHING''', (DEMO_ASSESSMENT_ID,))
@@ -316,24 +320,52 @@ def log_event(cur, assessment_id: str, control_id: str | None, user_id: str | No
                 (assessment_id,control_id,user_id,event,Jsonb(details or {})))
 
 
-def claim_job(assessment_id: str, control_id: str, user_id: str) -> dict:
-    """Atomic optimistic lock: only one concurrent click may claim the control."""
+def _claim_job(cur, assessment_id, control_id, user_id, evidence_only, retried_from=None):
     job_id = str(uuid4())
+    cur.execute('''UPDATE control_progress SET workflow_status='RUNNING',
+                   assigned_to=%s, active_job_id=%s, started_at=NOW(),
+                   completed_at=NULL, updated_at=NOW()
+                   WHERE assessment_id=%s AND control_id=%s
+                     AND workflow_status <> 'RUNNING'
+                   RETURNING control_id''', (user_id,job_id,assessment_id,control_id))
+    if not cur.fetchone():
+        raise ValueError('CONTROL_BUSY_OR_NOT_FOUND')
+    input_sources = None
+    if evidence_only:
+        cur.execute('''SELECT evidence_id, sha256_hash FROM evidence
+                       WHERE assessment_id=%s AND control_id=%s AND NOT is_sample
+                       AND (NOT is_synthetic OR (evidence_origin='a8-live-capture-v1' AND source LIKE %s))
+                       ORDER BY evidence_id''', (assessment_id, control_id, 'a8-capture://%'))
+        input_sources = Jsonb([{'evidence_id': row[0], 'sha256': row[1]} for row in cur.fetchall()])
+    cur.execute('''INSERT INTO agent_jobs(job_id,assessment_id,control_id,user_id,status,
+                                          evidence_only,input_sources,retried_from)
+                   VALUES (%s,%s,%s,%s,'RUNNING',%s,%s,%s)''',
+                (job_id,assessment_id,control_id,user_id,evidence_only,input_sources,retried_from))
+    log_event(cur,assessment_id,control_id,user_id,'JOB_STARTED',
+              {'job_id':job_id,'retried_from':retried_from})
+    return {'job_id':job_id,'workflow_status':'RUNNING'}
+
+
+def claim_job(assessment_id: str, control_id: str, user_id: str, evidence_only=False) -> dict:
+    """Only one concurrent click may claim the control."""
+    with get_connection() as con, con.cursor() as cur:
+        return _claim_job(cur, assessment_id, control_id, user_id, evidence_only)
+
+
+def retry_interrupted_job(job_id: str, user_id: str) -> tuple[str, bool]:
+    """Serialize retries of an interrupted explicit-source run on its persisted parent."""
     with get_connection() as con:
         with con.cursor() as cur:
-            cur.execute('''UPDATE control_progress SET workflow_status='RUNNING',
-                           assigned_to=%s, active_job_id=%s, started_at=NOW(),
-                           completed_at=NULL, updated_at=NOW()
-                           WHERE assessment_id=%s AND control_id=%s
-                             AND workflow_status <> 'RUNNING'
-                           RETURNING control_id''', (user_id,job_id,assessment_id,control_id))
-            if not cur.fetchone():
-                raise ValueError('CONTROL_BUSY_OR_NOT_FOUND')
-            cur.execute('''INSERT INTO agent_jobs(job_id,assessment_id,control_id,user_id,status)
-                           VALUES (%s,%s,%s,%s,'RUNNING')''',
-                        (job_id,assessment_id,control_id,user_id))
-            log_event(cur,assessment_id,control_id,user_id,'JOB_STARTED',{'job_id':job_id})
-    return {'job_id':job_id,'workflow_status':'RUNNING'}
+            cur.execute('''SELECT assessment_id,control_id,status,evidence_only FROM agent_jobs
+                           WHERE job_id=%s FOR UPDATE''', (job_id,))
+            parent = cur.fetchone()
+            if not parent or parent[2] != 'INTERRUPTED' or parent[3] is not True:
+                raise ValueError('JOB_NOT_RETRYABLE')
+            cur.execute('SELECT job_id FROM agent_jobs WHERE retried_from=%s', (job_id,))
+            existing = cur.fetchone()
+            if existing:
+                return str(existing[0]), False
+            return _claim_job(cur, str(parent[0]), parent[1], user_id, True, job_id)['job_id'], True
 
 
 def finish_job(job_id: str, result: dict | None, error: str | None = None) -> None:
@@ -378,14 +410,17 @@ def finish_job(job_id: str, result: dict | None, error: str | None = None) -> No
 def get_job(job_id: str) -> dict | None:
     with get_connection() as con:
         with con.cursor() as cur:
-            cur.execute('''SELECT job_id,assessment_id,control_id,status,error_message,started_at,finished_at
+            cur.execute('''SELECT job_id,assessment_id,control_id,status,error_message,started_at,finished_at,
+                                  evidence_only,input_sources,retried_from
                            FROM agent_jobs WHERE job_id=%s''',(job_id,))
             row=cur.fetchone()
     if not row:return None
     return {'job_id':str(row[0]),'assessment_id':str(row[1]),'control_id':row[2],
             'status':row[3],'error_message':row[4],
             'started_at':row[5].isoformat(),
-            'finished_at':row[6].isoformat() if row[6] else None}
+            'finished_at':row[6].isoformat() if row[6] else None,
+            'can_retry':row[3]=='INTERRUPTED' and row[7] is True,
+            'input_sources':row[8], 'retried_from':str(row[9]) if row[9] else None}
 
 
 def get_job_evaluation(job_id: str) -> dict | None:

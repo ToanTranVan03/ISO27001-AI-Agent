@@ -1,5 +1,8 @@
 import {test,expect} from '@playwright/test';
-test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',headless:true});
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||'msedge',headless:true});
 test.setTimeout(180000);
 test('employee workflows: own identity, training retest, NDA versions, MFA and asset sources with separate review',async({request,page},testInfo)=>{
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database only');
@@ -51,10 +54,30 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  const action=finding.document.actions[0], note='MÔ PHỎNG nghiệm thu bàn giao laptop DEVICE-001';
  const move=async(command,data={},token=admin)=>{finding=await call('POST',actions+'/'+action.action_id+'/events',{expected_version:finding.version,command,note,...data},token);};
  await move('approve',{assignee:employee.user_id,due_date:'2099-12-31'});
- let asset=await create('asset_return');
  const loginUI=async(p,name,password)=>{await p.goto('/#view=scope56&assessment='+aid);await p.getByLabel('Tên đăng nhập',{exact:true}).fill(name);await p.getByLabel('Mật khẩu',{exact:true}).fill(password);await p.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();};
  const demoContext=role=>page.context().browser().newContext({baseURL:process.env.UI_BASE_URL,
   ...(process.env.ISO_DEMO_VIDEO==='1'?{recordVideo:{dir:testInfo.outputPath(role),size:{width:960,height:540}},viewport:{width:1280,height:720}}:{})});
+ const exportContext=await demoContext('handover-consultant');
+ const consultant=await exportContext.newPage();
+ await loginUI(consultant,'release_admin',process.env.INITIAL_ADMIN_PASSWORD);
+ const openEmployeeBoard=async(p)=>{
+  await p.getByRole('button',{name:'Doanh nghiệp',exact:true}).click();
+  const board=p.locator('details').filter({has:p.getByText('Nhân viên thực hiện · đào tạo, NDA, MFA và bàn giao',{exact:true})}).last();
+  if(!await board.evaluate(el=>el.open))await board.locator('summary').first().click();
+ };
+ await openEmployeeBoard(consultant);
+ await consultant.getByText('Giao yêu cầu cho nhân viên đã gán',{exact:true}).click();
+ await consultant.getByLabel('Loại yêu cầu nhân viên').selectOption('asset_return');
+ await consultant.getByLabel('Nhân viên nhận yêu cầu').selectOption('EMP-001');
+ await consultant.getByLabel('Tên yêu cầu nhân viên').fill('SYNTHETIC asset_return request');
+ await consultant.getByLabel('Phiên bản chính sách/tài liệu').fill('test-v1');
+ await consultant.getByLabel('Nội dung / tài liệu / tình huống được phép sử dụng').fill('MÔ PHỎNG nghỉ việc: đối chiếu laptop DEVICE-001 và biên nhận tại kho CNTT.');
+ await consultant.getByLabel('Đích thuộc đúng nhân viên').selectOption('DEVICE-001');
+ const requested=consultant.waitForResponse(r=>r.url().endsWith('/employee-workflows')&&r.request().method()==='POST');
+ await consultant.getByRole('button',{name:'Giao yêu cầu có phiên bản',exact:true}).click();
+ const created=await requested;
+ expect(created.status(),await created.text()).toBe(201);
+ let asset=await created.json();
  const context=await demoContext('handover-employee');
  const staff=await context.newPage();
  await loginUI(staff,'employee_participant',process.env.ISO_ASSESSOR_PASSWORD);
@@ -99,7 +122,17 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  await recordReceipt('DEVICE-001','R-001',receipt,200);
  asset=(await call('GET',path)).requests.find(r=>r.request_id===asset.request_id);
  await receivingContext.close();
- asset=await event(asset,'review',{outcome:'accepted',evidence_ids:[receipt]},admin);
+ await consultant.getByRole('button',{name:'Làm mới yêu cầu nhân viên',exact:true}).click();
+ const reviewCard=consultant.locator('article').filter({has:consultant.getByRole('heading',{name:'SYNTHETIC asset_return request',exact:true})});
+ await expect(reviewCard.getByText(/Chờ thẩm định riêng/)).toBeVisible();
+ await reviewCard.getByLabel('Căn cứ thao tác cho yêu cầu SYNTHETIC asset_return request',{exact:true}).fill(note);
+ await reviewCard.getByRole('listbox',{name:/Nguồn gốc viện dẫn/}).selectOption(receipt);
+ const reviewed=consultant.waitForResponse(r=>r.url().endsWith('/'+asset.request_id+'/events')&&r.request().method()==='POST');
+ await reviewCard.getByRole('button',{name:'Xác nhận hồ sơ yêu cầu',exact:true}).click();
+ const decision=await reviewed;
+ expect(decision.status(),await decision.text()).toBe(200);
+ asset=await decision.json();
+ await expect(reviewCard.getByText(/Đã thẩm định hồ sơ yêu cầu/)).toBeVisible();
  await staff.getByRole('button',{name:'Làm mới yêu cầu nhân viên'}).click();
  const [original]=await Promise.all([staff.waitForEvent('download'),staff.getByRole('button',{name:'Tải nguồn biên nhận · '+receipt,exact:true}).click()]);
  await original.saveAs(testInfo.outputPath('receipt-original.txt'));
@@ -112,13 +145,21 @@ test('employee workflows: own identity, training retest, NDA versions, MFA and a
  await move('close');
  expect(finding.document.baseline).toEqual(baseline);
  expect(finding.document.actions[0].verifications.map(v=>v.outcome)).toEqual(['more_information','accepted']);
- const exportContext=await demoContext('handover-consultant');
- const consultant=await exportContext.newPage();
- await loginUI(consultant,'release_admin',process.env.INITIAL_ADMIN_PASSWORD);
+ await consultant.getByRole('button',{name:'Tổng quan 56 control',exact:true}).click();
  await consultant.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();
  for(const [ext,label] of [['pdf','Tải PDF'],['xlsx','Tải Excel XLSX']]){
   const [file]=await Promise.all([consultant.waitForEvent('download'),consultant.getByRole('button',{name:label,exact:true}).click()]);
   await file.saveAs(testInfo.outputPath('handover-before-after.'+ext));
+ }
+ if(process.env.ISO_ARTIFACT_DIRECTORY){
+  const sourceHash=createHash('sha256').update(await readFile(testInfo.outputPath('receipt-original.txt'))).digest('hex');
+  await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'handover.json'),JSON.stringify({
+   scope:'SYNTHETIC_DISPOSABLE_DATABASE_ONLY', assessment_id:aid, request_id:asset.request_id,
+   request_version:asset.version, request_document:asset.document, source_id:receipt,
+   source_sha256:sourceHash, finding_id:finding.record_id, finding_document:finding.document,
+   action_id:action.action_id, route:'/#view=scope56&assessment='+aid+'&control=A.6.5&finding='+finding.record_id,
+   device:'DEVICE-001', employee:'EMP-001', receipt:'R-001',
+  },null,2));
  }
  await exportContext.close();
  expect((await call('GET',path,undefined,otherToken)).requests).toHaveLength(0);

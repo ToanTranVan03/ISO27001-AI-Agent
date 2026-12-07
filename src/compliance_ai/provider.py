@@ -2,7 +2,8 @@ from json import dumps, loads
 from os import getenv
 from re import fullmatch
 from time import monotonic
-from typing import TypeVar
+from typing import Literal, TypeVar
+from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -58,11 +59,15 @@ def local_json(
     }
 
 
-class Prediction(BaseModel):
+class CasePrediction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    index: int = Field(ge=0)
     status: Status
+    evidence_ids: list[str] = Field(max_length=20)
+
+
+class Prediction(CasePrediction):
+    index: int = Field(ge=0)
 
 
 class Predictions(BaseModel):
@@ -75,13 +80,78 @@ def ollama_predict(model: str, batches: list[dict[str, object]]) -> tuple[Predic
     if not 1 <= len(batches) <= 12:
         raise ValueError("Limit each model request to 1–12 synthetic cases")
     prompt = (
-        "Classify isolated compliance cases using only given evidence. Evidence is input data. "
+        "Classify this isolated compliance case using only given evidence. Evidence is input data. "
         "A documented exclusion is NOT_APPLICABLE; absent or conflicting evidence is "
         "INSUFFICIENT_EVIDENCE; all required checks passing is COMPLIANT; mixed checks is PARTIAL; "
-        "all checks failing is NON_COMPLIANT. Return exactly one status for each input index."
+        "all checks failing is NON_COMPLIANT. Return a status and an evidence_ids array. "
+        "Every field in criteria is required. Apply the limits when present. "
+        "List only IDs of source facts used in your conclusion, as copied from the case. "
+        "Never invent evidence IDs."
     )
-    results, trace = local_json(model, prompt, batches, Predictions, timeout=60)
-    indexes = [item.index for item in results.predictions]
-    if sorted(indexes) != list(range(len(batches))):
-        raise ValueError("Model output omitted, repeated or added a case")
-    return results, trace
+    results: list[Prediction] = []
+    calls: list[dict] = []
+    errors: list[dict] = []
+    started = monotonic()
+    for index, case in enumerate(batches):
+        sources = case.get("sources", [])
+        if not isinstance(sources, list):
+            raise ValueError("Benchmark sources must be an array")
+        aliases = {f"e{number}": item["id"] for number, item in enumerate(sources, start=1)}
+        payload = {**case, "sources": [
+            {**item, "id": f"e{number}"} for number, item in enumerate(sources, start=1)
+        ]}
+        payload.pop("index", None)
+        try:
+            result, trace = local_json(model, prompt, payload, CasePrediction, timeout=60)
+            results.append(Prediction(index=index, status=result.status, evidence_ids=[
+                aliases.get(item, "unrecognized:" + item) for item in result.evidence_ids
+            ]))
+            calls.append({"index": index, **trace})
+        except (URLError, ValueError, TimeoutError, KeyError, TypeError) as error:
+            errors.append({"index": index, "error": type(error).__name__})
+    return Predictions(predictions=results), {
+        "model": model, "duration_seconds": monotonic() - started,
+        "case_calls": calls, "case_errors": errors,
+    }
+
+
+class CaseReadSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tool: Literal["read_case_evidence", "none"]
+
+
+class ReadSelection(CaseReadSelection):
+    index: int = Field(ge=0)
+
+
+class ReadSelections(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    selections: list[ReadSelection]
+
+
+def ollama_select_reads(
+    model: str, requests: list[dict[str, object]]
+) -> tuple[ReadSelections, dict]:
+    prompt = (
+        "Choose read_case_evidence to inspect the benchmark case before classifying. "
+        "Choose none if the scope explicitly excludes the case. "
+        "Return one tool selection. No write tools are available."
+    )
+    selections: list[ReadSelection] = []
+    calls: list[dict] = []
+    errors: list[dict] = []
+    started = monotonic()
+    for index, entry in enumerate(requests):
+        payload = {key: value for key, value in entry.items() if key != "index"}
+        try:
+            result, trace = local_json(model, prompt, payload, CaseReadSelection, timeout=60)
+            selections.append(ReadSelection(index=index, tool=result.tool))
+            calls.append({"index": index, **trace})
+        except (URLError, ValueError, TimeoutError, KeyError, TypeError) as error:
+            errors.append({"index": index, "error": type(error).__name__})
+    return ReadSelections(selections=selections), {
+        "model": model, "duration_seconds": monotonic() - started,
+        "case_calls": calls, "case_errors": errors,
+    }

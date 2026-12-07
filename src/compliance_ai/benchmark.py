@@ -8,7 +8,7 @@ from pathlib import Path
 from time import monotonic
 from typing import Literal
 from urllib.error import URLError
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5
 
 import psycopg
 from psycopg.rows import dict_row
@@ -17,7 +17,7 @@ from sqlalchemy.engine import make_url
 from compliance_ai.admin import privileged_connection
 from compliance_ai.assessments import CaseValue, case_result, research_catalog
 from compliance_ai.catalog import Policy
-from compliance_ai.provider import ollama_predict
+from compliance_ai.provider import Prediction, ollama_predict, ollama_select_reads
 from compliance_ai.rules import Status
 
 METHODS = ("M1", "M2", "M3", "M4")
@@ -46,8 +46,7 @@ def load_inputs(split: str, limit: int, max_cases: int) -> list[BenchCase]:
                 SELECT DISTINCT company_id FROM app_data.sim_cases
                 WHERE split=%s ORDER BY company_id LIMIT %s
             ), cases AS (
-                SELECT c.*, p.document,
-                row_number() OVER (PARTITION BY c.company_id ORDER BY c.id) AS seq
+                SELECT c.*, p.document
                 FROM app_data.sim_cases c JOIN tenants t USING (company_id)
                 JOIN app_data.policy_versions p ON (p.company_id,p.version) =
                     (c.company_id,c.policy_version) WHERE c.split=%s
@@ -56,11 +55,44 @@ def load_inputs(split: str, limit: int, max_cases: int) -> list[BenchCase]:
                 document,evidence AS facts,observed_at,exclusion_reason AS exclusion,
                 (SELECT count(*) FROM app_data.employees e WHERE e.company_id=cases.company_id)
                     AS employees
-            FROM cases WHERE seq<=%s ORDER BY tenant,seq
+            FROM cases ORDER BY tenant,md5(id::text),id
         """,
-            (split, limit, split, max_cases),
+            (split, limit, split),
         )
-        return [BenchCase(**row) for row in cursor]
+        by_tenant: dict[UUID, list[BenchCase]] = {}
+        for row in cursor:
+            item = BenchCase(**row)
+            by_tenant.setdefault(item.tenant, []).append(item)
+    required = {item.id: set(item.required_evidence) for item in research_catalog().criteria}
+    return [
+        case for group in by_tenant.values()
+        for case in evidence_sample(group, required, max_cases)
+    ]
+
+
+def evidence_sample(
+    group: list[BenchCase], required: dict[str, set[str]], limit: int
+) -> list[BenchCase]:
+    """Small smoke sets include distinct evidence shapes without reading expected labels."""
+    if len(group) <= limit:
+        return group
+    representatives: dict[str, BenchCase] = {}
+    for case in group:
+        if case.exclusion:
+            shape = "scope_exclusion"
+        elif required[case.criterion] - case.facts.keys():
+            shape = "missing_fields"
+        elif any(isinstance(value, list) and len(set(value)) > 1
+                 for value in case.facts.values()):
+            shape = "conflicting_values"
+        elif any(isinstance(value, int) and value <= 0 for value in case.facts.values()):
+            shape = "false_or_nonpositive_observation"
+        else:
+            shape = "observed"
+        representatives.setdefault(shape, case)
+    selected = list(representatives.values())
+    seen = {case.id for case in selected}
+    return (selected + [case for case in group if case.id not in seen])[:limit]
 
 
 def independent_labels(identifiers: list[UUID]) -> dict[UUID, Status]:
@@ -128,6 +160,24 @@ def score_predictions(pairs: list[tuple[Status, Status]]) -> dict[str, object]:
     }
 
 
+def case_sources(case: BenchCase) -> list[dict]:
+    return [
+        {"id": str(uuid5(case.id, f"{key}/{index}")), "field": key, "value": value}
+        for key, values in case.facts.items()
+        for index, value in enumerate(values if isinstance(values, list) else [values])
+    ]
+
+
+def mock_prediction(index: int, case: BenchCase, sources: list[dict]) -> Prediction:
+    status = (
+        Status.NA if case.exclusion else
+        Status.UNKNOWN if not sources else
+        Status.NON_COMPLIANT if any(item["value"] is False for item in sources) else
+        Status.COMPLIANT
+    )
+    return Prediction(index=index, status=status, evidence_ids=[item["id"] for item in sources])
+
+
 def run_benchmark(
     mode: Mode,
     split: str,
@@ -148,71 +198,150 @@ def run_benchmark(
     rubric = research_catalog()
     criteria = {criterion.id: criterion for criterion in rubric.criteria}
     control_names = {control.id: control.title for control in rubric.controls}
-    rules = {
-        case.id: case_result(
-            criteria[case.criterion],
-            Policy.model_validate(case.document),
-            case.id,
-            case.facts,
-            case.observed_at,
-            case.exclusion,
-        ).status
-        for case in cases
-    }
-    llm_outputs: dict[UUID, Status] = {}
-    failures = []
-    traces = []
+    root = Path(getenv("COMPLIANCE_BENCHMARK_OUTPUT", "artifacts/benchmarks")) / str(uuid4())
+    root.mkdir(parents=True, exist_ok=False)
+    snapshot = dumps(
+        [asdict(case) for case in cases], sort_keys=True, ensure_ascii=False, default=str
+    )
+    (root / "snapshot.json").write_bytes(snapshot.encode("utf-8"))
+    rubric_snapshot = rubric.model_dump_json(indent=2)
+    (root / "rubric.json").write_bytes(rubric_snapshot.encode("utf-8"))
+    failures: list[dict] = []
+    traces: list[dict] = []
+    predictions: dict[str, dict[UUID, Status]] = {}
+    decision_records: list[dict] = []
+    tool_records: list[dict] = []
+    measurements: dict[str, dict] = {}
     started = monotonic()
     by_tenant: dict[UUID, list[BenchCase]] = {}
     for item in cases:
         by_tenant.setdefault(item.tenant, []).append(item)
-    for tenant, group in by_tenant.items():
-        if mode == "mock":
-            for item in group:
-                llm_outputs[item.id] = (
-                    Status.NA
-                    if item.exclusion
-                    else Status.NON_COMPLIANT
-                    if any(value is False for value in item.facts.values())
-                    else Status.COMPLIANT
-                )
-        elif any(method != "M1" for method in methods):
-            payload = []
-            for index, item in enumerate(group):
-                criterion = criteria[item.criterion]
-                payload.append(
-                    {
-                        "index": index,
-                        "criteria": criterion.required_evidence,
-                        "rubric_reference": {
-                            ref: control_names[ref] for ref in criterion.control_ids
-                        },
-                        "limits": {key: item.document.get(key) for key in criterion.policy_keys},
-                        "facts": item.facts,
-                        "scope_exclusion": item.exclusion,
-                    }
-                )
-            try:
-                model_output, trace = ollama_predict(model, payload)
-                llm_outputs.update(
-                    {group[item.index].id: item.status for item in model_output.predictions}
-                )
-                traces.append({"tenant": str(tenant), **trace})
-            except (URLError, ValueError, TimeoutError, KeyError, TypeError) as error:
-                failures.append({"tenant": str(tenant), "error": type(error).__name__})
-    predictions = {}
+
     for method in methods:
-        outputs = {}
-        for case in cases:
-            proposed = llm_outputs.get(case.id, Status.UNKNOWN)
-            if method == "M1":
-                result = rules[case.id]
-            elif method == "M4":
-                result = rules[case.id] if rules[case.id] == proposed else Status.UNKNOWN
-            else:
-                result = proposed
-            outputs[case.id] = result
-        predictions[method] = outputs
+        method_start = monotonic()
+        outputs = predictions[method] = {}
+        cited_cases = proposed_citations = valid_citations = 0
+        for tenant, group in by_tenant.items():
+            proposed: dict[int, Prediction] = {}
+            selected: dict[int, str] = {}
+            input_sources: dict[int, list[dict]] = {}
+            try:
+                if method in ("M3", "M4"):
+                    if mode == "llm":
+                        selections, trace = ollama_select_reads(model, [
+                            {"index": index, "criterion": case.criterion,
+                             "scope_excluded": bool(case.exclusion)}
+                            for index, case in enumerate(group)
+                        ])
+                        selected = {item.index: item.tool for item in selections.selections}
+                        traces.append({"method": method, "tenant": str(tenant),
+                                       "phase": "tool_selection", **trace})
+                        failures.extend({
+                            "method": method, "tenant": str(tenant), "phase": "tool_selection",
+                            "case_id": str(group[item["index"]].id), "error": item["error"],
+                        } for item in trace.get("case_errors", []))
+                    else:
+                        selected = {index: "none" if case.exclusion else "read_case_evidence"
+                                    for index, case in enumerate(group)}
+                for index, case in enumerate(group):
+                    if method in ("M1", "M2") or selected.get(index) == "read_case_evidence":
+                        input_sources[index] = case_sources(case)
+                    else:
+                        input_sources[index] = []
+                    if method in ("M3", "M4"):
+                        tool_records.append({
+                            "method": method, "case_id": str(case.id),
+                            "tool": selected.get(index),
+                            "execution": (
+                                "read_completed" if selected.get(index) == "read_case_evidence"
+                                else "no_read_selected" if index in selected else "selection_failed"
+                            ),
+                            "source_ids": [source["id"] for source in input_sources[index]],
+                            "action": None, "verification": None,
+                        })
+                if method != "M1" and mode == "llm":
+                    payload: list[dict[str, object]] = []
+                    for index, case in enumerate(group):
+                        criterion = criteria[case.criterion]
+                        payload.append({
+                            "index": index,
+                            "criteria": criterion.required_evidence,
+                            "rubric_reference": {
+                                ref: control_names[ref] for ref in criterion.control_ids
+                            },
+                            "limits": {
+                                key: case.document.get(key) for key in criterion.policy_keys
+                            },
+                            "sources": input_sources[index], "scope_exclusion": case.exclusion,
+                        })
+                    model_output, trace = ollama_predict(model, payload)
+                    proposed = {item.index: item for item in model_output.predictions}
+                    traces.append({"method": method, "tenant": str(tenant),
+                                   "phase": "classification", **trace})
+                    failures.extend({
+                        "method": method, "tenant": str(tenant),
+                        "case_id": str(group[item["index"]].id), "error": item["error"],
+                    } for item in trace.get("case_errors", []))
+                elif method != "M1":
+                    proposed = {
+                        index: mock_prediction(index, case, input_sources[index])
+                        for index, case in enumerate(group)
+                    }
+            except (URLError, ValueError, TimeoutError, KeyError, TypeError) as error:
+                failures.append({"method": method, "tenant": str(tenant),
+                                 "error": type(error).__name__, "message": str(error)[:300]})
+
+            for index, case in enumerate(group):
+                sources = input_sources.get(index, [])
+                prediction = proposed.get(index)
+                rule_result = None
+                if method in ("M1", "M4"):
+                    has_read = method == "M1" or selected.get(index) == "read_case_evidence"
+                    facts = case.facts if has_read else {}
+                    rule_result = case_result(
+                        criteria[case.criterion], Policy.model_validate(case.document),
+                        case.id, facts, case.observed_at, case.exclusion,
+                    )
+                possible = {source["id"] for source in sources}
+                raw_ids = list(dict.fromkeys(
+                    prediction.evidence_ids if prediction else
+                    rule_result.evidence_ids if method == "M1" and rule_result else []
+                ))
+                accepted_ids = [item for item in raw_ids if item in possible]
+                result = prediction.status if prediction else Status.UNKNOWN
+                gate = None
+                if method == "M1" and rule_result:
+                    result = rule_result.status
+                elif method == "M4" and rule_result:
+                    if rule_result.status != result:
+                        result, gate = Status.UNKNOWN, "model_rubric_disagreement"
+                    elif set(accepted_ids) != set(raw_ids) or (
+                        result not in (Status.UNKNOWN, Status.NA)
+                        and not set(rule_result.evidence_ids) <= set(accepted_ids)
+                    ):
+                        result, gate = Status.UNKNOWN, "unsupported_citations"
+                outputs[case.id] = result
+                proposed_citations += len(raw_ids)
+                valid_citations += len(accepted_ids)
+                cited_cases += bool(accepted_ids)
+                decision_records.append({
+                    "method": method, "id": str(case.id), "prediction": result,
+                    "proposed": prediction.status if prediction else None,
+                    "rule_status": rule_result.status if rule_result else None,
+                    "rule_rationale": rule_result.rationale if rule_result else None,
+                    "proposed_evidence_ids": raw_ids, "evidence_ids": accepted_ids, "gate": gate,
+                })
+        measurements[method] = {
+            "n_cases": len(cases), "duration_seconds": monotonic() - method_start,
+            "cases_with_valid_citations": cited_cases, "proposed_citations": proposed_citations,
+            "valid_citations": valid_citations,
+            "citation_id_validity": (
+                valid_citations / proposed_citations if proposed_citations else None
+            ),
+            "tools_called": sum(r["method"] == method and r["execution"] == "read_completed"
+                                for r in tool_records) if method in ("M3", "M4") else None,
+            "action_metrics": None, "verification_metrics": None,
+        }
 
     labels = independent_labels([case.id for case in cases])
     if set(labels) != {case.id for case in cases}:
@@ -222,6 +351,10 @@ def run_benchmark(
         for method, outputs in predictions.items()
     }
     for method, outputs in predictions.items():
+        metrics[method].update(measurements[method])
+        metrics[method]["exact_matches"] = sum(
+            labels[case.id] == outputs[case.id] for case in cases
+        )
         strata: dict[str, dict[str, list[tuple[Status, Status]]]] = {
             key: {} for key in ("by_scenario", "by_policy", "by_size", "by_pillar", "by_tenant")
         }
@@ -245,8 +378,6 @@ def run_benchmark(
                 for field, groups in strata.items()
             }
         )
-    root = Path("artifacts/benchmarks") / str(uuid4())
-    root.mkdir(parents=True, exist_ok=False)
 
     def save_json(name: str, data: object) -> None:
         (root / name).write_text(dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -263,15 +394,10 @@ def run_benchmark(
             "methods": list(methods),
             "tenants": len(by_tenant),
             "cases": len(cases),
-            "snapshot_sha256": sha256(
-                dumps(
-                    [asdict(case) for case in cases],
-                    sort_keys=True,
-                    ensure_ascii=False,
-                    default=str,
-                ).encode()
-            ).hexdigest(),
+            "snapshot_sha256": sha256(snapshot.encode("utf-8")).hexdigest(),
+            "rubric_sha256": sha256(rubric_snapshot.encode("utf-8")).hexdigest(),
             "limits": {"tenants": limit, "cases_per_tenant": max_cases},
+            "case_selection": "evidence shapes first, stable case-ID hash; no evaluator labels",
             "model": model if mode == "llm" else None,
             "generated_at": datetime.now(UTC).isoformat(),
             "duration_seconds": monotonic() - started,
@@ -280,10 +406,12 @@ def run_benchmark(
             "policy_versions": sorted(
                 set((case.document["id"], case.document["version"]) for case in cases)
             ),
-            "scope": "structured detection only; M2/M3 share outputs; no action metrics",
+            "scope": "synthetic detection, scoped research rubric and typed read-only tools",
+            "limitations": "No licensed ISO retrieval, approved writes or action poststate",
+            "model_options": {"seed": 42, "temperature": 0} if mode == "llm" else None,
             "m4_policy": "abstain on model/rule conflict",
             "generator_version": 1,
-            "prompt_version": 1,
+            "prompt_version": 2,
         },
     )
     save_json("metrics.json", metrics)
@@ -312,14 +440,8 @@ def run_benchmark(
             for item in cases
         ],
     )
-    save_jsonl(
-        "predictions.jsonl",
-        [
-            {"method": method, "id": str(identifier), "prediction": status}
-            for method, outputs in predictions.items()
-            for identifier, status in outputs.items()
-        ],
-    )
+    save_jsonl("predictions.jsonl", decision_records)
+    save_jsonl("tools.jsonl", tool_records)
     save_jsonl("failures.jsonl", failures)
     csv_rows = [",".join(columns)] + [
         ",".join(
@@ -334,9 +456,10 @@ def run_benchmark(
     (root / "metrics.csv").write_text("\n".join(csv_rows) + "\n", encoding="utf-8")
     (root / "report.md").write_text(
         f"# Benchmark {label}\n\n{len(cases)} ca trên {len(by_tenant)} doanh nghiệp mô phỏng. "
-        "Phạm vi đo là phát hiện có cấu trúc. M2 và M3 dùng chung dự đoán phát hiện. "
-        "Chỉ số hành động chưa được đo. Phương pháp M4 từ chối kết luận khi mô hình và quy tắc "
-        "mâu thuẫn. Không suy rộng kết quả sang dữ liệu hoặc người dùng thật.\n",
+        "M1 dùng quy tắc. M2 đọc dữ liệu tĩnh. M3 và M4 tự chọn phép đọc chỉ đọc, "
+        "sau đó tạo dự đoán riêng. M4 đối chiếu quy tắc và kiểm tra viện dẫn. "
+        "Chỉ số thay đổi trạng thái và xác minh sau thay đổi là N/A trong bộ ca này. "
+        "Căn cứ chấm là rubric nghiên cứu đã khóa.\n",
         encoding="utf-8",
     )
     return root

@@ -352,7 +352,7 @@ def progress(assessment_id: UUID, user: dict = Depends(require_user)):
 def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence_only: bool = False) -> None:
     """Prototype in-process worker. Persistent lock/job survives browser refresh.
 
-    API process restart marks interrupted jobs FAILED and unlocks controls.
+    API process restart marks unfinished jobs INTERRUPTED and unlocks controls.
     Production should replace this with an external queue/worker.
     """
     try:
@@ -413,7 +413,9 @@ def start_agent(assessment_id: UUID, control_id: str, user: dict = Depends(requi
     if database.get_control(control_id) is None:
         raise HTTPException(404,detail='Không tìm thấy control.')
     try:
-        job = teamwork.claim_job(str(assessment_id),control_id,user['user_id'])
+        job = teamwork.claim_job(str(assessment_id),control_id,user['user_id'],True) if evidence_only else (
+            teamwork.claim_job(str(assessment_id),control_id,user['user_id'])
+        )
     except ValueError as exc:
         raise HTTPException(409,detail='Control đang chạy bởi thành viên khác hoặc không tồn tại.') from exc
     try:
@@ -445,6 +447,24 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         if criteria:
             evaluation = {**evaluation, 'criterion_report': criteria}
     return {**data, **evaluation, 'report_scope': 'ISO/IEC 27001:2022 assessment evidence'}
+
+
+@router.post('/jobs/{job_id}/retry', status_code=202)
+def retry_job(job_id: UUID, user: dict = Depends(require_user)):
+    previous = job(job_id, user)
+    try:
+        new_id, created = teamwork.retry_interrupted_job(str(job_id), user['user_id'])
+    except ValueError as exc:
+        detail = ('Chỉ chạy lại lượt hồ sơ đã thu bị gián đoạn. Với lượt cũ, hãy mở control và tạo lượt mới.'
+                  if str(exc) == 'JOB_NOT_RETRYABLE' else 'Control đang được xử lý. Hãy thử lại sau.')
+        raise HTTPException(409, detail=detail) from exc
+    if created:
+        try:
+            executor.submit(execute_agent_job, new_id, previous['assessment_id'], previous['control_id'], True)
+        except RuntimeError as exc:
+            teamwork.finish_job(new_id, None, 'Không thể khởi tạo worker.')
+            raise HTTPException(503, detail='Worker không khả dụng.') from exc
+    return teamwork.get_job(new_id)
 
 
 @router.get('/assessments/{assessment_id}/controls/{control_id}/history')

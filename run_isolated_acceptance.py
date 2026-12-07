@@ -4,11 +4,14 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
 import time
 from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -57,6 +60,12 @@ def serve():
     a8_api.STORE=directory/'a8-study'
     source_intake.ORIGINALS=directory/'evidence-originals'
     control_packages.ROOT=directory/'evidence-packages'
+    if os.environ.get('ISO_CLEAN_DEMO') == '1':
+        model = os.environ.get('ISO_CLEAN_DEMO_MODEL')
+        os.environ.update(OLLAMA_HOST='http://127.0.0.1:11434', OLLAMA_MODEL=model or 'test-only')
+        if not model:
+            from agent_core import graph_builder
+            graph_builder.ollama.Client = SmokeModel
     if os.environ.get('ISO_TEST_A88_NOOP')=='1':
         from functools import partial
         from lab_a8 import software_update_demo
@@ -66,12 +75,143 @@ def serve():
     uvicorn.run(app,host='127.0.0.1',port=int(os.environ['ISO_ISOLATED_PORT']),access_log=False)
 
 
+class SmokeModel:
+    """Fixture for transport tests. No model or professional judgment is measured."""
+
+    def __init__(self, **kwargs):
+        pass
+
+    def chat(self, *, messages, **kwargs):
+        content = messages[-1]['content']
+        if content.startswith('{'):
+            selector = json.loads(content)
+            assert selector['control'] == 'A.6.1'
+            return {'message': {'content': json.dumps({
+                'tool': 'read_configuration'
+                if 'read_configuration' in selector['tools'] else 'finish',
+                'reason': 'MOCK_TEST_ONLY',
+            })}}
+        if os.environ.get('ISO_TEST_PAUSE_AGENT') == '1':
+            time.sleep(90)
+        packed = json.loads(content.split('Bằng chứng: ', 1)[1])
+        evidence_ids = [item['evidence_id'] for item in packed]
+        return {'message': {'content': json.dumps({
+            'status': 'Insufficient Evidence', 'confidence': 0.0,
+            'rationale': 'MOCK_TEST_ONLY · Hồ sơ mô phỏng chưa đủ căn cứ thẩm định.',
+            'evidence_ids': evidence_ids,
+        }, ensure_ascii=False)}}
+
+
 def stop_backend(child):
     if child is None or child.poll() is not None:return
     if os.name=='nt':subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True,timeout=15)
     else:child.terminate()
     try:child.wait(timeout=10)
     except subprocess.TimeoutExpired:child.kill();child.wait(timeout=10)
+
+
+def verify_job_retry(env, restart, directory):
+    """Interrupt a running graph on the isolated API, then race two retry requests."""
+    validate_database(env['ISO_ISOLATED_DBNAME'], env['ISO_SOURCE_DBNAME'])
+    base = env['UI_BASE_URL']
+    with requests.Session() as session:
+        def call(method, path, **kwargs):
+            response = session.request(method, base + path, timeout=15, **kwargs)
+            response.raise_for_status()
+            return response.json()
+
+        login = call('POST', '/api/auth/login', json={
+            'username': 'release_admin', 'password': env['INITIAL_ADMIN_PASSWORD'],
+        })
+        session.headers['Authorization'] = 'Bearer ' + login['access_token']
+        aid = call('GET', '/api/assessments')[0]['assessment_id']
+        control = 'A.6.1'
+        campaign = f'/api/assessments/{aid}'
+        scope = f'{campaign}/enterprise/scope56'
+        type_name = next(row for row in call('GET', scope)['controls']
+                         if row['control_id'] == control)['expected_evidence_types'][0]
+
+        def upload(filename, raw):
+            result = call('POST', f'{scope}/controls/{control}/sources/upload',
+                          data={'evidence_type': type_name, 'origin': 'SYNTHETIC retry fixture'},
+                          files={'file': (filename, raw.encode(), 'text/plain')})
+            assert result['original_sha256'] == sha256(raw.encode()).hexdigest()
+            return result['evidence_id']
+
+        source_before = upload('before.txt', 'Synthetic ABC record before the interrupted evaluation.')
+        env['ISO_TEST_PAUSE_AGENT'] = '1'
+        restart()
+        old = call('POST', f'{campaign}/controls/{control}/run?evidence_only=true')['job_id']
+        assert call('GET', f'/api/jobs/{old}')['status'] == 'RUNNING'
+        env.pop('ISO_TEST_PAUSE_AGENT')
+        restart()
+        previous = call('GET', f'/api/jobs/{old}')
+        assert previous['status'] == 'INTERRUPTED' and previous['can_retry']
+        assert previous['error_message'] == 'API restarted during evaluation'
+        source_after = upload('after.txt', 'Synthetic ABC follow-up record added after the API restart.')
+        assert source_after not in {row['evidence_id'] for row in previous['input_sources']}
+        path = f'/api/jobs/{old}/retry'
+
+        def retry():
+            result = requests.post(base + path, headers=dict(session.headers), timeout=15)
+            assert result.status_code == 202, result.text
+            return result.json()['job_id']
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first, second = pool.submit(retry), pool.submit(retry)
+            new = first.result()
+            assert second.result() == new and new != old
+        for _ in range(80):
+            current = call('GET', f'/api/jobs/{new}')
+            if current['status'] != 'RUNNING':
+                break
+            time.sleep(0.25)
+        assert current['status'] == 'SUCCEEDED', current
+        assert current['retried_from'] == old
+        report = call('GET', f'/api/jobs/{new}/report')
+        assert {source_before, source_after} <= set(report['evidence_ids'])
+        assert source_after in {row['evidence_id'] for row in report['input_sources']}
+        assert call('GET', f'/api/jobs/{old}') == previous and retry() == new
+        with psycopg.connect(env['DATABASE_URL']) as con:
+            assert con.execute('SELECT count(*) FROM evaluations WHERE agent_job_id=%s', (new,)).fetchone() == (1,)
+            assert con.execute('SELECT count(*) FROM agent_jobs WHERE retried_from=%s', (old,)).fetchone() == (1,)
+            progress = con.execute('SELECT active_job_id FROM control_progress WHERE assessment_id=%s AND control_id=%s',
+                                   (aid, control)).fetchone()
+            assert progress == (None,)
+        runner = ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
+        with (directory/'retry-browser.log').open('w', encoding='utf-8') as log:
+            subprocess.run(
+                ['node', str(runner), 'test', 'tests/live-job-retry.spec.js',
+                 '--workers=1', '--reporter=list', '--output', str(directory/'retry-browser')],
+                cwd=ROOT/'frontend-react', check=True, timeout=90, stdout=log,
+                stderr=subprocess.STDOUT, env=env | {
+                    'ISO_RETRY_OLD_JOB': old, 'ISO_RETRY_NEW_JOB': new,
+                    'ISO_RETRY_ASSESSMENT': aid, 'ISO_RETRY_NEW_SOURCE': source_after,
+                },
+            )
+        return {'interrupted': previous, 'retry_report': report, 'added_source': source_after,
+                'duplicate_requests_same_job': True, 'one_persisted_evaluation': True,
+                'control_unlocked': True, 'browser_history_verified': True}
+
+
+def verify_handover_database(env, directory):
+    proof = json.loads((directory/'handover.json').read_text(encoding='utf-8'))
+    with psycopg.connect(env['DATABASE_URL']) as con:
+        row = con.execute('''SELECT version,document FROM employee_workflow_requests
+                             WHERE assessment_id=%s AND request_id=%s''',
+                          (proof['assessment_id'], proof['request_id'])).fetchone()
+        assert row and row[0] == proof['request_version'] and row[1] == proof['request_document']
+        assert row[1]['state'] == 'REVIEWED' and row[1]['target_id'] == 'DEVICE-001'
+        assert con.execute('''SELECT sha256_hash FROM evidence WHERE assessment_id=%s
+                              AND control_id='A.6.5' AND evidence_id=%s''',
+                           (proof['assessment_id'], proof['source_id'])).fetchone() == (proof['source_sha256'],)
+        finding = con.execute('''SELECT document FROM remediation_records WHERE
+                                 assessment_id=%s AND record_id=%s''',
+                              (proof['assessment_id'], proof['finding_id'])).fetchone()
+        assert finding and finding[0] == proof['finding_document']
+    return {key: value for key, value in proof.items() if not key.endswith('_document')} | {
+        'postgres_matches_browser': True, 'fictional_data': True, 'database_retained': False,
+    }
 
 
 def verify_restart(env,restart):
@@ -249,6 +389,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute',action='store_true',help='Create, test and drop only a disposable database')
     parser.add_argument('--output')
+    parser.add_argument('--artifact-dir', type=Path)
+    parser.add_argument('--clean-demo', action='store_true', help='Run the browser smoke with generated sources')
+    parser.add_argument('--verify-job-retry', action='store_true')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
@@ -284,6 +427,7 @@ def main():
     if args.handover_only and not args.employee_workflows:parser.error('--handover-only requires --employee-workflows')
     if args.remediation_only and not args.remediation:parser.error('--remediation-only requires --remediation')
     if not args.execute:parser.error('--execute is required')
+    if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
     if args.keep_a88_draft and not output.resolve().is_relative_to((ROOT/'work').resolve()):
@@ -305,6 +449,11 @@ def main():
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
     if args.remediation_only or args.a88_react_remediation:
         env['ISO_MFA_DEMO_ENABLED']='1'
+    if args.clean_demo:
+        env['ISO_CLEAN_DEMO']='1'
+        report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
+    if args.artifact_dir:
+        env['ISO_ARTIFACT_DIRECTORY'] = str(directory)
     if args.a88_react_remediation:
         env['ISO_TEST_A88_REACT_LINK']='1'
     if args.a88_react_only or args.a819_react_only:
@@ -323,6 +472,10 @@ def main():
         with connection.cursor() as cur:
             result={}
             for table in ('evidence','evaluations','team_users'):
+                cur.execute('SELECT to_regclass(%s)', (table,))
+                if cur.fetchone()[0] is None:
+                    result[table]=None
+                    continue
                 cur.execute(sql.SQL('SELECT COUNT(*) FROM {}').format(sql.Identifier(table)))
                 result[table]=cur.fetchone()[0]
             return result
@@ -348,6 +501,7 @@ def main():
                 runner=ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
                 specs=['tests/live-isolated.spec.js']+(['tests/live-orchestration.spec.js'] if args.extended else [])+(['tests/live-remediation.spec.js'] if args.remediation else [])+(['tests/live-z-governance.spec.js'] if args.governance else [])+(['tests/live-zz-clients.spec.js'] if args.clients else [])+(['tests/live-zzz-employee-workflows.spec.js'] if args.employee_workflows else [])
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
+                if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
@@ -367,6 +521,10 @@ def main():
                 (directory/'browser.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
                 report['browser_exit_code']=result.returncode
                 report['passed']=result.returncode==0
+                if args.verify_job_retry and report['passed']:
+                    report['job_retry'] = verify_job_retry(env, restart, directory)
+                if args.handover_only and report['passed'] and args.artifact_dir:
+                    report['handover'] = verify_handover_database(env, directory)
                 if args.remediation and result.returncode==0:
                     def remediation_snapshot():
                         s=requests.Session();login=s.post(env['UI_BASE_URL']+'/api/auth/login',json={'username':'release_admin','password':env['INITIAL_ADMIN_PASSWORD']},timeout=15)
@@ -442,6 +600,16 @@ def main():
                 admin.execute(sql.SQL('DROP DATABASE {} WITH (FORCE)').format(sql.Identifier(name)))
                 report['database_dropped']=True
     report['passed']=report['passed'] and (report['database_dropped'] or keep) and report['main_table_counts_unchanged']
+    if args.artifact_dir:
+        args.artifact_dir.mkdir(parents=True, exist_ok=False)
+        for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json'):
+            file = directory / filename
+            if file.is_file():
+                shutil.copyfile(file, args.artifact_dir / filename)
+        for filename in ('handover-before-after.pdf', 'handover-before-after.xlsx', 'receipt-original.txt'):
+            file = next(directory.glob(f'browser-results/*/{filename}'), None)
+            if file:
+                shutil.copyfile(file, args.artifact_dir / filename)
     report['note']='Synthetic integration test only. Real requests on a disposable database; no member grades, source validation or professional SoA approval.'
     output.parent.mkdir(parents=True,exist_ok=True)
     with output.open('x',encoding='utf-8') as stream:json.dump(report,stream,ensure_ascii=False,indent=2)

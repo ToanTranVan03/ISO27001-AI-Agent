@@ -45,31 +45,56 @@ Mã giao diện ở `frontend-react/`, API ở `backend/`, luồng Agent ở `ag
 
 Bộ lịch sử có **214/216 lượt khớp đáp án thiết kế** trên 108 ca. Chấm độc lập A.8.8 có **0/2 tiêu chí có nhãn hợp lệ**, tỷ lệ khớp chuyên gia để trống. SoA của đợt chính vẫn ở trạng thái dự thảo. [Báo cáo, minh chứng và các đầu vào còn chờ](docs/CHOT_BAO_VE_A88_A819_A816.md)
 
-## Chạy cục bộ
+## Cài từ bản clone mới
 
-Chuẩn bị môi trường Python, Node.js, Docker Desktop và Ollama. CI của repo dùng Python 3.11 và Node.js 24. Trước khi chạy lần đầu, chuẩn bị `.venv` và cấu hình `.env` theo DB cục bộ. Dùng cấu hình `INITIAL_ADMIN_*` trong `.env` cho tài khoản khởi tạo. [Hướng dẫn chạy trên máy](CHAY_LOCAL.md)
-
-Từ thư mục gốc của repo, chạy trong PowerShell.
+Chuẩn bị Python 3.11 trở lên, Node.js 24, Microsoft Edge và Docker Desktop ở chế độ Linux containers. Mở Docker Desktop và kiểm tra daemon bằng `docker info --format '{{.OSType}}'`. Kết quả cần là `linux`. Lần đầu cần tải phụ thuộc Python, npm và ảnh `pgvector/pgvector:pg16` nếu máy chưa có. Chạy các lệnh từ thư mục gốc repo trong PowerShell.
 
 ```powershell
-docker compose -f docker-compose.enterprise-lab.yml up -d postgres
-docker compose -f docker-compose.a8.yml up -d
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
 npm.cmd --prefix frontend-react ci
 npm.cmd --prefix frontend-react run build
+```
+
+`requirements.txt` dùng các phiên bản trong `requirements.lock` và bổ sung bộ đọc, xuất bằng chứng cùng client Ollama. `requirements-dev.txt` dùng cùng bộ phiên bản để chạy test và CI.
+
+### Demo tổng hợp có thể chạy lại
+
+Có thể dùng Chromium thay Edge bằng cách chạy `npm.cmd --prefix frontend-react exec -- playwright install chromium` một lần và bỏ dòng đặt kênh Edge dưới đây.
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe scripts/check_disposable.py demo --headed --output work/demo-sach
+Get-Content work/demo-sach/browser/clean-demo.json -Raw -Encoding utf8 | ConvertFrom-Json | Select-Object job_id, control_id, conclusion, evidence_ids
+```
+
+Runner tạo PostgreSQL tạm trên loopback, tự đăng nhập, nộp một nguồn tổng hợp A.6.1, chạy Agent, kiểm bằng chứng và tải JSON. Cổng thử và tài khoản dùng trong phiên do runner tạo, DB được dọn khi kết thúc. Lượt mặc định gắn nhãn `MOCK_TEST_ONLY`. Dùng một thư mục đầu ra mới cho mỗi lần chạy.
+
+Để chạy mô hình thật, cài và mở Ollama, tải mô hình bằng `ollama pull qwen2.5:7b` rồi kiểm tra bằng `ollama list`. Chạy lệnh demo với `--real-model qwen2.5:7b --output work/demo-qwen` và mở `work/demo-qwen/browser/clean-demo.json`.
+
+### Mở ứng dụng để tự thao tác
+
+Sao chép `.env.example` thành `.env` nếu chưa có. Đặt mật khẩu PostgreSQL và mật khẩu quản trị riêng, chỉnh `DATABASE_URL` khớp với `POSTGRES_PORT` và giữ Ollama trên máy cục bộ. Cài mô hình theo `OLLAMA_MODEL` trước khi chạy đánh giá thật. [Cấu hình và cách khởi động](CHAY_LOCAL.md)
+
+```powershell
+docker compose -f docker-compose.enterprise-lab.yml up -d --wait postgres
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Mở [ứng dụng](http://127.0.0.1:8000) hoặc [API Docs](http://127.0.0.1:8000/docs). Khi sửa giao diện, chạy `npm.cmd --prefix frontend-react run dev -- --host 127.0.0.1 --port 5173 --strictPort` ở terminal khác và mở [giao diện phát triển](http://127.0.0.1:5173).
+Mở [ứng dụng](http://127.0.0.1:8000) và dùng tài khoản `INITIAL_ADMIN_*`. Chọn **Tổng quan 56 control → A.6.1 → Bổ sung**, nộp tệp TXT tổng hợp có xuất xứ, rồi chọn **Agent đánh giá hồ sơ đã thu → Mở báo cáo lượt này → Tải báo cáo lượt JSON**. Chỉ khởi động thêm Docker lab A.8 khi làm các phép đo lab đã cấu hình. [API Docs](http://127.0.0.1:8000/docs)
 
 ## Kiểm thử
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 npm.cmd --prefix frontend-react run lint
+npm.cmd --prefix frontend-react run test:unit
 npm.cmd --prefix frontend-react run build
+.\.venv\Scripts\python.exe scripts/check_disposable.py postgres --output work/test-postgres
 ```
 
-Các bài kiểm thử PostgreSQL chuyên biệt chạy với DB thử cô lập. [Lệnh chạy và kết quả nghiệm thu](docs/IMPLEMENTATION_STATUS.md#tích-hợp-chọn-lọc-react-ngày-05122026)
+Build frontend trước pytest vì bộ kiểm tra có ca mở trang React do FastAPI phục vụ. Lượt pytest mặc định bỏ qua các bài PostgreSQL chuyên biệt khi thiếu DSN. Lệnh `postgres` tạo DB riêng và yêu cầu đúng tám bài đạt, với 0 bỏ qua. [Bảng nghiệm thu AC01–AC15](docs/ACCEPTANCE.md)
 
 ## Tài liệu
 
