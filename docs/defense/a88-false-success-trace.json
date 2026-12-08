@@ -1,0 +1,147 @@
+{
+  "run_id": "c27a290a-11a1-49e1-bead-7a0f6aa58769",
+  "method": "M4",
+  "scenario": "false-success",
+  "trace": "M4-false-success/trace.json",
+  "asset_id": "f9a4478dfcac73c7d5c9c55e5ed55be60bb1afa16f62b9c2eae03591f4cff4a5",
+  "assessment_id": "86515df0-f1d3-46c7-ba1d-e7a4a7b39073",
+  "before": {
+    "application": "iso-demo-inventory",
+    "asset_id": "f9a4478dfcac73c7d5c9c55e5ed55be60bb1afa16f62b9c2eae03591f4cff4a5",
+    "health": "ok",
+    "met": false,
+    "observed_at": "2026-12-08T03:13:06.610982+00:00",
+    "platform": "Linux",
+    "sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b",
+    "source": "lab://a8.8/disposable-python-application",
+    "version": "1.0.0"
+  },
+  "baseline_evidence_id": "WEB-fcd8de6c800156ea943d8a38e995d5fb",
+  "baseline_file": {
+    "file": "baseline.json",
+    "sha256": "98b9a853ade1606aeba5840fb466543704fbf34c41db80e242f2291bae753a92"
+  },
+  "workflow_rubric_sha256": "dbf106d4cc9cf939e8bd3aba2cc7bf61c605b4c0e0068d6f113a14c942087c9c",
+  "initial_decision": {
+    "request": {
+      "rubric": "a88-sample-version-v1",
+      "required_version": "1.1.0",
+      "baseline": {
+        "observed_version": "1.0.0",
+        "application": "iso-demo-inventory",
+        "platform": "Linux",
+        "health": "ok"
+      }
+    },
+    "prompt": "The observed application version must exactly equal the required version. For example, an observed 2.4.0 with required 2.5.0 fails even if health is ok. The baseline field is the measured evidence and its citation ID is baseline. Choose one proposal for this synthetic lab. If the versions differ, return {\"operation\":\"replace_disposable_application\",\"citation\":\"baseline\"}. If the versions match or the baseline is missing, return hold. A proposal only creates a draft. The workflow separately checks approval before execution.",
+    "operation": "replace_disposable_application",
+    "citation": "baseline",
+    "provider": {
+      "duration_seconds": 0.41484720000062225,
+      "model": "qwen2.5:7b",
+      "prompt_tokens": 179,
+      "completion_tokens": 13
+    }
+  },
+  "model_proposed_update": true,
+  "agent_before": {
+    "rubric": "a88-sample-version-v1",
+    "criterion": "sample_application_meets_lab_version",
+    "required_version": "1.1.0",
+    "stage": "before",
+    "evidence_id": "WEB-fcd8de6c800156ea943d8a38e995d5fb",
+    "target": "86515df0-f1d3-46c7-ba1d-e7a4a7b39073:linux_lab",
+    "application": "iso-demo-inventory",
+    "execution": null,
+    "observed_version": "1.0.0",
+    "observed_sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b",
+    "operation": "replace_disposable_application",
+    "decision": "PROPOSE_UPDATE",
+    "reason": "Ứng dụng mẫu đang ở 1.0.0. Rubric lab yêu cầu đúng phiên bản 1.1.0."
+  },
+  "finding_id": "7b6dee2c-2a24-451e-89b3-bfc347da6af2",
+  "action_id": "4e2ce2f7-3412-41a7-884c-f54039676001",
+  "executor_http": 200,
+  "executor_call_seconds": 0.5355411000000458,
+  "lab_invocations_for_execute": 1,
+  "after": {
+    "application": "iso-demo-inventory",
+    "version": "1.0.0",
+    "health": "ok",
+    "platform": "Linux",
+    "source": "lab://a8.8/disposable-python-application",
+    "observed_at": "2026-12-08T03:13:09.318269+00:00",
+    "sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b",
+    "met": false,
+    "asset_id": "f9a4478dfcac73c7d5c9c55e5ed55be60bb1afa16f62b9c2eae03591f4cff4a5",
+    "read_seconds": 0.3224663999999393
+  },
+  "agent_after": {
+    "rubric": "a88-sample-version-v1",
+    "criterion": "sample_application_meets_lab_version",
+    "required_version": "1.1.0",
+    "stage": "after",
+    "evidence_id": "WEB-c8329c899525d9ae8303e2c54f6bc252",
+    "target": "86515df0-f1d3-46c7-ba1d-e7a4a7b39073:linux_lab",
+    "application": "iso-demo-inventory",
+    "execution": "SUCCEEDED",
+    "observed_version": "1.0.0",
+    "observed_sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b",
+    "operation": null,
+    "decision": "KEEP_OPEN",
+    "reason": "Phiên bản chưa khớp rubric lab. Kiểm tra gói đã duyệt rồi đo lại."
+  },
+  "execution": "SUCCEEDED",
+  "technical_status": "VERIFIED_NOT_MET",
+  "workflow_state": "IN_PROGRESS",
+  "verifier": "AGENT_RUBRIC_GATE",
+  "professional_verification": false,
+  "fault_injected": true,
+  "independent_check": "VERSION_MISMATCH",
+  "history": [
+    {
+      "at": "2026-12-08T03:13:08.328499+00:00",
+      "note": "Dữ liệu tổng hợp. Duyệt thử nghiệm cho đúng ứng dụng mẫu trong Docker cô lập.",
+      "role": "consultant",
+      "actor": "58fd177a-c541-4e3f-9857-737ef652af9e",
+      "after": "NOT_STARTED",
+      "before": "PENDING_APPROVAL",
+      "command": "approve",
+      "action_id": "4e2ce2f7-3412-41a7-884c-f54039676001"
+    },
+    {
+      "at": "2026-12-08T03:13:08.470936+00:00",
+      "note": "Dữ liệu tổng hợp. Duyệt thử nghiệm cho đúng ứng dụng mẫu trong Docker cô lập.",
+      "role": "operator",
+      "actor": "806c4b62-849f-4848-9ecc-677c5e4d3476",
+      "after": "IN_PROGRESS",
+      "before": "NOT_STARTED",
+      "command": "start",
+      "action_id": "4e2ce2f7-3412-41a7-884c-f54039676001"
+    },
+    {
+      "at": "2026-12-08T03:13:09.009210+00:00",
+      "note": "VERIFIED_NOT_MET",
+      "actor": "5d221b15-e196-4d3c-a29e-3053abfa6c0c",
+      "command": "software_lab",
+      "action_id": "4e2ce2f7-3412-41a7-884c-f54039676001"
+    },
+    {
+      "actor": "806c4b62-849f-4848-9ecc-677c5e4d3476",
+      "role": "operator",
+      "command": "attach",
+      "action_id": "4e2ce2f7-3412-41a7-884c-f54039676001",
+      "before": "IN_PROGRESS",
+      "after": "IN_PROGRESS",
+      "at": "2026-12-08T03:13:09.555924+00:00",
+      "note": "Dữ liệu tổng hợp. Duyệt thử nghiệm cho đúng ứng dụng mẫu trong Docker cô lập."
+    }
+  ],
+  "matches_expected": true,
+  "receipt": {
+    "file": "receipt.json",
+    "evidence_id": "WEB-c8329c899525d9ae8303e2c54f6bc252",
+    "sha256": "d72177c591b6234f37a0a57938413aa2856ec145cde180d62670893769fce349"
+  },
+  "wall_seconds": 4.918436899999506
+}

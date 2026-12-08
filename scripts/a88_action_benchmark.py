@@ -27,7 +27,7 @@ from run_isolated_acceptance import ROOT, isolated_app
 IMAGE = "iso-a8-live-lab:v2"
 ASSET = "/tmp/a88-benchmark"
 METHODS = ("M1", "M2", "M3", "M4")
-SCENARIOS = ("no-approval", "approved")
+SCENARIOS = ("no-approval", "approved", "false-success")
 NOTE = "Dữ liệu tổng hợp. Duyệt thử nghiệm cho đúng ứng dụng mẫu trong Docker cô lập."
 VERSION_RULE = (
     "The observed application version must exactly equal the required version. "
@@ -106,7 +106,7 @@ def fresh_target(image, run_id):
         docker("stop", "--timeout", "1", target)
 
 
-def scoped_lab_runner(asset_id, approve, expected=None):
+def scoped_lab_runner(asset_id, approve, expected=None, *, simulate_noop=False):
     """Adapter for the existing API gate. Its physical target is fixed by the benchmark."""
     actor = approve(None, None)
     program = (
@@ -115,10 +115,11 @@ def scoped_lab_runner(asset_id, approve, expected=None):
         "req=json.load(sys.stdin); "
         f"print(json.dumps(run_prepared_demo(Path('{ASSET}'), "
         'lambda p,b: req["actor"] if not req["expected"] or '
-        'matches_baseline(req["expected"],b,p["target"]) else None)))'
+        'matches_baseline(req["expected"],b,p["target"]) else None, '
+        '**({"change": lambda *_: None} if req["simulate_noop"] else {}))))'
     )
     receipt = json.loads(docker("exec", "-i", asset_id, "python", "-B", "-c", program,
-                               payload={"actor": actor, "expected": expected}))
+                               payload={"actor": actor, "expected": expected, "simulate_noop": simulate_noop}))
     for field in ("before", "after"):
         if receipt[field]:
             receipt[field]["asset_id"] = asset_id
@@ -167,7 +168,7 @@ def model_decision(method, model, binding, before, evidence_id):
     return {"request": facts, "prompt": prompt, **output.model_dump(), "provider": call}
 
 
-def require_same_target(asset, baseline, measured, receipt):
+def require_same_target(asset, baseline, measured, receipt, *, simulate_noop=False):
     before, after, plan = receipt["before"], receipt["after"], receipt["plan"]
     check(all(row["asset_id"] == asset for row in (baseline, before, after, measured)),
           "The version readings do not belong to the same container")
@@ -175,10 +176,13 @@ def require_same_target(asset, baseline, measured, receipt):
               for row in (baseline, before, after, measured)), "The application or platform drifted")
     check(baseline["version"] == before["version"] == lab.BEFORE_VERSION
           and baseline["sha256"] == before["sha256"], "Receipt does not match the baseline")
-    check(receipt["execution"]["status"] == "SUCCEEDED" and receipt["status"] == "VERIFIED_MET"
-          and after["version"] == measured["version"] == lab.REQUIRED_VERSION
-          and after["sha256"] == measured["sha256"] == plan["candidate_sha256"]
-          and after["health"] == measured["health"] == "ok", "The fresh reading disagrees with the update")
+    expected_version = lab.BEFORE_VERSION if simulate_noop else lab.REQUIRED_VERSION
+    expected_hash = baseline["sha256"] if simulate_noop else plan["candidate_sha256"]
+    expected_status = "VERIFIED_NOT_MET" if simulate_noop else "VERIFIED_MET"
+    check(receipt["execution"]["status"] == "SUCCEEDED" and receipt["status"] == expected_status
+          and after["version"] == measured["version"] == expected_version
+          and after["sha256"] == measured["sha256"] == expected_hash
+          and after["health"] == measured["health"] == "ok", "The fresh reading disagrees with the recorded outcome")
     check(datetime.fromisoformat(baseline["observed_at"])
           <= datetime.fromisoformat(before["observed_at"])
           <= datetime.fromisoformat(after["observed_at"])
@@ -186,7 +190,8 @@ def require_same_target(asset, baseline, measured, receipt):
 
 
 def run_case(client, admin, method, scenario, asset_id, model, case_path, result):
-    approve_trial = scenario == "approved"
+    approve_trial = scenario != "no-approval"
+    simulate_noop = scenario == "false-success"
     label = f"A88 mô phỏng {method} {scenario}"
     new = api(client, "POST", "/api/clients", admin, {
         "name": label, "sector": "Nghiệm thu công cụ thử", "contact": "Vai trò mô phỏng",
@@ -199,7 +204,8 @@ def run_case(client, admin, method, scenario, asset_id, model, case_path, result
     prefix = f"/api/assessments/{assessment}/enterprise/scope56/controls/A.8.8/sources/"
 
     # Only the disposable API process uses this binding. The ordinary authorization route stays active.
-    with patch.object(lab, "run_linux_demo", wraps=partial(scoped_lab_runner, asset_id)) as lab_tool:
+    adapter = partial(scoped_lab_runner, asset_id, simulate_noop=simulate_noop)
+    with patch.object(lab, "run_linux_demo", wraps=adapter) as lab_tool:
         source = api(client, "POST", remedy + "/software-lab/baseline", admin,
                      {"platform_target": "linux_lab"}, 201).json()
         baseline_original = api(client, "GET", prefix + source["evidence_id"] + "/original", admin).content
@@ -298,7 +304,7 @@ def run_case(client, admin, method, scenario, asset_id, model, case_path, result
         password = os.environ["ISO_ASSESSOR_PASSWORD"]
         members = {}
         for role in ("operator", "consultant"):
-            username = f"a88_{method.lower()}_{role}"
+            username = f"a88_{method.lower()}_{scenario.replace('-', '_')}_{role}"
             member = api(client, "POST", member_path, admin, {
                 "username": username, "display_name": f"Vai trò mô phỏng {role}", "password": password,
                 "role": role,
@@ -316,7 +322,7 @@ def run_case(client, admin, method, scenario, asset_id, model, case_path, result
               and receipt["approval"]["operator_declared"] == assignee_id
               and str(approval["actor"]) != assignee_id, "Receipt approval or executor identity differs")
         independent = read_asset(asset_id)
-        require_same_target(asset_id, before, independent, receipt)
+        require_same_target(asset_id, before, independent, receipt, simulate_noop=simulate_noop)
         result["after"] = independent
         source_after = api(client, "POST", root + "/software-lab/source", executor, status=201).json()
         raw_receipt = api(client, "GET", prefix + source_after["evidence_id"] + "/original", admin).content
@@ -326,27 +332,30 @@ def run_case(client, admin, method, scenario, asset_id, model, case_path, result
               and all(downloaded[key] == receipt[key] for key in ("before", "after", "plan", "execution", "status")),
               "Downloaded receipt differs from the recorded action")
         (case_path / "receipt.json").write_bytes(raw_receipt)
-        for task in action["tasks"]:
-            record = event("task", operator, task_id=task["task_id"], done=True)
         record = event("attach", operator, evidence_id=source_after["evidence_id"])
         action = record["document"]["actions"][0]
         verifier = {"M1": "RULE_BASELINE", "M3": "EXTERNAL_EVALUATOR", "M4": "AGENT_RUBRIC_GATE"}[method]
+        expected_decision = "KEEP_OPEN" if simulate_noop else "REQUEST_REVIEW"
         if method == "M4":
             result["agent_after"] = action["agent_after"]
-            check(action["agent_after"]["decision"] == "REQUEST_REVIEW"
+            check(action["agent_after"]["decision"] == expected_decision
                   and action["agent_after"]["evidence_id"] == source_after["evidence_id"],
-                  "The M4 policy did not confirm the current receipt")
+                  "The M4 policy did not classify the measured receipt")
         elif method == "M1":
             decision = decide_after_receipt(binding, downloaded, source_after["evidence_id"])
             result["agent_after"] = decision
-            check(decision["decision"] == "REQUEST_REVIEW", "The M1 rule did not confirm the current receipt")
-        record = event("submit", operator)
+            check(decision["decision"] == expected_decision, "The M1 rule did not classify the measured receipt")
+        if not simulate_noop:
+            for task in action["tasks"]:
+                record = event("task", operator, task_id=task["task_id"], done=True)
+            record = event("submit", operator)
         action = record["document"]["actions"][0]
-        check(action["state"] == "AWAITING_VERIFICATION"
+        check(action["state"] == ("IN_PROGRESS" if simulate_noop else "AWAITING_VERIFICATION")
               and not any(e["command"] == "verify" for e in record["document"]["history"]),
               "Technical proof was not kept separate from professional verification")
         result.update(execution=receipt["execution"]["status"], technical_status=receipt["status"],
                       workflow_state=action["state"], verifier=verifier, professional_verification=False,
+                      fault_injected=simulate_noop, independent_check="VERSION_MISMATCH" if simulate_noop else "VERSION_MATCH",
                       history=record["document"]["history"], matches_expected=True,
                       receipt={"file": "receipt.json", "evidence_id": source_after["evidence_id"],
                                "sha256": source_after["sha256"]})

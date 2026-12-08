@@ -78,21 +78,22 @@ def evidence_sample(
         return group
     representatives: dict[str, BenchCase] = {}
     for case in group:
-        if case.exclusion:
-            shape = "scope_exclusion"
-        elif required[case.criterion] - case.facts.keys():
-            shape = "missing_fields"
-        elif any(isinstance(value, list) and len(set(value)) > 1
-                 for value in case.facts.values()):
-            shape = "conflicting_values"
-        elif any(isinstance(value, int) and value <= 0 for value in case.facts.values()):
-            shape = "false_or_nonpositive_observation"
-        else:
-            shape = "observed"
-        representatives.setdefault(shape, case)
+        representatives.setdefault(evidence_shape(case, required[case.criterion]), case)
     selected = list(representatives.values())
     seen = {case.id for case in selected}
     return (selected + [case for case in group if case.id not in seen])[:limit]
+
+
+def evidence_shape(case: BenchCase, required: set[str]) -> str:
+    if case.exclusion:
+        return "scope_exclusion"
+    if required - case.facts.keys():
+        return "missing_fields"
+    if any(isinstance(value, list) and len(set(value)) > 1 for value in case.facts.values()):
+        return "conflicting_values"
+    if any(isinstance(value, int) and value <= 0 for value in case.facts.values()):
+        return "false_or_nonpositive_observation"
+    return "observed"
 
 
 def independent_labels(identifiers: list[UUID]) -> dict[UUID, Status]:
@@ -119,19 +120,35 @@ def independent_labels(identifiers: list[UUID]) -> dict[UUID, Status]:
         return {identifier: Status(status) for identifier, status in records}
 
 
+def lock_reference(identifiers: list[UUID]) -> str:
+    return reference_digest(identifiers, independent_labels(identifiers))
+
+
+def reference_digest(identifiers: list[UUID], labels: dict[UUID, Status]) -> str:
+    if set(labels) != set(identifiers):
+        raise ValueError("Benchmark labels missing or outside selected snapshots")
+    canonical = dumps({str(key): status for key, status in labels.items()}, sort_keys=True)
+    return sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def score_predictions(pairs: list[tuple[Status, Status]]) -> dict[str, object]:
     tp = fp = tn = fn = 0
     matrix: Counter[str] = Counter()
-    unknown = 0
-    applicable = 0
+    unknown = correct_missing = false_missing = 0
+    applicable = reference_missing = sufficient = excluded_as_missing = 0
     for expected, predicted in pairs:
         matrix[f"{expected}/{predicted}"] += 1
         if expected == Status.NA:
+            excluded_as_missing += predicted == Status.UNKNOWN
             continue
         applicable += 1
         unknown += predicted == Status.UNKNOWN
         if expected == Status.UNKNOWN:
+            reference_missing += 1
+            correct_missing += predicted == Status.UNKNOWN
             continue
+        sufficient += 1
+        false_missing += predicted == Status.UNKNOWN
         if expected in VIOLATIONS:
             tp += predicted in VIOLATIONS
             fn += predicted not in VIOLATIONS
@@ -155,6 +172,11 @@ def score_predictions(pairs: list[tuple[Status, Status]]) -> dict[str, object]:
         "fpr": div(fp, fp + tn),
         "applicable": applicable,
         "unknown_predictions": unknown,
+        "missing_evidence": {
+            "correct": correct_missing, "reference_missing": reference_missing,
+            "false": false_missing, "reference_sufficient": sufficient,
+            "excluded_predicted_missing": excluded_as_missing,
+        },
         "coverage": div(applicable - unknown, applicable),
         "action_metrics": None,
     }
@@ -197,6 +219,12 @@ def run_benchmark(
         raise ValueError("Generate synthetic tenants before benchmarking")
     rubric = research_catalog()
     criteria = {criterion.id: criterion for criterion in rubric.criteria}
+    shapes = {
+        case.id: evidence_shape(case, set(criteria[case.criterion].required_evidence))
+        for case in cases
+    }
+    selected_ids = [case.id for case in cases]
+    reference_sha256 = lock_reference(selected_ids)
     control_names = {control.id: control.title for control in rubric.controls}
     root = Path(getenv("COMPLIANCE_BENCHMARK_OUTPUT", "artifacts/benchmarks")) / str(uuid4())
     root.mkdir(parents=True, exist_ok=False)
@@ -206,6 +234,14 @@ def run_benchmark(
     (root / "snapshot.json").write_bytes(snapshot.encode("utf-8"))
     rubric_snapshot = rubric.model_dump_json(indent=2)
     (root / "rubric.json").write_bytes(rubric_snapshot.encode("utf-8"))
+    commitment = {
+        "snapshot_sha256": sha256(snapshot.encode("utf-8")).hexdigest(),
+        "rubric_sha256": sha256(rubric_snapshot.encode("utf-8")).hexdigest(),
+        "reference_sha256": reference_sha256,
+        "dataset_seed": getenv("COMPLIANCE_BENCHMARK_DATASET_SEED") or None,
+        "locked_at": datetime.now(UTC).isoformat(),
+    }
+    (root / "input-lock.json").write_text(dumps(commitment, indent=2), encoding="utf-8")
     failures: list[dict] = []
     traces: list[dict] = []
     predictions: dict[str, dict[UUID, Status]] = {}
@@ -343,15 +379,37 @@ def run_benchmark(
             "action_metrics": None, "verification_metrics": None,
         }
 
-    labels = independent_labels([case.id for case in cases])
-    if set(labels) != {case.id for case in cases}:
-        raise ValueError("Benchmark labels missing or outside selected snapshots")
+    labels = independent_labels(selected_ids)
+    if reference_digest(selected_ids, labels) != reference_sha256:
+        raise ValueError("Evaluator labels changed after locking")
+    case_lookup = {str(case.id): case for case in cases}
+    citation_quality: dict[str, Counter[str]] = {method: Counter() for method in methods}
+    for row in decision_records:
+        case = case_lookup[row["id"]]
+        criterion = criteria[case.criterion]
+        reference_result = case_result(
+            criterion, Policy.model_validate(case.document), case.id, case.facts,
+            case.observed_at, case.exclusion,
+        )
+        reference_sources = set(reference_result.evidence_ids)
+        citations = set(row["evidence_ids"])
+        cited_reference = reference_sources & citations
+        quality = citation_quality[row["method"]]
+        quality["relevant"] += len(cited_reference)
+        quality["reference_ids"] += len(reference_sources)
+        quality["cases_with_reference"] += bool(reference_sources)
+        full_support = bool(reference_sources) and reference_sources <= citations
+        quality["fully_supported_cases"] += full_support
+        row.update(reference=labels[case.id], reference_evidence_ids=sorted(reference_sources),
+                   relevant_evidence_ids=sorted(cited_reference),
+                   evidence_shape=shapes[case.id])
     metrics = {
         method: score_predictions([(labels[case.id], outputs[case.id]) for case in cases])
         for method, outputs in predictions.items()
     }
     for method, outputs in predictions.items():
         metrics[method].update(measurements[method])
+        metrics[method]["rubric_citation_quality"] = dict(citation_quality[method])
         metrics[method]["exact_matches"] = sum(
             labels[case.id] == outputs[case.id] for case in cases
         )
@@ -394,8 +452,8 @@ def run_benchmark(
             "methods": list(methods),
             "tenants": len(by_tenant),
             "cases": len(cases),
-            "snapshot_sha256": sha256(snapshot.encode("utf-8")).hexdigest(),
-            "rubric_sha256": sha256(rubric_snapshot.encode("utf-8")).hexdigest(),
+            **commitment,
+            "evidence_shapes": dict(Counter(shapes.values())),
             "limits": {"tenants": limit, "cases_per_tenant": max_cases},
             "case_selection": "evidence shapes first, stable case-ID hash; no evaluator labels",
             "model": model if mode == "llm" else None,

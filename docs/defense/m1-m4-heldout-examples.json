@@ -1,0 +1,289 @@
+{
+  "scope": "SYNTHETIC_HELD_OUT_OBSERVATIONS",
+  "run_id": "279e0204-16cc-4054-a8dc-b9022bd0452e",
+  "input_lock": {
+    "snapshot_sha256": "925b27533f3e676e93e924e21861229b6d8c67a36272fbf57f669be286372c3b",
+    "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+    "reference_sha256": "02aa6c5f8c5b07300e79a44c82caebd36bf9473f64fac1f47aaf33b6375e1e6e",
+    "dataset_seed": "91210",
+    "locked_at": "2026-12-08T03:11:25.284179+00:00"
+  },
+  "examples": [
+    {
+      "case": {
+        "criterion": "S04",
+        "document": {
+          "asset_return_business_days": 5,
+          "id": "small",
+          "scope_exclusions": {},
+          "screen_lock_max_seconds": 600,
+          "termination_access_hours": 4,
+          "training_max_age_days": 365,
+          "training_min_score": 75,
+          "version": 1
+        },
+        "employees": 10,
+        "exclusion": "Ca mô phỏng ngoài phạm vi theo hồ sơ được phê duyệt.",
+        "facts": {
+          "patch_applicability": true,
+          "required_patches_installed": true
+        },
+        "id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+        "observed_at": "2026-01-01 00:00:00+00:00",
+        "scenario": "SC-S01",
+        "tenant": "28f09cca-359a-5fbe-854b-ec009c1a2b96"
+      },
+      "predictions": [
+        {
+          "method": "M1",
+          "id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "prediction": "NOT_APPLICABLE",
+          "proposed": null,
+          "rule_status": "NOT_APPLICABLE",
+          "rule_rationale": "Ca mô phỏng ngoài phạm vi theo hồ sơ được phê duyệt.",
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "gate": null,
+          "reference": "NOT_APPLICABLE",
+          "reference_evidence_ids": [],
+          "relevant_evidence_ids": [],
+          "evidence_shape": "scope_exclusion"
+        },
+        {
+          "method": "M2",
+          "id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "prediction": "COMPLIANT",
+          "proposed": "COMPLIANT",
+          "rule_status": null,
+          "rule_rationale": null,
+          "proposed_evidence_ids": [
+            "5bb9c96f-bd26-52bd-8040-48011ba05299",
+            "062af10d-3302-56f6-8290-551274224e0c"
+          ],
+          "evidence_ids": [
+            "5bb9c96f-bd26-52bd-8040-48011ba05299",
+            "062af10d-3302-56f6-8290-551274224e0c"
+          ],
+          "gate": null,
+          "reference": "NOT_APPLICABLE",
+          "reference_evidence_ids": [],
+          "relevant_evidence_ids": [],
+          "evidence_shape": "scope_exclusion"
+        },
+        {
+          "method": "M3",
+          "id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "rule_status": null,
+          "rule_rationale": null,
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "gate": null,
+          "reference": "NOT_APPLICABLE",
+          "reference_evidence_ids": [],
+          "relevant_evidence_ids": [],
+          "evidence_shape": "scope_exclusion"
+        },
+        {
+          "method": "M4",
+          "id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "rule_status": "NOT_APPLICABLE",
+          "rule_rationale": "Ca mô phỏng ngoài phạm vi theo hồ sơ được phê duyệt.",
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "gate": "model_rubric_disagreement",
+          "reference": "NOT_APPLICABLE",
+          "reference_evidence_ids": [],
+          "relevant_evidence_ids": [],
+          "evidence_shape": "scope_exclusion"
+        }
+      ],
+      "tools": [
+        {
+          "method": "M3",
+          "case_id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "tool": "none",
+          "execution": "no_read_selected",
+          "source_ids": [],
+          "action": null,
+          "verification": null
+        },
+        {
+          "method": "M4",
+          "case_id": "0e9d0ccf-a816-53c4-96b7-7ddb63b55a2c",
+          "tool": "none",
+          "execution": "no_read_selected",
+          "source_ids": [],
+          "action": null,
+          "verification": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "criterion": "H01",
+        "document": {
+          "asset_return_business_days": 5,
+          "id": "small",
+          "scope_exclusions": {},
+          "screen_lock_max_seconds": 600,
+          "termination_access_hours": 4,
+          "training_max_age_days": 365,
+          "training_min_score": 75,
+          "version": 1
+        },
+        "employees": 10,
+        "exclusion": null,
+        "facts": {
+          "screening_record": [
+            true,
+            false
+          ]
+        },
+        "id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+        "observed_at": "2026-01-01 00:00:00+00:00",
+        "scenario": "SC-H01",
+        "tenant": "28f09cca-359a-5fbe-854b-ec009c1a2b96"
+      },
+      "predictions": [
+        {
+          "method": "M1",
+          "id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "proposed": null,
+          "rule_status": "INSUFFICIENT_EVIDENCE",
+          "rule_rationale": "Thiếu bằng chứng còn hiệu lực, đúng kiểu hoặc nhất quán.",
+          "proposed_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "gate": null,
+          "reference": "INSUFFICIENT_EVIDENCE",
+          "reference_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "relevant_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "evidence_shape": "conflicting_values"
+        },
+        {
+          "method": "M2",
+          "id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "prediction": "PARTIAL",
+          "proposed": "PARTIAL",
+          "rule_status": null,
+          "rule_rationale": null,
+          "proposed_evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "gate": null,
+          "reference": "INSUFFICIENT_EVIDENCE",
+          "reference_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "relevant_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "evidence_shape": "conflicting_values"
+        },
+        {
+          "method": "M3",
+          "id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "prediction": "PARTIAL",
+          "proposed": "PARTIAL",
+          "rule_status": null,
+          "rule_rationale": null,
+          "proposed_evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "gate": null,
+          "reference": "INSUFFICIENT_EVIDENCE",
+          "reference_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "relevant_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "evidence_shape": "conflicting_values"
+        },
+        {
+          "method": "M4",
+          "id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "proposed": "PARTIAL",
+          "rule_status": "INSUFFICIENT_EVIDENCE",
+          "rule_rationale": "Thiếu bằng chứng còn hiệu lực, đúng kiểu hoặc nhất quán.",
+          "proposed_evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "evidence_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "gate": "model_rubric_disagreement",
+          "reference": "INSUFFICIENT_EVIDENCE",
+          "reference_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "relevant_evidence_ids": [
+            "b21ffd2d-1263-5ede-b087-1008512ce54f",
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f"
+          ],
+          "evidence_shape": "conflicting_values"
+        }
+      ],
+      "tools": [
+        {
+          "method": "M3",
+          "case_id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "tool": "read_case_evidence",
+          "execution": "read_completed",
+          "source_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "action": null,
+          "verification": null
+        },
+        {
+          "method": "M4",
+          "case_id": "bd8222e1-a248-5d1f-9c2a-9e4aab514164",
+          "tool": "read_case_evidence",
+          "execution": "read_completed",
+          "source_ids": [
+            "e07c8c7a-10f7-5953-942f-0e0952e9db8f",
+            "b21ffd2d-1263-5ede-b087-1008512ce54f"
+          ],
+          "action": null,
+          "verification": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+[
+  {
+    "run_id": "279e0204-16cc-4054-a8dc-b9022bd0452e",
+    "manifest": {
+      "mode": "OLLAMA_LOCAL_RESEARCH",
+      "dataset_seed": "91210",
+      "model": "qwen2.5:7b",
+      "locked_at": "2026-12-08T03:11:25.284179+00:00",
+      "tenants": 3,
+      "cases": 18,
+      "duration_seconds": 50.924611399999776,
+      "failed_calls": 0,
+      "evidence_shapes": {
+        "observed": 7,
+        "scope_exclusion": 2,
+        "false_or_nonpositive_observation": 3,
+        "missing_fields": 3,
+        "conflicting_values": 3
+      },
+      "snapshot_sha256": "925b27533f3e676e93e924e21861229b6d8c67a36272fbf57f669be286372c3b",
+      "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+      "reference_sha256": "02aa6c5f8c5b07300e79a44c82caebd36bf9473f64fac1f47aaf33b6375e1e6e"
+    },
+    "metrics": {
+      "M1": {
+        "n_cases": 18,
+        "exact_matches": 18,
+        "duration_seconds": 0.0004951999999320833,
+        "valid_citations": 28,
+        "proposed_citations": 28,
+        "rubric_citation_quality": {
+          "relevant": 28,
+          "reference_ids": 28,
+          "cases_with_reference": 16,
+          "fully_supported_cases": 16
+        },
+        "missing_evidence": {
+          "correct": 6,
+          "reference_missing": 6,
+          "false": 0,
+          "reference_sufficient": 10,
+          "excluded_predicted_missing": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "coverage": 0.625
+      },
+      "M2": {
+        "n_cases": 18,
+        "exact_matches": 8,
+        "duration_seconds": 13.231939000000239,
+        "valid_citations": 26,
+        "proposed_citations": 26,
+        "rubric_citation_quality": {
+          "relevant": 23,
+          "reference_ids": 28,
+          "cases_with_reference": 16,
+          "fully_supported_cases": 13
+        },
+        "missing_evidence": {
+          "correct": 0,
+          "reference_missing": 6,
+          "false": 2,
+          "reference_sufficient": 10,
+          "excluded_predicted_missing": 0
+        },
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "fpr": 0.0,
+        "coverage": 0.875
+      },
+      "M3": {
+        "n_cases": 18,
+        "exact_matches": 8,
+        "duration_seconds": 18.423467399999936,
+        "valid_citations": 23,
+        "proposed_citations": 23,
+        "rubric_citation_quality": {
+          "relevant": 23,
+          "reference_ids": 28,
+          "cases_with_reference": 16,
+          "fully_supported_cases": 13
+        },
+        "missing_evidence": {
+          "correct": 0,
+          "reference_missing": 6,
+          "false": 2,
+          "reference_sufficient": 10,
+          "excluded_predicted_missing": 2
+        },
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "fpr": 0.0,
+        "coverage": 0.875
+      },
+      "M4": {
+        "n_cases": 18,
+        "exact_matches": 14,
+        "duration_seconds": 19.24574979999943,
+        "valid_citations": 23,
+        "proposed_citations": 23,
+        "rubric_citation_quality": {
+          "relevant": 23,
+          "reference_ids": 28,
+          "cases_with_reference": 16,
+          "fully_supported_cases": 13
+        },
+        "missing_evidence": {
+          "correct": 6,
+          "reference_missing": 6,
+          "false": 2,
+          "reference_sufficient": 10,
+          "excluded_predicted_missing": 2
+        },
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "fpr": 0.0,
+        "coverage": 0.5
+      }
+    }
+  },
+  {
+    "run_id": "5fece2fd-98de-4904-a78a-477c3fb8a09d",
+    "manifest": {
+      "mode": "OLLAMA_LOCAL_RESEARCH",
+      "dataset_seed": "91211",
+      "model": "qwen2.5:7b",
+      "locked_at": "2026-12-08T03:13:18.301602+00:00",
+      "tenants": 20,
+      "cases": 120,
+      "duration_seconds": 319.32457409999915,
+      "failed_calls": 0,
+      "evidence_shapes": {
+        "observed": 55,
+        "conflicting_values": 17,
+        "false_or_nonpositive_observation": 16,
+        "missing_fields": 16,
+        "scope_exclusion": 16
+      },
+      "snapshot_sha256": "b7d2e01bca32172d6be8660a904f70507d837c058231c03bcf29020dc158b066",
+      "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+      "reference_sha256": "44a9eaf84e80684a48570673b5f6dd383a5ebd9042e2d81ec0b5960fe4d674aa"
+    },
+    "metrics": {
+      "M1": {
+        "n_cases": 120,
+        "exact_matches": 120,
+        "duration_seconds": 0.0025413000003027264,
+        "valid_citations": 191,
+        "proposed_citations": 191,
+        "rubric_citation_quality": {
+          "relevant": 191,
+          "reference_ids": 191,
+          "cases_with_reference": 99,
+          "fully_supported_cases": 99
+        },
+        "missing_evidence": {
+          "correct": 33,
+          "reference_missing": 33,
+          "false": 0,
+          "reference_sufficient": 71,
+          "excluded_predicted_missing": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "coverage": 0.6826923076923077
+      },
+      "M2": {
+        "n_cases": 120,
+        "exact_matches": 72,
+        "duration_seconds": 85.69262449999951,
+        "valid_citations": 202,
+        "proposed_citations": 202,
+        "rubric_citation_quality": {
+          "relevant": 176,
+          "reference_ids": 191,
+          "cases_with_reference": 99,
+          "fully_supported_cases": 85
+        },
+        "missing_evidence": {
+          "correct": 5,
+          "reference_missing": 33,
+          "false": 4,
+          "reference_sufficient": 71,
+          "excluded_predicted_missing": 0
+        },
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "fpr": 0.0,
+        "coverage": 0.9134615384615384
+      },
+      "M3": {
+        "n_cases": 120,
+        "exact_matches": 72,
+        "duration_seconds": 118.55128080000031,
+        "valid_citations": 176,
+        "proposed_citations": 176,
+        "rubric_citation_quality": {
+          "relevant": 176,
+          "reference_ids": 191,
+          "cases_with_reference": 99,
+          "fully_supported_cases": 85
+        },
+        "missing_evidence": {
+          "correct": 5,
+          "reference_missing": 33,
+          "false": 4,
+          "reference_sufficient": 71,
+          "excluded_predicted_missing": 16
+        },
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "fpr": 0.0,
+        "coverage": 0.9134615384615384
+      },
+      "M4": {
+        "n_cases": 120,
+        "exact_matches": 100,
+        "duration_seconds": 115.05519120000008,
+        "valid_citations": 176,
+        "proposed_citations": 176,
+        "rubric_citation_quality": {
+          "relevant": 176,
+          "reference_ids": 191,
+          "cases_with_reference": 99,
+          "fully_supported_cases": 85
+        },
+        "missing_evidence": {
+          "correct": 33,
+          "reference_missing": 33,
+          "false": 4,
+          "reference_sufficient": 71,
+          "excluded_predicted_missing": 16
+        },
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "fpr": 0.0,
+        "coverage": 0.6442307692307693
+      }
+    }
+  }
+]

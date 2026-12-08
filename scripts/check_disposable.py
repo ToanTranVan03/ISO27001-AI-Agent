@@ -22,7 +22,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
+    parser.add_argument("--companies", type=int, default=1, help="Number of synthetic companies for benchmark")
+    parser.add_argument("--seed", type=int, default=20261208, help="Dataset seed for benchmark")
+    parser.add_argument("--cases-per-company", type=int, default=6, help="Case cap for each synthetic company")
     args = parser.parse_args()
+    if args.check == "benchmark" and not (1 <= args.companies <= 30 and 1 <= args.cases_per_company <= 12):
+        parser.error("Disposable benchmark supports 1–30 companies and 1–12 cases per company")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     admin, app, evaluator = (secrets.token_urlsafe(26) for _ in range(3))
@@ -98,14 +103,15 @@ def main():
                     raise RuntimeError("Expected eight PostgreSQL tests with zero skips or failures")
             elif args.check == "benchmark":
                 # Seed/load catalog from the repo and put experimental artifacts under work/.
-                run("-m", "compliance_ai.cli", "generate", "--companies", "1",
-                    "--seed", "20261208", "--split", "test")
-                command = ["-m", "compliance_ai.cli", "benchmark", "--limit", "1",
-                           "--max-cases", "6", "--split", "test", "--mode",
+                run("-m", "compliance_ai.cli", "generate", "--companies", str(args.companies),
+                    "--seed", str(args.seed), "--split", "test")
+                command = ["-m", "compliance_ai.cli", "benchmark", "--limit", str(args.companies),
+                           "--max-cases", str(args.cases_per_company), "--split", "test", "--mode",
                            "llm" if args.real_model else "mock"]
                 if args.real_model:
                     command += ["--model", args.real_model]
-                env["COMPLIANCE_BENCHMARK_OUTPUT"] = str(output / "benchmark")
+                env.update(COMPLIANCE_BENCHMARK_OUTPUT=str(output / "benchmark"),
+                           COMPLIANCE_BENCHMARK_DATASET_SEED=str(args.seed), COMPLIANCE_OLLAMA_HOST="127.0.0.1")
                 run(*command)
             else:
                 env["DATABASE_URL"] = connection
