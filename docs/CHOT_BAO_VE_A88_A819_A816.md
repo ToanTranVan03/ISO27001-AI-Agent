@@ -8,6 +8,8 @@
 
 [SoA dự thảo đợt chính](a8-results/soa56-defense-draft-2911.json) · [SoA thử ba control](a8-results/soa-three-lab-controls-1201.json) · [A.8.13 và trạng thái thẩm định](#a813--thẩm-định-khi-thêm-nguồn) · [Kiểm thử PostgreSQL](#kiểm-thử-postgresql-bản-demo) · [Đầu vào và người phụ trách](#đã-xong--minh-chứng--còn-chờ-ai) · [Nhật ký tuần 8](../ke_hoach_nhat_ky_tuan/TUAN_08.md)
 
+**Minh chứng bổ sung tuần 9** · [A.6.3/A.6.8 trên React](NGHIEM_THU_DAO_TAO_A63_A68.md) · [M1–M4 trên 20 doanh nghiệp tổng hợp](KIEM_CHUNG_M1_M4_TUAN_09.md#hai-mươi-doanh-nghiệp--seed-91211) · [Biên nhận công cụ báo thành công nhưng đo lại chưa đạt](defense/a88-false-success-receipt.json) · [Bảng AC01–AC15](ACCEPTANCE.md)
+
 | Minh chứng | Kết quả và phạm vi |
 | --- | --- |
 | **A.8.8 · ReAct qua React** | Lượt Edge `032917c6-262d-4d02-af28-88ed8adfa387` đọc nguồn đã lưu, chọn hai phép đọc trực tiếp trên container Debian `08b11382ce92` và xuất báo cáo cùng mã lượt. Hai nguồn LIVE có thời điểm, mã tài sản và SHA-256. Kết luận **Chưa đủ bằng chứng** vì thiếu lịch sử quét định kỳ và hồ sơ vá OS trên VM. Đồ thị **19,360 s**, thao tác Edge sau đăng nhập **22,711 s**. [Báo cáo gốc](a8-results/a88-react-ui-acceptance-2911.json) |

@@ -8,7 +8,7 @@
 
 | Ngày | Đã làm | Kết quả |
 | --- | --- | --- |
-| 08/12 | Chuẩn hóa cài mới và CI. Nghiệm thu bàn giao laptop trên React và chạy lại lượt gián đoạn. Đối chiếu M1–M4 qua sáu ca quan sát và hai tình huống phê duyệt A.8.8. | Clone sạch tải được báo cáo, đạt **701 bài Python**, **8/8 PostgreSQL** chạy riêng và **16/16 JavaScript**. Edge truy được biên nhận A.6.5 và lượt chạy lại có nguồn mới. Sáu ca quan sát khớp trạng thái **6/6 · 4/6 · 4/6 · 5/6**. Với ứng dụng mẫu A.8.8, M1/M3/M4 bị chặn **3/3** khi chưa duyệt và đo được **1.0.0 → 1.1.0** cả **3/3** sau duyệt mô phỏng. Hồ sơ ở trạng thái **Chờ xác minh**. M2 thực thi N/A. Bản benchmark đạt **702 bài Python** và **8/8 PostgreSQL** chạy riêng. [Cài đặt và nghiệm thu](../docs/IMPLEMENTATION_STATUS.md#tuần-9--08122026) · [Kết quả benchmark](../docs/EXPERIMENT.md#đo-hành-động-a88-trên-ứng-dụng-mẫu) |
+| 08/12 | Chuẩn hóa cài mới và CI. Nghiệm thu bàn giao laptop, đào tạo A.6.3/A.6.8 và chạy lại lượt gián đoạn. Mở rộng benchmark M1–M4, kiểm đo lại A.8.8 và chốt AC01–AC15. | Clone sạch tải được báo cáo và CI đạt **3/3 job**, gồm PostgreSQL **8/8**. Ca đào tạo giữ hai lần trả lời trên một hồ sơ, **1/3 → 3/3 ý** và chặn hoàn thành sớm. M1–M4 khớp **120/120 · 72/120 · 72/120 · 100/120** trên 20 doanh nghiệp tổng hợp. A.8.8 đo lại **1.1.0 cả 3/3** sau duyệt mô phỏng. Ca công cụ báo thành công sai đo lại vẫn **1.0.0**, M4 giữ đầu việc mở. [Ca đào tạo](../docs/NGHIEM_THU_DAO_TAO_A63_A68.md) · [Benchmark](../docs/KIEM_CHUNG_M1_M4_TUAN_09.md) · [Bảng nghiệm thu](../docs/ACCEPTANCE.md) |
 
 ## Theo dõi công việc tuần 9
 
@@ -24,4 +24,4 @@ Giờ ghi theo UTC+7 từ [GitHub Activity](https://github.com/ToanTranVan03/ISO
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
 | --- | --- | --- | --- | --- |
-| 08/12 | 08:54:18, 09:27:29 | Trần Văn Toàn | `main` | Chuẩn hóa cài mới, CI và nghiệm thu các luồng ở [b6f9a03](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/b6f9a03). Đo hành động và đo lại A.8.8 ở [bde949e](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/bde949e). CI đạt 3/3 job ở [lượt thứ nhất](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47966440943) và [lượt thứ hai](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47970963993). |
+| 08/12 | 08:54:18, 09:27:29, 10:04:47, 10:19:56 | Trần Văn Toàn | `main` | Cài sạch và CI [b6f9a03](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/b6f9a03), đo hành động A.8.8 [bde949e](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/bde949e), đào tạo React [35564e0](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/35564e0) và mở rộng benchmark [14c1d81](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/14c1d81). CI đạt 3/3 job cho mỗi lượt. [CI đào tạo](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47975939746) · [CI benchmark](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47977963495) |
