@@ -1,5 +1,32 @@
 # A.8.13 · Thẩm định lại khi bộ nguồn thay đổi
 
+## Hồ sơ mở trực tiếp · 08/12/2026
+
+Lượt Edge trên DB thử `iso_acceptance_91f30bca4dd4` dùng cặp biên nhận Docker đã lưu cho tệp mẫu `lab-business-records`. Đã đối chiếu tài sản **27188ef438ce**, mã bản sao **93cc71dc-14b6-4098-8a27-d6c0c17bbaf0** và mã lần khôi phục **94763835-70e9-46ed-80d8-72d07ed89b93**. Sao lưu lúc 09:47:46.930567 và khôi phục lúc 09:47:46.931063 ngày 01/12, giờ Việt Nam. Hai tệp 22 byte chứa chuỗi mẫu `enterprise-backup-v2` kèm xuống dòng. SHA-256 của bản sao, tệp khôi phục và seal đều khớp `1f288f4b30e86e7c818ed91db0c54ea2bf71299cf467a7752c234228be2cb88f`. Đối chiếu toàn vẹn trên [báo cáo Docker gốc](a8-results/a813-backup-restore-lab-1201.json).
+
+| Vật chứng | Mã nguồn trong DB thử |
+| --- | --- |
+| Biên nhận sao lưu gốc | `WEB-21b64a91a294b9a20fa65e694ed12b88` |
+| Biên nhận khôi phục gốc | `WEB-1c6b2b610b78d0b050acccea99c5134f` |
+| Biên nhận đọc lại cùng bản sao trong thư mục cô lập | `WEB-fcc7f5269e00b2e530653ede3d1ba17c` |
+
+Đã nộp hai biên nhận gốc qua React và dùng biên nhận thứ ba để kiểm tra thẩm định cũ chuyển sang cần rà lại. Tài khoản xác minh thử lưu thẩm định mới, khác tài khoản admin thử ghi quyết định **Áp dụng**. Trên SoA xuất từ Edge, dòng A.8.13 có thẩm định hiện hành **Chưa đủ bằng chứng** cho phạm vi vận hành. Lọc **Đủ điều kiện hồ sơ**, tìm A.8.13 rồi bấm **Bổ sung** để mở lại cả hai bản ghi và tải hai biên nhận gốc. Đã kiểm hash của hai tệp tải lại. SoA vẫn là dự thảo với 55 dòng còn chặn, và API từ chối yêu cầu phê duyệt với HTTP 409.
+
+Đợt chính tại cổng 8000 có ba nguồn lab A.8.13. API và truy vấn DB chỉ đọc khớp mã nguồn và hash. Kho tiếp nhận A.8.13 có manifest trống, đợt chính chưa có thẩm định hiện hành hoặc quyết định áp dụng cho control này. IT vận hành cần cung cấp log sao lưu và biên bản thử khôi phục cùng hệ thống, kèm căn cứ RPO/RTO.
+
+[Mở hồ sơ lab trên máy chạy](http://127.0.0.1:62315/#view=scope56&control=A.8.13&assessment=7f7c009b-bdcd-5b33-934e-15251ad2c976). Bản SoA đầy đủ và biên bản kiểm để ở `work/a813-soa-demonstration-1208/browser/`. Dùng tài khoản thử `release_admin`, mở mật khẩu bằng tài khoản Windows đã tạo phiên. Kho DPAPI của lượt này nằm trong thư mục DB thử. Commit chỉ lưu mã runner, kiểm thử và kết quả tóm tắt.
+
+```powershell
+python -X utf8 run_isolated_acceptance.py --execute --a813-soa-revalidation --keep-a813-soa --output work/a813-demo-rerun/acceptance.json --artifact-dir work/a813-demo-rerun/browser
+$demo = Get-Content work/a813-demo-rerun/acceptance.json -Raw -Encoding utf8 | ConvertFrom-Json
+$sealed = (Get-Content "work/$($demo.database)/a813-access.dpapi" -Raw).Trim()
+([Net.NetworkCredential]::new('', (ConvertTo-SecureString $sealed)).Password | ConvertFrom-Json).release_admin
+```
+
+Kiểm thử liên quan đạt **107 bài pytest**, **1/1 kịch bản Edge** và frontend lint. Runner xác nhận số bản ghi ở các bảng chính được theo dõi giữ nguyên. Mốc mã trước khi tích hợp kiểm thử là `88ed212`.
+
+## Lượt thẩm định lại ngày 01/12
+
 Ngày 01/12/2026 · Mốc ban đầu `4d2ae70` · Edge, React, FastAPI và PostgreSQL thử `iso_acceptance_03147019efa5`.
 
 Đợt seed `7f7c009b-bdcd-5b33-934e-15251ad2c976` nằm trong DB thử và kho bản gốc riêng. Tài khoản thử `release_admin` lưu thẩm định đầu tiên và quyết định áp dụng. Tài khoản thử `release_a813_reviewer`, có vai trò xác minh trong đợt, thẩm định lại. Tất cả quyết định và kết luận trong ca này là dữ liệu thử.

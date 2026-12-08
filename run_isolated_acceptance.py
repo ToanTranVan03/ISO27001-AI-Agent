@@ -402,6 +402,7 @@ def main():
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
     parser.add_argument('--a813-soa-revalidation',action='store_true',help='Verify a stale and renewed A.8.13 review through the isolated SoA UI')
+    parser.add_argument('--keep-a813-soa',action='store_true',help='Keep the verified loopback A.8.13 demo and its disposable database')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
@@ -434,6 +435,8 @@ def main():
     if args.handover_only and not args.employee_workflows:parser.error('--handover-only requires --employee-workflows')
     if args.keep_training and (not args.training or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-training requires --training, --artifact-dir and Windows')
+    if args.keep_a813_soa and (not args.a813_soa_revalidation or os.name!='nt' or not args.artifact_dir):
+        parser.error('--keep-a813-soa requires --a813-soa-revalidation, --artifact-dir and Windows')
     if args.training and any((args.a88_action_benchmark,args.a88_react_only,args.a819_react_only,args.clean_demo,
                               args.three_control_soa,args.a813_soa_revalidation,args.blind_handoff_only,
                               args.remediation,args.extended,args.handover_only)):
@@ -447,8 +450,10 @@ def main():
     if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
-    if (args.keep_a88_draft or args.keep_training) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
+    if (args.keep_a88_draft or args.keep_training or args.keep_a813_soa) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
         parser.error('Store the retained draft receipt under work/')
+    if args.keep_a813_soa and not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve()):
+        parser.error('Store the retained A.8.13 exports under work/')
     if output.exists():parser.error('Output exists; preserve prior reports')
     source=conninfo_to_dict(os.environ['DATABASE_URL'])
     if source.get('host') not in ('localhost','127.0.0.1','::1'):parser.error('Local PostgreSQL only')
@@ -471,6 +476,8 @@ def main():
                    COMPLIANCE_OLLAMA_HOST='127.0.0.1')
     if args.training:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_ARTIFACT_DIRECTORY=str(directory))
+    if args.a813_soa_revalidation:
+        env.update(REMEDIATION_SMTP_ENABLED='0')
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -574,6 +581,15 @@ def main():
                     if args.keep_training:
                         seal_a88_handoff_access(directory/'training-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         report['retained_training']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
+                if args.a813_soa_revalidation and report['passed']:
+                    proof=json.loads((directory/'a813-review-revalidation-proof.json').read_text(encoding='utf-8'))
+                    if not proof['soa_row_opens_records']:
+                        raise ValueError('A.8.13 SoA evidence trace is incomplete')
+                    report['a813']={key:proof[key] for key in ('assessment_id','sources','archive','soa_row_opens_records')}
+                    if args.keep_a813_soa:
+                        seal_a88_handoff_access(directory/'a813-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        route=f"/#view=scope56&control=A.8.13&assessment={proof['assessment_id']}"
+                        report['retained_a813_soa']={'port':port,'url':env['UI_BASE_URL']+route}
                 if args.remediation and result.returncode==0:
                     def remediation_snapshot():
                         s=requests.Session();login=s.post(env['UI_BASE_URL']+'/api/auth/login',json={'username':'release_admin','password':env['INITIAL_ADMIN_PASSWORD']},timeout=15)
@@ -640,10 +656,12 @@ def main():
             report['error']=type(exc).__name__+': '+str(exc)
         finally:
             report['main_table_counts_unchanged']=counts(admin)==before
-            keep=report['passed'] and report['main_table_counts_unchanged'] and bool(report.get('retained_a88_draft') or report.get('retained_training'))
+            keep=report['passed'] and report['main_table_counts_unchanged'] and any(
+                report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa'))
             if not keep:
                 report.pop('retained_a88_draft',None)
                 report.pop('retained_training',None)
+                report.pop('retained_a813_soa',None)
                 stop_backend(child)
             if created and not keep:
                 validate_database(name,source['dbname'])
@@ -653,7 +671,8 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
-                         'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json'):
+                         'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
+                         'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

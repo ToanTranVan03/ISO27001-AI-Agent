@@ -9,7 +9,7 @@ const enabled=process.env.ISO_ISOLATED_TEST==='1' && /^iso_acceptance_[a-f0-9]{1
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 
-test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',headless:true,actionTimeout:12000});
+test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true,actionTimeout:12000});
 test.setTimeout(120000);
 
 async function login(page,name,password) {
@@ -77,6 +77,13 @@ async function assertOriginal(page,path,headers,sourceId,digest) {
   expect(sha256(await response.body())).toBe(digest);
 }
 
+async function openOriginal(page,name,digest) {
+  const pending=page.waitForEvent('download');
+  await page.getByRole('button',{name:new RegExp(name.replaceAll('.','\\.'))}).click();
+  const file=await pending;
+  expect(sha256(await readFile(await file.path()))).toBe(digest);
+}
+
 async function exportDraft(page,stage) {
   const exportButton=button(page,'Xuất SoA JSON');
   if (!await exportButton.isVisible())
@@ -116,13 +123,25 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   const sample=JSON.parse(saved).cases.find(c=>c.profile==='conforming').evidence;
   const archived=Object.fromEntries(sample.artifacts.map(a=>[a.artifact,a]));
   const backupReceipt=JSON.parse(archived['backup-receipt.json'].content);
+  const restoreReceipt=JSON.parse(archived['restore-receipt.json'].content);
   expect(backupReceipt.asset_id).toBe(sample.asset_id);
+  for (const field of ['asset_id','object_id','backup_id'])
+    expect(restoreReceipt[field]).toBe(backupReceipt[field]);
+  expect(Date.parse(backupReceipt.created_at)).toBeLessThanOrEqual(Date.parse(restoreReceipt.restored_at));
+  expect(Date.parse(restoreReceipt.restored_at)).toBeLessThanOrEqual(Date.parse(sample.observed_at));
+  for (const name of ['backup-receipt.json','restore-receipt.json','backup.dat','restored.dat','backup.sha256'])
+    expect(sha256(Buffer.from(archived[name].content,'utf8'))).toBe(archived[name].sha256);
+  expect(backupReceipt.backup_sha256).toBe(archived['backup.sha256'].content.trim());
+  expect(restoreReceipt.input_sha256).toBe(archived['backup.dat'].sha256);
+  expect(restoreReceipt.restored_sha256).toBe(archived['restored.dat'].sha256);
+  expect(restoreReceipt.restored_sha256).toBe(backupReceipt.backup_sha256);
   await openControl(page);
-  const first=await upload(page,path,headers,'a813-backup-restore-lab-1201.json',saved,sample.asset_id,sample.observed_at);
+  const first=await upload(page,path,headers,'backup-receipt.json',Buffer.from(archived['backup-receipt.json'].content),sample.asset_id,backupReceipt.created_at);
+  const originalRestore=await upload(page,path,headers,'restore-receipt.json',Buffer.from(archived['restore-receipt.json'].content),sample.asset_id,restoreReceipt.restored_at);
   await openControl(page);
   const notes=['Bản sao lab của một tệp khớp seal. Còn thiếu log sao lưu vận hành theo kỳ.',
                'Biên nhận lab khớp hash khôi phục. Còn thiếu biên bản đúng hệ thống và chứng cứ RPO/RTO.'];
-  await saveReview(page,[[first.id],[first.id]],notes);
+  await saveReview(page,[[first.id],[first.id,originalRestore.id]],notes);
   await page.getByText('03 · Tính áp dụng & kế hoạch xử lý',{exact:true}).click();
   await page.getByLabel('Tính áp dụng',{exact:true}).selectOption('true');
   await page.getByLabel('Lý do áp dụng',{exact:true}).fill('DỮ LIỆU THỬ · Dịch vụ trong phạm vi cần kiểm tra sao lưu và khôi phục.');
@@ -136,7 +155,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(initial.row.human_review_current).toBe(true);
   expect(initial.row.applicable).toBe(true);
   expect(initial.blockers).toEqual([]);
-  expect(initial.row.human_review.evidence_ids).toEqual([first.id]);
+  expect(initial.row.human_review.evidence_ids.toSorted()).toEqual([first.id,originalRestore.id].sort());
   expect(initial.row.human_review.conclusion).toBe('Insufficient Evidence');
 
   // Restore the same archived backup into the isolated run directory and measure the new file.
@@ -159,7 +178,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(Date.parse(record.restored_at)).toBeGreaterThan(Date.parse(sample.observed_at));
   const recordBytes=Buffer.from(JSON.stringify(record,null,2)+'\n');
   await writeFile(join(directory,'a813-new-restore-receipt.json'),recordBytes,{flag:'wx'});
-  const second=await upload(page,path,headers,'a813-new-restore-receipt.json',recordBytes,record.asset_id,record.restored_at);
+  const second=await upload(page,path,headers,'a813-replay-receipt.json',recordBytes,record.asset_id,record.restored_at);
   expect(second.id).not.toBe(first.id);
   await page.reload();
   await openControl(page);
@@ -168,7 +187,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   const stale=await exportDraft(page,'stale');
   expect(stale.row.human_review_current).toBe(false);
   expect(stale.row.human_review).toEqual(initial.row.human_review);
-  expect(stale.row.evidence_ids).toEqual(expect.arrayContaining([first.id,second.id]));
+  expect(stale.row.evidence_ids).toEqual(expect.arrayContaining([first.id,originalRestore.id,second.id]));
   expect(stale.blockers).toContain('review_missing');
   expect(stale.pending_controls).toBe(initial.pending_controls+1);
   await expect(page.getByRole('heading',{name:'Thẩm định đã lưu',exact:true})).toBeVisible();
@@ -185,7 +204,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
     expect(session.aid).toBe(admin.aid);
     await openControl(reviewerPage);
     const reviewResponse=reviewerPage.waitForResponse(response=>response.url().endsWith('/scope56/reviews')&&response.request().method()==='POST');
-    await saveReview(reviewerPage,[[first.id],[first.id,second.id]],[
+    await saveReview(reviewerPage,[[first.id],[first.id,originalRestore.id,second.id]],[
       notes[0],'Biên nhận mới đo lại cùng bản sao, tài sản và tệp mẫu với SHA-256 khớp. Còn thiếu biên bản vận hành và chứng cứ RPO/RTO.',
     ]);
     expect((await (await reviewResponse).json()).reviewed_by).toBe(reviewer.user_id);
@@ -201,14 +220,34 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(final.row.human_review.reviewed_by).toBe(reviewer.user_id);
   expect(final.row.human_review.reviewed_by).not.toBe(initial.row.human_review.reviewed_by);
   expect(final.row.human_review.conclusion).toBe('Insufficient Evidence');
-  expect(final.row.human_review.criteria_reviews[1].evidence_ids.toSorted()).toEqual([first.id,second.id].sort());
+  expect(final.row.human_review.criteria_reviews[1].evidence_ids.toSorted()).toEqual([first.id,originalRestore.id,second.id].sort());
+  const board=await readBoard(page,path,headers);
+  const latest=board.controls.find(c=>c.control_id===id);
+  expect(final.row.human_review).toEqual(latest.human_review);
+  expect(final.row.applicability_recorded_by).toBe(latest.applicability.recorded_by);
+  expect(final.row.applicability_recorded_by).not.toBe(final.row.human_review.reviewed_by);
+  expect(final.row.applicability_reason).toBe(latest.applicability.reason);
   expect(final.row.treatment).toContain('RPO/RTO');
   expect(final.row.applicability_reason).toBe(initial.row.applicability_reason);
   expect(final.blockers).not.toContain('review_missing');
   expect(final.pending_controls).toBe(initial.pending_controls);
   expect(new Set([initial.fingerprint,stale.fingerprint,final.fingerprint]).size).toBe(3);
   await assertOriginal(page,path,headers,first.id,first.sha256);
+  await assertOriginal(page,path,headers,originalRestore.id,originalRestore.sha256);
   await assertOriginal(page,path,headers,second.id,second.sha256);
+  await page.getByLabel('Lọc điều kiện trình duyệt SoA').selectOption('ready');
+  await page.getByLabel('Tìm điều kiện SoA theo control hoặc người nhận').fill(id);
+  const soaRow=page.getByRole('table').filter({has:page.getByRole('columnheader',{name:'Điều kiện cần bổ sung',exact:true})})
+    .getByRole('row').filter({hasText:id});
+  await button(soaRow,'Bổ sung').click();
+  await openReview(page);
+  await expect(page.getByRole('region',{name:'Thẩm định đã lưu',exact:true})).toContainText(originalRestore.id);
+  const reason=page.getByLabel('Lý do áp dụng',{exact:true});
+  if (!await reason.isVisible())
+    await page.getByText('03 · Tính áp dụng & kế hoạch xử lý',{exact:true}).click();
+  await expect(reason).toHaveValue(final.row.applicability_reason);
+  await openOriginal(page,'backup-receipt.json',first.sha256);
+  await openOriginal(page,'restore-receipt.json',originalRestore.sha256);
   const approval=await page.request.post(path+'/approval',{headers,data:{
     fingerprint:final.fingerprint,note:'DỮ LIỆU THỬ · Yêu cầu bị chặn vì hồ sơ và rubric toàn phạm vi chưa đủ.',
   }});
@@ -218,6 +257,10 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(reviews).toEqual([initial.row.human_review,final.row.human_review]);
   await page.getByRole('region',{name:'Thẩm định đã lưu',exact:true}).screenshot({path:join(directory,'a813-current-review.png')});
   const proof={assessment_id:admin.aid,classification:'SYNTHETIC_ISOLATED_TEST_ONLY',control_id:id,
-    sources:[first,second],stages:{initial,stale,final},approval_http_status:approval.status(),review_history_count:reviews.length};
+    sources:[first,originalRestore,second],stages:{initial,stale,final},approval_http_status:approval.status(),
+    archive:{sha256:sha256(saved),backup_id:backupReceipt.backup_id,restore_id:restoreReceipt.restore_id,
+      asset_id:backupReceipt.asset_id,object_id:backupReceipt.object_id,backup_created_at:backupReceipt.created_at,
+      restored_at:restoreReceipt.restored_at,data_sha256:backupReceipt.backup_sha256},
+    soa_row_opens_records:true,review_history_count:reviews.length};
   await writeFile(join(directory,'a813-review-revalidation-proof.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx'});
 });
