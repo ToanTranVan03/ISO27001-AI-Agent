@@ -405,6 +405,8 @@ def main():
     parser.add_argument('--keep-a813-soa',action='store_true',help='Keep the verified loopback A.8.13 demo and its disposable database')
     parser.add_argument('--a815-soa-report',type=Path,help='Verify A.8.15 SoA using a local Docker logging report')
     parser.add_argument('--keep-a815-soa',action='store_true',help='Keep the verified loopback A.8.15 demo and its disposable database')
+    parser.add_argument('--a819-soa-bundle',type=Path,help='Verify A.8.19 SoA from a matching Debian inventory, catalog, access probes and report')
+    parser.add_argument('--keep-a819-soa',action='store_true',help='Keep the verified loopback A.8.19 demo and its disposable database')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
@@ -441,6 +443,17 @@ def main():
         parser.error('--keep-a813-soa requires --a813-soa-revalidation, --artifact-dir and Windows')
     if args.keep_a815_soa and (not args.a815_soa_report or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-a815-soa requires --a815-soa-report, --artifact-dir and Windows')
+    if args.keep_a819_soa and (not args.a819_soa_bundle or os.name!='nt' or not args.artifact_dir):
+        parser.error('--keep-a819-soa requires --a819-soa-bundle, --artifact-dir and Windows')
+    if args.a819_soa_bundle:
+        bundle=args.a819_soa_bundle.resolve()
+        if not bundle.is_relative_to(ROOT/'work') or not all(
+                (bundle/file).is_file() for file in ('report.json','lab-catalog.json','package-inventory.json','write-probes.json')):
+            parser.error('--a819-soa-bundle requires the four original Docker lab files under work/')
+        if any((args.a813_soa_revalidation,args.a815_soa_report,args.three_control_soa,args.training,args.clean_demo,
+                args.a88_action_benchmark,args.a88_react_only,args.a819_react_only,args.remediation,args.extended,
+                args.blind_handoff_only)):
+            parser.error('--a819-soa-bundle is a standalone scenario')
     if args.a815_soa_report and (
         not args.a815_soa_report.is_file() or not args.a815_soa_report.resolve().is_relative_to(ROOT/'work')
     ):
@@ -462,9 +475,9 @@ def main():
     if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
-    if (args.keep_a88_draft or args.keep_training or args.keep_a813_soa or args.keep_a815_soa) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
+    if (args.keep_a88_draft or args.keep_training or args.keep_a813_soa or args.keep_a815_soa or args.keep_a819_soa) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
         parser.error('Store the retained draft receipt under work/')
-    if (args.keep_a813_soa or args.keep_a815_soa) and not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve()):
+    if (args.keep_a813_soa or args.keep_a815_soa or args.keep_a819_soa) and not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve()):
         parser.error('Store the retained lab SoA exports under work/')
     if output.exists():parser.error('Output exists; preserve prior reports')
     source=conninfo_to_dict(os.environ['DATABASE_URL'])
@@ -492,6 +505,8 @@ def main():
         env.update(REMEDIATION_SMTP_ENABLED='0')
     if args.a815_soa_report:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_A815_SOA_REPORT=str(args.a815_soa_report.resolve()))
+    if args.a819_soa_bundle:
+        env.update(REMEDIATION_SMTP_ENABLED='0', ISO_A819_SOA_BUNDLE=str(args.a819_soa_bundle.resolve()))
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -550,6 +565,7 @@ def main():
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
+                if args.a819_soa_bundle:specs=['tests/live-a819-soa.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:
@@ -613,6 +629,14 @@ def main():
                     if args.keep_a815_soa:
                         seal_a88_handoff_access(directory/'a815-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         report['retained_a815_soa']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
+                if args.a819_soa_bundle and report['passed']:
+                    proof=json.loads((directory/'a819-soa-proof.json').read_text(encoding='utf-8'))
+                    if not proof['soa_row_opens_records']:
+                        raise ValueError('A.8.19 SoA evidence trace is incomplete')
+                    report['a819']={key:proof[key] for key in ('assessment_id','sources','package','cases','export_sha256')}
+                    if args.keep_a819_soa:
+                        seal_a88_handoff_access(directory/'a819-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        report['retained_a819_soa']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
                 if args.remediation and result.returncode==0:
                     def remediation_snapshot():
                         s=requests.Session();login=s.post(env['UI_BASE_URL']+'/api/auth/login',json={'username':'release_admin','password':env['INITIAL_ADMIN_PASSWORD']},timeout=15)
@@ -680,12 +704,14 @@ def main():
         finally:
             report['main_table_counts_unchanged']=counts(admin)==before
             keep=report['passed'] and report['main_table_counts_unchanged'] and any(
-                report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa','retained_a815_soa'))
+                report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa',
+                                            'retained_a815_soa','retained_a819_soa'))
             if not keep:
                 report.pop('retained_a88_draft',None)
                 report.pop('retained_training',None)
                 report.pop('retained_a813_soa',None)
                 report.pop('retained_a815_soa',None)
+                report.pop('retained_a819_soa',None)
                 stop_backend(child)
             if created and not keep:
                 validate_database(name,source['dbname'])
@@ -698,7 +724,8 @@ def main():
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
                          'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',
-                         'application-control.log','receiver-search-control.json'):
+                         'application-control.log','receiver-search-control.json',
+                         'a819-soa-proof.json','a819-soa-final.json','a819-soa-row.png'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

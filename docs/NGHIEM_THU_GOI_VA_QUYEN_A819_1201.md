@@ -37,3 +37,40 @@ python -X utf8 -m pytest -q tests/test_a819_permission_trial.py tests/test_a819_
 **Kiểm thử** · Docker **4/4** ca khớp dự kiến. Đã kiểm hash của ba tệp nguồn theo từng ca. Pytest tập trung **61 bài đạt** và toàn bộ pytest **655 bài đạt**, 8 bài PostgreSQL bỏ qua vì thiếu DSN riêng trong lượt này. Frontend lint/build đạt, build có cảnh báo kích thước bundle. Runner gọi phép so phiên bản đã có và engine luật theo rubric live. Luồng đánh giá dùng chung giữ nguyên.
 
 **Nguồn vận hành còn chờ** · IT quản trị phần mềm cung cấp danh mục được duyệt còn hiệu lực theo tài sản, biên bản quyền cài đặt hoặc cấu hình thực thi quyền, kiểm kê cùng đích và log cài đặt hoặc phiếu thay đổi để truy người và thời điểm. Kết luận lab chỉ bao phủ một gói và quyền ghi thử của hai tài khoản. SoA vẫn là dự thảo.
+
+## Từ phép kiểm gói đến dòng SoA · 08/12/2026
+
+**Đối chiếu ba ca đã lưu.** Ngày 29/11, Qwen và `dpkg-query` kết hợp so danh mục khớp **3/3** trên tài sản `9ba9bb4b1851` cho một gói `base-files` phiên bản `12.4+deb12u15`. Danh mục cho phép cùng phiên bản cho kết luận Đạt, danh mục loại phiên bản cho Không đạt, và thiếu danh mục cho Chưa đủ bằng chứng. Cả ba dùng cùng bản kiểm kê và phép đối chiếu phiên bản. Quyền ghi và lịch sử cấp quyền cài đặt nằm ngoài phép đo này. [Báo cáo đối chiếu gốc](a8-results/a819-debian-comparison-2911/comparison.json)
+
+**Chạy lại bốn ca Docker đã có.** Cùng tài sản cô lập `15145dd86303`, `dpkg-query` đọc `base-files` ở trạng thái `installed`, phiên bản `12.4+deb12u15` lúc **19:59:08 ngày 08/12, giờ Việt Nam**. SHA-256 của cơ sở dữ liệu gói và tệp nhận diện OS giữ nguyên trước–sau. `labadmin` có vai trò được cấp quyền trong cấu hình thử, `labworker` là tài khoản thường. `test -w` xác nhận khả năng ghi trên thư mục mẫu của từng ca. Việc cài gói vào thời điểm nào, do ai và theo phiếu nào cần nhật ký giao dịch hoặc phiếu thay đổi riêng.
+
+| Tình huống | Căn cứ chính sách và quyền | Kết luận theo rubric lab | Mã nguồn trong báo cáo |
+| --- | --- | --- | --- |
+| Gói đúng danh mục, quyền ghi đúng vai trò | `approved-v1` còn hiệu lực khi đo, đúng tài sản và phiên bản. `labadmin` ghi được, `labworker` bị từ chối. | Đạt cả hai tiêu chí lab | `A819LAB-8fe208ab80c24f539252af12` |
+| Gói hiện diện, danh mục hết hiệu lực | `expired-v1` chứa cùng phiên bản và đã hết hạn khi đo. Phép thử quyền ghi vẫn đạt. | Chưa đủ bằng chứng về phê duyệt phiên bản | `A819LAB-103a3ce1ff640b446ef3a974` |
+| Gói hiện diện, ngoài danh mục còn hiệu lực | `restricted-v1` chỉ cho phép `12.4+deb12u14`. Phép thử quyền ghi vẫn đạt. | Không đạt tiêu chí danh mục. Tổng hợp hai tiêu chí là Tuân thủ một phần. | `A819LAB-9feb30951e4f4ebcf56f2bc5` |
+| Phiên bản được duyệt, quyền ghi ngoài phạm vi | `approved-v1` khớp. `labworker` vẫn có quyền ghi tại thư mục đối chứng có quyền `777`. | Không đạt tiêu chí quyền ghi. Tổng hợp hai tiêu chí là Tuân thủ một phần. | `A819LAB-aae9f99a2f74e7899bd265e0` |
+
+Rubric `a8-live-v2-active` cho **4/4** kết quả dự kiến. Phép đọc gói cung cấp dữ kiện phiên bản, engine luật đánh giá từng ca. Mốc Qwen 3/3 ở trên là phép kiểm trước đó với phạm vi riêng. Lượt này kiểm lại cả bốn ca vì ba tệp lịch sử trong checkout Windows đã đổi LF thành CRLF. Tính lại sau khi quy về LF khớp cả ba hash ghi trong báo cáo lịch sử. Edge dùng tệp gốc của lượt mới đã kiểm SHA-256 nguyên byte.
+
+**Nghiệm thu trên Edge.** DB thử tạo hai tài khoản riêng. Tài khoản thẩm định lưu hai tiêu chí có viện dẫn và kết luận **Chưa đủ bằng chứng** cho phạm vi vận hành. Tài khoản quản trị thử lưu quyết định **Áp dụng**. Từ **Lọc điều kiện trình duyệt SoA → Đủ điều kiện hồ sơ → A.8.19 → Bổ sung**, đã mở lại hai bản ghi và tải lại bốn tệp đúng SHA-256. Bản xuất JSON có **56 dòng**, **55 dòng còn chặn**, trạng thái dự thảo. Nguồn truy vết gồm `WEB-9105be29426f552a09a47d403af33d77` (báo cáo luật), `WEB-447fff47bc483725871fcaf577c6b181` (danh mục), `WEB-7a01165336bd423e5c0de9a5e4ab692a` (kiểm kê) và `WEB-53c388711763ac1ccabb64d8b5ae2101` (phép thử quyền).
+
+Đợt chính có hai nguồn thu lab và sáu nguồn mô phỏng cho A.8.19, chưa ghi thẩm định hoặc quyết định áp dụng cho control này. Nhà quản trị phần mềm vẫn cần cung cấp danh mục vận hành còn hiệu lực, cấu hình hoặc căn cứ cấp quyền và nhật ký cài hoặc phiếu thay đổi đúng tài sản. Hồ sơ thử lưu riêng và số dòng được theo dõi tại DB chính khớp trước–sau.
+
+### Chạy lại đường SoA
+
+Từ thư mục gốc với Docker đã bật, image `iso-a8-live-lab:v2`, PostgreSQL local cấu hình theo README, React đã build và Edge có sẵn:
+
+```powershell
+$out = "work/a819-soa-$(Get-Date -Format yyyyMMdd-HHmmss)"
+New-Item -ItemType Directory -Path $out
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe -X utf8 -m lab_a8.verify_a819 --output "$out/docker"
+.\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --execute --a819-soa-bundle "$out/docker" --keep-a819-soa --output "$out/acceptance.json" --artifact-dir "$out/browser"
+$demo = Get-Content "$out/acceptance.json" -Raw | ConvertFrom-Json
+$demo.retained_a819_soa.url
+```
+
+Phiên đã nghiệm thu nằm trong `work/a819-soa-1208`. Bản xuất `browser-verified/a819-soa-final.json`, dòng A.8.19 và các nguồn trong `browser-verified/a819-soa-proof.json`. Phiên demo được giữ trên loopback Windows. Dữ liệu đăng nhập thử lưu cục bộ bằng DPAPI.
+
+Kiểm thử thực chạy gồm **80 bài tập trung**, **705 bài Python**, **8/8 PostgreSQL chạy riêng trên DB thử**, frontend lint và **3/3 ca Edge** gồm A.8.19, A.8.13 và A.8.15.
