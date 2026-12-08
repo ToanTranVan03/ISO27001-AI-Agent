@@ -22,6 +22,14 @@ Tệp JSON và sidecar SHA-256 được đặt theo múi giờ UTC và thời đ
 
 ### Kỳ riêng ngày 06/12/2026
 
+**Rà đầu vào ngày 08/12/2026.** API đợt lab tại cổng 8000 vẫn ghi đầu việc mẫu **REWORK** trong phát hiện `5b87815a-fe78-40bd-9a95-cbdc395f302e`. Kho tiếp nhận đợt chính vẫn trống. Chưa thấy đầu vào mới về lịch sử quét đúng phạm vi hoặc hồ sơ vá OS được phép sử dụng để chuẩn bị gửi xác minh lại. Kỳ 06/12 chỉ ghi kiểm kê gói Debian lab với danh mục cảnh báo mô phỏng.
+
+> **Gửi IT/ATTT.** Nhờ cung cấp chính sách tần suất quét đang hiệu lực và các báo cáo quét gốc đúng kỳ, cùng mã tài sản, phạm vi, công cụ và nguồn cảnh báo. Ghi lý do kỳ nào bị lỡ nếu có.
+
+> **Gửi quản lý lab.** Nhờ xác nhận VM được phép sử dụng, mã VM, mã bản vá và phiếu duyệt đúng đích. Khi đã thực hiện, nộp phép đo trước, biên nhận áp dụng và phép đo sau trên cùng VM, kèm mốc giờ và SHA-256 của từng tệp.
+
+Nộp nội bộ trong mục **Đọc tiêu chí & bổ sung bằng chứng** của A.8.8. Người xác minh chỉ xem xét lại sau khi đủ nguồn cho từng tiêu chí. [Mở A.8.8 đợt chính](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=7f7c009b-bdcd-5b33-934e-15251ad2c976) · [Mở phát hiện REWORK trong lab](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=5b87815a-fe78-40bd-9a95-cbdc395f302e)
+
 Tác vụ Windows `ISO27001-A88-Inventory-20261206` được đặt chạy một lần lúc **19:15:00 UTC+7**. Tác vụ dùng Python trong `.venv`, chạy từ `D:/AI_Agent_ISO27001` và cần phiên Windows đã đăng nhập cùng Docker Desktop và container `iso-a8-lab` đang hoạt động.
 
 ```powershell
