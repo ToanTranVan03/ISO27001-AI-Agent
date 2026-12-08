@@ -96,3 +96,34 @@ Mở `work/a819-qwen-1208/first/compare-catalogs.html` trên Edge để đặt S
 .\.venv\Scripts\python.exe -X utf8 -m scripts.a819_qwen_replay --bundle work/a819-soa-1208/docker-regression --receipt work/a819-soa-1208/browser-verified/a819-soa-proof.json --output "work/a819-qwen-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_a819_qwen_replay.py tests/test_a819_react_collection.py tests/test_a819_permission_trial.py tests/test_debian_inventory_comparison.py
 ```
+
+## Kiểm tra hiệu lực tại VERIFY · 08/12/2026
+
+Tái hiện lỗi từ trace gốc `53b24adc-916e-4696-a49e-45deda2aff5b` trên nền `eb9bbca`. VERIFY cũ xác nhận các ID viện dẫn tồn tại trong lượt rồi giữ nhãn Qwen. S03 mất điều kiện hiệu lực dù viện dẫn đúng `S03-inventory` và `S03-catalog`. Phát lại node cũ xác nhận đủ tám kết luận như bản đã lưu. Bốn tệp gốc và khóa SHA-256 ở mục trên được giữ nguyên.
+
+VERIFY của LangGraph chính dùng lại phép so của lab theo `asset_id`, tên gói và `effective_at <= finished_at < expires_at`. Danh mục đúng tài sản nhưng hết hạn ở lúc đo chỉ giải thích vì sao chưa đủ bằng chứng. Khi có danh mục hợp lệ khác, dùng nguồn hợp lệ đó. Hai danh mục còn hiệu lực cho kết quả mâu thuẫn được giữ để rà bằng chứng. Quyền ghi tiếp tục có kết quả riêng. Ứng dụng lưu kết luận ở mục **Kiểm tra danh mục gói A.8.19** gồm nguồn, thời điểm đo, thời hạn và căn cứ. Phép kiểm một gói giữ phạm vi riêng với kết luận cấp control.
+
+| Ca | Qwen đề xuất gốc | VERIFY cũ | VERIFY mới |
+| --- | --- | --- | --- |
+| S01 · Còn hiệu lực, bản đúng | Đạt / Đạt | Đạt / Đạt | Đạt / Đạt |
+| S03 · Hết hiệu lực | Đạt / Đạt | Đạt / Đạt | Chưa đủ bằng chứng / Đạt |
+| S02 · Ngoài danh mục còn hiệu lực | Không đạt / Đạt | Không đạt / Đạt | Không đạt / Đạt |
+| S04 · Quyền ghi ngoài phạm vi | Đạt / Không đạt | Đạt / Không đạt | Đạt / Không đạt |
+| **Khớp số tiêu chí và số ca đủ cả hai** | **7/8 · 3/4** | **7/8 · 3/4** | **8/8 · 4/4** |
+
+Thứ tự trong mỗi ô là danh mục / quyền ghi. Phép đo này phát lại VERIFY trên cùng đề xuất và viện dẫn đã lưu, không gọi lại Qwen. S03 dùng bản kiểm kê lúc `2026-12-08T12:59:08.461212+00:00` với danh mục hết lúc `2026-12-07T12:59:08.374163+00:00`. S02 dùng cùng bản kiểm kê và danh mục còn hiệu lực đến `2026-12-09T12:59:08.374163+00:00`, chỉ cho phép `12.4+deb12u14`. Nguồn đã dùng và lý do được lưu dưới sự kiện `A819 CATALOG VERIFY`. Các test kiểm trước mốc hết hạn một microgiây, đúng mốc hết hạn và đúng mốc bắt đầu.
+
+**Nghiệm thu ứng dụng.** Edge nộp lại bản kiểm kê gốc và phần danh mục tương ứng vào hai đợt thử tách riêng. React chạy nút **Agent đánh giá hồ sơ đã thu**, FastAPI gọi graph chính với Qwen thật rồi tải JSON và mở lại cùng mã lượt sau khi tải lại trang. S03 `7a7bcc87-f6cb-4b79-be7f-bae030406fc4` xuất **Chưa đủ bằng chứng**, S02 `14e74cff-8418-4d70-ac16-db7f84203955` xuất **Không đạt** ở tiêu chí phiên bản gói. Trong hai lượt ứng dụng mới, Qwen đề xuất Đạt ở cấp control. Đây là phép đo riêng với lượt phát lại 8 tiêu chí. Số dòng các bảng chính được theo dõi giữ nguyên trước–sau. Đã chạy **717 bài Python** và **8/8 bài PostgreSQL trên DB thử riêng**, frontend lint/build đạt.
+
+Bản so sánh cạnh nhau trên Edge nằm ở `work/a819-qwen-verify-1208/paired/compare-catalogs.html`. JSON và ảnh màn hình của hai lượt ứng dụng nằm ở `work/a819-qwen-verify-1208/app-verified/`.
+
+```powershell
+$out = "work/a819-verify-$(Get-Date -Format yyyyMMdd-HHmmss)"
+New-Item -ItemType Directory -Path $out
+$bundle = 'work/a819-soa-1208/docker-regression'
+$receipt = 'work/a819-soa-1208/browser-verified/a819-soa-proof.json'
+.\.venv\Scripts\python.exe -X utf8 -m scripts.a819_qwen_replay --bundle $bundle --receipt $receipt --saved work/a819-qwen-1208/first --output "$out/paired"
+npm.cmd --prefix frontend-react run build -- --emptyOutDir=false
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --execute --a819-soa-bundle $bundle --verify-a819-catalog --keep-a819-soa --output "$out/app.json" --artifact-dir "$out/app"
+```

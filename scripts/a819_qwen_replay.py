@@ -12,7 +12,8 @@ import httpx
 import ollama
 
 from agent_core.a8_assessment import catalog
-from agent_core.graph_builder import build_iso_agent_graph
+from agent_core import a819_catalog
+from agent_core.graph_builder import build_iso_agent_graph, node_verify
 from lab_a8.verify_a819 import CASES, INSTALL_CHECK, PACKAGE_CHECK
 from scripts.compare_debian_inventory import archive, measure
 
@@ -152,6 +153,7 @@ def replay(blind_id, criterion, sources, provenance):
         nonlocal proposal, final, error
         try:
             for update in graph.stream({"control_id": "A.8.19", "control_name": criterion,
+                                        "evaluation_criterion": criterion,
                                         "collected_evidences": [], "audit_trail": []}, stream_mode="updates"):
                 node, result = next(iter(update.items()))
                 stages.append(node)
@@ -176,7 +178,10 @@ def replay(blind_id, criterion, sources, provenance):
 
 def summarize(cases):
     metrics = {}
-    for label, state in (("qwen", "proposal"), ("after_verify", "final")):
+    states = [("qwen", "proposal"), ("after_verify", "final")]
+    if "old_verify" in cases[0]["traces"][0]:
+        states.insert(1, ("old_verify", "old_verify"))
+    for label, state in states:
         totals = []
         for case in cases:
             totals.append(sum(
@@ -188,6 +193,18 @@ def summarize(cases):
     return metrics
 
 
+def replay_saved(trace, sources, provenance):
+    """Run only the production VERIFY node on the original Qwen proposal."""
+    state = {"control_id": "A.8.19", "evaluation_criterion": trace["criterion"],
+             "collected_evidences": sources, "audit_trail": [], **trace["proposal"]}
+    verified = node_verify(state)
+    final = {key: verified[key] for key in ("compliance_status", "confidence", "rationale",
+                                            "validated_evidence_ids", "audit_trail")}
+    return {**trace, "nodes": ["VERIFY"], "old_verify": trace["final"], "final": final,
+            "package_catalog_report": a819_catalog.saved_report(final["audit_trail"]),
+            "citations": {source_id: provenance[source_id] for source_id in final["validated_evidence_ids"]}}
+
+
 def render(output, case, observations):
     escape = html.escape
     snapshot = {item["evidence_id"]: json.loads(item["content"]) for item in observations}
@@ -196,10 +213,12 @@ def render(output, case, observations):
         criterion = trace["criterion"]
         proposal = LABELS.get(trace["proposal"].get("compliance_status"), "Chưa có nhãn")
         final = LABELS.get(trace["final"].get("compliance_status"), "Chưa có nhãn")
+        old = (f"VERIFY cũ <b>{LABELS[trace['old_verify']['compliance_status']]}</b> · "
+               if "old_verify" in trace else "")
         content = json.dumps(trace, ensure_ascii=False, indent=2)
         sections.append(f"<section><h2>{escape(criterion)}</h2>"
                         f"<p>Đáp án đã khóa <b>{LABELS[case['reference'][criterion]]}</b> · "
-                        f"Qwen đề xuất <b>{proposal}</b> · Sau VERIFY <b>{final}</b></p>"
+                        f"Qwen đề xuất <b>{proposal}</b> · {old}Sau VERIFY <b>{final}</b></p>"
                         f"<p>{escape(trace['final'].get('rationale', trace['error'] or ''))}</p>"
                         f"<details><summary>Trace và viện dẫn · {trace['run_id']}</summary>"
                         f"<pre>{escape(content)}</pre></details></section>")
@@ -240,23 +259,43 @@ def main():
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--saved", type=Path, help="Replay VERIFY only using a previous run and its unchanged inputs")
     args = parser.parse_args()
     if not args.output.resolve().is_relative_to(Path("work").resolve()):
         parser.error("Keep the lab replay outputs under work/")
     data, hashes = read_bundle(args.bundle, args.receipt)
     args.output.mkdir(parents=True, exist_ok=False)
     locked, lock_hash = lock_cases(data, hashes, args.output)
-    client = ollama.Client(host=HOST, timeout=5)
-    model = next(row for row in client.list()["models"] if row["model"] == MODEL)
-    os.environ.update(OLLAMA_HOST=HOST, OLLAMA_MODEL=MODEL)
+    saved = None
+    if args.saved:
+        saved = json.loads((args.saved / "summary.json").read_bytes())
+        if (saved["reference_lock_sha256"] != lock_hash
+                or hashlib.sha256((args.saved / "reference-lock.json").read_bytes()).hexdigest() != lock_hash):
+            raise ValueError("Saved run does not match the frozen rubric, cases and source hashes")
+        model_name, model_digest = saved["model"], saved["model_digest"]
+    else:
+        client = ollama.Client(host=HOST, timeout=5)
+        model = next(row for row in client.list()["models"] if row["model"] == MODEL)
+        model_name, model_digest = MODEL, model["digest"]
+        os.environ.update(OLLAMA_HOST=HOST, OLLAMA_MODEL=MODEL)
     results = []
     for case in locked:
         blind_id = case["blind_id"]
         sources, provenance = project_case(data, case["case"], case["policy_version"], blind_id)
-        archive(args.output / f"{blind_id}-input.json", {"sources": sources, "provenance": provenance})
+        inputs = {"sources": sources, "provenance": provenance}
+        if saved and json.loads((args.saved / f"{blind_id}-input.json").read_bytes()) != inputs:
+            raise ValueError(f"The saved input projection changed: {blind_id}")
+        archive(args.output / f"{blind_id}-input.json", inputs)
         traces = []
         for criterion in RUBRICS:
-            trace = replay(blind_id, criterion, sources, provenance)
+            if saved:
+                previous = json.loads((args.saved / f"{blind_id}-{criterion}-trace.json").read_bytes())
+                saved_case = next(row for row in saved["cases"] if row["blind_id"] == blind_id)
+                if previous not in saved_case["traces"] or previous["criterion"] != criterion:
+                    raise ValueError(f"Saved proposal and trace do not agree for {blind_id}/{criterion}")
+                trace = replay_saved(previous, sources, provenance)
+            else:
+                trace = replay(blind_id, criterion, sources, provenance)
             archive(args.output / f"{blind_id}-{criterion}-trace.json", trace)
             traces.append(trace)
         result = {**case, "traces": traces}
@@ -264,7 +303,7 @@ def main():
         results.append(result)
         print(blind_id, [trace["final"].get("compliance_status", trace["error"]) for trace in traces], flush=True)
     metrics = summarize(results)
-    archive(args.output / "summary.json", {"model": MODEL, "model_digest": model["digest"],
+    archive(args.output / "summary.json", {"model": model_name, "model_digest": model_digest,
                                            "reference_lock_sha256": lock_hash, "metrics": metrics, "cases": results})
     render_comparison(args.output, results)
     print(json.dumps(metrics), flush=True)

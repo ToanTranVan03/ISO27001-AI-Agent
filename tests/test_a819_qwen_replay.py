@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from scripts.a819_qwen_replay import PACKAGE_CHECK, lock_cases, project_case, read_bundle, replay
+from agent_core.a819_catalog import verify_package
+from scripts.a819_qwen_replay import PACKAGE_CHECK, lock_cases, project_case, read_bundle, replay, replay_saved
 
 
 @pytest.fixture
@@ -64,3 +65,58 @@ def test_replay_keeps_model_proposal_separate_from_verify_rejection(monkeypatch)
     assert trace["final"]["compliance_status"] == "Insufficient Evidence"
     assert trace["final"]["validated_evidence_ids"] == []
     assert "VERIFY (REJECTED UNKNOWN EVIDENCE IDS)" in trace["final"]["audit_trail"]
+
+
+@pytest.mark.parametrize(("case", "policy", "expected"), [
+    ("approved", "approved-v1", "Compliant"),
+    ("expired-catalog", "expired-v1", "Insufficient Evidence"),
+    ("outside-list", "restricted-v1", "Non-Compliant"),
+])
+def test_verify_rechecks_archived_catalog_on_the_original_measurement(sealed_bundle, case, policy, expected):
+    directory, receipt = sealed_bundle
+    data, _ = read_bundle(directory, receipt)
+    sources, provenance = project_case(data, case, policy, "S00")
+    proposal = {"compliance_status": "Compliant", "confidence": 1.0, "rationale": "Proposed",
+                "proposed_evidence_ids": ["S00-inventory", "S00-catalog"]}
+    replayed = replay_saved({"criterion": PACKAGE_CHECK, "proposal": proposal, "final": {}}, sources, provenance)
+    assert replayed["proposal"] == proposal
+    assert replayed["final"]["compliance_status"] == expected
+    assert replayed["package_catalog_report"]["finished_at"] == data["package-inventory.json"]["finished_at"]
+    assert replayed["package_catalog_report"]["catalogs"][0]["eligible"] == (expected != "Insufficient Evidence")
+
+
+def test_verify_preserves_the_independent_rights_criterion(sealed_bundle):
+    directory, receipt = sealed_bundle
+    data, _ = read_bundle(directory, receipt)
+    sources, provenance = project_case(data, "expired-catalog", "expired-v1", "S00")
+    proposal = {"compliance_status": "Compliant", "confidence": 1.0, "rationale": "Proposed",
+                "proposed_evidence_ids": ["S00-probe"]}
+    replayed = replay_saved({"criterion": "installation_restricted", "proposal": proposal, "final": {}},
+                            sources, provenance)
+    assert replayed["final"]["compliance_status"] == "Compliant"
+    assert replayed["package_catalog_report"] is None
+
+
+def test_verify_uses_the_valid_catalog_and_traces_the_excluded_source(sealed_bundle):
+    directory, receipt = sealed_bundle
+    data, _ = read_bundle(directory, receipt)
+    sources, _ = project_case(data, "expired-catalog", "expired-v1", "S00")
+    replacement, _ = project_case(data, "approved", "approved-v1", "S01")
+    catalog = next(source for source in replacement if source["evidence_id"] == "S01-catalog")
+    report = verify_package(sources + [catalog], "Insufficient Evidence", invalid_citations=False)
+    assert report["conclusion"] == "Compliant"
+    assert report["evidence_ids"] == ["S00-inventory", "S01-catalog"]
+    assert [entry["eligible"] for entry in report["catalogs"]] == [False, True]
+
+
+def test_verify_does_not_apply_a_catalog_to_another_asset(sealed_bundle):
+    directory, receipt = sealed_bundle
+    data, _ = read_bundle(directory, receipt)
+    sources, _ = project_case(data, "approved", "approved-v1", "S00")
+    catalog = next(source for source in sources if source["evidence_id"] == "S00-catalog")
+    payload = json.loads(catalog["content"])
+    payload["catalog"]["asset_id"] = "unrelated-asset"
+    catalog["content"] = json.dumps(payload)
+    report = verify_package(sources, "Compliant", invalid_citations=False)
+    assert report["conclusion"] == "Insufficient Evidence"
+    assert report["catalogs"][0]["eligible"] is False

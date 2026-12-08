@@ -446,6 +446,11 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         criteria = saved_report(evaluation['audit_trail'])
         if criteria:
             evaluation = {**evaluation, 'criterion_report': criteria}
+    if data['control_id'] == 'A.8.19':
+        from agent_core.a819_catalog import saved_report
+        package_report = saved_report(evaluation['audit_trail'])
+        if package_report:
+            evaluation = {**evaluation, 'package_catalog_report': package_report}
     return {**data, **evaluation, 'report_scope': 'ISO/IEC 27001:2022 assessment evidence'}
 
 

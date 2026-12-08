@@ -407,6 +407,7 @@ def main():
     parser.add_argument('--keep-a815-soa',action='store_true',help='Keep the verified loopback A.8.15 demo and its disposable database')
     parser.add_argument('--a819-soa-bundle',type=Path,help='Verify A.8.19 SoA from a matching Debian inventory, catalog, access probes and report')
     parser.add_argument('--keep-a819-soa',action='store_true',help='Keep the verified loopback A.8.19 demo and its disposable database')
+    parser.add_argument('--verify-a819-catalog',action='store_true',help='Run the A.8.19 application with the expired and restrictive catalogs on separate campaigns')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
@@ -445,6 +446,8 @@ def main():
         parser.error('--keep-a815-soa requires --a815-soa-report, --artifact-dir and Windows')
     if args.keep_a819_soa and (not args.a819_soa_bundle or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-a819-soa requires --a819-soa-bundle, --artifact-dir and Windows')
+    if args.verify_a819_catalog and not args.a819_soa_bundle:
+        parser.error('--verify-a819-catalog requires --a819-soa-bundle')
     if args.a819_soa_bundle:
         bundle=args.a819_soa_bundle.resolve()
         if not bundle.is_relative_to(ROOT/'work') or not all(
@@ -507,6 +510,9 @@ def main():
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_A815_SOA_REPORT=str(args.a815_soa_report.resolve()))
     if args.a819_soa_bundle:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_A819_SOA_BUNDLE=str(args.a819_soa_bundle.resolve()))
+    if args.verify_a819_catalog:
+        env.update(OLLAMA_HOST='http://127.0.0.1:11434', OLLAMA_MODEL='qwen2.5:7b',
+                   ISO_A819_REACT_LIVE_READS='0', ISO_CLEAN_DEMO='0')
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -566,6 +572,7 @@ def main():
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
                 if args.a819_soa_bundle:specs=['tests/live-a819-soa.spec.js']
+                if args.verify_a819_catalog:specs=['tests/live-a819-catalog.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:
@@ -629,7 +636,13 @@ def main():
                     if args.keep_a815_soa:
                         seal_a88_handoff_access(directory/'a815-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         report['retained_a815_soa']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
-                if args.a819_soa_bundle and report['passed']:
+                if args.verify_a819_catalog and report['passed']:
+                    proof=json.loads((directory/'a819-catalog-ui.json').read_text(encoding='utf-8'))
+                    report['a819_catalog_ui']=proof
+                    if args.keep_a819_soa:
+                        seal_a88_handoff_access(directory/'a819-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        report['retained_a819_soa']={'port':port,'url':env['UI_BASE_URL']+proof['reports'][0]['route']}
+                elif args.a819_soa_bundle and report['passed']:
                     proof=json.loads((directory/'a819-soa-proof.json').read_text(encoding='utf-8'))
                     if not proof['soa_row_opens_records']:
                         raise ValueError('A.8.19 SoA evidence trace is incomplete')
@@ -725,7 +738,8 @@ def main():
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
                          'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',
                          'application-control.log','receiver-search-control.json',
-                         'a819-soa-proof.json','a819-soa-final.json','a819-soa-row.png'):
+                         'a819-soa-proof.json','a819-soa-final.json','a819-soa-row.png',
+                         'a819-catalog-ui.json','a819-S03-ui.json','a819-S02-ui.json','a819-S03-ui.png','a819-S02-ui.png'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

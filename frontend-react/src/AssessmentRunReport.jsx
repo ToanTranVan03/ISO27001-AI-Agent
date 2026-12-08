@@ -129,6 +129,21 @@ function CriterionReport({report}) {
   </div>;
 }
 
+function PackageCatalogReport({report}) {
+  return <section aria-label="Kiểm tra danh mục gói A.8.19" className="space-y-2 rounded border border-slate-600 p-2">
+    <h4>Phiên bản được danh mục cho phép · {VERDICT_LABELS[report.conclusion]}</h4>
+    <p>{report.rationale}</p>
+    {report.package&&<p className="break-all">Gói <code>{report.package}</code> · Tài sản <code>{report.asset_id}</code></p>}
+    {report.finished_at&&<p>Thời điểm đo <time dateTime={report.finished_at}>{report.finished_at}</time></p>}
+    {report.raw&&<p>Kiểm kê <code>{report.raw}</code></p>}
+    {report.catalogs.map(row=><div key={row.evidence_id} className="break-all border-t border-slate-700 pt-2">
+      <p>Danh mục <code>{row.evidence_id}</code> · Phiên bản cho phép <code>{row.approved_version||'Chưa có'}</code></p>
+      <p>Hiệu lực từ {row.effective_at||'chưa rõ'} đến {row.expires_at||'chưa rõ'}. {row.reason}</p>
+    </div>)}
+    <p className="break-all text-xs">Nguồn đối chiếu · <code>{report.evidence_ids.join(' · ')}</code></p>
+  </section>;
+}
+
 export default function AssessmentRunReport({jobId,assessmentId,controlId,request,onOpenFinding,onOpenJob}) {
   const [job,setJob]=useState(null),[report,setReport]=useState(null),[error,setError]=useState('');
   const [link,setLink]=useState(null),[busy,setBusy]=useState(false);
@@ -199,6 +214,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
       {report.criterion_report&&<CriterionReport report={report.criterion_report}/>}
+      {report.package_catalog_report&&<PackageCatalogReport report={report.package_catalog_report}/>}
       {controlId==='A.8.8'&&!report.criterion_report&&<p>Lượt này lưu kết luận cấp control.</p>}
       <EvidenceSteps trail={report.audit_trail}/>
       <details><summary>Nguồn viện dẫn và dấu vết gọi công cụ</summary><pre className="whitespace-pre-wrap break-all text-xs">{JSON.stringify({evidence_ids:report.evidence_ids,audit_trail:report.audit_trail},null,2)}</pre></details>

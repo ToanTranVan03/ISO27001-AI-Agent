@@ -12,7 +12,7 @@ from langgraph.graph import StateGraph, START, END
 
 from backend.database import collect_evidence, get_rubric
 from backend.enterprise_spec import CONTROL_TO_NODE, NODE_SPECS
-from agent_core import a88_criteria
+from agent_core import a819_catalog, a88_criteria
 
 # ==========================================
 # 1. ĐỊNH NGHĨA SCHEMA & TRẠNG THÁI
@@ -62,6 +62,7 @@ class AgentState(TypedDict):
     react_feedback: NotRequired[str]
     react_recheck: NotRequired[bool]
     criterion_report: NotRequired[dict[str, Any]]
+    evaluation_criterion: NotRequired[str]
 
 # ==========================================
 # 2. ĐỊNH NGHĨA CÁC NODE
@@ -386,6 +387,7 @@ def node_verify(state: AgentState):
     valid = [value for value in proposed if value in available]
     state['validated_evidence_ids'] = list(dict.fromkeys(valid))
     unknown = set(proposed)-available
+    proposal_status = state["compliance_status"]
     if not available or unknown or (state['compliance_status'] != 'Insufficient Evidence' and not valid):
         state['compliance_status'] = 'Insufficient Evidence'
         state['confidence'] = 0.0
@@ -395,6 +397,22 @@ def node_verify(state: AgentState):
     if unknown:
         state['audit_trail'].append('VERIFY (REJECTED UNKNOWN EVIDENCE IDS)')
     sources=state['collected_evidences']
+    criterion = state.get("evaluation_criterion")
+    if state.get("control_id") == "A.8.19" and (
+        criterion == a819_catalog.CRITERION or
+        (criterion is None and state.get("source_mode") == "user_evidence_only")
+    ):
+        report = a819_catalog.verify_package(sources, proposal_status, invalid_citations=bool(unknown))
+        if report:
+            report["scope"] = "package_criterion" if criterion else "representative_package"
+            report["proposal_evidence_ids"] = proposed
+            state["audit_trail"].append(a819_catalog.TRACE + json.dumps(report, ensure_ascii=False))
+            state["validated_evidence_ids"] = report["evidence_ids"]
+            state["compliance_status"] = report["conclusion"] if criterion else "Insufficient Evidence"
+            state["confidence"] = 0.0
+            state["rationale"] = report["rationale"] if criterion else (
+                report["rationale"] + " Kết quả áp dụng cho tiêu chí phiên bản gói trong nguồn đã kiểm."
+            )
     if (state.get('source_mode')=='user_evidence_only' and sources and
             all(e.get('source','').startswith('a8-capture://') for e in sources) and state['compliance_status']=='Compliant'):
         state['compliance_status']='Insufficient Evidence'

@@ -8,12 +8,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from agent_core import a8_assessment as a8
+from agent_core.a819_catalog import CRITERION, package_check
 from evidence_collectors.a819_live_reads import APPROVED, PACKAGE
-from scripts.compare_debian_inventory import archive, docker, measure, reference_status
+from scripts.compare_debian_inventory import archive, docker, measure
 
 
 INSTALL_CHECK = "installation_restricted"
-PACKAGE_CHECK = "installed_software_approved"
+PACKAGE_CHECK = CRITERION
 ACCOUNTS = {"labadmin": "authorized_installer", "labworker": "regular_user"}
 CASES = (
     ("approved", "approved-v1", "755", (True, True), "Compliant"),
@@ -21,20 +22,6 @@ CASES = (
     ("expired-catalog", "expired-v1", "755", (True, None), "Insufficient Evidence"),
     ("out-of-scope-write", "approved-v1", "777", (False, True), "Partially Compliant"),
 )
-
-
-def package_check(catalog, measurement):
-    if catalog["asset_id"] != measurement["asset_id"] or catalog["package"] != measurement["package"]:
-        return None, "Danh mục sai tài sản hoặc sai phạm vi gói."
-    observed = datetime.fromisoformat(measurement["finished_at"])
-    if not datetime.fromisoformat(catalog["effective_at"]) <= observed < datetime.fromisoformat(catalog["expires_at"]):
-        return None, "Danh mục hết hiệu lực hoặc chưa có hiệu lực tại lúc đo."
-    status = reference_status(measurement["raw"], catalog["approved_version"])
-    if status == "Insufficient Evidence":
-        return None, "Thiếu phiên bản trong danh mục hoặc kết quả kiểm kê gói hợp lệ."
-    if status == "Compliant":
-        return True, "Tên và phiên bản gói đã cài khớp danh mục lab còn hiệu lực."
-    return False, "Phiên bản gói đã cài nằm ngoài danh mục lab còn hiệu lực."
 
 
 def permission_check(probes):
