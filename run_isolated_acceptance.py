@@ -564,7 +564,12 @@ def main():
                     with psycopg.connect(env['DATABASE_URL']) as con:
                         saved=con.execute('SELECT version,document FROM employee_workflow_requests WHERE assessment_id=%s AND request_id=%s',
                                           (proof['assessment_id'],record['request_id'])).fetchone()
-                    if saved!=(record['version'],record['document']):raise ValueError('Training report and PostgreSQL disagree')
+                    if saved!=(record['version'],record['document']):
+                        if saved is None:
+                            raise ValueError('Training report request is absent from PostgreSQL')
+                        fields=sorted(k for k in saved[1].keys()|record['document'].keys()
+                                      if saved[1].get(k)!=record['document'].get(k))
+                        raise ValueError(f'Training report and PostgreSQL disagree: {fields}')
                     report['training']={**proof,'postgres_matches_report':True}
                     if args.keep_training:
                         seal_a88_handoff_access(directory/'training-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
@@ -648,7 +653,7 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
-                         'action-benchmark.log','training-proof.json','training-report.json','training-source.txt'):
+                         'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

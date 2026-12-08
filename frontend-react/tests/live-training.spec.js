@@ -130,6 +130,42 @@ test('React interview, gated completion, independent retest and review share one
     expect(createHash('sha256').update(sourceBytes).digest('hex')).toBe(source.original_sha256);
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'training-report.json'),exported);
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'training-source.txt'),sourceBytes);
+    const fixtureBytes=await readFile(new URL('./ac06-answers.json',import.meta.url));
+    const fixture=JSON.parse(fixtureBytes);
+    const languageParticipant=await add('ac06_language_participant','Nhân viên bộ kiểm ngôn ngữ','operator');
+    const currentSnapshot=await api('GET',company);
+    await api('PUT',company+'/inventory/person/EMP-002',{
+      name:'Nhân viên bộ kiểm ngôn ngữ',department:'Phòng kỹ thuật thử',job_title:'Nhân viên',
+      expected_snapshot_hash:currentSnapshot.snapshot_hash,note:'Tách nhân viên kiểm ngôn ngữ khỏi ca báo cáo chính.',
+    });
+    await api('PUT',path+'/bindings',{
+      user_id:languageParticipant.user_id,employee_id:'EMP-002',note:'Gán nhân viên tổng hợp để kiểm cách diễn đạt.',
+    });
+    const languagePage=await open('ac06_language_participant',participantPassword);
+    const rows=[];
+    for(const sample of [...fixture.cases,...(fixture.holdout||[])]){
+      const example=await api('POST',path,{
+        kind:'training',employee_id:'EMP-002',title:`AC06 ${sample.id}`,
+        content:draft.document.content,policy_version:`ac06-${sample.id}`,guided_training:true,
+      },admin,201);
+      const exampleRoute=entry+'&employeeRequest='+example.request_id;
+      await languagePage.goto(exampleRoute);
+      const article=languagePage.getByRole('article').filter({
+        has:languagePage.getByRole('heading',{name:`AC06 ${sample.id}`,exact:true}),
+      });
+      await article.getByLabel('Phản hồi của chính nhân viên').fill(sample.answer);
+      await article.getByLabel(/Căn cứ thao tác/).fill('Nộp câu trả lời tổng hợp theo bộ kiểm đã khóa.');
+      const completed=languagePage.waitForResponse(r=>r.url().endsWith(`/${example.request_id}/events`)&&r.request().method()==='POST');
+      await article.getByRole('button',{name:/Nộp phản hồi/}).click();
+      expect((await completed).ok()).toBe(true);
+      const saved=(await api('GET',path)).requests.find(row=>row.request_id===example.request_id);
+      const feedback=saved.document.responses[0].feedback;
+      expect(feedback.rubric).toBe(fixture.rubric);
+      rows.push({...sample,route:exampleRoute,actual:['recognize','safe_response','report'].map(key=>feedback.checks[key])});
+    }
+    await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'ac06-answers-result.json'),
+      JSON.stringify({rubric:fixture.rubric,fixture_sha256:createHash('sha256').update(fixtureBytes).digest('hex'),rows},null,2)+'\n');
+    for(const row of rows)expect(row.actual,row.id).toEqual(row.expected);
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'training-proof.json'),JSON.stringify({assessment_id:aid,request_id:requestId,route,early_completion_http:409,source_id:source.evidence_id,source_sha256:source.original_sha256,phase_checks:record.document.responses.map(item=>item.feedback.checks),state:record.document.state},null,2));
   } finally {
     await Promise.all(contexts.map(context=>context.close()));

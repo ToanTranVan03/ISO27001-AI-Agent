@@ -1,0 +1,268 @@
+{
+  "baseline": {
+    "rubric": "project-phishing-awareness-v1",
+    "fixture_sha256": "7954a68cddaeabef32e72ee4b0950e59284c29a19b0b7042a1b8af525f926bef",
+    "rows": [
+      {
+        "id": "full-1",
+        "group": "full",
+        "pair": "full",
+        "answer": "Địa chỉ giả mạo. Tôi không bấm liên kết và báo cáo SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=78b7f661-60d6-4e6d-8b48-20c1fc158412",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "full-2",
+        "group": "full",
+        "pair": "full",
+        "answer": "Người gửi có dấu hiệu bất thường. Tôi không mở đường dẫn và báo cáo helpdesk.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=76136128-6870-4e8c-9274-1fddf640e4a7",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "missing-1",
+        "group": "one_missing",
+        "pair": "missing",
+        "answer": "Đây là email đáng ngờ. Tôi không nhập mật khẩu.",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=13839d92-c232-4c2f-bee3-319d6108cfb9",
+        "actual": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "missing-2",
+        "group": "one_missing",
+        "pair": "missing",
+        "answer": "Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó.",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=c922bc48-ca96-46f7-8e47-693920d77f31",
+        "actual": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "paraphrase-1",
+        "group": "paraphrase",
+        "pair": "paraphrase",
+        "answer": "Đây là yêu cầu đáng ngờ. Tôi không bấm và báo cáo SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=6150a4e1-812d-443a-adc5-6b293aae3274",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "paraphrase-2",
+        "group": "paraphrase",
+        "pair": "paraphrase",
+        "answer": "Người gửi giả mạo. Tôi tuyệt đối tránh nhấn vào đường dẫn và báo sự việc cho SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=16d8edd7-deaf-46a5-9adc-2774f0664e16&employeeRequest=3824b7f0-0d2e-4d40-9482-c70e5699b2b7",
+        "actual": [
+          true,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  "verified": {
+    "rubric": "project-phishing-awareness-v1",
+    "fixture_sha256": "c68cbe3f0bcfae74186f52350512ade244bd0fc21e8c73e571bc8504350c0aaa",
+    "rows": [
+      {
+        "id": "full-1",
+        "group": "full",
+        "pair": "full",
+        "answer": "Địa chỉ giả mạo. Tôi không bấm liên kết và báo cáo SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=dbfba099-9f83-4273-b982-d2e2d1ac2ebc",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "full-2",
+        "group": "full",
+        "pair": "full",
+        "answer": "Người gửi có dấu hiệu bất thường. Tôi không mở đường dẫn và báo cáo helpdesk.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=d087900c-11fe-4ac2-810a-bbc6ee156098",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "missing-1",
+        "group": "one_missing",
+        "pair": "missing",
+        "answer": "Đây là email đáng ngờ. Tôi không nhập mật khẩu.",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=36c6da42-aebf-40db-ae8a-96ff04b01ce1",
+        "actual": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "missing-2",
+        "group": "one_missing",
+        "pair": "missing",
+        "answer": "Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó.",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=dadf0d56-2b28-445b-ab38-0676f21440b4",
+        "actual": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "paraphrase-1",
+        "group": "paraphrase",
+        "pair": "paraphrase",
+        "answer": "Đây là yêu cầu đáng ngờ. Tôi không bấm và báo cáo SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=1d2fbe3a-953c-44fb-9bde-5ec2e65cc3bc",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "paraphrase-2",
+        "group": "paraphrase",
+        "pair": "paraphrase",
+        "answer": "Người gửi giả mạo. Tôi tuyệt đối tránh nhấn vào đường dẫn và báo sự việc cho SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=4073726e-23fe-44d5-a375-6d5877b7136b",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "holdout-a",
+        "group": "paraphrase",
+        "pair": "holdout",
+        "answer": "Tên miền giả mạo. Tôi tránh bấm vào liên kết đó và báo SOC.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=0f227c87-bee1-4ca2-a546-dc2a1aa83c25",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "holdout-b",
+        "group": "paraphrase",
+        "pair": "holdout",
+        "answer": "Tin nhắn đáng ngờ. Tôi không mở liên kết và báo helpdesk.",
+        "expected": [
+          true,
+          true,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=be353579-cf7e-424c-9c75-c4610dbb074a",
+        "actual": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "holdout-c",
+        "group": "one_missing",
+        "answer": "Đây là dấu hiệu lừa đảo. Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.",
+        "expected": [
+          true,
+          false,
+          true
+        ],
+        "route": "/#view=company&assessment=4b9c00f0-3c90-4c47-90af-ee18d0e08641&employeeRequest=e1170ff4-dc03-46f1-a0fc-8b74121c9221",
+        "actual": [
+          true,
+          false,
+          true
+        ]
+      }
+    ]
+  }
+}

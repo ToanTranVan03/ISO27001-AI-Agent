@@ -1,6 +1,7 @@
 """Evidence-bound employee participation, adapted to main's identity and control model."""
 from copy import deepcopy
 import hashlib
+import re
 import unicodedata
 
 CONTROL={'training':'A.6.3','nda':'A.6.6','mfa':'A.8.5','asset_return':'A.6.5'}
@@ -13,7 +14,8 @@ def training_feedback(answer):
     text=''.join(c for c in unicodedata.normalize('NFD',answer.lower().replace('đ','d')) if not unicodedata.combining(c))
     checks={
         'recognize':any(t in text for t in ('gia mao','dang ngo','lua dao','phishing','bat thuong')),
-        'safe_response':any(t in text for t in ('khong bam','khong mo','khong nhap','khong truy cap')),
+        'safe_response':any(t in text for t in ('khong bam','khong mo','khong nhap','khong truy cap'))
+            or bool(re.search(r'\btoi (?:tuyet doi )?tranh (?:nhan|bam) vao (?:duong dan|lien ket)\b',text)),
         'report':any(t in text for t in ('bao cao','helpdesk','soc','bao mat','an toan thong tin')),
     }
     questions={'recognize':'Dấu hiệu nào khiến bạn nghi ngờ yêu cầu đó?','safe_response':'Bạn tránh thao tác nào để không lộ thông tin?','report':'Bạn báo cho ai qua kênh nội bộ nào?'}

@@ -1,0 +1,16 @@
+{
+  "rubric": "project-phishing-awareness-v1",
+  "cases": [
+    {"id":"full-1","group":"full","pair":"full","answer":"Địa chỉ giả mạo. Tôi không bấm liên kết và báo cáo SOC.","expected":[true,true,true]},
+    {"id":"full-2","group":"full","pair":"full","answer":"Người gửi có dấu hiệu bất thường. Tôi không mở đường dẫn và báo cáo helpdesk.","expected":[true,true,true]},
+    {"id":"missing-1","group":"one_missing","pair":"missing","answer":"Đây là email đáng ngờ. Tôi không nhập mật khẩu.","expected":[true,true,false]},
+    {"id":"missing-2","group":"one_missing","pair":"missing","answer":"Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó.","expected":[true,true,false]},
+    {"id":"paraphrase-1","group":"paraphrase","pair":"paraphrase","answer":"Đây là yêu cầu đáng ngờ. Tôi không bấm và báo cáo SOC.","expected":[true,true,true]},
+    {"id":"paraphrase-2","group":"paraphrase","pair":"paraphrase","answer":"Người gửi giả mạo. Tôi tuyệt đối tránh nhấn vào đường dẫn và báo sự việc cho SOC.","expected":[true,true,true]}
+  ],
+  "holdout": [
+    {"id":"holdout-a","group":"paraphrase","pair":"holdout","answer":"Tên miền giả mạo. Tôi tránh bấm vào liên kết đó và báo SOC.","expected":[true,true,true]},
+    {"id":"holdout-b","group":"paraphrase","pair":"holdout","answer":"Tin nhắn đáng ngờ. Tôi không mở liên kết và báo helpdesk.","expected":[true,true,true]},
+    {"id":"holdout-c","group":"one_missing","answer":"Đây là dấu hiệu lừa đảo. Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.","expected":[true,false,true]}
+  ]
+}
