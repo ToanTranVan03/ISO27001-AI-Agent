@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("postgres", "demo", "handover", "retry", "benchmark", "a88-actions"))
+    parser.add_argument("check", choices=("postgres", "demo", "handover", "training", "retry", "benchmark", "a88-actions"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
@@ -116,6 +116,7 @@ def main():
                     "demo": ["--clean-demo"],
                     "handover": ["--handover-only", "--employee-workflows", "--clients",
                                  "--governance", "--remediation"],
+                    "training": ["--training"],
                     "retry": ["--clean-demo", "--verify-job-retry"],
                     "a88-actions": ["--a88-action-benchmark"],
                 }

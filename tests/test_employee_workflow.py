@@ -32,6 +32,33 @@ def test_nda_requires_owner_acknowledgment_and_exact_document_hash():
     assert result['state']=='AWAITING_REVIEW'
 
 
+def test_guided_training_binds_completion_and_retest_to_owner_and_keeps_human_review_separate():
+    draft=dict(case(),guided_training=True,content='Initial scenario: an unexpected notice asks for a password.')
+    with pytest.raises(ValueError,match='Chưa có bài'):
+        event(draft,'complete_training')
+    started=event(draft,'respond',answer='Tôi thấy thông báo đáng ngờ')
+    plan=dict(lesson='Review the safety and reporting requirements.',
+              retest_prompt='An unusual shared document asks you to type your login details. What now?')
+    with pytest.raises(ValueError):
+        event(started,'assign_training','teacher','consultant',**{**plan,'retest_prompt':draft['content']})
+    assigned=event(started,'assign_training','teacher','consultant',**plan)
+    with pytest.raises(ValueError):
+        event(assigned,'respond',answer='Attempt to skip the training record')
+    with pytest.raises(PermissionError):
+        event(assigned,'complete_training','teacher','consultant')
+    ready=event(assigned,'complete_training')
+    with pytest.raises(ValueError):
+        event(ready,'complete_training')
+    retested=event(ready,'respond',answer='Thư giả mạo, tôi không bấm và báo cáo SOC')
+    assert [r['phase'] for r in retested['responses']]==['interview','retest']
+    assert retested['responses'][0]==started['responses'][0]
+    assert retested['responses'][1]['prompt']==plan['retest_prompt']
+    with pytest.raises(PermissionError):
+        event(retested,'review','teacher','consultant',outcome='accepted',evidence=[{'evidence_id':'source'}])
+    completed=event(retested,'review','reviewer','verifier',outcome='accepted',evidence=[{'evidence_id':'source'}])
+    assert completed['state']=='REVIEWED'
+
+
 def test_mfa_keeps_enrollment_separate_from_enforcement_and_observer_cannot_verify():
     d=event(case('mfa'),'respond',answer='I will enroll using the approved channel')
     assert d['state']=='WAITING_SOURCE'

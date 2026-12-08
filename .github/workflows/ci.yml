@@ -55,6 +55,7 @@ jobs:
         working-directory: frontend-react
       - run: python scripts/check_disposable.py postgres --output work/ci-postgres
       - run: python scripts/check_disposable.py demo --output work/ci-demo
+      - run: python scripts/check_disposable.py training --output work/ci-training
       - uses: actions/upload-artifact@v4
         if: always()
         with:

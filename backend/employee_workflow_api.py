@@ -37,9 +37,10 @@ class Create(Input):
     content:str=Field(min_length=30,max_length=4000)
     policy_version:str=Field(min_length=1,max_length=100)
     target_id:str=Field(default='',max_length=150)
+    guided_training:StrictBool=False
 class Event(Input):
     expected_version:int=Field(ge=1)
-    command:Literal['respond','observe','review','reopen']
+    command:Literal['respond','observe','review','reopen','assign_training','complete_training']
     note:str=Field(min_length=10,max_length=2000)
     answer:str=Field(default='',max_length=3000)
     document_sha256:str|None=None
@@ -50,6 +51,8 @@ class Event(Input):
     asset_id:str=Field(default='',max_length=150)
     evidence_ids:list[str]=Field(default_factory=list,max_length=20)
     outcome:Literal['accepted','rework','more_information']|None=None
+    lesson:str=Field(default='',max_length=3000)
+    retest_prompt:str=Field(default='',max_length=2000)
 
 
 def visible(doc,user,role):
@@ -89,6 +92,11 @@ def board(assessment_id:UUID,user=Depends(require_user)):
             sources={e['evidence_id']:e for e in control['evidence']}
             row['verification_current']=bool(doc['state']=='REVIEWED' and review and review.get('source_token')==control['review_token'] and
                 all(ref['evidence_id'] in sources and sources[ref['evidence_id']]['sha256_hash']==ref['sha256'] and sources[ref['evidence_id']].get('source_quality',{}).get('usable') is not False for ref in review['evidence']))
+    if role=='operator':
+        for row in rows:
+            training=row['document'].get('training')
+            if training and not training.get('completed_at'):
+                training.pop('retest_prompt',None)
     return dict(bindings=bindings,requests=rows,role=role,user_id=str(user['user_id']),can_bind=user['role']=='admin',can_create=role=='consultant',
         note='Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA.')
 
@@ -96,6 +104,7 @@ def board(assessment_id:UUID,user=Depends(require_user)):
 @router.post('',status_code=201)
 def create(assessment_id:UUID,req:Create,user=Depends(require_user)):
     if membership(assessment_id,user)!='consultant':raise HTTPException(403,'Chỉ tư vấn giao yêu cầu có phiên bản.')
+    if req.guided_training and req.kind!='training':raise HTTPException(422,'Luồng đào tạo chỉ dùng cho yêu cầu đào tạo.')
     with get_connection() as con,con.cursor() as cur:
         cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',('employee-work:'+str(assessment_id)+req.employee_id+req.kind+req.target_id,))
         cur.execute('SELECT user_id FROM employee_identity_bindings WHERE assessment_id=%s AND employee_id=%s',(assessment_id,req.employee_id));binding=cur.fetchone()
@@ -109,7 +118,7 @@ def create(assessment_id:UUID,req:Create,user=Depends(require_user)):
         cur.execute("SELECT request_id,version,document FROM employee_workflow_requests WHERE assessment_id=%s AND document->>'employee_id'=%s AND document->>'kind'=%s AND document->>'target_id'=%s AND document->>'state'<>'SUPERSEDED' ORDER BY created_at DESC LIMIT 1 FOR UPDATE",(assessment_id,req.employee_id,req.kind,req.target_id))
         previous=cur.fetchone()
         if previous and previous[2]['policy_version']==req.policy_version:
-            if previous[2]['document_sha256']!=engine.document_hash(req.content):raise HTTPException(409,'Nội dung đổi nhưng phiên bản chưa đổi; cần phiên bản chính sách/tài liệu mới.')
+            if previous[2]['document_sha256']!=engine.document_hash(req.content) or previous[2].get('guided_training',False)!=req.guided_training:raise HTTPException(409,'Nội dung hoặc quy trình đổi nhưng phiên bản chưa đổi; cần phiên bản mới.')
             return dict(request_id=str(previous[0]),version=previous[1],document=previous[2])
         cur.execute("SELECT 1 FROM employee_workflow_requests WHERE assessment_id=%s AND document->>'employee_id'=%s AND document->>'kind'=%s AND document->>'target_id'=%s AND document->>'policy_version'=%s LIMIT 1",(assessment_id,req.employee_id,req.kind,req.target_id,req.policy_version))
         if cur.fetchone():raise HTTPException(409,'Phiên bản này đã được thay thế; không đưa lại bản cũ thành hiện hành.')

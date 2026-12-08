@@ -24,15 +24,39 @@ def training_feedback(answer):
 
 def apply_event(doc,command,payload,actor,role,at):
     result=deepcopy(doc);kind=doc['kind'];owner=str(doc['user_id'])==str(actor)
+    guided=kind=='training' and doc.get('guided_training') is True
+    training=doc.get('training') or {}
     if command=='respond':
         if not owner:raise PermissionError('Chỉ đúng nhân viên được gán tài khoản tự phản hồi.')
-        if doc['state'] not in ('WAITING_EMPLOYEE','REWORK'):raise ValueError('Không sửa phản hồi đã nộp/đã thẩm định.')
+        if guided:
+            first=doc['state']=='WAITING_EMPLOYEE' and not doc.get('responses')
+            retest=doc['state'] in ('RETEST_READY','REWORK') and bool(training.get('completed_at'))
+            if not (first or retest):raise ValueError('Cần có bài được giao và hoàn thành trước khi kiểm tra lại.')
+        elif doc['state'] not in ('WAITING_EMPLOYEE','REWORK'):raise ValueError('Không sửa phản hồi đã nộp/đã thẩm định.')
         if kind=='nda' and (payload.get('document_sha256')!=doc['document_sha256'] or payload.get('acknowledged') is not True):
             raise ValueError('Cần đúng hash tài liệu và nhân viên tự xác nhận đã đọc; không phải chữ ký pháp lý.')
         response=dict(answer=payload['answer'],actor=str(actor),at=at)
         if kind=='training':response['feedback']=training_feedback(payload['answer'])
+        if guided:
+            response.update(phase='interview' if first else 'retest',
+                            prompt=doc['content'] if first else training['retest_prompt'])
         result.setdefault('responses',[]).append(response)
         result['state']='WAITING_SOURCE' if kind in ('mfa','asset_return') else 'AWAITING_REVIEW'
+    elif command=='assign_training':
+        if role!='consultant' or owner:raise PermissionError('Chỉ người phụ trách giao bài cho nhân viên.')
+        if not guided or training or doc['state'] not in ('AWAITING_REVIEW','REWORK') or not doc.get('responses'):
+            raise ValueError('Cần phản hồi phỏng vấn ban đầu và hồ sơ chưa có bài được giao.')
+        lesson,retest_prompt=payload.get('lesson','').strip(),payload.get('retest_prompt','').strip()
+        if min(len(lesson),len(retest_prompt))<30 or ' '.join(retest_prompt.casefold().split())==' '.join(doc['content'].casefold().split()):
+            raise ValueError('Cần nội dung đào tạo và một câu hỏi kiểm tra lại khác câu ban đầu, mỗi mục ít nhất 30 ký tự.')
+        result['training']=dict(lesson=lesson,retest_prompt=retest_prompt,assigned_by=str(actor),assigned_at=at)
+        result['state']='TRAINING_ASSIGNED'
+    elif command=='complete_training':
+        if not owner:raise PermissionError('Chỉ chính nhân viên được gán có thể ghi nhận đã hoàn thành bài.')
+        if not guided or doc['state']!='TRAINING_ASSIGNED' or not training:
+            raise ValueError('Chưa có bài đào tạo được giao để ghi hoàn thành.')
+        result['training'].update(completed_by=str(actor),completed_at=at)
+        result['state']='RETEST_READY'
     elif command=='observe':
         if role not in ('consultant','business_admin','verifier') or owner:raise PermissionError('Cần người phụ trách nguồn khác nhân viên ghi quan sát.')
         if kind not in ('mfa','asset_return') or doc['state'] not in ('WAITING_SOURCE','REWORK'):raise ValueError('Yêu cầu chưa chờ quan sát nguồn.')
@@ -57,6 +81,10 @@ def apply_event(doc,command,payload,actor,role,at):
         outcome=payload['outcome']
         if outcome not in ('accepted','rework','more_information'):raise ValueError('Kết quả thẩm định không hợp lệ.')
         if outcome=='accepted':
+            if guided and (not training.get('completed_at') or doc['responses'][-1].get('phase')!='retest'):
+                raise ValueError('Cần hoàn thành bài và nộp câu trả lời kiểm tra lại trước khi thẩm định.')
+            if guided and training.get('assigned_by')==str(actor):
+                raise PermissionError('Cần chuyên viên khác người giao bài xác nhận hồ sơ đào tạo.')
             if not payload.get('evidence'):raise ValueError('Cần viện dẫn nguồn gốc hiện hành trước khi xác nhận.')
             if kind=='mfa' and not all(doc['observations'][-1].get(k) is True for k in ('enrolled','enforced')):raise ValueError('Đăng ký và cưỡng chế chưa đồng thời được xác minh.')
         result.setdefault('reviews',[]).append(dict(actor=str(actor),at=at,outcome=outcome,note=payload['note'],evidence=payload.get('evidence',[]),source_token=payload.get('source_token')))

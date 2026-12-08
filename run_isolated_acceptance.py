@@ -406,6 +406,8 @@ def main():
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
     parser.add_argument('--handover-only',action='store_true',help='Run the employee and asset handover scenario only')
+    parser.add_argument('--training',action='store_true',help='Run the employee interview, training and retest in React')
+    parser.add_argument('--keep-training',action='store_true',help='Keep the loopback training demo and its disposable database')
     parser.add_argument('--blind-handoff-only',action='store_true',help='Verify the four sealed cases with real isolated accounts')
     parser.add_argument('--remediation-only',action='store_true',help='Run only the remediation browser scenario')
     parser.add_argument('--extended',action='store_true',help='Also exercise real Ollama batch and candidate worker on disposable data')
@@ -430,6 +432,12 @@ def main():
     if args.clients and not args.governance:parser.error('Use --remediation --governance with --clients')
     if args.employee_workflows and not args.clients:parser.error('Use --clients with --employee-workflows')
     if args.handover_only and not args.employee_workflows:parser.error('--handover-only requires --employee-workflows')
+    if args.keep_training and (not args.training or os.name!='nt' or not args.artifact_dir):
+        parser.error('--keep-training requires --training, --artifact-dir and Windows')
+    if args.training and any((args.a88_action_benchmark,args.a88_react_only,args.a819_react_only,args.clean_demo,
+                              args.three_control_soa,args.a813_soa_revalidation,args.blind_handoff_only,
+                              args.remediation,args.extended,args.handover_only)):
+        parser.error('--training is a standalone scenario')
     if args.remediation_only and not args.remediation:parser.error('--remediation-only requires --remediation')
     if not args.execute:parser.error('--execute is required')
     if args.a88_action_benchmark and (args.clean_demo or args.extended or args.remediation or
@@ -439,7 +447,7 @@ def main():
     if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
-    if args.keep_a88_draft and not output.resolve().is_relative_to((ROOT/'work').resolve()):
+    if (args.keep_a88_draft or args.keep_training) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
         parser.error('Store the retained draft receipt under work/')
     if output.exists():parser.error('Output exists; preserve prior reports')
     source=conninfo_to_dict(os.environ['DATABASE_URL'])
@@ -461,6 +469,8 @@ def main():
     if args.a88_action_benchmark:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_TEST_A88_NOOP='0', ISO_CLEAN_DEMO='0',
                    COMPLIANCE_OLLAMA_HOST='127.0.0.1')
+    if args.training:
+        env.update(REMEDIATION_SMTP_ENABLED='0', ISO_ARTIFACT_DIRECTORY=str(directory))
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -514,6 +524,7 @@ def main():
                 runner=ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
                 specs=['tests/live-isolated.spec.js']+(['tests/live-orchestration.spec.js'] if args.extended else [])+(['tests/live-remediation.spec.js'] if args.remediation else [])+(['tests/live-z-governance.spec.js'] if args.governance else [])+(['tests/live-zz-clients.spec.js'] if args.clients else [])+(['tests/live-zzz-employee-workflows.spec.js'] if args.employee_workflows else [])
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
+                if args.training:specs=['tests/live-training.spec.js']
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
@@ -546,6 +557,18 @@ def main():
                     report['job_retry'] = verify_job_retry(env, restart, directory)
                 if args.handover_only and report['passed'] and args.artifact_dir:
                     report['handover'] = verify_handover_database(env, directory)
+                if args.training and report['passed']:
+                    proof=json.loads((directory/'training-proof.json').read_text(encoding='utf-8'))
+                    downloaded=json.loads((directory/'training-report.json').read_text(encoding='utf-8'))
+                    record=downloaded['assessment_scoped_request']
+                    with psycopg.connect(env['DATABASE_URL']) as con:
+                        saved=con.execute('SELECT version,document FROM employee_workflow_requests WHERE assessment_id=%s AND request_id=%s',
+                                          (proof['assessment_id'],record['request_id'])).fetchone()
+                    if saved!=(record['version'],record['document']):raise ValueError('Training report and PostgreSQL disagree')
+                    report['training']={**proof,'postgres_matches_report':True}
+                    if args.keep_training:
+                        seal_a88_handoff_access(directory/'training-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        report['retained_training']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
                 if args.remediation and result.returncode==0:
                     def remediation_snapshot():
                         s=requests.Session();login=s.post(env['UI_BASE_URL']+'/api/auth/login',json={'username':'release_admin','password':env['INITIAL_ADMIN_PASSWORD']},timeout=15)
@@ -612,9 +635,10 @@ def main():
             report['error']=type(exc).__name__+': '+str(exc)
         finally:
             report['main_table_counts_unchanged']=counts(admin)==before
-            keep=report['passed'] and report['main_table_counts_unchanged'] and bool(report.get('retained_a88_draft'))
+            keep=report['passed'] and report['main_table_counts_unchanged'] and bool(report.get('retained_a88_draft') or report.get('retained_training'))
             if not keep:
                 report.pop('retained_a88_draft',None)
+                report.pop('retained_training',None)
                 stop_backend(child)
             if created and not keep:
                 validate_database(name,source['dbname'])
@@ -624,7 +648,7 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
-                         'action-benchmark.log'):
+                         'action-benchmark.log','training-proof.json','training-report.json','training-source.txt'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

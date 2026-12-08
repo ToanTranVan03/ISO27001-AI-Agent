@@ -1,0 +1,121 @@
+{
+  "assessment_scoped_request": {
+    "request_id": "439af532-3f57-427c-8623-b13698dec56d",
+    "version": 6,
+    "document": {
+      "kind": "training",
+      "state": "REVIEWED",
+      "title": "Nhận diện cảnh báo đăng nhập giả và báo cáo nội bộ",
+      "content": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+      "history": [
+        {
+          "at": "2026-12-08T03:03:58.725434+00:00",
+          "note": "Phản hồi phỏng vấn ban đầu của nhân viên tổng hợp.",
+          "actor": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+          "command": "respond"
+        },
+        {
+          "at": "2026-12-08T03:03:59.190576+00:00",
+          "note": "Giao bài về thao tác an toàn và kênh báo cáo theo thiếu sót ban đầu.",
+          "actor": "c22cd6f9-5941-4db6-b1d4-f9b7cb49802b",
+          "command": "assign_training"
+        },
+        {
+          "at": "2026-12-08T03:04:00.498415+00:00",
+          "note": "Tôi đã đọc và thực hiện nội dung của bài đào tạo thử.",
+          "actor": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+          "command": "complete_training"
+        },
+        {
+          "at": "2026-12-08T03:04:00.756118+00:00",
+          "note": "Trả lời tình huống tương đương sau khi tự ghi hoàn thành.",
+          "actor": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+          "command": "respond"
+        },
+        {
+          "at": "2026-12-08T03:04:02.809567+00:00",
+          "note": "Phỏng vấn thiếu thao tác an toàn và báo cáo. Kiểm tra lại có đủ ba ý và có nhật ký học tập thử để đối chiếu.",
+          "actor": "0624179d-0bd0-4eda-b130-12032599520c",
+          "command": "review"
+        }
+      ],
+      "reviews": [
+        {
+          "at": "2026-12-08T03:04:02.809567+00:00",
+          "note": "Phỏng vấn thiếu thao tác an toàn và báo cáo. Kiểm tra lại có đủ ba ý và có nhật ký học tập thử để đối chiếu.",
+          "actor": "0624179d-0bd0-4eda-b130-12032599520c",
+          "outcome": "accepted",
+          "evidence": [
+            {
+              "sha256": "115a45241292e95ffff0b9f4a2d35768286d52324a7c56f7bd803e16e1a9976b",
+              "evidence_id": "WEB-dbc2d5e0c71eea969366d6228bf024e3"
+            }
+          ],
+          "source_token": "a77e151336bb896027e8e52a61cb7b4f2731fe281b9f6ae09d11886cb4776bf7"
+        }
+      ],
+      "user_id": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+      "training": {
+        "lesson": "Nếu nghi ngờ yêu cầu đăng nhập, hãy xác minh qua kênh tin cậy, tránh liên kết và báo cáo SOC qua kênh nội bộ.",
+        "assigned_at": "2026-12-08T03:03:59.190576+00:00",
+        "assigned_by": "c22cd6f9-5941-4db6-b1d4-f9b7cb49802b",
+        "completed_at": "2026-12-08T03:04:00.498415+00:00",
+        "completed_by": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+        "retest_prompt": "Một thông báo chia sẻ tài liệu mạo danh đồng nghiệp yêu cầu mở liên kết và nhập mật khẩu. Bạn nhận biết, tránh thao tác và báo cáo thế nào?"
+      },
+      "responses": [
+        {
+          "at": "2026-12-08T03:03:58.725434+00:00",
+          "actor": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+          "phase": "interview",
+          "answer": "Thông báo đáng ngờ, địa chỉ gửi khác thông thường.",
+          "prompt": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+          "feedback": {
+            "note": "Từ khóa chỉ gợi ý phỏng vấn/đào tạo, không chấm năng lực nhân viên hoặc tự xác nhận control đạt.",
+            "checks": {
+              "report": false,
+              "recognize": true,
+              "safe_response": false
+            },
+            "rubric": "project-phishing-awareness-v1",
+            "followup": [
+              "Bạn tránh thao tác nào để không lộ thông tin?",
+              "Bạn báo cho ai qua kênh nội bộ nào?"
+            ],
+            "human_review_required": true
+          }
+        },
+        {
+          "at": "2026-12-08T03:04:00.756118+00:00",
+          "actor": "f126b12b-3e1e-4de1-980d-a4fe9850c7f5",
+          "phase": "retest",
+          "answer": "Đây là thông báo giả mạo, tôi không bấm liên kết và báo cáo SOC qua kênh nội bộ.",
+          "prompt": "Một thông báo chia sẻ tài liệu mạo danh đồng nghiệp yêu cầu mở liên kết và nhập mật khẩu. Bạn nhận biết, tránh thao tác và báo cáo thế nào?",
+          "feedback": {
+            "note": "Từ khóa chỉ gợi ý phỏng vấn/đào tạo, không chấm năng lực nhân viên hoặc tự xác nhận control đạt.",
+            "checks": {
+              "report": true,
+              "recognize": true,
+              "safe_response": true
+            },
+            "rubric": "project-phishing-awareness-v1",
+            "followup": [],
+            "human_review_required": true
+          }
+        }
+      ],
+      "target_id": "",
+      "control_id": "A.6.3",
+      "created_by": "c22cd6f9-5941-4db6-b1d4-f9b7cb49802b",
+      "employee_id": "EMP-001",
+      "observations": [],
+      "policy_version": "training-engineering-v1",
+      "document_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+      "guided_training": true,
+      "compliance_claim": false
+    },
+    "verification_current": true
+  },
+  "compliance_claim": false,
+  "note": "Biên nhận lịch sử, không phải chữ ký pháp lý hoặc kết luận toàn control."
+}
