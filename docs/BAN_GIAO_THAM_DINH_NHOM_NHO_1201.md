@@ -20,6 +20,12 @@ A.8.15 đã có [biên bản so log nguồn và máy thu trong Docker](NGHIEM_TH
 
 ## SoA và đầu vào còn chờ
 
+Rà API đợt chính ngày 08/12/2026 trên nền `128e52c`: **19/56** có nguồn ngoài preset, **18/56** có nguồn đọc được, **37/56** thiếu nguồn ngoài preset, **0** thẩm định hiện hành và **0** quyết định áp dụng. SoA trả `DRAFT_NOT_APPROVED`. Kho nội bộ có 56 manifest, tất cả trống, và chỉ có manifest cùng hướng dẫn. A.8.13, A.8.15 và A.8.19 mỗi hồ sơ có hai nguồn đọc được, thuộc phạm vi lab theo hồ sơ bàn giao trên. A.6.2 có 0 nguồn đọc được.
+
+**Xin một bộ A.8.13 trước.** Nhờ IT vận hành cung cấp log sao lưu của kỳ gần nhất và biên bản thử khôi phục cùng hệ thống. Hai bản cần chung mã bản sao hoặc mã lần thử, có ngày giờ, kết quả kiểm dữ liệu khôi phục và người lập. Nếu A.8.15 có hồ sơ trước, SOC nộp cấu hình chuyển log và log nhận có cùng mã sự kiện. Nếu A.8.19 có hồ sơ trước, IT quản trị phần mềm nộp danh mục còn hiệu lực, phạm vi quyền, kiểm kê đúng đích và nhật ký cài đặt hoặc phiếu thay đổi.
+
+Nộp tại màn hình control ở bảng trên, mục **Đọc tiêu chí & bổ sung bằng chứng**, hoặc thư mục nội bộ `data/evidence-packages/7f7c009b-bdcd-5b33-934e-15251ad2c976/<mã-control>/` theo mẫu `manifest.json`. Nhân sự/ATTT dùng cùng đường nội bộ cho A.6.2. Người đánh giá lưu thẩm định có viện dẫn, người phụ trách ISMS ghi tính áp dụng. Sau đó xuất SoA và kiểm mở lại cả hai bản ghi từ dòng tương ứng.
+
 Rà lại sau mốc `626c5f8` ngày 01/12: manifest của ba control và A.6.2 vẫn trống. API vẫn trả hai nguồn lab đọc được cho mỗi control trong bảng. Cả ba chưa có thẩm định hiện hành hoặc quyết định áp dụng. SoA 56 dòng vẫn `DRAFT_NOT_APPROVED` và fingerprint khớp bản xuất nội bộ. Các kết quả không khớp về khôi phục, seal log và danh mục vẫn được giữ theo mã nguồn trên.
 
 Khi nhận bộ nguồn mới, người tiếp nhận ghi mã tài sản hoặc dịch vụ, khoảng thời gian, nơi xuất và người cung cấp. Kiểm tệp đọc được và tính SHA-256 trước khi đưa vào đúng control. Với A.8.13, log và biên bản cần đối chiếu cùng bộ sao lưu hoặc mã lần thử. Với A.8.15, ghép sự kiện gửi và nhận theo mã sự kiện hoặc dấu thời gian. Với A.8.19, đối chiếu danh mục đúng phiên bản, hiệu lực, đích và vai trò tài khoản. Ghi riêng nguồn thiếu hoặc không khớp để người đánh giá xử lý. Quyết định áp dụng do người phụ trách ghi riêng với kết luận theo tiêu chí.
