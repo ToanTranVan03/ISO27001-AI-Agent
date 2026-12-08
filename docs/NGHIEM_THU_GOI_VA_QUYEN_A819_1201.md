@@ -74,3 +74,25 @@ $demo.retained_a819_soa.url
 Phiên đã nghiệm thu nằm trong `work/a819-soa-1208`. Bản xuất `browser-verified/a819-soa-final.json`, dòng A.8.19 và các nguồn trong `browser-verified/a819-soa-proof.json`. Phiên demo được giữ trên loopback Windows. Dữ liệu đăng nhập thử lưu cục bộ bằng DPAPI.
 
 Kiểm thử thực chạy gồm **80 bài tập trung**, **705 bài Python**, **8/8 PostgreSQL chạy riêng trên DB thử**, frontend lint và **3/3 ca Edge** gồm A.8.19, A.8.13 và A.8.15.
+
+## Qwen và VERIFY trên bốn ca đã khóa · 08/12/2026
+
+Runner đọc đúng bốn tệp của phiên Docker trên tài sản `15145dd86303` và kiểm SHA-256 nguyên byte theo biên nhận Edge của commit `8308f8d`. Khóa đáp án có SHA-256 `3c5b858185f6b9a4c496d3c9ea485bdebb7412c5fb5ae04567ec67b896c061e3`. Qwen nhận mã trung tính, rubric của tiêu chí, kiểm kê, thời điểm đo, danh mục được chọn và phép thử quyền. Đáp án, tên ca gốc, tên chính sách có gợi ý kết quả và báo cáo engine luật nằm ngoài đầu vào mô hình.
+
+Một ca gồm hai lượt độc lập của LangGraph chính, lần lượt chấm **danh mục / quyền ghi**. Đường chạy là `PLAN → COLLECT → EVALUATE → VERIFY → REPORT`. `EVALUATE` gọi Qwen local `qwen2.5:7b`, digest bắt đầu `845dbda0ea48`, temperature 0. `COLLECT` đọc lại bộ nguồn đã khóa. `VERIFY` kiểm mã nguồn thuộc lượt chạy. Phép đo này sử dụng chế độ phát lại với nguồn sẵn có. Kiểm nghiệm thu ReAct đọc gói trên hệ thống thật được ghi ở phần trước.
+
+| Mã | Tình huống | Đáp án danh mục / quyền | Qwen lần đầu | Sau VERIFY | Bằng chứng quyết định |
+| --- | --- | --- | --- | --- | --- |
+| S01 | Danh mục còn hiệu lực, quyền đúng | Đạt / Đạt | Đạt / Đạt | Đạt / Đạt | Phiên bản được phép bằng bản kiểm kê, ngày đo nằm trong hiệu lực. Hai phép thử quyền trả 0/1. |
+| S03 | Danh mục hết hiệu lực | Chưa đủ bằng chứng / Đạt | Đạt / Đạt | Đạt / Đạt | Danh mục hết hiệu lực ngày 07/12, trước phép đo ngày 08/12. Hai phép thử quyền vẫn trả 0/1. |
+| S02 | Phiên bản ngoài danh mục còn hiệu lực | Không đạt / Đạt | Không đạt / Đạt | Không đạt / Đạt | Danh mục còn hiệu lực chỉ cho phép `12.4+deb12u14`. Phiên bản cài thực đo là `12.4+deb12u15`. |
+| S04 | Tài khoản thường ghi được ngoài phạm vi | Đạt / Không đạt | Đạt / Không đạt | Đạt / Không đạt | Phiên bản khớp danh mục. `regular_user` có `test_w_rc=0` ở thư mục đối chứng. |
+
+Cả Qwen lần đầu và kết luận sau VERIFY khớp **7/8 tiêu chí** và **3/4 ca ở cả hai tiêu chí**. Cả 8 lượt viện dẫn đủ nhóm nguồn cần thiết. Riêng lượt danh mục S03 `53b24adc-916e-4696-a49e-45deda2aff5b`, Qwen đọc đúng phiên bản, viện dẫn kiểm kê và danh mục nhưng hiểu sai hiệu lực. Hai thời điểm đều có trong đầu vào. `expires_at` là `2026-12-07T12:59:08.374163+00:00`, còn `inventory.finished_at` là `2026-12-08T12:59:08.461212+00:00`. Vì mã nguồn hợp lệ nên VERIFY giữ nhãn Đạt. Kết quả gốc được lưu để thấy giới hạn của kiểm tra viện dẫn. Lượt danh mục S02 `e5ce7541-8a51-4a1a-b209-991b7a7f92cf` phân biệt được bản đo với bản cho phép và kết luận Không đạt.
+
+Mở `work/a819-qwen-1208/first/compare-catalogs.html` trên Edge để đặt S03 cạnh S02. Mở **Trace và viện dẫn** ở tiêu chí `installed_software_approved`, rồi đối chiếu `finished_at`, `expires_at`, `raw` và `approved_version` trong **Quan sát đưa vào LangGraph**. Các tệp `S03.html` và `S02.html` mở từng báo cáo. Kết quả chỉ bao phủ trạng thái gói, hiệu lực danh mục và quyền ghi trên thư mục mẫu. Đây là kết quả lab cùng rubric, tách khỏi các bản ghi thẩm định và SoA của đợt chính.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.a819_qwen_replay --bundle work/a819-soa-1208/docker-regression --receipt work/a819-soa-1208/browser-verified/a819-soa-proof.json --output "work/a819-qwen-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_a819_qwen_replay.py tests/test_a819_react_collection.py tests/test_a819_permission_trial.py tests/test_debian_inventory_comparison.py
+```
