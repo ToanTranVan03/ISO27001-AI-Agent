@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("postgres", "demo", "handover", "retry", "benchmark"))
+    parser.add_argument("check", choices=("postgres", "demo", "handover", "retry", "benchmark", "a88-actions"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
@@ -110,11 +110,14 @@ def main():
             else:
                 env["DATABASE_URL"] = connection
                 env["ISO_CLEAN_DEMO_MODEL"] = args.real_model or ""
+                if args.check == "a88-actions":
+                    env["ISO_A88_BENCHMARK_MODEL"] = args.real_model or "qwen2.5:7b"
                 flags = {
                     "demo": ["--clean-demo"],
                     "handover": ["--handover-only", "--employee-workflows", "--clients",
                                  "--governance", "--remediation"],
                     "retry": ["--clean-demo", "--verify-job-retry"],
+                    "a88-actions": ["--a88-action-benchmark"],
                 }
                 run("run_isolated_acceptance.py", "--execute", *flags[args.check],
                     "--output", str(output / "acceptance.json"),

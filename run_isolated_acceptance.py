@@ -50,7 +50,7 @@ def prepare_regression_candidate(directory):
     return target
 
 
-def serve():
+def isolated_app():
     options=conninfo_to_dict(os.environ['DATABASE_URL'])
     validate_database(options['dbname'],os.environ['ISO_SOURCE_DBNAME'])
     directory=Path(os.environ['ISO_ISOLATED_DIRECTORY']).resolve()
@@ -71,8 +71,12 @@ def serve():
         from lab_a8 import software_update_demo
         software_update_demo.run_linux_demo=partial(software_update_demo.run_linux_demo,fixture_noop=True)
     from backend.main import app
+    return app
+
+
+def serve():
     import uvicorn
-    uvicorn.run(app,host='127.0.0.1',port=int(os.environ['ISO_ISOLATED_PORT']),access_log=False)
+    uvicorn.run(isolated_app(),host='127.0.0.1',port=int(os.environ['ISO_ISOLATED_PORT']),access_log=False)
 
 
 class SmokeModel:
@@ -391,6 +395,7 @@ def main():
     parser.add_argument('--output')
     parser.add_argument('--artifact-dir', type=Path)
     parser.add_argument('--clean-demo', action='store_true', help='Run the browser smoke with generated sources')
+    parser.add_argument('--a88-action-benchmark', action='store_true', help='Measure approved sample updates in disposable Linux targets')
     parser.add_argument('--verify-job-retry', action='store_true')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
@@ -427,6 +432,10 @@ def main():
     if args.handover_only and not args.employee_workflows:parser.error('--handover-only requires --employee-workflows')
     if args.remediation_only and not args.remediation:parser.error('--remediation-only requires --remediation')
     if not args.execute:parser.error('--execute is required')
+    if args.a88_action_benchmark and (args.clean_demo or args.extended or args.remediation or
+            args.keep_a88_draft or args.a88_react_only or args.a819_react_only or args.three_control_soa or
+            args.a813_soa_revalidation or args.blind_handoff_only):
+        parser.error('--a88-action-benchmark is a standalone scenario')
     if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
@@ -447,8 +456,11 @@ def main():
     report=dict(protocol='isolated-real-write-acceptance-v1',checked_at=datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(),
         database=name,test_data_only=True,human_assessment=False,professional_approval=False,
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
-    if args.remediation_only or args.a88_react_remediation:
+    if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
+    if args.a88_action_benchmark:
+        env.update(REMEDIATION_SMTP_ENABLED='0', ISO_TEST_A88_NOOP='0', ISO_CLEAN_DEMO='0',
+                   COMPLIANCE_OLLAMA_HOST='127.0.0.1')
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -497,7 +509,8 @@ def main():
                     raise RuntimeError('Isolated backend startup timed out')
                 def restart():
                     stop_backend(child);launch()
-                launch()
+                if not args.a88_action_benchmark:
+                    launch()
                 runner=ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
                 specs=['tests/live-isolated.spec.js']+(['tests/live-orchestration.spec.js'] if args.extended else [])+(['tests/live-remediation.spec.js'] if args.remediation else [])+(['tests/live-z-governance.spec.js'] if args.governance else [])+(['tests/live-zz-clients.spec.js'] if args.clients else [])+(['tests/live-zzz-employee-workflows.spec.js'] if args.employee_workflows else [])
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
@@ -516,10 +529,18 @@ def main():
                     seed_a819_react(env['DATABASE_URL'],directory)
                     restart()
                     specs=['tests/live-a88-react.spec.js']
-                result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
-                    cwd=ROOT/'frontend-react',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240)
-                (directory/'browser.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
-                report['browser_exit_code']=result.returncode
+                if args.a88_action_benchmark:
+                    benchmark=output.resolve().parent/'benchmark'
+                    result=subprocess.run([sys.executable,'-X','utf8','-m','scripts.a88_action_benchmark',
+                                           '--output',str(benchmark)],cwd=ROOT,env=env,capture_output=True,
+                                          text=True,encoding='utf-8',errors='replace',timeout=420)
+                    (directory/'action-benchmark.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
+                    report.update(benchmark_exit_code=result.returncode, benchmark_result=str(benchmark/'report.json'))
+                else:
+                    result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
+                        cwd=ROOT/'frontend-react',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240)
+                    (directory/'browser.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
+                    report['browser_exit_code']=result.returncode
                 report['passed']=result.returncode==0
                 if args.verify_job_retry and report['passed']:
                     report['job_retry'] = verify_job_retry(env, restart, directory)
@@ -602,7 +623,8 @@ def main():
     report['passed']=report['passed'] and (report['database_dropped'] or keep) and report['main_table_counts_unchanged']
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
-        for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json'):
+        for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
+                         'action-benchmark.log'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)

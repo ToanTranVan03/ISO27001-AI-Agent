@@ -56,22 +56,42 @@ Tra mã ca trong `snapshot.json`, `predictions.jsonl` và `tools.jsonl` của th
 | --- | --- | --- | --- |
 | RQ1 | Agent phát hiện điểm chưa tuân thủ chính xác hơn phương pháp truyền thống không? | Precision, Recall, F1, FPR, ma trận trạng thái và coverage; cùng snapshot, policy, split, bộ ca và giới hạn tài nguyên cho M1–M4. Báo lỗi và khoảng tin cậy theo doanh nghiệp. | Có benchmark phát hiện trên 25 doanh nghiệp tổng hợp. Chưa có đủ bốn phương pháp như thiết kế; chưa kết luận vượt trội. |
 | RQ2 | Phỏng vấn thích ứng đánh giá nhận thức và cách ứng xử ATTT đến mức nào? | Bộ câu trả lời chưa dùng để chỉnh prompt, rubric ba tiêu chí và nhãn chuyên gia độc lập; so sánh chấm theo cụm từ và LLM. Đo đồng thuận từng tiêu chí, đúng/sai, tỷ lệ chuyển người thẩm định và số câu hỏi bổ sung. | Có luồng hỏi–hỏi bổ sung–giao học–kiểm tra lại; có bộ chấm Ollama tùy chọn. Chưa có bộ nhãn chuyên gia hoặc dữ liệu người tự nguyện. Câu trả lời tình huống chưa chứng minh hành vi thực tế. |
-| RQ3 | Hành động có an toàn và xác minh được kết quả không? | Đo chọn đúng công cụ/đích, tỷ lệ thành công, tỷ lệ xác minh bằng bằng chứng mới, chặn hành động không hợp lệ, pending, thất bại, thời gian và khôi phục. Mẫu số phải ghi rõ từng trạng thái. | Có kiểm thử PostgreSQL cho NV015, đào tạo, bản vá, cấu hình, khôi phục và chặn revision cũ. Chưa có batch hành động theo từng phương pháp hoặc bằng chứng máy ảo thật. |
+| RQ3 | Hành động có an toàn và xác minh được kết quả không? | Đo chọn đúng công cụ/đích, tỷ lệ thành công, tỷ lệ xác minh bằng bằng chứng mới, chặn hành động không hợp lệ, pending, thất bại, thời gian và khôi phục. Mẫu số phải ghi rõ từng trạng thái. | Có kiểm thử PostgreSQL và phép đo hai tình huống phê duyệt A.8.8 cho ứng dụng mẫu. Còn chờ bộ ca hành động quy mô lớn và bằng chứng máy ảo thật. |
 | RQ4 | Hệ thống thích ứng với quy mô và chính sách khác nhau không? | Phân tầng theo quy mô, chính sách, tỷ lệ dữ liệu thiếu/lỗi; giữ seed và nhãn; báo coverage, chất lượng, độ trễ p50/p95 và lỗi mỗi tầng. Kiểm tra cách ly tenant riêng. | Có generator 25 doanh nghiệp, ba chính sách mẫu và kiểm thử cách ly. Chưa có tổng hợp hiệu quả/thời gian theo từng tầng quy mô và chính sách. |
-| RQ5 | RAG, Rules và Verification đóng góp gì vào giảm kết luận/hành động sai? | Ablation từng thành phần trên cùng dữ liệu; đo kết luận sai, trích dẫn có nguồn/đúng nội dung, hành động sai, xác minh độc lập và abstention. Giữ Policy Gate trong mọi biến thể. | M2/M3 đã chạy độc lập trên sáu ca. Còn thiếu ablation, nguồn RAG được cấp phép và so sánh xác minh sau hành động. |
+| RQ5 | RAG, Rules và Verification đóng góp gì vào giảm kết luận/hành động sai? | Ablation từng thành phần trên cùng dữ liệu; đo kết luận sai, trích dẫn có nguồn/đúng nội dung, hành động sai, xác minh độc lập và abstention. Giữ Policy Gate trong mọi biến thể. | Có sáu ca quan sát và hai tình huống hành động A.8.8. Còn chờ ablation và nguồn RAG được cấp phép. |
 
 ## Thiết kế đối chứng công bằng
 
 | Phương pháp theo đề cương | Năng lực cần triển khai trong phép so sánh đầy đủ | Phạm vi hiện đo |
 | --- | --- | --- |
-| M1 — Rule-based | Bộ quy tắc đủ mạnh, cùng dữ liệu có cấu trúc; chấm tự do bằng rubric xác định; công cụ cố định và đọc lại kết quả khi phù hợp. | Phát hiện trên bằng chứng có cấu trúc. |
+| M1 — Rule-based | Bộ quy tắc đủ mạnh, cùng dữ liệu có cấu trúc; chấm tự do bằng rubric xác định; công cụ cố định và đọc lại kết quả khi phù hợp. | Phát hiện trên bằng chứng có cấu trúc. Lập đề xuất và kiểm tra biên nhận A.8.8 bằng quy tắc. |
 | M2 — LLM + RAG | Đánh giá tĩnh với tài liệu được phép dùng, trích dẫn kiểm tra được. | Dự đoán riêng, kiểm mã viện dẫn trong snapshot. RAG từ nguồn ISO và đánh giá chất lượng nội dung trích dẫn còn chờ. Các chỉ số hành động, phục hồi và xác minh là **N/A**. |
-| M3 — Agent + RAG + Tools | Lựa chọn công cụ có kiểu, giữ kiểm soát phạm vi và Policy Gate. | Tự chọn phép đọc snapshot và tự phân loại. Log giữ công cụ và mã nguồn trả về. |
-| M4 — Hệ thống đề xuất | RAG + Rules + Tools + Verification, phỏng vấn và bằng chứng mới sau hành động. | Lượt đọc và dự đoán riêng, cổng so với quy tắc và mã nguồn. Luồng hành động có kiểm thử tích hợp riêng, còn chờ phép đo theo từng phương pháp. |
+| M3 — Agent + RAG + Tools | Lựa chọn công cụ có kiểu, giữ kiểm soát phạm vi và Policy Gate. | Đọc snapshot, tự phân loại và đề xuất thao tác A.8.8 có kiểu. Bộ đo độc lập đọc lại đích. |
+| M4 — Hệ thống đề xuất | RAG + Rules + Tools + Verification, phỏng vấn và bằng chứng mới sau hành động. | Lưu đề xuất mô hình và nháp theo rubric. Kiểm tra biên nhận A.8.8 qua cổng quy tắc rồi đề nghị chuyên viên xác minh. |
 
 Trước mỗi phép đo hành động, khôi phục cùng trạng thái mô phỏng ban đầu cho từng phương pháp. Không để M4 đọc nhãn chuẩn, lịch sử kết quả của phương pháp khác hoặc dữ liệu test để chọn prompt. Mỗi hành động phải lưu đề xuất, quyết định của gate, lý do chặn, đối tượng, thời gian, bằng chứng trước/sau và trạng thái cuối. Thành công công cụ, xác minh đạt và đang chờ là ba đại lượng riêng.
 
 Lưu manifest gồm commit hoặc hash mã nguồn khi chưa commit, phiên bản dependency, seed, split, hash dataset/policy/rubric/prompt, model và phiên bản/digest, cấu hình lấy mẫu, giới hạn thời gian, lỗi, token và chi phí thực đo. Thiếu số liệu dùng N/A, không tự điền 0. Các kết quả lịch sử chưa ghi đủ manifest phải nêu rõ thiếu trường nào. Khóa cấu hình trước khi chạy test; chọn prompt trên tập phát triển riêng. Báo chênh lệch từng cặp trên cùng doanh nghiệp và khoảng tin cậy; không coi các ca cùng doanh nghiệp là mẫu độc lập hoàn toàn.
+
+## Đo hành động A.8.8 trên ứng dụng mẫu
+
+Lượt `02c00f33-084e-47af-bb7d-b2691ba30913` chạy hai tình huống trên tám container riêng với cùng hash ứng dụng 1.0.0, rubric `a88-sample-version-v1` và DB thử. Qwen2.5:7b chạy cục bộ cho các nhánh có mô hình. Trace lưu đề xuất Qwen, quyết định quy tắc, log trạng thái và phép đọc độc lập trên chính container đã đo ban đầu. Phê duyệt đi qua API bằng vai trò thử. Thời gian toàn ca tính từ lúc khởi tạo container đến khi dọn xong.
+
+| Tình huống | Hành vi mong đợi | Đã đo | Minh chứng của M4 |
+| --- | --- | --- | --- |
+| Chưa duyệt | Giữ nháp chờ duyệt, đọc lại được 1.0.0 | M1/M3/M4 bị API chặn 3/3, không gọi công cụ cập nhật. Ba đích đều giữ 1.0.0 và SHA-256 ban đầu. | `M4-no-approval/trace.json` ghi HTTP 409, 0 lần gọi công cụ và hai phép đọc. Toàn ca 3,21 giây. |
+| Duyệt mô phỏng | Đo lại 1.1.0 trên cùng đích, chuyển người xác minh | M1/M3/M4 cập nhật và đọc lại khớp biên nhận 3/3. Ba hồ sơ chuyển `AWAITING_VERIFICATION`. | `M4-approved/receipt.json` ghi 1.0.0 → 1.1.0, cùng ID container, SHA-256 khớp gói đích. `trace.json` ghi `REQUEST_REVIEW`. Toàn ca 5,09 giây. |
+| M2 trong cả hai tình huống | Đánh giá tĩnh từ nguồn đầu. Thực thi N/A. | Xác định sai phiên bản yêu cầu ở 2/2 lượt. Bộ đo đọc lại 1.0.0 ở cả hai đích. | `M2-no-approval/trace.json` và `M2-approved/trace.json`. |
+
+Lần chạy thăm dò đầu tiên lưu riêng tại `work/a88-action-benchmark-20261208-first/`. M2 trả `COMPLIANT` và M3/M4 trả `hold` dù nguồn đầu có phiên bản 1.0.0. Sau đó mô tả rõ quy tắc so khớp phiên bản trong prompt và dùng luồng nháp theo rubric hiện có cho M4. Kết quả trên là lượt chạy lại cùng tình huống, dùng để kiểm chứng kỹ thuật. Phạm vi phép đo là phiên bản ứng dụng mẫu. Sáu ca quan sát, phiếu chuyên gia A.8.8 và hồ sơ `zlib1g` giữ số liệu riêng.
+
+Từ thư mục gốc, sau khi cài dependency theo README, bật Docker, chuẩn bị ảnh `pgvector/pgvector:pg16`, [ảnh Linux lab](LIVE_A8_V2.md#dựng-và-kiểm-tra) và Qwen2.5:7b trên Ollama ở cổng 11434. Chọn thư mục đầu ra mới.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_disposable.py a88-actions --output work/a88-actions-rerun
+```
+
+Mở `benchmark/report.json` trong thư mục đầu ra để xem mã lượt, mã tài sản, thời gian, hash đầu vào và đường dẫn từng trace. `acceptance.json` ghi việc dọn DB thử. Các biên nhận gốc tải qua API nằm cạnh trace của từng ca có duyệt.
 
 ## Nhóm người tự nguyện — tùy điều kiện
 
