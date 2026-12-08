@@ -213,13 +213,21 @@ def render(output, case, observations):
         criterion = trace["criterion"]
         proposal = LABELS.get(trace["proposal"].get("compliance_status"), "Chưa có nhãn")
         final = LABELS.get(trace["final"].get("compliance_status"), "Chưa có nhãn")
-        old = (f"VERIFY cũ <b>{LABELS[trace['old_verify']['compliance_status']]}</b> · "
+        old = (f"VERIFY cũ <b>{LABELS.get(trace['old_verify'].get('compliance_status'), 'Chưa có nhãn')}</b> · "
                if "old_verify" in trace else "")
+        report = trace.get("package_catalog_report") or {}
+        checks = "".join(
+            f"<p><code>effective_at</code> {escape(str(catalog['effective_at']))}<br>"
+            f"<code>finished_at</code> {escape(str(report.get('finished_at')))}<br>"
+            f"<code>expires_at</code> {escape(str(catalog['expires_at']))}</p>"
+            for catalog in report.get("catalogs", [])
+        )
         content = json.dumps(trace, ensure_ascii=False, indent=2)
         sections.append(f"<section><h2>{escape(criterion)}</h2>"
                         f"<p>Đáp án đã khóa <b>{LABELS[case['reference'][criterion]]}</b> · "
                         f"Qwen đề xuất <b>{proposal}</b> · {old}Sau VERIFY <b>{final}</b></p>"
                         f"<p>{escape(trace['final'].get('rationale', trace['error'] or ''))}</p>"
+                        f"{checks}"
                         f"<details><summary>Trace và viện dẫn · {trace['run_id']}</summary>"
                         f"<pre>{escape(content)}</pre></details></section>")
     (output / f"{case['blind_id']}.html").write_text(
@@ -227,7 +235,7 @@ def render(output, case, observations):
         '<title>A.8.19 · Báo cáo LangGraph</title>'
         '<style>body{font:16px system-ui;max-width:100ch;margin:2rem auto;padding:1rem}'
         'section{background:#eef4fa;padding:1rem;margin:1rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>'
-        f"<h1>A.8.19 · {escape(case['blind_id'])}</h1><p>{escape(SITUATIONS[case['case']])}</p>"
+        f"<h1>A.8.19 · {escape(case['blind_id'])}</h1><p>{escape(case.get('label') or SITUATIONS[case['case']])}</p>"
         + "".join(sections)
         + "<h2>Quan sát đưa vào LangGraph</h2>"
           f"<pre>{escape(json.dumps(snapshot, ensure_ascii=False, indent=2))}</pre>"
@@ -236,11 +244,11 @@ def render(output, case, observations):
     )
 
 
-def render_comparison(output, cases):
+def render_comparison(output, cases, scenarios=("expired-catalog", "outside-list")):
     columns = []
-    for scenario in ("expired-catalog", "outside-list"):
+    for scenario in scenarios:
         case = next(row for row in cases if row["case"] == scenario)
-        name = html.escape(SITUATIONS[scenario])
+        name = html.escape(case.get("label") or SITUATIONS[scenario])
         filename = f"{case['blind_id']}.html"
         columns.append(f'<article><h2><a href="{filename}">{name}</a></h2>'
                        f'<iframe title="{name}" src="{filename}"></iframe></article>')
