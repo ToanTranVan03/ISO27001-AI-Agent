@@ -8,7 +8,7 @@
 
 | Ngày | Đã làm | Kết quả |
 | --- | --- | --- |
-| 08/12 | Chuẩn hóa cài mới và CI. Nghiệm thu luồng laptop, đào tạo A.6.3/A.6.8, chạy lại lượt gián đoạn và đo lại A.8.8. Chốt AC01–AC15. Phân tích 20 ca M4 lệch, sửa cổng rubric và đối chiếu trên bộ mới. | Clone sạch tải được báo cáo, CI đạt 3/3 job và PostgreSQL đạt 8/8. Ca đào tạo giữ hai lần trả lời trên một hồ sơ, **1/3 → 3/3 ý**, và chặn hoàn thành sớm. A.8.8 đo lại **1.1.0 ở 3/3 ca** sau duyệt mô phỏng. Ca công cụ báo thành công sai đo được **1.0.0** và giữ đầu việc mở. Mốc gốc M1–M4 **120/120 · 72/120 · 72/120 · 100/120**. M4 sau sửa đạt **120/120** khi hồi quy, bộ 36 ca mới tăng **27/36 → 35/36**. [Ca đào tạo](../docs/NGHIEM_THU_DAO_TAO_A63_A68.md) · [Benchmark](../docs/KIEM_CHUNG_M1_M4_TUAN_09.md) · [Bảng nghiệm thu](../docs/ACCEPTANCE.md) |
+| 08/12 | Chuẩn hóa cài mới và CI. Nghiệm thu bàn giao laptop, đào tạo A.6.3/A.6.8, chạy lại lượt gián đoạn và đo lại A.8.8. Cập nhật AC01–AC15. Phân tích 20 ca M4 lệch, sửa cổng rubric, đối chiếu trên bộ mới và bổ sung đoạn H08/H03 vào kịch bản 5 phút. | Clone sạch tải được báo cáo, CI và PostgreSQL đạt **3/3 job** và **8/8 bài**. Ca đào tạo ghi **1/3 → 3/3 ý** và chặn hoàn thành sớm. A.8.8 đo lại **1.1.0 ở 3/3 ca** sau duyệt mô phỏng, ca đo vẫn **1.0.0** giữ đầu việc mở. Mốc gốc M1–M4 **120/120 · 72/120 · 72/120 · 100/120**. M4 sau sửa đạt **120/120** khi hồi quy và **27/36 → 35/36** trên bộ mới. Đoạn demo 40 giây nối kết luận với hai trace, đã kiểm đường dẫn và **33 bài kiểm thử**. [Ca đào tạo](../docs/NGHIEM_THU_DAO_TAO_A63_A68.md) · [Benchmark](../docs/KIEM_CHUNG_M1_M4_TUAN_09.md) · [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) · [Bảng nghiệm thu](../docs/ACCEPTANCE.md) |
 
 ## Theo dõi công việc tuần 9
 
@@ -20,8 +20,8 @@
 
 ## Đồng bộ GitHub
 
-Giờ ghi theo UTC+7 từ [GitHub Activity](https://github.com/ToanTranVan03/ISO27001-AI-Agent/activity).
+Các lượt push cùng buổi được gộp theo khoảng giờ UTC+7, làm tròn đến giờ. [GitHub Activity](https://github.com/ToanTranVan03/ISO27001-AI-Agent/activity)
 
 | Ngày | Giờ (UTC+7) | Người push | Nhánh | Nội dung chính |
 | --- | --- | --- | --- | --- |
-| 08/12 | 08:54:18, 09:27:29, 10:04:47, 10:19:56, 10:26:24, 10:43:51, 10:47:43 | Trần Văn Toàn | `main` | Cài sạch và CI [b6f9a03](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/b6f9a03), đo hành động A.8.8 [bde949e](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/bde949e), đào tạo React [35564e0](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/35564e0), mở rộng benchmark [14c1d81](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/14c1d81), chốt AC01–AC15 [a6bf0a0](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/a6bf0a0), truy vết 20 ca [c118f7e](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/c118f7e) và sửa cổng M4 [96eb9af](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/96eb9af). [CI đào tạo](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47975939746) · [CI benchmark](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47977963495) · [CI bản sửa M4](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47981590463) |
+| 08/12 | Sáng, 08h–12h | Trần Văn Toàn | `main` | Cài sạch và CI, nghiệm thu luồng React và đo lại A.8.8, cập nhật AC01–AC15, sửa và đối chiếu M4, bổ sung đoạn benchmark vào demo. [Các commit trong buổi](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/9c68acc...7032b1d) · [CI kịch bản demo](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/47983955174) |
