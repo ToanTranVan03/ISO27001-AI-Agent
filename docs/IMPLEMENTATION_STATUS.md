@@ -33,6 +33,8 @@ Nền `main` tại `9c68accb5bfe9f6530db3e563e90b1737dae923b`. Bản kiểm th�
 
 - **Phase 14 · Hồi quy benchmark M4.** Phân tích ở `c118f7e` xác định 16 ca loại trừ và 4 ca đủ chứng cứ bất lợi từng bị gán thiếu. Cổng giữ đúng phạm vi đã khóa và giữ kết luận không tuân thủ khi Qwen báo thiếu nhưng phép đọc đã cung cấp đầy đủ căn cứ được viện dẫn. Cùng bộ 91211, M4 sau cổng khớp 120/120, báo thiếu đúng 33/33 và báo thiếu nhầm 0/71. Đề xuất thô khớp 75/120. [Ba hash, lệnh và trace trước–sau](HOI_QUY_CONG_M4_91211.md)
 
+- **Phase 14 · Đối chiếu trước–sau trên dữ liệu mới.** Bản cổng `96eb9af` khớp 35/36 ca tổng hợp mới so với 27/36 của cổng cũ. Cả hai lượt dùng cùng Qwen2.5:7b, cho cùng đề xuất và viện dẫn thô. Báo thiếu đúng 9/9 cả hai lượt, báo thiếu nhầm giảm 3/21 → 1/21. Ca H03 còn thiếu viện dẫn của Qwen dù công cụ đã đọc đủ hai trường bất lợi. Tiếp tục giữ mốc đối chiếu chuyên gia A.8.8 riêng. [Kết quả, trace và lệnh tái lập](DOI_CHIEU_M4_TRUOC_SAU_91216.md)
+
 ## Cập nhật 04/12/2026 · Tài liệu tham chiếu trong Phase 11
 
 - Nghiệm thu trên `main`, HEAD `17e02b7` và bản làm việc hiện tại. Trên Edge với FastAPI và PostgreSQL thử, chuyên viên thêm tệp JSON sau khi người thực hiện đã gửi biên nhận. Người xác minh tải lại trang và tải được cả hai tệp. Bộ bằng chứng đã gửi, lịch sử duyệt, trạng thái **Chờ xác minh** và số kết luận (**0**) giữ nguyên. Hai lần nộp cùng SHA-256 tạo **1 tệp và 1 sự kiện**. Hồ sơ MFA đã đóng có **0 tài liệu tham chiếu**, mở lại vẫn tải đúng tệp gốc và thấy **2 lần xác minh**. [Bản ghi trước–sau trên DB thử](../work/iso_acceptance_6120461e0cbd/browser-results/tests-live-remediation-mfa-52064--verify-preserve-and-export/a88-reference-acceptance.json)

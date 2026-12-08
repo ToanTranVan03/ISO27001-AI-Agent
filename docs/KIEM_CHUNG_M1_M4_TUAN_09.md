@@ -37,6 +37,8 @@ M3 và M4 đều báo thiếu ở 16/16 ca được loại khỏi phạm vi. B�
 
 [Hồi quy cổng M4 trên cùng 120 ca và đối chiếu SHA-256](HOI_QUY_CONG_M4_91211.md)
 
+Trên bộ mới seed `91216`, phép đo cùng Qwen và cùng cấu hình cho kết quả M4 **27/36 → 35/36**. [Đối chiếu trước–sau và ca còn lệch](DOI_CHIEU_M4_TRUOC_SAU_91216.md)
+
 ## Công cụ báo thành công nhưng phép đo lại chưa đạt
 
 Lượt `0fa96baf-7f3c-42b0-a6f5-df181fdb3c92` đối chiếu 12 ca trên các đích độc lập và cùng hash ban đầu. Ca lỗi có phê duyệt mô phỏng đúng quy trình. Công cụ thử trả `SUCCEEDED` nhưng thao tác thay gói được mô phỏng không đổi. Phép đọc mới vẫn thấy **1.0.0** với SHA-256 ban đầu trên cùng container. Biên nhận ghi `VERIFIED_NOT_MET`. Hồ sơ mở ở `IN_PROGRESS`.
