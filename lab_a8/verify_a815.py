@@ -6,7 +6,7 @@ import json
 import re
 import subprocess
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
@@ -43,6 +43,21 @@ def start(containers: list[str], *args: str) -> str:
     return container_id
 
 
+def lookup_receiver(container: str, event_id: str) -> tuple[bytes, dict | None, dict]:
+    started = datetime.now(timezone.utc)
+    for attempt in range(1, 4):
+        raw = docker("exec", container, "python", SCRIPT, "receipt", event_id)
+        receipt = json.loads(raw)
+        if receipt is not None or attempt == 3:
+            break
+        time.sleep(0.5)
+    return raw, receipt, {
+        "event_id": event_id, "started_at": started.isoformat(),
+        "finished_at": datetime.now(timezone.utc).isoformat(), "attempts": attempt,
+        "found": receipt is not None,
+    }
+
+
 def exercise() -> dict:
     name = "iso-a8-lab-a815-" + uuid4().hex[:12]
     containers = []
@@ -65,38 +80,52 @@ def exercise() -> dict:
         receiver_asset = docker("inspect", "--format", "{{.Name}}", receiver).decode("ascii").strip().removeprefix("/")
         if source == receiver or receiver_asset != receiver_name:
             raise RuntimeError("Receiver container identity does not match the trial configuration")
+        docker("exec", source, "python", SCRIPT, "configure")
+        forwarding = json.loads(docker("exec", source, "cat", "/lab/a815/forwarding.json"))
 
         controls = {control["control_id"]: control for control in a8.catalog("live")}
         control = controls["A.8.15"]
         cases = []
-        for profile, expected, integrity, expected_delivery in (
-            ("conforming", "Compliant", True, "matched"),
-            ("mixed", "Partially Compliant", False, "matched"),
-            ("incomplete", "Compliant", True, "insufficient_evidence"),
+        for profile, expected, integrity, expected_delivery, expected_result in (
+            ("conforming", "Compliant", True, "matched", "Compliant"),
+            ("mixed", "Partially Compliant", False, "matched", "Compliant"),
+            ("incomplete", "Compliant", True, "insufficient_evidence", "Insufficient Evidence"),
         ):
             event_id = docker("exec", source, "python", SCRIPT, "emit", profile).decode("ascii").strip()
             evidence = collect_live(profile, control, container=name)
             if evidence["asset_id"] != source_asset:
                 raise RuntimeError("Source observation belongs to a different asset")
             log = next(item["content"] for item in evidence["artifacts"] if item["artifact"] == "application.log")
-            raw_receipt = docker("exec", receiver, "python", SCRIPT, "receipt", event_id)
-            receipt = json.loads(raw_receipt)
-            delivery = a815_logging.match_delivery(log, source_asset, datetime.fromisoformat(evidence["observed_at"]),
+            raw_receipt, receipt, lookup = lookup_receiver(receiver, event_id)
+            delivery = a815_logging.match_delivery(log, source_asset, datetime.fromisoformat(lookup["finished_at"]),
                                                    receipt, receiver_asset)
             if delivery["event_id"] != event_id:
                 raise RuntimeError("Source event differs from the emitted event")
             result = a8.assess(control, evidence, "rules")
+            receiver_artifact = None if receipt is None else {
+                "artifact": f"{event_id}.json", "content": raw_receipt.decode("utf-8"),
+                "sha256": hashlib.sha256(raw_receipt).hexdigest(),
+            }
+            delivery_source = {
+                "scope": "isolated lab: forwarding one application event",
+                "forwarding": forwarding, "receiver_asset_id": receiver_asset,
+                "source_evidence_id": evidence["evidence_id"], "source_sha256": evidence["source_sha256"],
+                "receiver_receipt_sha256": receiver_artifact["sha256"] if receiver_artifact else None,
+                "lookup": lookup, "observation": delivery,
+                "facts": {"log_delivery_confirmed": a815_logging.delivery_fact(delivery)},
+            }
+            delivery_source["evidence_id"] = "A815-DELIVERY-" + a8.digest(delivery_source)[:24]
+            delivery_result = a8.rules(delivery_source)
             passed = (
                 result["status"] == expected and
                 evidence["facts"] == {"audit_logs_enabled": True, "logs_integrity_protected": integrity} and
-                delivery["status"] == expected_delivery
+                delivery["status"] == expected_delivery and delivery_result["status"] == expected_result
             )
             cases.append(dict(profile=profile, event_id=event_id, expected=expected, evidence=evidence, result=result,
                               expected_delivery=expected_delivery, delivery=delivery, passed=passed,
-                              receiver_artifact=None if receipt is None else dict(
-                                  artifact=f"{event_id}.json", content=raw_receipt.decode("utf-8"),
-                                  sha256=hashlib.sha256(raw_receipt).hexdigest())))
-            print(f"{profile}: {event_id} {result['status']} / {delivery['status']}")
+                              receiver_artifact=receiver_artifact, delivery_evidence=delivery_source,
+                              delivery_result=delivery_result, forwarding_held_for_control=profile == "incomplete"))
+            print(f"{profile}: {event_id} local={result['status']} / delivery={delivery_result['status']}")
 
         regression = []
         backup_control = controls["A.8.13"]

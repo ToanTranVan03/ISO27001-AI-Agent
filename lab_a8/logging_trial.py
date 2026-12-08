@@ -63,6 +63,9 @@ def receive() -> None:
 
 
 def emit(profile: str) -> str:
+    forwarding = json.loads((ROOT / "forwarding.json").read_text(encoding="utf-8"))
+    if forwarding != {"host": HOST, "port": PORT, "transport": "tcp", "enabled": True}:
+        raise ValueError("Forwarding configuration must target the isolated loopback receiver")
     output = ROOT / profile
     output.mkdir(parents=True)
     event = {
@@ -90,7 +93,7 @@ def emit(profile: str) -> str:
         "sha256": digest,
     })
     if profile != "incomplete":
-        with socket.create_connection((HOST, PORT), timeout=3) as client:
+        with socket.create_connection((forwarding["host"], forwarding["port"]), timeout=3) as client:
             client.sendall(raw)
             with client.makefile("rb") as response:
                 if response.readline(32) != b"stored\n":
@@ -105,6 +108,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("receive")
+    subcommands.add_parser("configure")
     reader = subcommands.add_parser("receipt")
     reader.add_argument("event_id", type=UUID)
     sender = subcommands.add_parser("emit")
@@ -112,6 +116,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "receive":
         receive()
+    elif args.command == "configure":
+        ROOT.mkdir(parents=True, exist_ok=True)
+        write_json(ROOT / "forwarding.json", {"host": HOST, "port": PORT, "transport": "tcp", "enabled": True})
     elif args.command == "receipt":
         path = RECEIVER_ROOT / f"{args.event_id}.json"
         sys.stdout.buffer.write(path.read_bytes() if path.is_file() else b"null")

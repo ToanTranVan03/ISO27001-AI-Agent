@@ -60,3 +60,8 @@ def match_delivery(log: str, source_asset: str, capture_at: datetime,
     if receipt.get("event") != event or receipt.get("payload_sha256") != hashlib.sha256(line).hexdigest():
         return {**result, "status": "mismatch", "reason": "event_content_or_hash_mismatch"}
     return {**result, "status": "matched", "received_at": receipt["received_at"]}
+
+
+def delivery_fact(delivery: dict) -> bool | None:
+    """Convert the verified destination observation to a separate rubric fact."""
+    return {"matched": True, "mismatch": False, "insufficient_evidence": None}[delivery["status"]]

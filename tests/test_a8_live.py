@@ -185,6 +185,13 @@ def test_receiver_matches_actual_event(logging_sources, change, status):
         receipt['event']['message'] = 'Different payload'
     result = a815_logging.match_delivery(content, 'test-container', now, receipt, receiver_asset)
     assert result['status'] == status
+    delivery = a8.rules({'facts': {'log_delivery_confirmed': a815_logging.delivery_fact(result)}, 'evidence_id': 'E1'})
+    assert delivery['status'] == {
+        'matched': 'Compliant',
+        'mismatch': 'Non-Compliant',
+        'insufficient_evidence': 'Insufficient Evidence',
+    }[status]
+    assert delivery['evidence_ids'] == ['E1']
 
 
 def test_legacy_log_can_still_be_verified(monkeypatch):
