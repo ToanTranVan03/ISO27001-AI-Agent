@@ -127,3 +127,29 @@ npm.cmd --prefix frontend-react run build -- --emptyOutDir=false
 $env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
 .\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --execute --a819-soa-bundle $bundle --verify-a819-catalog --keep-a819-soa --output "$out/app.json" --artifact-dir "$out/app"
 ```
+
+## Nghiệm thu trên năm ca mới về hiệu lực danh mục · 08/12/2026
+
+Bộ T01–T05 dùng dữ liệu lab tổng hợp mới trên nền `e9043a4`, cùng một gói `base-files` và cùng phép thử quyền `0/1` cho hai vai trò. T01 và T02 chỉ khác `finished_at`. Manifest khóa trước khi chạy có SHA-256 `7e2ff1ca414b79392a717a483a966edc47a2753f613ceca5937093ce56ee3188` và ghi hash riêng cho tệp đầu vào, rubric và đáp án. Qwen local `qwen2.5:7b` nhận các nguồn với mã trung tính. Đáp án nằm ngoài gói gửi mô hình. Runner dùng cùng đề xuất và mã viện dẫn cho VERIFY gốc tại `eb9bbca` và VERIFY hiện hành trong LangGraph chính.
+
+| Ca · tiêu chí danh mục | Qwen lần đầu | VERIFY cũ | VERIFY mới | Đáp án đã khóa |
+| --- | --- | --- | --- | --- |
+| T01 · Đo trước hết hạn 1 microgiây | Đạt | Đạt | Đạt | Đạt |
+| T02 · Đo đúng lúc hết hạn | Đạt | Đạt | Chưa đủ bằng chứng | Chưa đủ bằng chứng |
+| T03 · Chưa bắt đầu hiệu lực | Đạt | Đạt | Chưa đủ bằng chứng | Chưa đủ bằng chứng |
+| T04 · Danh mục của tài sản khác | Chưa đủ bằng chứng | Chưa đủ bằng chứng | Chưa đủ bằng chứng | Chưa đủ bằng chứng |
+| T05 · Còn hiệu lực nhưng loại phiên bản đã cài | Chưa đủ bằng chứng | Chưa đủ bằng chứng | Không đạt | Không đạt |
+| **Số tiêu chí danh mục khớp** | **2/5** | **2/5** | **5/5** | **5 nhãn** |
+| **Số tiêu chí quyền ghi khớp** | **5/5** | **5/5** | **5/5** | **5 nhãn Đạt** |
+| **Tổng tiêu chí và ca đủ cả hai** | **7/10 · 2/5** | **7/10 · 2/5** | **10/10 · 5/5** | **10 tiêu chí · 5 ca** |
+
+Trace T02 `a3fdf7c2-119e-48da-a967-d84e4b6ab0d0` coi thời điểm bằng `expires_at` là còn hiệu lực. Trace T03 `26682e48-56f5-4f49-9cb2-fb8e16cf3735` chấp nhận danh mục dù `finished_at` sớm hơn `effective_at`. Trace T05 `9ac2a60f-a5c7-40ed-89ec-740d6782a53c` đọc hai thời điểm nhưng gán Chưa đủ bằng chứng, dù đo trước thời điểm hết hạn và danh mục cho phép phiên bản khác. VERIFY mới sửa cả ba nhãn theo dữ kiện. Trace lần đầu được giữ cục bộ cùng bản đối chiếu.
+
+Edge đã mở `work/a819-holdout-1208/first/compare-catalogs.html` với T01 và T02 cạnh nhau, hiển thị rõ `effective_at`, `finished_at` và `expires_at`. Hai mục dùng cùng khoảng hiệu lực `12:00:00–13:00:00 UTC`. T01 kết luận Đạt tại `12:59:59.999999 UTC`, T02 kết luận Chưa đủ bằng chứng tại `13:00:00 UTC`. Nghiệm thu hoàn tất trong phạm vi năm ca tổng hợp về danh mục một gói và phép thử quyền ghi. Kết quả hồi quy trên bốn ca cũ là **8/8**. Chấm độc lập A.8.8 được tính riêng theo phiếu hợp lệ. Chạy lại từ gốc repo với Ollama local có `qwen2.5:7b` và lịch sử Git chứa `eb9bbca`.
+
+```powershell
+$out = "work/a819-holdout-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\.venv\Scripts\python.exe -X utf8 -m scripts.a819_catalog_holdout prepare --locked "$out/locked"
+.\.venv\Scripts\python.exe -X utf8 -m scripts.a819_catalog_holdout run --locked "$out/locked" --output "$out/first"
+Start-Process (Resolve-Path "$out/first/compare-catalogs.html")
+```
