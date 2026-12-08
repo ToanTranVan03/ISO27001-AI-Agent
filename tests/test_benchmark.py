@@ -107,3 +107,67 @@ def test_benchmark_rejects_labels_changed_after_input_lock(monkeypatch: pytest.M
         benchmark.run_benchmark("mock", "test", 1, 1, "fixture", ("M1",))
     assert len(list(tmp_path.glob("*/input-lock.json"))) == 1
     assert list(tmp_path.glob("*/manifest.json")) == []
+
+
+def test_m4_resolves_only_confirmed_exclusions_and_fully_cited_failures(
+    monkeypatch: pytest.MonkeyPatch, tmp_path,
+) -> None:
+    policy = next(item for item in benchmark.research_catalog().policies if item.id == "abc")
+    failed = {"reporting_channel": False, "verified_response": False}
+    scenarios = [
+        ("excluded", failed, "Outside the frozen scope", Status.NA),
+        ("failure", failed, None, Status.NON_COMPLIANT),
+        ("missing", {"reporting_channel": False}, None, Status.UNKNOWN),
+        ("conflict", failed | {"verified_response": [False, True]}, None, Status.UNKNOWN),
+        ("incomplete_citations", failed, None, Status.NON_COMPLIANT),
+        ("foreign_citation", failed, None, Status.NON_COMPLIANT),
+        ("absent_proposal", failed, None, Status.NON_COMPLIANT),
+        ("no_read", failed, None, Status.NON_COMPLIANT),
+    ]
+    cases = [
+        BenchCase(UUID(int=index + 10), UUID(int=2), name, "H08", policy.model_dump(),
+                  facts.copy(), datetime(2026, 1, 1, tzinfo=UTC), exclusion, 50)
+        for index, (name, facts, exclusion, _) in enumerate(scenarios)
+    ]
+
+    def select(_model, requests):
+        return ReadSelections.model_validate({"selections": [
+            {"index": index, "tool": "none" if index in (0, 7) else "read_case_evidence"}
+            for index in range(len(requests))
+        ]}), {}
+
+    def classify(_model, inputs):
+        def citations(index):
+            ids = [item["id"] for item in inputs[index]["sources"]]
+            if index == 4:
+                return ids[:1]
+            if index == 5:
+                return [*ids, "foreign-id"]
+            return ids
+
+        assert all("expected_status" not in item for item in inputs)
+        return Predictions.model_validate({"predictions": [
+            {"index": index, "status": Status.PARTIAL if index in (2, 3) else Status.UNKNOWN,
+             "evidence_ids": citations(index)}
+            for index in range(len(inputs)) if index != 6
+        ]}), {}
+
+    monkeypatch.setenv("COMPLIANCE_BENCHMARK_OUTPUT", str(tmp_path))
+    monkeypatch.setattr(benchmark, "load_inputs", lambda *_: cases)
+    monkeypatch.setattr(benchmark, "independent_labels", lambda _: {
+        case.id: scenario[3] for case, scenario in zip(cases, scenarios, strict=True)
+    })
+    monkeypatch.setattr(benchmark, "ollama_select_reads", select)
+    monkeypatch.setattr(benchmark, "ollama_predict", classify)
+    out = benchmark.run_benchmark("llm", "test", 1, len(cases), "fixture", ("M4",))
+    rows = [loads(line) for line in (out / "predictions.jsonl").read_text().splitlines()]
+    assert [row["prediction"] for row in rows] == [Status.NA, Status.NON_COMPLIANT, *[Status.UNKNOWN] * 6]
+    assert [row["gate"] for row in rows] == [
+        "rubric_scope_exclusion", "rubric_verified_noncompliance",
+        *["model_rubric_disagreement"] * 5, None,
+    ]
+    assert rows[0]["evidence_ids"] == []
+    assert rows[1]["proposed"] == Status.UNKNOWN
+    assert len(rows[1]["evidence_ids"]) == 2
+    assert rows[5]["proposed_evidence_ids"][-1] == "foreign-id"
+    assert "foreign-id" not in rows[5]["evidence_ids"]

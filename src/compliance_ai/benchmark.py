@@ -349,7 +349,19 @@ def run_benchmark(
                 if method == "M1" and rule_result:
                     result = rule_result.status
                 elif method == "M4" and rule_result:
-                    if rule_result.status != result:
+                    if rule_result.status == Status.NA:
+                        # A locked exclusion is valid independently of operational reads.
+                        result, gate, accepted_ids = Status.NA, "rubric_scope_exclusion", []
+                    elif (
+                        prediction is not None
+                        and result == Status.UNKNOWN
+                        and rule_result.status == Status.NON_COMPLIANT
+                        and rule_result.evidence_ids
+                        and set(rule_result.evidence_ids) <= set(accepted_ids) == set(raw_ids)
+                    ):
+                        # Each required failing observation was read and cited by the model.
+                        result, gate = Status.NON_COMPLIANT, "rubric_verified_noncompliance"
+                    elif rule_result.status != result:
                         result, gate = Status.UNKNOWN, "model_rubric_disagreement"
                     elif set(accepted_ids) != set(raw_ids) or (
                         result not in (Status.UNKNOWN, Status.NA)
@@ -467,7 +479,10 @@ def run_benchmark(
             "scope": "synthetic detection, scoped research rubric and typed read-only tools",
             "limitations": "No licensed ISO retrieval, approved writes or action poststate",
             "model_options": {"seed": 42, "temperature": 0} if mode == "llm" else None,
-            "m4_policy": "abstain on model/rule conflict",
+            "m4_policy": (
+                "preserve locked exclusions and fully cited rule-based failures when the model "
+                "reports insufficient evidence; otherwise abstain on model/rule conflict"
+            ),
             "generator_version": 1,
             "prompt_version": 2,
         },

@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--companies", type=int, default=1, help="Number of synthetic companies for benchmark")
     parser.add_argument("--seed", type=int, default=20261208, help="Dataset seed for benchmark")
     parser.add_argument("--cases-per-company", type=int, default=6, help="Case cap for each synthetic company")
+    parser.add_argument("--methods", default="M1,M2,M3,M4", help="Comma-separated methods for benchmark")
     args = parser.parse_args()
     if args.check == "benchmark" and not (1 <= args.companies <= 30 and 1 <= args.cases_per_company <= 12):
         parser.error("Disposable benchmark supports 1–30 companies and 1–12 cases per company")
@@ -106,7 +107,8 @@ def main():
                 run("-m", "compliance_ai.cli", "generate", "--companies", str(args.companies),
                     "--seed", str(args.seed), "--split", "test")
                 command = ["-m", "compliance_ai.cli", "benchmark", "--limit", str(args.companies),
-                           "--max-cases", str(args.cases_per_company), "--split", "test", "--mode",
+                           "--max-cases", str(args.cases_per_company), "--split", "test",
+                           "--methods", args.methods, "--mode",
                            "llm" if args.real_model else "mock"]
                 if args.real_model:
                     command += ["--model", args.real_model]

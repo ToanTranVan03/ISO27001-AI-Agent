@@ -35,6 +35,8 @@ M3 và M4 đều báo thiếu ở 16/16 ca được loại khỏi phạm vi. B�
 
 [Truy vết đủ 20 ca M4 lệch đến snapshot, rubric và nguồn viện dẫn](PHAN_TICH_SAI_LECH_M4_91211.md)
 
+[Hồi quy cổng M4 trên cùng 120 ca và đối chiếu SHA-256](HOI_QUY_CONG_M4_91211.md)
+
 ## Công cụ báo thành công nhưng phép đo lại chưa đạt
 
 Lượt `0fa96baf-7f3c-42b0-a6f5-df181fdb3c92` đối chiếu 12 ca trên các đích độc lập và cùng hash ban đầu. Ca lỗi có phê duyệt mô phỏng đúng quy trình. Công cụ thử trả `SUCCEEDED` nhưng thao tác thay gói được mô phỏng không đổi. Phép đọc mới vẫn thấy **1.0.0** với SHA-256 ban đầu trên cùng container. Biên nhận ghi `VERIFIED_NOT_MET`. Hồ sơ mở ở `IN_PROGRESS`.
