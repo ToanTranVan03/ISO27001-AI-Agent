@@ -1,87 +1,19 @@
 import {expect,test} from '@playwright/test';
-import {createHash,randomUUID} from 'node:crypto';
+import {randomUUID} from 'node:crypto';
 import {readFile,writeFile,copyFile,mkdtemp} from 'node:fs/promises';
 import {join} from 'node:path';
+import {button,sha256,login,openReview,upload,readBoard,saveReview,assertOriginal,openOriginal} from './scope56-lab-helpers.js';
 
 const id='A.8.13';
 const directory=process.env.ISO_ISOLATED_DIRECTORY;
 const enabled=process.env.ISO_ISOLATED_TEST==='1' && /^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||'');
-const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
-const button=(page,name)=>page.getByRole('button',{name,exact:true});
 
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||(process.platform==='win32'?'msedge':'chromium'),headless:true,actionTimeout:12000});
 test.setTimeout(120000);
 
-async function login(page,name,password) {
-  await page.goto('/');
-  await page.getByLabel('Tên đăng nhập').fill(name);
-  await page.getByLabel('Mật khẩu').fill(password);
-  await button(page,'ĐĂNG NHẬP HỆ THỐNG').click();
-  await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
-  return page.evaluate(()=>({
-    token:sessionStorage.getItem('iso_team_token'),
-    aid:sessionStorage.getItem('iso_team_assessment'),
-  }));
-}
-
 async function openControl(page) {
   await page.getByRole('row').filter({has:page.getByText(id,{exact:true})}).getByRole('button',{name:'Bổ sung',exact:true}).click();
   await expect(page.getByRole('heading',{name:/^A\.8\.13 ·/})).toBeVisible();
-}
-
-async function openReview(page) {
-  if (!await page.getByLabel('Kết luận thẩm định',{exact:true}).isVisible())
-    await page.getByText('02 · Thẩm định kết luận trên nguồn hiện hành',{exact:true}).click();
-}
-
-async function upload(page,path,headers,name,bytes,asset,observedAt) {
-  await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill('DỮ LIỆU THỬ · Docker lab A.8.13');
-  await page.getByLabel('Ghi chú phạm vi / giới hạn mẫu').fill('DỮ LIỆU THỬ · A.8.13, tài sản '+asset+', một tệp mẫu, đo lúc '+observedAt+'.');
-  const date=new Date(observedAt);
-  const local=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  await page.getByLabel(/Thời điểm quan sát nguồn/).fill(local);
-  await page.getByLabel('Chọn bản gốc bằng chứng').setInputFiles({name,mimeType:'application/json',buffer:bytes});
-  await button(page,'Lưu nguồn và bản gốc').click();
-  await expect(page.getByText('Đã lưu nguồn mới',{exact:true})).toBeVisible();
-  const board=await readBoard(page,path,headers);
-  const hash=sha256(bytes);
-  const source=board.controls.find(c=>c.control_id===id).evidence.find(e=>e.sha256_hash===hash);
-  expect(source).toBeTruthy();
-  await assertOriginal(page,path,headers,source.evidence_id,hash);
-  return {id:source.evidence_id,sha256:hash};
-}
-
-async function readBoard(page,path,headers) {
-  const response=await page.request.get(path,{headers});
-  expect(response.ok()).toBe(true);
-  return response.json();
-}
-
-async function saveReview(page,citations,notes) {
-  await openReview(page);
-  const fields=page.getByLabel(/^Căn cứ tiêu chí \d+$/);
-  expect(await fields.count()).toBe(notes.length);
-  for(let i=0;i<notes.length;i++) {
-    await fields.nth(i).fill('DỮ LIỆU THỬ · '+notes[i]);
-    await page.getByLabel('Nguồn tiêu chí '+(i+1),{exact:true}).selectOption(citations[i]);
-  }
-  await page.getByLabel('Kết luận thẩm định',{exact:true}).selectOption('Insufficient Evidence');
-  await page.getByLabel('Căn cứ thẩm định',{exact:true}).fill('DỮ LIỆU THỬ · '+notes.join(' '));
-  await button(page,'Người đánh giá xác nhận').click();
-  await expect(page.getByText('Đã lưu thẩm định có danh tính và phiên bản bằng chứng.',{exact:true})).toBeVisible();
-}
-
-async function assertOriginal(page,path,headers,sourceId,digest) {
-  const response=await page.request.get(path+'/controls/'+id+'/sources/'+sourceId+'/original',{headers});
-  expect(response.ok()).toBe(true);
-  expect(sha256(await response.body())).toBe(digest);
-}
-
-async function openOriginal(page,name,digest) {
-  const pending=page.waitForEvent('download');
-  await page.getByRole('button',{name:new RegExp(name.replaceAll('.','\\.'))}).click();
-  const file=await pending;
-  expect(sha256(await readFile(await file.path()))).toBe(digest);
 }
 
 async function exportDraft(page,stage) {
@@ -136,8 +68,8 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(restoreReceipt.restored_sha256).toBe(archived['restored.dat'].sha256);
   expect(restoreReceipt.restored_sha256).toBe(backupReceipt.backup_sha256);
   await openControl(page);
-  const first=await upload(page,path,headers,'backup-receipt.json',Buffer.from(archived['backup-receipt.json'].content),sample.asset_id,backupReceipt.created_at);
-  const originalRestore=await upload(page,path,headers,'restore-receipt.json',Buffer.from(archived['restore-receipt.json'].content),sample.asset_id,restoreReceipt.restored_at);
+  const first=await upload(page,path,headers,id,'backup-receipt.json',Buffer.from(archived['backup-receipt.json'].content),sample.asset_id,backupReceipt.created_at);
+  const originalRestore=await upload(page,path,headers,id,'restore-receipt.json',Buffer.from(archived['restore-receipt.json'].content),sample.asset_id,restoreReceipt.restored_at);
   await openControl(page);
   const notes=['Bản sao lab của một tệp khớp seal. Còn thiếu log sao lưu vận hành theo kỳ.',
                'Biên nhận lab khớp hash khôi phục. Còn thiếu biên bản đúng hệ thống và chứng cứ RPO/RTO.'];
@@ -178,7 +110,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(Date.parse(record.restored_at)).toBeGreaterThan(Date.parse(sample.observed_at));
   const recordBytes=Buffer.from(JSON.stringify(record,null,2)+'\n');
   await writeFile(join(directory,'a813-new-restore-receipt.json'),recordBytes,{flag:'wx'});
-  const second=await upload(page,path,headers,'a813-replay-receipt.json',recordBytes,record.asset_id,record.restored_at);
+  const second=await upload(page,path,headers,id,'a813-replay-receipt.json',recordBytes,record.asset_id,record.restored_at);
   expect(second.id).not.toBe(first.id);
   await page.reload();
   await openControl(page);
@@ -232,9 +164,9 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(final.blockers).not.toContain('review_missing');
   expect(final.pending_controls).toBe(initial.pending_controls);
   expect(new Set([initial.fingerprint,stale.fingerprint,final.fingerprint]).size).toBe(3);
-  await assertOriginal(page,path,headers,first.id,first.sha256);
-  await assertOriginal(page,path,headers,originalRestore.id,originalRestore.sha256);
-  await assertOriginal(page,path,headers,second.id,second.sha256);
+  await assertOriginal(page,path,headers,id,first.id,first.sha256);
+  await assertOriginal(page,path,headers,id,originalRestore.id,originalRestore.sha256);
+  await assertOriginal(page,path,headers,id,second.id,second.sha256);
   await page.getByLabel('Lọc điều kiện trình duyệt SoA').selectOption('ready');
   await page.getByLabel('Tìm điều kiện SoA theo control hoặc người nhận').fill(id);
   const soaRow=page.getByRole('table').filter({has:page.getByRole('columnheader',{name:'Điều kiện cần bổ sung',exact:true})})

@@ -45,3 +45,33 @@ python -X utf8 -m pytest -q tests/test_a8_live.py tests/test_a8_raw.py tests/tes
 - Khi khởi chạy lab, đã sửa bước tạo thư mục gốc cho container thu và dùng tên container xác nhận qua Docker vì chế độ chia sẻ loopback cũng chia sẻ hostname. Report cuối được tạo từ lượt chạy lại thành công.
 
 Phạm vi kiểm chứng là một loại sự kiện ứng dụng mẫu trên Docker. Thẩm định vận hành vẫn cần cấu hình rsyslog/auditd hoặc nền tảng thu nhận được doanh nghiệp sử dụng, bản ghi từ máy thu thật và chính sách lưu giữ. SoA vẫn ở trạng thái dự thảo.
+
+## Từ sự kiện máy thu đến dòng SoA · 08/12/2026
+
+Lượt mới phát sự kiện khởi động ứng dụng mẫu từ container nguồn `650d9ba1cec8` đến container thu `7c5cb46f807f` qua TCP `127.0.0.1:18150` trong mạng loopback cô lập. Runner đọc cấu hình chuyển log trên đích nguồn và tra bản ghi trực tiếp trong filesystem riêng của máy thu. Giờ dưới đây theo UTC+7.
+
+| Ca | Mã sự kiện | Rule engine kết luận và viện dẫn |
+| --- | --- | --- |
+| Có bản ghi tại máy thu | `7c8f41f0-86de-4176-9f39-34225ba81a3b` | **Đạt phép kiểm giao nhận.** Nguồn phát lúc 19:43:38.757933, máy thu nhận lúc 19:43:38.765701. Mã sự kiện, mã tài sản nguồn, nội dung và SHA-256 của byte gửi đều khớp. Kết luận viện dẫn `A815-DELIVERY-2a8822d6f332ef8600e41b30`, liên kết về log nguồn và hash biên nhận máy thu. |
+| Có cấu hình, thiếu bản ghi tại máy thu | `fa63cd49-1f57-4a76-9ab7-d9a0731b3f69` | **Chưa đủ bằng chứng giao nhận.** Cấu hình giữ nguyên, sự kiện được giữ lại ở nguồn có chủ đích. Ba lần tra đúng mã tại máy thu trong khoảng **19:43:39.954004–19:43:41.686218** đều không tìm thấy biên nhận. Kết luận viện dẫn `A815-DELIVERY-43238d07b8f3c8d4ce3e70b5`, liên kết về log nguồn, cấu hình và cửa sổ tra cứu. |
+
+Hai tiêu chí log cục bộ và toàn vẹn tiếp tục được đo riêng. Cả hai ca trên đều đạt phép kiểm cục bộ. Ca hồi quy sửa log sau niêm phong cho **Tuân thủ một phần** ở nguồn và vẫn xác nhận sự kiện gốc đã đến máy thu. Runner đạt **3/3 ca A.8.15 và 4/4 ca hồi quy A.8.13**.
+
+Edge nộp bốn tệp thử là log nguồn ca dương, biên nhận máy thu, log nguồn ca đối chứng và kết quả tra cứu tại đích. Tài khoản xác minh thử ghi thẩm định có nguồn viện dẫn; tài khoản admin thử ghi quyết định **Áp dụng**. Dòng A.8.15 trong SoA tải về có thẩm định hiện hành **Chưa đủ bằng chứng** cho phạm vi vận hành, trong khi phép kiểm giao nhận Docker đã có kết quả. Lọc **Đủ điều kiện hồ sơ**, tìm A.8.15, bấm **Bổ sung** để mở lại thẩm định, quyết định và bốn tệp. Edge tải lại cả bốn và kiểm đúng SHA-256. SoA toàn đợt vẫn là dự thảo với 55 dòng còn chặn.
+
+Đợt chính hiện có hai nguồn lab A.8.15, cùng mã và hash giữa API và DB. Kho tiếp nhận trống, chưa có thẩm định hiện hành hay quyết định áp dụng. Lượt demo giữ riêng DB thử và giữ số dòng được theo dõi ở các bảng chính. Phép kiểm chỉ chứng minh giao nhận một sự kiện mẫu qua TCP trong Docker lab. Hồ sơ vận hành vẫn cần cấu hình dịch vụ thật, bản ghi nhận trên máy thu và chính sách giữ log.
+
+[Mở hồ sơ A.8.15 trên máy lab](http://127.0.0.1:63316/#view=scope56&control=A.8.15&assessment=7f7c009b-bdcd-5b33-934e-15251ad2c976). Kết quả đo và log thô ở `work/a815-soa-1208/docker-report.json`. Bản SoA, chứng từ xuất và các bản gốc tải xuống nằm trong `work/a815-soa-1208/browser/`.
+
+```powershell
+$out = 'work/a815-soa-rerun'
+New-Item -ItemType Directory -Path $out
+& .\.venv\Scripts\python.exe -X utf8 -m lab_a8.verify_a815 --output "$out/docker-report.json"
+& .\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --execute --a815-soa-report "$out/docker-report.json" --keep-a815-soa --output "$out/acceptance.json" --artifact-dir "$out/browser"
+$demo = Get-Content "$out/acceptance.json" -Raw | ConvertFrom-Json
+$demo.retained_a815_soa.url
+$sealed = (Get-Content "work/$($demo.database)/a815-access.dpapi" -Raw).Trim()
+([Net.NetworkCredential]::new('', (ConvertTo-SecureString $sealed)).Password | ConvertFrom-Json).release_admin
+```
+
+Dùng tài khoản thử `release_admin` và đọc mật khẩu trên tài khoản Windows đã tạo phiên. Mã runner và báo cáo tóm tắt được lưu trong Git; báo cáo chứa log thô, bản gốc và mật khẩu nằm ở máy lab.

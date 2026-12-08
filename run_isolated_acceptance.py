@@ -403,6 +403,8 @@ def main():
     parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
     parser.add_argument('--a813-soa-revalidation',action='store_true',help='Verify a stale and renewed A.8.13 review through the isolated SoA UI')
     parser.add_argument('--keep-a813-soa',action='store_true',help='Keep the verified loopback A.8.13 demo and its disposable database')
+    parser.add_argument('--a815-soa-report',type=Path,help='Verify A.8.15 SoA using a local Docker logging report')
+    parser.add_argument('--keep-a815-soa',action='store_true',help='Keep the verified loopback A.8.15 demo and its disposable database')
     parser.add_argument('--a88-react-only',action='store_true',help='Run the isolated ReAct assessment and download its report')
     parser.add_argument('--a88-react-remediation',action='store_true',help='Also link the A.8.8 report to a draft on an isolated database')
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
@@ -437,6 +439,16 @@ def main():
         parser.error('--keep-training requires --training, --artifact-dir and Windows')
     if args.keep_a813_soa and (not args.a813_soa_revalidation or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-a813-soa requires --a813-soa-revalidation, --artifact-dir and Windows')
+    if args.keep_a815_soa and (not args.a815_soa_report or os.name!='nt' or not args.artifact_dir):
+        parser.error('--keep-a815-soa requires --a815-soa-report, --artifact-dir and Windows')
+    if args.a815_soa_report and (
+        not args.a815_soa_report.is_file() or not args.a815_soa_report.resolve().is_relative_to(ROOT/'work')
+    ):
+        parser.error('--a815-soa-report requires an existing local report under work/')
+    if args.a815_soa_report and any((args.a813_soa_revalidation,args.three_control_soa,args.training,args.clean_demo,
+                                     args.a88_action_benchmark,args.a88_react_only,args.a819_react_only,
+                                     args.remediation,args.extended,args.blind_handoff_only)):
+        parser.error('--a815-soa-report is a standalone scenario')
     if args.training and any((args.a88_action_benchmark,args.a88_react_only,args.a819_react_only,args.clean_demo,
                               args.three_control_soa,args.a813_soa_revalidation,args.blind_handoff_only,
                               args.remediation,args.extended,args.handover_only)):
@@ -450,10 +462,10 @@ def main():
     if args.verify_job_retry and not args.clean_demo:parser.error('--verify-job-retry requires --clean-demo')
     if not args.extended and (args.candidate_engine!='rules' or args.verify_restart):parser.error('Use --extended for candidate engine/restart verification')
     output=Path(args.output)
-    if (args.keep_a88_draft or args.keep_training or args.keep_a813_soa) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
+    if (args.keep_a88_draft or args.keep_training or args.keep_a813_soa or args.keep_a815_soa) and not output.resolve().is_relative_to((ROOT/'work').resolve()):
         parser.error('Store the retained draft receipt under work/')
-    if args.keep_a813_soa and not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve()):
-        parser.error('Store the retained A.8.13 exports under work/')
+    if (args.keep_a813_soa or args.keep_a815_soa) and not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve()):
+        parser.error('Store the retained lab SoA exports under work/')
     if output.exists():parser.error('Output exists; preserve prior reports')
     source=conninfo_to_dict(os.environ['DATABASE_URL'])
     if source.get('host') not in ('localhost','127.0.0.1','::1'):parser.error('Local PostgreSQL only')
@@ -478,6 +490,8 @@ def main():
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_ARTIFACT_DIRECTORY=str(directory))
     if args.a813_soa_revalidation:
         env.update(REMEDIATION_SMTP_ENABLED='0')
+    if args.a815_soa_report:
+        env.update(REMEDIATION_SMTP_ENABLED='0', ISO_A815_SOA_REPORT=str(args.a815_soa_report.resolve()))
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
@@ -535,6 +549,7 @@ def main():
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
+                if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
                 if args.remediation_only:specs=['tests/live-remediation-mfa.spec.js']
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:
@@ -590,6 +605,14 @@ def main():
                         seal_a88_handoff_access(directory/'a813-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         route=f"/#view=scope56&control=A.8.13&assessment={proof['assessment_id']}"
                         report['retained_a813_soa']={'port':port,'url':env['UI_BASE_URL']+route}
+                if args.a815_soa_report and report['passed']:
+                    proof=json.loads((directory/'a815-soa-proof.json').read_text(encoding='utf-8'))
+                    if not proof['soa_row_opens_records']:
+                        raise ValueError('A.8.15 SoA evidence trace is incomplete')
+                    report['a815']={key:proof[key] for key in ('assessment_id','sources','received','missing','export_sha256')}
+                    if args.keep_a815_soa:
+                        seal_a88_handoff_access(directory/'a815-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        report['retained_a815_soa']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
                 if args.remediation and result.returncode==0:
                     def remediation_snapshot():
                         s=requests.Session();login=s.post(env['UI_BASE_URL']+'/api/auth/login',json={'username':'release_admin','password':env['INITIAL_ADMIN_PASSWORD']},timeout=15)
@@ -657,11 +680,12 @@ def main():
         finally:
             report['main_table_counts_unchanged']=counts(admin)==before
             keep=report['passed'] and report['main_table_counts_unchanged'] and any(
-                report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa'))
+                report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa','retained_a815_soa'))
             if not keep:
                 report.pop('retained_a88_draft',None)
                 report.pop('retained_training',None)
                 report.pop('retained_a813_soa',None)
+                report.pop('retained_a815_soa',None)
                 stop_backend(child)
             if created and not keep:
                 validate_database(name,source['dbname'])
@@ -672,7 +696,9 @@ def main():
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
-                         'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png'):
+                         'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
+                         'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',
+                         'application-control.log','receiver-search-control.json'):
             file = directory / filename
             if file.is_file():
                 shutil.copyfile(file, args.artifact_dir / filename)
