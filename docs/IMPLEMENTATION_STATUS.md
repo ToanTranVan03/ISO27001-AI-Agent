@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## Tái nghiệm thu ngày 09/12/2026
+
+Nền `main` tại `00df53bf9a7d1a4cc96cd85b09d9e680458b9190`. `.venv` Python 3.12.1 thiếu thư viện của nhánh nghiên cứu và package nội bộ. Cài lại `requirements.txt` dùng lockfile và `pip install --no-deps -e .` theo README đã khôi phục import. Lượt mới đạt **720 Python, 8 bỏ qua**; chạy DB thử riêng đạt **8/8 PostgreSQL, 0 bỏ qua**; **16/16 JavaScript**, lint và build đạt. Edge đăng nhập, nộp nguồn tổng hợp, đánh giá và tải JSON trên DB đã dọn, có nhãn `MOCK_TEST_ONLY`. Hồ sơ A.8.8 cũ mở lại được, PDF/Excel tải mới khớp ba mã, vai trò, phiên bản và quyết định. Đã đọc lại zlib1g và SoA, kiểm T01/T02, sáu tài liệu tham chiếu và video 294,36 giây. [Lệnh, minh chứng cục bộ và các đầu vào còn chờ](RA_SOAT_GOP_Y_VA_DEMO_1202.md#tái-nghiệm-thu-ngày-09122026). Phần tái kiểm giữ nguyên trạng thái nghiệm thu, chấm độc lập và kết luận của con người.
+
 | Giai đoạn | Trạng thái | Phạm vi |
 | --- | --- | --- |
 | 01 | PASS | Khung dự án, cấu hình, health, Compose và kiểm thử |

@@ -1,5 +1,7 @@
 # Nghiệm thu bản mô phỏng
 
+**Tái kiểm ngày 09/12/2026 trên `00df53b`.** Khôi phục `.venv` theo README và cài package nội bộ. Lượt mới đạt **720 bài Python**, **8 bài PostgreSQL bỏ qua ở lượt mặc định** rồi chạy riêng đạt **8/8**, **16/16 JavaScript**, lint và build đạt. Edge chạy trên DB thử từ đăng nhập đến tải JSON; mở lại hồ sơ A.8.8, tải PDF/Excel và kiểm người duyệt, người làm, người xác minh, ba mã truy vết, phiên bản và quyết định. Các trạng thái bên dưới giữ nguyên, gồm **11 PASS / 15 mục = 73,3% checklist**, 2 IN_PROGRESS và 2 BLOCKED. [Kết quả mới, lệnh và đầu vào còn chờ](RA_SOAT_GOP_Y_VA_DEMO_1202.md#tái-nghiệm-thu-ngày-09122026).
+
 Rà ngày 08/12/2026 trên `main`. Mốc nghiệm thu mã là [`35564e0`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/35564e0) cho ca đào tạo và [`14c1d81`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/14c1d81640f15dce11c53b85c3ba192971e0136a) cho benchmark. Các mục dùng lại minh chứng đã kiểm được ghi theo phạm vi. `IN_PROGRESS` là đã kiểm được một phần. `BLOCKED` là đang chờ đầu vào bên ngoài.
 
 | ID | Trạng thái | Bằng chứng quan sát được | Tái lập từ gốc repo |

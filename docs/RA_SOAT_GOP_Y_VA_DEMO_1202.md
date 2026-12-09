@@ -1,5 +1,42 @@
 # Rà soát góp ý giảng viên và kịch bản demo · 02/12/2026
 
+## Tái nghiệm thu ngày 09/12/2026
+
+Nền `main` tại `00df53bf9a7d1a4cc96cd85b09d9e680458b9190`. Các thay đổi của lượt này là tài liệu ghi kết quả tái kiểm. Nhật ký riêng và các minh chứng gốc giữ trên máy. Các lệnh chạy từ gốc repository bằng `.venv/Scripts/python.exe`, Python 3.12.1. README đã có đủ bước cài lockfile và package nội bộ, nên phục hồi môi trường bằng các bước hiện có.
+
+### Kết quả vừa chạy
+
+| Phép kiểm | Kết quả mới | Lệnh hoặc minh chứng trên máy kiểm thử |
+| --- | --- | --- |
+| Phụ thuộc | Cài theo lock thành công, SQLAlchemy 2.1.9, PyJWT 2.15.1 và `compliance_ai` import được. `pip check` đạt. | `python -m pip install -r requirements.txt`, `python -m pip install --no-deps -e .`; log `work/restore-env-1209-install.log` và `work/restore-env-1209-editable.log`. |
+| Python mặc định | **720 đạt, 8 bỏ qua, 0 lỗi**, 18,35 giây. Đây là lần chạy mới, cùng số đạt với mốc đã lưu. | `python -X utf8 -m pytest -q --junitxml=work/1209-python.xml`; log `work/1209-python.log`. |
+| PostgreSQL | **8/8 đạt**, 0 bỏ qua, 0 lỗi, 10,46 giây. DB thử riêng được dọn. | `python scripts/check_disposable.py postgres --output work/1209-postgres`; `run.log` và `pytest.xml` trong thư mục đó. |
+| Frontend | **16/16 JavaScript**, lint và build đạt. Build còn cảnh báo kích thước chunk trên 500 kB. | `npm.cmd --prefix frontend-react run lint`, `run test:unit`, `run build`. |
+| Edge từ đầu | Đăng nhập → nộp nguồn tổng hợp A.6.1 → chạy đánh giá → đọc bản gốc → tải và đọc JSON. API thật, model `MOCK_TEST_ONLY`, DB đã dọn. | `python scripts/check_disposable.py demo --headed --output work/1209-edge-demo` với `ISO_PLAYWRIGHT_CHANNEL=msedge`. Báo cáo `work/1209-edge-demo/browser/clean-demo.json`, mã lượt `ffb7e16f-c2bb-46d1-a0a4-371320d449fa`. |
+| Hồ sơ A.8.8 đã lưu | Edge mở đúng ReAct → phát hiện → phê duyệt → biên nhận 1.0.0 → 1.1.0 cùng đích Linux → `REQUEST_REVIEW` → **Cải thiện một phần / REWORK**. Giữ thông báo lượt cũ chưa lưu bản chụp nguồn. | `work/1209-a88-edge-check.json`. PDF/Excel tải mới ở `work/main-a88-1203/final-files-1209/`. Kiểm đọc hai tệp đạt 10/10 trường trong mỗi tệp, lưu `work/1209-export-check.json`. |
+| T01/T02 và dự phòng | Edge đọc đúng hai thời điểm đo quanh `expires_at`. Video mở được, thời lượng **294,36 giây**. Sáu tài liệu zlib1g tải được và hash khớp. | `work/1209-demo-check/summary.json`, `t01-t02.png`, `zlib.png`. Thời lượng Toàn tự diễn tập tiếp tục chờ Toàn đo. |
+
+### Đầu vào và phạm vi còn chờ
+
+| Hồ sơ | Kết quả đọc lại | Một hành động cần thực hiện |
+| --- | --- | --- |
+| Chấm độc lập A.8.8 | ZIP `work/Goi-cham-mu-A88-a8cb2edc-1201.zip` khớp SHA-256 `9869df1d71b6b63a961f412a1371b9fca67eb0d7a129ac4f14386e7c31edf7ae`. Hai CSV hiện có bị sàng lọc loại ở cả hai dòng do điều kiện chưa xem kết quả. Giữ **0/2** nhãn, tỷ lệ và thời lượng chuyên gia trống. | Toàn giao ZIP cho người có chuyên môn chưa xem kết quả lượt `a8cb2edc…`, nhận phiếu hai tiêu chí về `work/a88-cham-doc-lap-a8cb2edc/phieu-da-dien/`. [Quy trình](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). |
+| zlib1g | API/DB ghi `AWAITING_VERIFICATION`, 0 kết luận xác minh và 6 tài liệu tham chiếu. Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` khớp SHA-256 `e6e07a23e973e0d49a45c22bd405ee366655b0f96362982cee7ead160dd56f67`. Cùng container `08b11382ce92`, phiên bản đã đo trong biên nhận `1:1.2.13.dfsg-1 → 1:1.2.13.dfsg-1+deb12u1`. | Tú mở đầu việc `1a57e315-eeb9-42e9-84ce-4a7dc021420c`, đọc **Bằng chứng sau khắc phục**, **Tài liệu tham chiếu**, rồi tự ghi kết luận bằng tài khoản của mình. [Mở hồ sơ](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707). |
+| SoA đợt chính | Hàm API có kiểm thành viên và truy vấn chỉ đọc xác nhận **19/56** có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu nguồn, **0** thẩm định hiện hành, **0** quyết định áp dụng, vẫn dự thảo. 56 manifest chưa khai báo nguồn. Nguồn A.8.13/A.8.15/A.8.19 hiện vẫn thuộc lab hoặc mô phỏng. | Ưu tiên IT vận hành nộp một gói log sao lưu và biên bản thử khôi phục cùng hệ thống, mã bản sao và kỳ, kèm căn cứ RPO/RTO. Nộp ở **Tổng quan 56 control → A.8.13 → Đọc tiêu chí & bổ sung bằng chứng**, hoặc kho nội bộ `data/evidence-packages/7f7c009b-bdcd-5b33-934e-15251ad2c976/A.8.13/`. [Đầu mối các nguồn còn lại](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md). |
+| A.8.8 REWORK | Giữ kết luận của ca ứng dụng mẫu. Kiểm kê 06/12 có giá trị trong phạm vi gói Debian lab với cảnh báo mô phỏng. Chưa có nguồn mới đủ để gửi xác minh lại. | IT/ATTT cung cấp chính sách tần suất và báo cáo quét gốc qua các kỳ cùng tài sản, phạm vi. Quản lý lab cung cấp VM, quyền, mã bản vá, phiếu duyệt và bộ nguồn trước–áp dụng–sau. [Bộ tiếp nhận](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md). |
+| AC03 | CLI xác thực 26 mã, 26 tiêu chí, 20 họ kịch bản, 3 chính sách mẫu. Kho hiện tại chưa có bảng nguồn RAG `app_data.document_chunks`; chế độ vẫn là rubric nghiên cứu. Chưa nhận nguồn ISO kèm quyền sử dụng hoặc xác nhận rà ánh xạ mới. | Nhà trường/nhóm cung cấp bản nguồn được phép dùng và căn cứ quyền. Chuyên gia rà [ma trận](CONTROL_TRACEABILITY.md) và ghi nhận các ánh xạ chấp nhận hoặc cần sửa. |
+| AC11 | `lab-check --config configs/lab.example.yaml --read-only` trả `BLOCKED`, `connected=false`, `executed=false`. Cấu hình mẫu đang tắt. Kiểm tra Hyper-V bị từ chối quyền đọc VM. | Quản lý lab cấp VM Windows cô lập, snapshot, allowlist, tài khoản giới hạn và duyệt đúng thao tác/đích có phương án phục hồi. Tên thiết bị, OS và model đối chứng cụ thể tiếp tục chờ giảng viên xác nhận. |
+
+### Dùng trong bài bảo vệ
+
+Giữ [đường demo 5 phút hiện có](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút). A.8.8 trình bày công cụ và nguồn LIVE, ai duyệt, cùng đích trước–sau, `REQUEST_REVIEW` và kết luận của người xác minh. Hai trace thu nguồn thể hiện lượt mặc định dùng hết 3/3 lần đọc trước VERIFY, lượt có hướng dẫn dừng sớm thu thêm sau VERIFY. Phần này dùng các lượt Qwen thật đã lưu; lượt Edge từ đầu ngày 09/12 dùng model thử để kiểm luồng ứng dụng.
+
+Đối chiếu A.8.19 giữ riêng **8/8** hồi quy, **Qwen 7/10 → VERIFY mới 10/10** trên năm ca mới. A.8.16 là hai lượt của cùng một ca bị chặn. M4 giữ riêng **100/120 → 120/120** hồi quy trên 20 doanh nghiệp tổng hợp, **27/36 → 35/36** bộ mới và lỗi H03 tái diễn **0/3**, **0/5** ở các nhóm bất lợi đã thử. Các số này dùng đáp án thiết kế. Nhãn chuyên gia A.8.8 lấy từ phiếu độc lập hợp lệ.
+
+Các minh chứng mở thêm gồm [đào tạo AC06](NGHIEM_THU_DAO_TAO_A63_A68.md) với **6/6** câu hồi quy, **3/3** câu mới, **3/3** cặp cùng nghĩa; [A.8.13](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) và [A.8.15](NGHIEM_THU_NHAT_KY_A815_1201.md) trên lab đến SoA; [khôi phục lượt gián đoạn và bàn giao laptop](IMPLEMENTATION_STATUS.md#tuần-9--08122026). Dùng lại kết quả đã lưu của các ca đó.
+
+Checklist giữ **11/15 PASS = 73,3%**, **2 IN_PROGRESS**, **2 BLOCKED**. Chưa quy đổi thành số ngày vượt tiến độ vì chưa có đường cơ sở được duyệt gắn các mốc đã hoàn tất với ngày kế hoạch. [AC01–AC15](ACCEPTANCE.md). Log, phiếu gốc, tài khoản và dữ liệu vận hành giữ cục bộ.
+
 Mốc đối chiếu `24c59d0` trên `Tuan8-thu-nguon-1201`, cùng mốc `origin/main` khi bắt đầu. Khi bắt đầu chốt, worktree `main-tuan8-1201` có 15 tệp đã sửa và 2 tệp mới. Phần truy vết và tài liệu do Codex cập nhật được tách khỏi chỉnh sửa nhật ký có sẵn.
 
 ## Nguồn và cách hiểu
