@@ -16,6 +16,12 @@ from psycopg.conninfo import make_conninfo
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def temporary_environment(output: Path) -> dict[str, str]:
+    directory = output / "tmp"
+    directory.mkdir(parents=True, exist_ok=True)
+    return {name: str(directory.resolve()) for name in ("TEMP", "TMP", "TMPDIR")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("check", choices=("postgres", "demo", "handover", "training", "retry", "benchmark", "a88-actions"))
@@ -59,7 +65,7 @@ def main():
         admin_url = url("compliance_migrator", admin)
         app_url = url("compliance_app", app)
         evaluator_url = url("compliance_evaluator", evaluator)
-        env = os.environ | {
+        env = os.environ | temporary_environment(output) | {
             "MIGRATION_DATABASE_URL": admin_url, "APP_DB_PASSWORD": app,
             "EVALUATOR_DB_PASSWORD": evaluator, "BENCHMARK_EVALUATOR_DATABASE_URL": evaluator_url,
             "TEST_MIGRATION_DATABASE_URL": admin_url, "TEST_DATABASE_URL": app_url,
