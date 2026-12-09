@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {describeToolSelection,TOOL_LABELS} from './toolSelection.js';
 
 const CRITERIA_LABELS={
   periodic_vulnerability_scan:'Quét lỗ hổng định kỳ',
@@ -16,14 +17,6 @@ const BLOCK_REASONS={
   input_budget_exceeded:'Dữ liệu vượt ngân sách đầu vào của mô hình.',
 };
 
-const TOOL_LABELS={
-  read_probe_receipts:'Đọc biên nhận kiểm tra',
-  read_inventory:'Đọc hồ sơ kiểm kê',
-  read_configuration:'Đọc hồ sơ cấu hình',
-  live_package_versions:'Đo phiên bản gói Debian · A.8.8',
-  live_os_configuration:'Đọc thông tin hệ điều hành · A.8.8',
-  live_a819_package:'Đo phiên bản gói base-files · A.8.19',
-};
 const READ_RESULTS={
   new_sources:'Có nguồn mới',
   no_new_sources:'Không có nguồn mới',
@@ -60,6 +53,8 @@ function EvidenceSteps({trail}) {
   let readNumber=0;
   const steps=(Array.isArray(trail)?trail:[]).flatMap(event=>{
     if(typeof event!=='string')return [];
+    const selection=describeToolSelection(event);
+    if(selection)return [selection];
     if(event.startsWith('REACT STOP: ')){
       const reason=event.slice('REACT STOP: '.length);
       const [code,...detail]=reason.split(': ');

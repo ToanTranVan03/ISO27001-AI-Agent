@@ -1,5 +1,7 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+**Đường bấm mới:** Mở báo cáo lượt này → **Các bước thu bằng chứng** → chỉ dòng **Agent chọn** (lý do/mô tả phép đọc), rồi dòng đánh số có thời điểm, nguồn và kết quả thực thi. Với lý do lẫn tiếng Nga, màn hình ghi rõ mô tả công cụ thay thế; mở **Nguồn viện dẫn và dấu vết gọi công cụ** để đọc nguyên văn JSON. [Nghiệm thu Qwen thật và báo cáo cũ](RA_SOAT_GOP_Y_VA_DEMO_1202.md#giải-thích-chọn-công-cụ-trên-giao-diện--09122026). Luồng phê duyệt/khắc phục/xác minh và thời lượng Toàn tự diễn tập giữ nguyên.
+
 **Bàn giao cập nhật 09/12:** [Qwen thật 19,38 giây, 722 Python, 8/8 PostgreSQL và CI đúng SHA](RA_SOAT_GOP_Y_VA_DEMO_1202.md#cập-nhật-bàn-giao-qwen-thật--09122026). Lượt A.6.1 này minh chứng chạy được mô hình trên môi trường đã phục hồi. Luồng A.8.8 dưới đây giữ nguyên mã lượt và lịch sử xác minh.
 
 **Bản demo tuần 8** · Mã đã nghiệm thu `106584e` · Mốc báo cáo đã lưu `7061fd2`

@@ -734,6 +734,7 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
+                         'collection-steps.png','collection-steps.txt',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
                          'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',

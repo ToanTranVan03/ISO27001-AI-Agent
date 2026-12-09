@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Giải thích chọn công cụ trên giao diện · 09/12/2026
+
+Đã tái hiện câu tiếng Việt lẫn Cyrillic trong `REACT SELECT read_inventory` của Qwen thật ở các lượt A.6.1 `b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba` và `2364a196-7eeb-44cf-ac43-e3a6b6930ec3`. Prompt đã yêu cầu tiếng Việt nhưng mô hình vẫn trả câu lẫn ngôn ngữ. Bản sửa nằm ở **hiển thị**, không thay quyết định hoặc gọi lại mô hình để viết lại lịch sử: phần **Các bước thu bằng chứng** thêm tên công cụ và lý do chọn. Nếu lý do chứa Cyrillic, hiển thị **Mô tả phép đọc** bằng tiếng Việt theo công cụ và hướng người xem tới JSON gốc. Đây là mô tả chức năng, không phải bản dịch hay lý do mới của Qwen. Tên công cụ, nguồn, thời điểm, kết quả đọc và JSON gốc giữ nguyên. Nhãn bao phủ cả A.8.8 và A.8.19.
+
+Nghiệm thu từ gốc repo: `npm.cmd --prefix frontend-react run test:unit` đạt **20/20** (16 cũ + 4 hồi quy mới), lint/build đạt; Python mặc định **722 đạt, 8 PostgreSQL bỏ qua**, 15,88 giây. PostgreSQL dùng lại **8/8** đã chạy riêng trên nền `2ab5803`; không sửa logic DB. Bốn test runner/dọn môi trường chạy lại đạt **4/4** sau khi bổ sung giữ ảnh và văn bản các bước thu vào đầu ra trước khi dọn DB thử.
+
+Lượt Qwen thật cuối `2364a196-7eeb-44cf-ac43-e3a6b6930ec3`: React → FastAPI → LangGraph → qwen2.5:7b, **18,155952 giây** ở backend; Edge đạt, tải JSON cùng mã lượt, đếm đúng **3** lần đọc thực thi. Lời giải thích gốc vẫn có Cyrillic, màn hình dùng mô tả tiếng Việt đúng nhãn. Ảnh đã mở kiểm tra chữ và nguồn. Đầu ra cục bộ: `work/current-review-1209/qwen-ui-artifacts/browser/clean-demo.json`, `collection-steps.png`, `collection-steps.txt`, `browser.log`; `acceptance.json` xác nhận `LOCAL_OLLAMA`, `api_mocked=false`, DB thử đã dọn và số bản ghi đợt chính không đổi. Lượt đầu `00f623ce-f7ff-454c-99b2-6cc8bff473c9` được giữ riêng tại `work/current-review-1209/qwen-ui`.
+
+Hồ sơ cũ A.8.8 cũng mở lại qua Edge trên mã giao diện mới, giữ ba lần đọc, liên kết báo cáo/phát hiện, biên nhận 1.0.0 → 1.1.0 và lịch sử REWORK. PDF/Excel tải lại ở `work/main-a88-1203/current-review-ui-1209/`. Chưa có phiếu chuyên gia hoặc kết luận zlib1g mới; các trạng thái AC giữ nguyên.
+
 ## Cập nhật bàn giao Qwen thật · 09/12/2026
 
 Mã được kiểm: [`2ab5803`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/2ab58038d4bb38adf8feaf281f1553b932a89282). [CI của đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48325482284) đạt Ubuntu, Windows và integration. **722 bài Python đạt, 8 bỏ qua** ở lượt mặc định; PostgreSQL chạy riêng **8/8 đạt**, 16/16 JavaScript, lint/build đạt. Đây là kết quả đã lưu của bản mã trên; mốc 720 phía dưới là lịch sử trước khi bổ sung hai test đường dẫn tạm Windows/Linux.

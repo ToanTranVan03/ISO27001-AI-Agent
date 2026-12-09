@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import {describeToolSelection} from '../src/toolSelection.js';
 
 test.use({ baseURL: process.env.UI_BASE_URL, channel: process.env.ISO_PLAYWRIGHT_CHANNEL || undefined });
 
@@ -48,6 +49,17 @@ test('clean demo: sign in, add synthetic evidence, run Agent and download its re
   expect(report.audit_trail).toContain('PLAN USER_EVIDENCE_ONLY');
   expect(report.audit_trail.filter(line => line.startsWith('REACT OBSERVE ')).join('\n'))
     .toContain(evidenceId);
+  const steps=page.getByRole('region',{name:'Các bước thu bằng chứng',exact:true});
+  const reads=report.audit_trail.filter(line=>line.startsWith('REACT OBSERVE '));
+  await expect(steps.locator('li[data-tool]')).toHaveCount(reads.length);
+  for(const event of report.audit_trail){
+    const selection=describeToolSelection(event);
+    if(!selection)continue;
+    await expect(steps.getByText(selection.label,{exact:true})).toBeVisible();
+    await expect(steps).toContainText(selection.summary);
+  }
+  await steps.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,'collection-steps.png')});
+  await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'collection-steps.txt'),await steps.innerText());
   const token = await page.evaluate(() => sessionStorage.getItem('iso_team_token'));
   const source = await page.request.get(
     '/api/assessments/' + report.assessment_id + '/enterprise/scope56/controls/A.6.1/sources/' + evidenceId + '/original',

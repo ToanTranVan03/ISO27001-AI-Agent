@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {describeToolSelection,TOOL_LABELS} from '../frontend-react/src/toolSelection.js';
+
+test('real mixed-language Qwen explanation uses a labeled tool description, preserving raw audit',()=>{
+  // b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba, LOCAL_OLLAMA, 09/12/2026.
+  const event='REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp следующий шаг для проверки соответствия требованиям A.6.1 будет чтение инвентаря.';
+  const raw=JSON.stringify({audit_trail:[event]});
+  const shown=describeToolSelection(event);
+  assert.equal(shown.fallback,true);
+  assert.match(shown.label,/read_inventory/);
+  assert.match(shown.summary,/Mô tả phép đọc: Thu hồ sơ kiểm kê/);
+  assert.match(shown.summary,/xem JSON chi tiết/);
+  assert.doesNotMatch(shown.summary,/\p{Script=Cyrillic}/u);
+  assert.equal(JSON.stringify({audit_trail:[event]}),raw);
+  assert.match(raw,/следующий/);
+});
+
+test('Vietnamese model reason stays attributed to the Agent',()=>{
+  const shown=describeToolSelection('REACT SELECT read_configuration: Cần đọc danh mục cho phép.');
+  assert.equal(shown.fallback,false);
+  assert.equal(shown.summary,'Lý do Agent: Cần đọc danh mục cho phép.');
+});
+
+test('legacy, observation and malformed entries do not create selection or execution steps',()=>{
+  for(const event of [undefined,{},'REPORT','REACT SELECT','REACT OBSERVE {"tool":"read_inventory","evidence_ids":["LIVE-1"]}']){
+    assert.equal(describeToolSelection(event),null);
+  }
+});
+
+test('A.8.8 and A.8.19 tools have descriptions without inventing scope for unknown tools',()=>{
+  for(const tool of Object.keys(TOOL_LABELS)){
+    const shown=describeToolSelection(`REACT SELECT ${tool}: источник`);
+    assert.ok(shown.label.includes(tool));
+    assert.doesNotMatch(shown.summary,/Chưa có mô tả/);
+  }
+  assert.match(describeToolSelection('REACT SELECT future_tool: источник').summary,/Chưa có mô tả/);
+});
