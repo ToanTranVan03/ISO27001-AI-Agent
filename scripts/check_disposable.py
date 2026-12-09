@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def temporary_environment(output: Path) -> dict[str, str]:
+    # Chromium's Unix socket paths must fit within the OS socket-path limit.
+    if sys.platform != "win32":
+        return {}
     directory = output / "tmp"
     directory.mkdir(parents=True, exist_ok=True)
     return {name: str(directory.resolve()) for name in ("TEMP", "TMP", "TMPDIR")}

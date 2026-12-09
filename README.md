@@ -71,7 +71,7 @@ Get-Content work/demo-sach/browser/clean-demo.json -Raw -Encoding utf8 | Convert
 
 Runner tạo PostgreSQL tạm trên loopback, tự đăng nhập, nộp một nguồn tổng hợp A.6.1, chạy Agent, kiểm bằng chứng và tải JSON. Cổng thử và tài khoản dùng trong phiên do runner tạo, DB được dọn khi kết thúc. Lượt mặc định gắn nhãn `MOCK_TEST_ONLY`. Dùng một thư mục đầu ra mới cho mỗi lần chạy.
 
-Runner đặt thư mục tạm của tiến trình con, gồm profile Edge, ở `<thư mục đầu ra>/tmp`. Chọn đầu ra trên ổ còn dung lượng để Edge tạo được profile khi ổ chứa thư mục tạm mặc định bị đầy. Log và báo cáo giữ trong thư mục của từng lượt.
+Trên Windows, runner đặt thư mục tạm của tiến trình con, gồm profile Edge, ở `<thư mục đầu ra>/tmp`. Chọn đầu ra trên ổ còn dung lượng để Edge tạo được profile khi ổ chứa thư mục tạm mặc định bị đầy. Linux dùng thư mục tạm hệ thống để đường dẫn Unix socket của Chromium đủ ngắn. Log và báo cáo giữ trong thư mục của từng lượt.
 
 Để chạy mô hình thật, cài và mở Ollama, tải mô hình bằng `ollama pull qwen2.5:7b` rồi kiểm tra bằng `ollama list`. Chạy lệnh demo với `--real-model qwen2.5:7b --output work/demo-qwen` và mở `work/demo-qwen/browser/clean-demo.json`.
 
