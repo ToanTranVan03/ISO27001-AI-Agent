@@ -1,5 +1,26 @@
 # Rà soát góp ý giảng viên và kịch bản demo · 02/12/2026
 
+## Cập nhật bàn giao Qwen thật · 09/12/2026
+
+Mã được kiểm: [`2ab5803`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/2ab58038d4bb38adf8feaf281f1553b932a89282). [CI của đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48325482284) đạt Ubuntu, Windows và integration. **722 bài Python đạt, 8 bỏ qua** ở lượt mặc định; PostgreSQL chạy riêng **8/8 đạt**, 16/16 JavaScript, lint/build đạt. Đây là kết quả đã lưu của bản mã trên; mốc 720 phía dưới là lịch sử trước khi bổ sung hai test đường dẫn tạm Windows/Linux.
+
+Edge đã chạy React → FastAPI → LangGraph → **qwen2.5:7b thật** trên hồ sơ tổng hợp A.6.1. Lượt `b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba` mất **19,379039 giây** ở backend, kết luận **Không đạt** theo nguồn thử xác nhận tuyển HR-001 không qua thẩm tra và không có ngoại lệ. Nguồn `WEB-f8611176f48c7a7270e5bef0c243f205` khớp bản gốc tải lại; mã lượt trên Edge khớp JSON. Ollama lưu **bốn phản hồi /api/chat HTTP 200** trong thời gian lượt chạy. Model digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`.
+
+Minh chứng giữ cục bộ: `work/demo-qwen-20261209-213325/browser/clean-demo.json`, `verification.json`, `ollama-chat.log`; Python: `work/qwen-final-all-tests-1209.log`; PostgreSQL: `work/qwen-temp-postgres-1209/run.log`. DB thử đã dọn, số bản ghi đợt chính không đổi. Lệnh tái lập từ gốc sau khi cài/build theo README và bật Docker, Ollama có model:
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe scripts/check_disposable.py demo --headed --real-model qwen2.5:7b --output "work/demo-qwen-$(Get-Date -Format yyyyMMdd-HHmmss)"
+```
+
+Kho Docker đã chuyển sang `D:\DockerDesktopData\wsl`; đường dẫn cũ là junction. Đã kiểm hai VHDX bằng SHA-256 trước chuyển, kiểm lại **7 container, 9 image, 6 volume**, khởi động lại và đối chiếu dữ liệu DB/biên nhận cũ. Biên bản cục bộ: `D:\DockerDesktopData\migration-result-20261209.json`. Đây là thay đổi môi trường, không thay kết luận đánh giá.
+
+Rà đầu vào tại `main`: **0/2** nhãn chuyên gia hợp lệ, tỷ lệ và thời lượng chuyên gia trống; zlib1g **AWAITING_VERIFICATION**, sáu tài liệu và chưa có kết luận xác minh. SoA đợt chính: **19/56** có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu nguồn, **0** thẩm định hiện hành, **0** quyết định áp dụng. Chênh lệch là A.6.2 thiếu bản gốc đọc được. A.8.13/A.8.15/A.8.19 đã có luồng lab; chưa nhận bộ nguồn vận hành để chốt dòng đợt chính. Ưu tiên IT vận hành nộp log sao lưu và biên bản thử khôi phục cùng hệ thống/kỳ/mã bản sao vào **Tổng quan 56 control → A.8.13 → Đọc tiêu chí & bổ sung bằng chứng**.
+
+AC03 chờ nguồn ISO kèm quyền sử dụng và chuyên gia rà ma trận; `validate-catalog` vẫn xác nhận 26 mã/26 tiêu chí/20 họ kịch bản/3 chính sách nghiên cứu. AC11 kiểm cấu hình mẫu trả `BLOCKED`, `connected=false`, `executed=false`: cần VM Windows cô lập, snapshot, allowlist, quyền và đúng thao tác được duyệt. Tên thiết bị/OS/model đối chứng cụ thể chờ thầy xác nhận. Giữ **11/15 PASS = 73,3% checklist**, AC06/AC13 một phần và AC03/AC11 bị chặn.
+
+[Kịch bản 5 phút](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút) tiếp tục dùng hồ sơ A.8.8 ứng dụng mẫu **1.0.0 → 1.1.0, REQUEST_REVIEW, Cải thiện một phần / REWORK**, tách riêng zlib1g. Video dự phòng **294,36 giây**; thời lượng Toàn tự diễn tập để trống. Các số benchmark/đào tạo và hồ sơ lab dưới đây giữ nguyên phạm vi đã nghiệm thu. Chưa có kế hoạch gốc đủ ngày đối chiếu để tính số ngày vượt tiến độ.
+
 ## Tái nghiệm thu ngày 09/12/2026
 
 Nền `main` tại `00df53bf9a7d1a4cc96cd85b09d9e680458b9190`. Các thay đổi của lượt này là tài liệu ghi kết quả tái kiểm. Nhật ký riêng và các minh chứng gốc giữ trên máy. Các lệnh chạy từ gốc repository bằng `.venv/Scripts/python.exe`, Python 3.12.1. README đã có đủ bước cài lockfile và package nội bộ, nên phục hồi môi trường bằng các bước hiện có.

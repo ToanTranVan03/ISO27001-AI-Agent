@@ -1,5 +1,7 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+**Bàn giao cập nhật 09/12:** [Qwen thật 19,38 giây, 722 Python, 8/8 PostgreSQL và CI đúng SHA](RA_SOAT_GOP_Y_VA_DEMO_1202.md#cập-nhật-bàn-giao-qwen-thật--09122026). Lượt A.6.1 này minh chứng chạy được mô hình trên môi trường đã phục hồi. Luồng A.8.8 dưới đây giữ nguyên mã lượt và lịch sử xác minh.
+
 **Bản demo tuần 8** · Mã đã nghiệm thu `106584e` · Mốc báo cáo đã lưu `7061fd2`
 
 **Chốt hồ sơ kỹ thuật ngày 01/12/2026** · Bản kiểm thử cuối `b32b024`
