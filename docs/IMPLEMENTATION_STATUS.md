@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Rà điều kiện chốt nghiệm thu trên 9e27d41 · 09/12/2026
+
+Đã kiểm lại hai CSV bằng bộ sàng lọc hiện có: **0/2** nhãn độc lập hợp lệ, không thay phiếu gốc, mức đồng ý và thời lượng chuyên gia để trống. Truy vấn chỉ đọc/API xác nhận zlib1g vẫn chờ xác minh, 0 kết luận, biên nhận và sáu tài liệu khớp SHA-256. SoA không đổi so với lần trước: 19/56 có nguồn ngoài preset, 18/56 đọc được, 37/56 thiếu nguồn, 0 thẩm định hiện hành và 0 quyết định áp dụng. Không có nguồn mới trong kho tiếp nhận, `knowledge` hoặc cấu hình lab kể từ mốc kiểm trước.
+
+Đã tính lại từ JSON gốc: AC06 **6/6** hồi quy, **3/3** câu mới, **3/3** cặp cùng nghĩa. Các số là kiểm theo đáp án thiết kế; hàm gợi ý React hiện dùng từ khóa và giữ yêu cầu người thẩm định. Chưa có phiếu ngữ nghĩa độc lập hoặc trace mô hình của chính luồng phỏng vấn. AC13 giữ phần mở về chuyên gia và nguồn ISO; hồ sơ REWORK, kiểm kê gói và vá VM theo dõi riêng. `validate-catalog` đạt; kiểm cấu hình VM mẫu trả BLOCKED, chưa kết nối hoặc thực thi.
+
+Đối chiếu manifest của lượt `2364a196-7eeb-44cf-ac43-e3a6b6930ec3` với bản mã `9e27d41`: tám tệp và ba minh chứng khớp hash, thời gian 18,155952 giây, bốn phản hồi Ollama HTTP 200. Văn bản/ảnh hiển thị mô tả tiếng Việt và JSON vẫn giữ câu Cyrillic gốc. Dùng lại kết quả 722 Python/8 skip, PostgreSQL riêng 8/8, JavaScript 20/20, lint/build; không chạy lại Agent hoặc benchmark khi không có thay đổi mã. Hai commit bàn giao `c9f5d75`, `9e27d41` đã được dẫn bằng SHA và link CI đạt trong [bảng nghiệm thu](ACCEPTANCE.md).
+
+[Điều kiện và một hành động tiếp theo cho từng AC](ACCEPTANCE.md#điều-kiện-còn-lại-của-bốn-mục-ac--rà-trên-9e27d41). Giữ **11/15 PASS**; hoãn toàn bộ diễn tập và đo thời lượng của Toàn theo yêu cầu mới. Nhật ký riêng và các phiếu/bằng chứng nhạy cảm nằm ngoài commit. Kết quả đọc lại cục bộ ở `work/ac-gates-1209/`.
+
 ## Giải thích chọn công cụ trên giao diện · 09/12/2026
 
 Đã tái hiện câu tiếng Việt lẫn Cyrillic trong `REACT SELECT read_inventory` của Qwen thật ở các lượt A.6.1 `b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba` và `2364a196-7eeb-44cf-ac43-e3a6b6930ec3`. Prompt đã yêu cầu tiếng Việt nhưng mô hình vẫn trả câu lẫn ngôn ngữ. Bản sửa nằm ở **hiển thị**, không thay quyết định hoặc gọi lại mô hình để viết lại lịch sử: phần **Các bước thu bằng chứng** thêm tên công cụ và lý do chọn. Nếu lý do chứa Cyrillic, hiển thị **Mô tả phép đọc** bằng tiếng Việt theo công cụ và hướng người xem tới JSON gốc. Đây là mô tả chức năng, không phải bản dịch hay lý do mới của Qwen. Tên công cụ, nguồn, thời điểm, kết quả đọc và JSON gốc giữ nguyên. Nhãn bao phủ cả A.8.8 và A.8.19.
