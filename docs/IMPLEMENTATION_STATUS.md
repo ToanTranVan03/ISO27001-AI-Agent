@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Tiếp nhận phiếu AC06 · 10/12/2026
+
+Bổ sung `receive_ac06.py` và [hướng dẫn nhận phiếu](CHAM_DOC_LAP_AC06.md#nhận-phiếu-và-đối-chiếu-từng-ý). Kiểm 27 cặp theo manifest ZIP v2, bảo toàn phiếu gốc, phân biệt thử/thật, yêu cầu điều phối viên xác minh độc lập trước nhập; lưu theo hash và không nhân nhãn khi nhập lại. Phiếu thử đủ 27 dòng nhập lại thêm 0; ca thiếu/trùng/sai mã được báo chính xác. 16 bài liên quan đạt; bộ đầy đủ đạt 741 Python, 8 PostgreSQL bỏ qua. Không đổi DB/API/React nên dùng lại nghiệm thu PostgreSQL 8/8, frontend và Qwen đã lưu.
+
+Đã lấy snapshot chỉ đọc từ API để đối chiếu 27 ý theo cùng câu hỏi/câu trả lời. Mở lại Edge cùng hồ sơ, xác nhận HUMAN_REVIEW do trích sai và kiểm tra lại Qwen hai ý/từ khóa ba ý. Tỷ lệ đồng ý với từ khóa và ý Qwen hợp lệ có mẫu số riêng; không suy Qwen thiếu viện dẫn thành absent. Hộp phiếu thật được kiểm một lần, hiện trống: 0/27 nhãn chuyên gia, tỷ lệ trống, AC06 IN_PROGRESS. ZIP giữ nguyên SHA-256 `b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707`. Minh chứng thử/đối chiếu chỉ lưu trong `work/ac06-intake-1210/`, nhật ký cá nhân không thay đổi.
+
 ## AC06 · 10/12/2026
 
 Đã tạo [gói chấm độc lập AC06](CHAM_DOC_LAP_AC06.md) riêng, không lộ nhãn/nhóm ca hoặc kết quả máy. Bộ câu trả lời tổng hợp 9 câu có 27 nhãn cần người chấm, chưa nhận phiếu. [Luồng React](NGHIEM_THU_DAO_TAO_A63_A68.md#nhận-xét-qwen-trên-luồng-react-chính--10122026) đã gọi Ollama thật ở phỏng vấn và kiểm tra lại trên cùng hồ sơ; gợi ý từ khóa, nhận xét mô hình và thẩm định được giữ riêng. Qwen có trích dẫn sai nên giữ HUMAN_REVIEW, không che lỗi hoặc tự xác nhận đạt. 727 Python/8 skip, 20 JavaScript, lint/build đạt; Edge 1/1, báo cáo khớp PostgreSQL. AC06 còn IN_PROGRESS; mức đồng ý chuyên gia trống. Nhật ký riêng và phiếu/đáp án giữ ngoài commit.
