@@ -94,3 +94,12 @@ def test_truncated_csv_row_reports_line_instead_of_crashing(packet,filled,tmp_pa
     c.write_text('\n'.join(lines)+'\n',encoding='utf-8-sig')
     r=validate(p,c,sha,test_data=True)
     assert r['structurally_valid']==26 and r['issues'][-1]['line']==28
+
+def test_wrong_mode_does_not_archive_trial_in_real_store(packet,filled,tmp_path):
+    p,sha=packet;c=save(tmp_path/'trial.csv',filled)
+    receive(p,c,tmp_path/'real-store',sha)
+    before={f.name:f.read_bytes() for f in (tmp_path/'real-store').iterdir()}
+    filled[0]['rationale']='Different trial content, still only a fixture.';save(c,filled)
+    with pytest.raises(ValueError):receive(p,c,tmp_path/'real-store',sha,test_data=True)
+    after={f.name:f.read_bytes() for f in (tmp_path/'real-store').iterdir()}
+    assert before==after

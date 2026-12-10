@@ -73,11 +73,11 @@ def receive(packet,returned,store,expected_sha=LOCKED_SHA,*,test_data=False,conf
     fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
     try:
         os.close(fd)
+        ledger=store/'labels.json';state=json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {'packet_sha256':expected_sha,'test_data':test_data,'labels':{},'imports':[]}
+        if state['packet_sha256']!=expected_sha or state['test_data']!=test_data:raise ValueError('Kho khác gói hoặc lẫn dữ liệu thử/thật.')
         original=store/(result['csv_sha256']+'.csv')
         if original.exists() and digest(original.read_bytes())!=result['csv_sha256']:raise ValueError('Bản lưu gốc không còn khớp hash.')
         if not original.exists():original.write_bytes(Path(returned).read_bytes())
-        ledger=store/'labels.json';state=json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else {'packet_sha256':expected_sha,'test_data':test_data,'labels':{},'imports':[]}
-        if state['packet_sha256']!=expected_sha or state['test_data']!=test_data:raise ValueError('Kho khác gói hoặc lẫn dữ liệu thử/thật.')
         inserted=0;conflicts=[]
         if confirmed or test_data:
             for row in result['rows']:

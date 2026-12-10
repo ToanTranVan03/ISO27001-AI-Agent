@@ -2,7 +2,7 @@
 
 ## Tiếp nhận phiếu AC06 · 10/12/2026
 
-Bổ sung `receive_ac06.py` và [hướng dẫn nhận phiếu](CHAM_DOC_LAP_AC06.md#nhận-phiếu-và-đối-chiếu-từng-ý). Kiểm 27 cặp theo manifest ZIP v2, bảo toàn phiếu gốc, phân biệt thử/thật, yêu cầu điều phối viên xác minh độc lập trước nhập; lưu theo hash và không nhân nhãn khi nhập lại. Phiếu thử đủ 27 dòng nhập lại thêm 0; ca thiếu/trùng/sai mã được báo chính xác. 16 bài liên quan đạt; bộ đầy đủ đạt 741 Python, 8 PostgreSQL bỏ qua. Không đổi DB/API/React nên dùng lại nghiệm thu PostgreSQL 8/8, frontend và Qwen đã lưu.
+Bổ sung `receive_ac06.py` và [hướng dẫn nhận phiếu](CHAM_DOC_LAP_AC06.md#nhận-phiếu-và-đối-chiếu-từng-ý). Kiểm 27 cặp theo manifest ZIP v2, bảo toàn phiếu gốc, phân biệt thử/thật, yêu cầu điều phối viên xác minh độc lập trước nhập; lưu theo hash và không nhân nhãn khi nhập lại. Phiếu thử đủ 27 dòng nhập lại thêm 0; ca thiếu/trùng/sai mã được báo chính xác. Bộ đầy đủ tại mốc `71fb541` đạt 741 Python, 8 PostgreSQL bỏ qua; bản sửa thứ tự kiểm chế độ kho chạy lại 17 bài liên quan đều đạt. Không đổi DB/API/React nên dùng lại nghiệm thu PostgreSQL 8/8, frontend và Qwen đã lưu.
 
 Đã lấy snapshot chỉ đọc từ API để đối chiếu 27 ý theo cùng câu hỏi/câu trả lời. Mở lại Edge cùng hồ sơ, xác nhận HUMAN_REVIEW do trích sai và kiểm tra lại Qwen hai ý/từ khóa ba ý. Tỷ lệ đồng ý với từ khóa và ý Qwen hợp lệ có mẫu số riêng; không suy Qwen thiếu viện dẫn thành absent. Hộp phiếu thật được kiểm một lần, hiện trống: 0/27 nhãn chuyên gia, tỷ lệ trống, AC06 IN_PROGRESS. ZIP giữ nguyên SHA-256 `b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707`. Minh chứng thử/đối chiếu chỉ lưu trong `work/ac06-intake-1210/`, nhật ký cá nhân không thay đổi.
 
@@ -350,3 +350,5 @@ Cả hai lượt dùng Edge, Qwen2.5:7b, container Debian `08b11382ce92`, rubric
 Hạn thời gian vòng thu là **35 giây**. Trace lưu mốc sự kiện và thời gian chạy đồ thị. Số giây còn lại tại VERIFY chưa được ghi thành trường riêng. Phép đọc phiên bản và cấu hình xác nhận hiện trạng container. Tiêu chí quét định kỳ vẫn cần chính sách tần suất và bản ghi các kỳ cùng phạm vi, còn tiêu chí vá OS cần mã VM, bản vá, kiểm kê trước, biên nhận có phê duyệt và phép đo sau trên cùng VM.
 
 Lượt mặc định chạy đúng một lần qua luồng người dùng trên Edge và giữ nguyên prompt, hạn mức và rubric. Hai DB thử đã dọn và số bản ghi DB gốc được giữ nguyên. Bản đối chiếu mở cục bộ tại `work/post-verify-20261205/doi-chieu-edge.html`, kèm `a88-default-confirmation-report.json`, `a88-after-verify-report.json` và hai ảnh Edge gốc. Lượt có hướng dẫn chỉ dùng để minh họa nhánh quay lại. [Kịch bản và đường bấm](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
+
+**Cách ly kho:** kiểm gói và chế độ thử/thật trước khi lưu bản sao CSV vào kho đã có. Lệnh dùng sai chế độ bị chặn, không thêm tệp hoặc đổi ledger trong kho. Có kiểm thử so sánh toàn bộ tệp trước–sau cho tình huống này.
