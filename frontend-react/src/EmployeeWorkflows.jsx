@@ -23,6 +23,7 @@ function TrainingSteps({document:d,board,own,send,note,members}){
    <h4 className="font-semibold">{response.phase==='interview'?'Phỏng vấn ban đầu':'Kết quả kiểm tra lại'}</h4>
    <p>{response.prompt}</p><p>{response.answer}</p><p>Nhân viên trả lời · {name(response.actor)}</p>
    <ul>{Object.entries(checks).map(([key,label])=><li key={key}>{label} · {response.feedback.checks[key]?'Có ý theo rubric':'Còn thiếu ý'}</li>)}</ul>
+   {response.feedback.model_assessment&&<div className="text-xs"><p>Qwen · Nhận xét ngữ nghĩa tham khảo · Cần người thẩm định</p><pre className="whitespace-pre-wrap">{JSON.stringify(response.feedback.model_assessment,null,2)}</pre></div>}
    {response.feedback.followup.length>0&&<div><p>Agent gợi ý hỏi thêm</p><ul>{response.feedback.followup.map(question=><li key={question}>{question}</li>)}</ul></div>}
   </div>)}
   {canAssign&&<div><label>Nội dung bài đào tạo<textarea className={input} value={lesson} maxLength={3000} onChange={e=>setLesson(e.target.value)}/></label><label>Câu hỏi kiểm tra lại tương đương<textarea className={input} value={retest} maxLength={2000} onChange={e=>setRetest(e.target.value)}/></label><button className={button} disabled={note.trim().length<10||lesson.trim().length<30||retest.trim().length<30} onClick={()=>send('assign_training',{lesson,retest_prompt:retest})}>Giao bài và câu hỏi kiểm tra lại</button></div>}

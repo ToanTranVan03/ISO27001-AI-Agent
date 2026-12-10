@@ -1,10 +1,11 @@
-import {test,expect} from '@playwright/test';
+import {test,expect as baseExpect} from '@playwright/test';
+const expect=baseExpect.configure({timeout:process.env.ISO_CLEAN_DEMO_MODEL?45000:5000});
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||(process.platform==='win32'?'msedge':'chromium')});
-test.setTimeout(150000);
+test.setTimeout(process.env.ISO_CLEAN_DEMO_MODEL?360000:150000);
 
 test('React interview, gated completion, independent retest and review share one training request',async({request,browser},testInfo)=>{
   test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database only');
@@ -32,7 +33,7 @@ test('React interview, gated completion, independent retest and review share one
   const contexts=[];
   const open=async(username,password,route=entry)=>{
     const context=await browser.newContext({baseURL:process.env.UI_BASE_URL});contexts.push(context);
-    const page=await context.newPage();page.setDefaultTimeout(12000);await page.goto(route);
+    const page=await context.newPage();page.setDefaultTimeout(process.env.ISO_CLEAN_DEMO_MODEL?45000:12000);await page.goto(route);
     await page.getByLabel('Tên đăng nhập',{exact:true}).fill(username);
     await page.getByLabel('Mật khẩu',{exact:true}).fill(password);
     await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
@@ -70,6 +71,10 @@ test('React interview, gated completion, independent retest and review share one
     await expect(card(member).getByText('Agent gợi ý hỏi thêm')).toBeVisible();
     await expect(card(member).getByText('A.6.8 · Báo cáo sự kiện · Còn thiếu ý')).toBeVisible();
     const interview=(await current()).document.responses[0];
+    if(process.env.ISO_CLEAN_DEMO_MODEL){
+      expect(interview.feedback.model_assessment.event).toBe('ollama_chat_returned');
+      await expect(card(member).getByText('Qwen · Nhận xét ngữ nghĩa tham khảo · Cần người thẩm định')).toBeVisible();
+    }
 
     await staff.goto(route);
     const lesson='Nếu nghi ngờ yêu cầu đăng nhập, hãy xác minh qua kênh tin cậy, tránh liên kết và báo cáo SOC qua kênh nội bộ.';

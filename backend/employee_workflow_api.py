@@ -162,6 +162,9 @@ def event(assessment_id:UUID,request_id:UUID,req:Event,user=Depends(require_user
         try:updated=engine.apply_event(doc,req.command,payload,user['user_id'],role,datetime.now(timezone.utc).isoformat())
         except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
         except ValueError as exc:raise HTTPException(409,str(exc)) from exc
+        if req.command=='respond' and doc['kind']=='training':
+            from backend.training_semantic import annotate
+            annotate(updated['responses'][-1]['feedback'],req.answer,updated['responses'][-1].get('prompt',''))
         cur.execute('UPDATE employee_workflow_requests SET version=version+1,document=%s WHERE assessment_id=%s AND request_id=%s',(Jsonb(updated),assessment_id,request_id))
         from backend.remediation_notifications import enqueue
         if req.command=='review':recipients=[doc['user_id']]

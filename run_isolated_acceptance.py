@@ -504,6 +504,7 @@ def main():
                    COMPLIANCE_OLLAMA_HOST='127.0.0.1')
     if args.training:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_ARTIFACT_DIRECTORY=str(directory))
+        env['ISO_TRAINING_SEMANTIC_MODEL']=os.environ.get('ISO_CLEAN_DEMO_MODEL','')
     if args.a813_soa_revalidation:
         env.update(REMEDIATION_SMTP_ENABLED='0')
     if args.a815_soa_report:

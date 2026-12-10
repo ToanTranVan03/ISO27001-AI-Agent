@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC06 · 10/12/2026
+
+Đã tạo [gói chấm độc lập AC06](CHAM_DOC_LAP_AC06.md) riêng, không lộ nhãn/nhóm ca hoặc kết quả máy. Bộ câu trả lời tổng hợp 9 câu có 27 nhãn cần người chấm, chưa nhận phiếu. [Luồng React](NGHIEM_THU_DAO_TAO_A63_A68.md#nhận-xét-qwen-trên-luồng-react-chính--10122026) đã gọi Ollama thật ở phỏng vấn và kiểm tra lại trên cùng hồ sơ; gợi ý từ khóa, nhận xét mô hình và thẩm định được giữ riêng. Qwen có trích dẫn sai nên giữ HUMAN_REVIEW, không che lỗi hoặc tự xác nhận đạt. 727 Python/8 skip, 20 JavaScript, lint/build đạt; Edge 1/1, báo cáo khớp PostgreSQL. AC06 còn IN_PROGRESS; mức đồng ý chuyên gia trống. Nhật ký riêng và phiếu/đáp án giữ ngoài commit.
+
 ## Rà điều kiện chốt nghiệm thu trên 9e27d41 · 09/12/2026
 
 Đã kiểm lại hai CSV bằng bộ sàng lọc hiện có: **0/2** nhãn độc lập hợp lệ, không thay phiếu gốc, mức đồng ý và thời lượng chuyên gia để trống. Truy vấn chỉ đọc/API xác nhận zlib1g vẫn chờ xác minh, 0 kết luận, biên nhận và sáu tài liệu khớp SHA-256. SoA không đổi so với lần trước: 19/56 có nguồn ngoài preset, 18/56 đọc được, 37/56 thiếu nguồn, 0 thẩm định hiện hành và 0 quyết định áp dụng. Không có nguồn mới trong kho tiếp nhận, `knowledge` hoặc cấu hình lab kể từ mốc kiểm trước.

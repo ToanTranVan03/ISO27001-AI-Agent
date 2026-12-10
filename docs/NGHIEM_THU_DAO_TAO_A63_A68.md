@@ -46,3 +46,27 @@ ConvertFrom-SecureString (ConvertTo-SecureString $sealed.Trim()) -AsPlainText
 ```
 
 Dòng cuối dùng PowerShell 7 để xem tài khoản thử trên máy. Người trình bày dùng báo cáo đã tải khi trình chiếu ở máy khác.
+
+## Nhận xét Qwen trên luồng React chính · 10/12/2026
+
+AC06 trong đặc tả ghi **“Graph trace, actor evidence; actual provider call if available; no fake improvement”**. Đã bổ sung lời nhận xét ngữ nghĩa qua API nhận phản hồi hiện có, chỉ bật khi server xác nhận môi trường thử cô lập và đặt `ISO_TRAINING_SEMANTIC_MODEL`. Mặc định giữ luồng từ khóa, không tự gửi câu trả lời nhân sự ra mô hình. Runner đào tạo dùng `ISO_CLEAN_DEMO_MODEL=qwen2.5:7b` để bật lời nhận xét trên dữ liệu tổng hợp. Không có thao tác viết hệ thống hoặc tự thẩm định của Qwen.
+
+Lượt Edge cuối giữ hồ sơ `03f7cc15-c723-4587-b0d9-4090e35be9fa`, đợt `7178c606-6450-43e4-a047-c3b7a95d95d3`. [Mở hồ sơ trên máy lab](http://127.0.0.1:54166/#view=company&assessment=7178c606-6450-43e4-a047-c3b7a95d95d3&employeeRequest=03f7cc15-c723-4587-b0d9-4090e35be9fa). Chạy đủ nhân viên phản hồi → gợi ý hỏi thêm → người phụ trách giao bài → nhân viên ghi hoàn thành → kiểm tra lại → chuyên viên thử thẩm định → tải báo cáo và đối chiếu PostgreSQL. Hoàn thành sớm bị chặn HTTP 409. Trạng thái REVIEWED thuộc hồ sơ mô phỏng, không phải nhãn chuyên gia hoặc chứng nhận control.
+
+- `training_feedback`: kiểm từ khóa để gợi ý ba ý, tạo câu hỏi bổ sung; chưa đổi kết quả này bằng nhãn của mô hình.
+- `model_assessment`: gọi Ollama cục bộ thật với câu hỏi và câu trả lời của chính phản hồi, lưu mã lượt, SHA-256 câu trả lời, mô hình, trích dẫn gốc, token/thời gian và trạng thái rà soát. React hiển thị **Qwen · Nhận xét ngữ nghĩa tham khảo · Cần người thẩm định**; bản JSON tải về giữ toàn bộ dữ liệu này.
+- Phỏng vấn: mã mô hình `453beb33-ca90-40e2-ad75-c72ca6342678`, qwen2.5:7b, 2,906 giây. Qwen trích cả nội dung không có trong câu trả lời; kiểm trích dẫn giữ `HUMAN_REVIEW`, `citations_valid=false`.
+- Kiểm tra lại: mã `a199c170-1a27-4fa5-8b74-1fe8d5f2cca7`, 2,203 giây, trích dẫn hợp lệ nhưng mới nêu hai ý; kết quả từ khóa có ba ý. Giữ nguyên khác biệt, nhận xét chỉ là `ADVISORY`, luôn yêu cầu người thẩm định.
+
+Hai lần gọi có sự kiện `ollama_chat_returned` với thông tin phản hồi thực của provider. Không dùng lượt Qwen A.6.1 để chứng minh phỏng vấn. Các số **6/6 hồi quy, 3/3 câu mới, 3/3 cặp cùng nghĩa** tiếp tục thuộc kiểm theo đáp án thiết kế của gợi ý từ khóa; không phải độ đúng của Qwen hay mức đồng ý chuyên gia. [Gói AC06 riêng](CHAM_DOC_LAP_AC06.md) có 9 câu/27 dòng phiếu; hiện chưa có phiếu chuyên gia và mức đồng ý để trống. AC06 giữ IN_PROGRESS.
+
+Đầu ra trên máy: `work/ac06-1210/final.json`, `final-browser/training-report.json`, `training-proof.json`, `ac06-answers-result.json`, `browser.log`. Edge đạt 1/1 trong 40,2 giây; PostgreSQL khớp hồ sơ tải về, đợt chính không đổi. Lượt đầu lỗi thời gian chờ 5 giây giữ ở `work/ac06-1210/acceptance.json`; lượt tiếp theo giữ ở `second.json`. Kiểm thử mới 5/5; bộ Python 727 đạt, 8 PostgreSQL bỏ qua; JavaScript 20/20, lint/build đạt. PostgreSQL chuyên biệt dùng lại 8/8 vì không đổi schema/phân quyền.
+
+Chạy lại bằng PowerShell từ gốc sau khi bật Docker, Ollama và build frontend:
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL='msedge'
+.\.venv\Scripts\python.exe scripts/check_disposable.py training --real-model qwen2.5:7b --output work/ac06-qwen-new
+```
+
+Runner dọn DB ở lệnh trên. Muốn giữ hồ sơ trên Windows: đặt `$env:ISO_CLEAN_DEMO_MODEL='qwen2.5:7b'` rồi dùng `run_isolated_acceptance.py --execute --training --keep-training --output work/ac06-kept/result.json --artifact-dir work/ac06-kept/browser`. Tài khoản thử được giữ bằng DPAPI, không đưa lên Git.
