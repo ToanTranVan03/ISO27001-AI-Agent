@@ -1,0 +1,46 @@
+{
+  "protocol": "ac06-expert-intake-audit-v1",
+  "author": "Codex",
+  "checked_at": "2026-12-11",
+  "execution_sha": "e34e0063bac025cffaec7da66880d01792eb9300",
+  "source_audit_sha256": "70b6477a3f8f16a43790b3fbd4a1215a29baea3c43c34a32d510f9de9d094521",
+  "scope": "Readable project/intake folders only; no claim of exhaustive personal-disk search.",
+  "packet": {
+    "sha256": "b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707",
+    "packet_id": "AC06-610-v1",
+    "rubric_version": "project-phishing-awareness-v1",
+    "cases": 9,
+    "pairs": 27
+  },
+  "expert_labels": 0,
+  "expert_denominator": 27,
+  "expert_agreement": null,
+  "expert_seconds": null,
+  "original_sheets_modified": false,
+  "reviewer_confirmed": false,
+  "new_imports": 0,
+  "codex_technical_reused": {
+    "sha256": "a90e5864c8b991bc403dd07ccc48d76011961c3908ce1945756e12da03286f91",
+    "rows": 27,
+    "unique_pairs": 27,
+    "citations_reopened": true,
+    "prior_results_known": true,
+    "expert_labels": 0
+  },
+  "a88_independent_labels": 0,
+  "a88_denominator": 2,
+  "available_local_models": [
+    {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "parameter_size": "3.1B"
+    },
+    {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "parameter_size": "7.6B"
+    }
+  ],
+  "independent_larger_model_available": false,
+  "interpretation": "A Codex technical sheet and model-supported semantic checks do not substitute independent human labels."
+}

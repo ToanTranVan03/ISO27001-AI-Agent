@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC06 · rà phiếu và nguồn điều kiện · 11/12/2026
+
+[Biên bản AC06](AC06_NGUON_NGHIEM_THU_1211.md) · [JSON đã lọc](defense/ac06-intake-audit-1211.json). Gói v2 đúng hash, 9 câu/27 ý; hộp nhận thật trống, không có dòng độc lập mới hợp lệ trong phạm vi đã tìm. Phiếu Codex 27/27 và trace C06 được kiểm lại; không sửa CSV/khóa gói hoặc xác nhận người chấm. Tách chức năng AC06 mục 16 đã có khỏi đo chất lượng bằng nhãn độc lập mục 9.2 còn thiếu; cỡ 27 nhãn là thiết kế nhóm. Giữ IN_PROGRESS, chuyên gia 0/27 và mức đồng ý trống. Bản chép cho lựa chọn người chuyên môn hoặc model cao cấp hơn hẳn, không có căn cứ dùng cùng Qwen thay nhãn độc lập. Không diễn tập.
+
 ## AC11 · kiểm lại VM và phương án nghiệm thu · 11/12/2026
 
 [Kết quả preflight thật và nguồn điều kiện](AC11_PREFLIGHT_1211.md) · [JSON đã lọc](defense/ac11-preflight-1211.json). Trên e34e006, hai cấu hình mẫu trả BLOCKED/exit2, connected=false/executed=false. Hyper-V có cmdlet/dịch vụ nhưng Get-VM bị từ chối quyền cả trong tool require_escalated; không suy có quyền tạo VM. Không có đích/snapshot/allowlist/phê duyệt thực dùng được ở các vị trí đã kiểm. Theo đặc tả, khóa màn hình hoặc tài khoản AD thử là phương án thay vá OS, nhưng đều cần quyền và chứng cứ thật. **10/10** bài kiểm biên đạt; không gọi test adapter là thực thi VM. AC11 giữ BLOCKED, checklist 11/15; không thay host hoặc tạo VM, không diễn tập.
