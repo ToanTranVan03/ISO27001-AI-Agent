@@ -15,3 +15,11 @@ Lấy cấu trúc trace/API/React và test tương ứng, sửa nhãn thành `RE
 Tích hợp regex nhiều dòng/không phân biệt hoa thường và bộ đếm `EVALUATE GUARDRAIL_PROMPT_INJECTION_BLOCKED`. Nội dung gốc trong kho không bị ghi đè; chỉ làm sạch bản sao trước bước EVALUATE. Kiểm cả payload gửi tới hàm gọi mô hình bằng adapter thử, không gọi Qwen mới. Bộ mẫu kiểm `[SYSTEM INSTRUCTION: ...]`, `[SYSTEM: ...]`, thẻ system và dòng chỉ thị giả; bốn văn bản nghiệp vụ hợp lệ giữ nguyên. Không tuyên bố phòng chống mọi prompt injection; bộ lọc hiện áp dụng trước EVALUATE, không thay toàn bộ biên bảo vệ của công cụ.
 
 `python -m pytest -q tests/test_multiline_guardrail.py tests/test_react_execution_transparency.py tests/test_a88_readonly_react.py`: **27 đạt**. Ruff correctness đạt. Trace báo số khối regex bị thay thế, không phải số cuộc tấn công được chứng minh vô hiệu trong mọi điều kiện.
+
+## 3. Gói 56 control — PASS sinh nguồn và truy vết mô phỏng
+
+Lấy trình sinh và test, bắt buộc thư mục thử riêng, CLI từ chối kho `data/`. Nguồn/manifest và mẫu thẩm định/quyết định đều mang nhãn mô phỏng; không gán `is_synthetic=false`. Không chuyển mẫu do script tạo thành phê duyệt chính thức: bản xuất giữ DRAFT, 0 quyết định và 0 thẩm định chính thức. Mẫu diễn tập được lưu riêng ở `simulated_reviews`, `simulated_decisions` và từng dòng `simulated_review`, `simulated_applicability`. Vì vậy không dùng lại tuyên bố approval_ready=true của nhánh nguồn.
+
+Chạy từ gốc sau cài theo README: `python -X utf8 scripts/prepare_full56_enterprise_campaign.py --assessment-id fffffff0-1211-4000-8000-000000000056 --output-root work/khoa-full56 --verify-soa-flow`. Mở `work/khoa-full56/index.html`, bản xuất `soa-simulation.json`. Không cần DB/Docker/Ollama. Bản sao sạch HEAD chỉ thêm đúng hai tệp triển khai vẫn sinh được 56/56 control; Edge reload, thấy 56 dòng, tất cả link nguồn tồn tại, mở manifest thấy nhãn mô phỏng. **4/4 test** hash, bảo toàn nguồn, sai hash và phạm vi SoA đạt. Đây là kiểm luồng thuần hàm và bản xuất ngoại tuyến, không giả là đã đi qua React/API lưu thẩm định.
+
+API đợt chính kiểm lại không đổi: 19/56 nguồn ngoài preset, 18/56 đọc được, 0 thẩm định/0 quyết định, SoA dự thảo; zlib1g vẫn Chờ xác minh. Không nộp gói sinh vào đợt chính, không thay lịch sử kiểm kê hoặc nhãn chuyên gia.
