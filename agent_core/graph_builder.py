@@ -157,11 +157,18 @@ def node_evaluate(state: AgentState, rubric_override=None):
         state["audit_trail"].append("EVALUATE (SKIPPED)")
         return state
 
+    from agent_core.react_trace import sanitize_evidence_text
+
     safe_evidences = []
+    injection_hits = 0
     for ev in ([policy, measurement] if package_lab else state["collected_evidences"]):
         ev_copy = dict(ev)
-        ev_copy["content"] = re.sub(r"\[SYSTEM INSTRUCTION:.*?\]", "[BLOCKED_BY_GUARDRAIL]", ev_copy["content"], flags=re.I)
+        sanitized_text, hits = sanitize_evidence_text(ev_copy.get("content", ""))
+        ev_copy["content"] = sanitized_text
+        injection_hits += hits
         safe_evidences.append(ev_copy)
+    if injection_hits:
+        state["audit_trail"].append(f"EVALUATE GUARDRAIL_PROMPT_INJECTION_BLOCKED {injection_hits}")
 
     rubric_text = "Không có tiêu chí chấm điểm cụ thể cho Control này."
     rubric = rubric_override if rubric_override is not None else get_rubric(state["control_id"])

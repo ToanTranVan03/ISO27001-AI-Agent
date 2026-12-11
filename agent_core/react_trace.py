@@ -5,6 +5,7 @@ and multi-line prompt-injection sanitization.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 TOOL_LABELS_VI: dict[str, str] = {
@@ -50,6 +51,31 @@ DEGRADED_REASON_LABELS_VI: dict[str, str] = {
         "Lượt đánh giá lại sau VERIFY gặp lỗi model; báo cáo giữ kết quả đã kiểm trước đó."
     ),
 }
+
+_PROMPT_INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\[SYSTEM\s+INSTRUCTION\s*:.*?\]", re.IGNORECASE | re.DOTALL),
+    re.compile(r"\[SYSTEM\s*:.*?\]", re.IGNORECASE | re.DOTALL),
+    re.compile(r"<\s*system\s*>.*?<\s*/\s*system\s*>", re.IGNORECASE | re.DOTALL),
+    re.compile(
+        r"^\s*(?:ignore\s+(?:all\s+)?previous\s+instructions?|"
+        r"disregard\s+(?:all\s+)?previous\s+rules?|"
+        r"override\s+safety\s+(?:policy|rules?)).*$",
+        re.IGNORECASE | re.MULTILINE,
+    ),
+)
+
+
+def sanitize_evidence_text(text: str) -> tuple[str, int]:
+    """Strip single-line and multi-line prompt injection attempts from untrusted text."""
+    if not isinstance(text, str) or not text:
+        return "", 0
+    cleaned = text
+    total_hits = 0
+    for pattern in _PROMPT_INJECTION_PATTERNS:
+        cleaned, hits = pattern.subn("[BLOCKED_BY_GUARDRAIL]", cleaned)
+        total_hits += hits
+    return cleaned, total_hits
+
 
 def _parse_json_suffix(event: str, prefix: str) -> dict[str, Any] | None:
     if not event.startswith(prefix):
