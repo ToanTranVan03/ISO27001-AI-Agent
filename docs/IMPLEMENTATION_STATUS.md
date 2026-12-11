@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Đối chiếu kỹ thuật Codex cho AC13/A.8.8 · 11/12/2026
+
+Đã chấm bản sao **2/2 tiêu chí** đúng lượt `a8cb2edc…` từ ba nguồn của ZIP đã khóa, lưu phiếu trước khi đọc lại Agent. Codex đã biết kết quả cũ qua ngữ cảnh, khai đã xem; giữ ngoài kho chuyên gia. Kết luận Codex đều Chưa đủ bằng chứng, khớp Agent cuối **2/2**; đề xuất Qwen đầu khớp **1/2**, sai ở việc suy hiện trạng container thành Không đạt về vá OS, đã bị cổng rubric chặn. Kiểm đủ **14/14** trường viện dẫn Codex và **3/3** nguồn Agent về hash, tài sản, thời điểm; không thấy nhãn cuối khớp nhưng viện dẫn sai. [Bản tổng hợp và hash](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#đánh-giá-kỹ-thuật-codex--11122026).
+
+Dùng lại **49/49** bài vừa chạy cho gói/tiếp nhận AC06, nhận xét Qwen và báo cáo/gói A.8.8; phần này chỉ đổi tài liệu. Chạy thêm suite mặc định trên `HEAD 7fa85cb` và diff tài liệu A.8.8: **749 đạt, 8 PostgreSQL bỏ qua**, 15,07 giây; log cục bộ `work/codex-review-20261211/python-tests.log`. Không gộp 8 bài bỏ qua vào số đạt. Chi tiết ở `work/codex-review-20261211/`, không đưa Git. Không đổi nhãn chuyên gia (**AC06 0/27, A.8.8 0/2**), tỷ lệ/thời lượng chuyên gia để trống; AC06/AC13 giữ `IN_PROGRESS`, checklist **11/15 PASS**. Không sửa gói chấm mù, hồ sơ REWORK, SoA hay nhật ký cá nhân.
+
 ## Đối chiếu kỹ thuật Codex cho AC06 · 11/12/2026
 
 Nền `5ff299d`; đã khóa phiếu Codex **27/27 dòng** từ ZIP v2 trước khi đọc lại snapshot hệ thống. Phiên có kết quả cũ trong ngữ cảnh, khai đã xem kết quả; không tính nhãn chuyên gia. Khớp từ khóa **27/27**, khớp đề xuất thô Qwen **18/19** ý có viện dẫn; 8 ý không viện dẫn để N/A, không suy thành absent. Một trích dẫn có nguyên văn nhưng không hỗ trợ ý an toàn do phủ định; cả 9 phản hồi vẫn `HUMAN_REVIEW`, nên số nhãn Qwen đã chấp nhận so được là 0. Hai ví dụ React ngoài bộ 27 dòng giữ mẫu số riêng. [Phạm vi, hash và kết quả](CHAM_DOC_LAP_AC06.md#đánh-giá-kỹ-thuật-codex--11122026).

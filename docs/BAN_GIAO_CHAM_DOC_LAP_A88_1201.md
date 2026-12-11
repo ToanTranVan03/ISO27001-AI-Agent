@@ -1,5 +1,19 @@
 # Giao chấm độc lập hai tiêu chí A.8.8
 
+## Đánh giá kỹ thuật Codex · 11/12/2026
+
+Đã chấm bản sao đủ **2/2 tiêu chí** của đúng lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`, từ ba nguồn và rubric trong ZIP đã khóa. Người chấm **Codex** khai `seen_agent_result=yes` vì ngữ cảnh phiên đã chứa kết quả cũ. CSV được lưu và khóa SHA-256 trước khi đọc lại kết luận Agent trong lượt này. Đây là đánh giá AI tham khảo, không phải phiếu chuyên gia độc lập.
+
+| Phép đối chiếu | Kết quả thực đọc | Căn cứ |
+| --- | --- | --- |
+| Codex với kết luận cuối Agent | **2/2** tiêu chí khớp; đều Chưa đủ bằng chứng | Quét định kỳ còn thiếu chính sách/các kỳ và nguồn cảnh báo phù hợp; vá OS chỉ có hiện trạng container, thiếu bộ trước–áp dụng–sau trên VM đã duyệt. |
+| Codex với đề xuất Qwen đầu tiên | **1/2** tiêu chí khớp | Qwen đề xuất Không đạt cho vá OS từ hai phép đọc hiện trạng. Cổng ghi `criterion_rubric_mismatch`, chặn đề xuất đó; lần thử lại trả Chưa đủ bằng chứng. |
+| Kiểm viện dẫn | **14/14** đường dẫn trường trong phiếu Codex mở lại được; **3/3** nguồn Agent khớp manifest/hash/đích/thời điểm | Không thấy nhãn cuối khớp nhưng viện dẫn sai. Các nguồn chỉ hỗ trợ hiện trạng container và phần hồ sơ đang thiếu; không chứng minh đã vá OS trên VM. |
+
+Đã kiểm CRC, toàn bộ thành phần, SHA-256 nguồn/rubric/phiếu trống và mã gói bằng cơ chế `open_packet` hiện có. ZIP vẫn là `9869df1d71b6b63a961f412a1371b9fca67eb0d7a129ac4f14386e7c31edf7ae`, `packet_sha256` vẫn là `9cac169ffc5b7ff8679b61238979ef422b7b5ba6146026400669b351b4919376`. Không chạy lại Agent hoặc cập nhật gói.
+
+Chi tiết chỉ lưu cục bộ tại `work/codex-review-20261211/`: `phieu-a88-Codex-v2.csv`, `doi-chieu-a88.json`, `doi-chieu-a88.html`, `grade-freeze.json`, `grade-freeze-v2.json` và `validation.json`. SHA-256 CSV v2: `74678dd8222283e079125b59c49582afb040f9bff55ddab31a9b25be6cb62e6b`. Bản xuất đầu `phieu-a88-Codex.csv` vẫn giữ nguyên SHA-256 `73baa94b125d81b92902a8073022d403e2c4f24faf9ed02ce84f24be86691938`; v2 chỉ chuẩn hóa hai cột giờ sang ISO 8601 `+07:00`, giữ cùng thời điểm và toàn bộ nhãn/viện dẫn/lý do đã khóa trước khi đối chiếu. Không nhập vào thư mục/kho phiếu chuyên gia. **Nhãn chuyên gia vẫn 0/2**, mức đồng ý và thời lượng chuyên gia trống; AC13 giữ `IN_PROGRESS`, checklist giữ **11/15 PASS**. Lượt cũ `032917c6…` giữ riêng mốc khớp căn cứ 2/2; không cộng với lượt đang chấm.
+
 ## Gói dành cho người chấm
 
 Gửi riêng tệp cục bộ `work/Goi-cham-mu-A88-a8cb2edc-1201.zip` tại thư mục dự án gốc cho người có chuyên môn chưa xem kết quả Agent của lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`.
