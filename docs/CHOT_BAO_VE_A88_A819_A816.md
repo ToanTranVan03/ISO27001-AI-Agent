@@ -1,5 +1,14 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+**Mở thêm khi thầy hỏi về viện dẫn · 11/12:** [AC06 C06 gốc](http://127.0.0.1:54166/#view=company&assessment=7178c606-6450-43e4-a047-c3b7a95d95d3&employeeRequest=4ab65962-638d-48f4-8153-e2f872ad055c) → [N02 mới trên React](http://127.0.0.1:56785/#view=company&assessment=eb27fb98-d0de-46f0-932c-9c2790cb165c&employeeRequest=df7a13f1-056d-4177-a05e-16fe8217f105) → [A.8.8, báo cáo lưu trữ không cần API](defense/a88-criterion-archive.html#os_patch_verification). Không đổi đường demo chính hoặc video dự phòng; thời gian Toàn diễn tập vẫn để trống.
+
+| Bấm ở đâu | Nói trong khoảng 20–30 giây | Bằng chứng cần chỉ |
+| --- | --- | --- |
+| N02 → **Kiểm tra viện dẫn Qwen** → **Mở phản hồi Qwen và kiểm tra ý nghĩa gốc** | “Trích đúng chữ chưa có nghĩa là đúng ý. Qwen vẫn đề xuất có hành vi an toàn, nhưng lần đọc kiểm nghĩa chỉ ra câu phủ định việc tránh thao tác. Hồ sơ giữ HUMAN_REVIEW để người thẩm định quyết định; ý chưa viện dẫn không tự tính là thiếu.” | Câu trả lời gốc; đề xuất thô Có ý; Trích có nguyên văn Có; viện dẫn trái ý; hai mã lần gọi. [Số đo đúng mẫu số](NGHIEM_THU_DAO_TAO_A63_A68.md#kiểm-tra-ý-nghĩa-viện-dẫn--11122026). |
+| Báo cáo A.8.8 lưu trữ → **Xác minh bản vá hệ điều hành** → **Mở phép đọc gốc** | “Ở đây nguồn chỉ ghi hiện trạng container Debian. Tiêu chí cần bộ hồ sơ vá trên cùng VM đã được duyệt, nên kết luận là Chưa đủ bằng chứng. Đề xuất Không đạt ban đầu đã bị rubric chặn.” | Mã lượt `a8cb2edc…`; hai mã nguồn LIVE; trường `scope`, phiên bản thực đọc; mục Còn thiếu và `criterion_rubric_mismatch`. |
+
+Báo cáo A.8.8 trên dùng đúng JSON đã nghiệm thu, không chạy lại Agent. DB thử của lượt 01/12 đã dọn nên API của lượt đó không còn mở được; trang lưu trữ giữ hai tiêu chí, nguồn/hash, hai đề xuất và đường mở JSON gốc. Không lấy ca này thay lịch sử **Cải thiện một phần / REWORK** của ứng dụng mẫu `1.0.0 → 1.1.0`. Kết quả chuyên gia vẫn AC06 **0/27**, A.8.8 **0/2**.
+
 **Đường bấm mới:** Mở báo cáo lượt này → **Các bước thu bằng chứng** → chỉ dòng **Agent chọn** (lý do/mô tả phép đọc), rồi dòng đánh số có thời điểm, nguồn và kết quả thực thi. Với lý do lẫn tiếng Nga, màn hình ghi rõ mô tả công cụ thay thế; mở **Nguồn viện dẫn và dấu vết gọi công cụ** để đọc nguyên văn JSON. [Nghiệm thu Qwen thật và báo cáo cũ](RA_SOAT_GOP_Y_VA_DEMO_1202.md#giải-thích-chọn-công-cụ-trên-giao-diện--09122026). Luồng phê duyệt/khắc phục/xác minh và thời lượng Toàn tự diễn tập giữ nguyên.
 
 **Bàn giao cập nhật 09/12:** [Qwen thật 19,38 giây, 722 Python, 8/8 PostgreSQL và CI đúng SHA](RA_SOAT_GOP_Y_VA_DEMO_1202.md#cập-nhật-bàn-giao-qwen-thật--09122026). Lượt A.6.1 này minh chứng chạy được mô hình trên môi trường đã phục hồi. Luồng A.8.8 dưới đây giữ nguyên mã lượt và lịch sử xác minh.

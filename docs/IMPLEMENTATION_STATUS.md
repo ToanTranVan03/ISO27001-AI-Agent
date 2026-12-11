@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Bằng chứng A.8.8 lưu trữ và đường hỏi thêm · 11/12/2026
+
+Đã mở [bản lưu trữ A.8.8](defense/a88-criterion-archive.html) bằng Edge, đúng lượt `a8cb2edc…`, rubric, ba nguồn/hash và hai kết luận; mở được phép đọc LIVE với `scope` container, lý do thiếu bộ hồ sơ VM và đề xuất Không đạt bị chặn. Dùng JSON gốc SHA-256 `6542a701346a99114b1ce92e441e42bd912449ffc4a15654c8a4d41d6b88b92e`, không sửa hoặc gọi lại Agent. DB thử gốc đã dọn theo biên bản 01/12, API hiện trả 404; trang HTML mở offline và dẫn JSON gốc, không giả lập một lượt đang chạy. [Đường bấm và lời thoại hỏi thêm](CHOT_BAO_VE_A88_A819_A816.md).
+
+Phần AC06 đã push ở [`e25fecd`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/e25fecd67ae96f1c4b056e23a2a0d99675d32455), [CI đúng SHA đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48704342912). Lượt kiểm đầu vào mới: AC06 chưa có CSV thật, A.8.8 chỉ hai phiếu tham khảo cũ; zlib1g vẫn `AWAITING_VERIFICATION`, sáu tài liệu tham chiếu và chưa có kết luận. API đợt chính giữ **19/56** có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu nguồn; **0** thẩm định hiện hành và **0** quyết định áp dụng, SoA `DRAFT_NOT_APPROVED`; 56 manifest tiếp nhận đều chưa có nguồn mới. A.6.2/A.8.13/A.8.15/A.8.19 chưa có bộ vận hành mới đủ điều kiện. AC03 chưa có đầu vào cấp phép/rà ánh xạ mới; AC11 vẫn cấu hình mẫu tắt, `lab-check --read-only` trả `BLOCKED`, không kết nối/thực thi. Checklist **11/15 PASS**, không thay thẩm quyền xác nhận hoặc nhật ký riêng.
+
 ## AC06 · Kiểm nghĩa và giải thích cho người thẩm định · 11/12/2026
 
 Nền `a5b8eb9`; bổ sung kiểm nghĩa viện dẫn bằng lần đọc Qwen cục bộ riêng, giữ nguyên `raw`/trace lần đầu và gợi ý từ khóa. Mọi nhận xét vẫn cần người thẩm định. React/bảng đối chiếu tách `NOT_CITED`, trích sai, chưa kiểm nghĩa, trái ý và hỗ trợ tham khảo; không suy tám ý thiếu viện dẫn thành nhãn absent. Hồ sơ cũ không tự gọi lại mô hình khi mở. [Nguyên nhân, số đo, hồ sơ và lệnh](NGHIEM_THU_DAO_TAO_A63_A68.md#kiểm-tra-ý-nghĩa-viện-dẫn--11122026).
