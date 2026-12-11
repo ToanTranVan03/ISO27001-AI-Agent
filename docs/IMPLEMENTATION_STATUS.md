@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## Tích hợp chọn lọc KhoaTuan9 · 11/12/2026
+
+Nguồn `b53d73c`, nền `542a16b`. [Báo cáo từng phần, lệnh chạy và giới hạn](TICH_HOP_KHOA_TUAN9.md). PASS trong phạm vi kỹ thuật đã kiểm: trace ReAct/API/React với nhãn provider chưa xác nhận; lọc mẫu nhiều dòng trước EVALUATE; trình sinh 56 control mô phỏng ngoài kho đợt chính; fixture A.8.8 và cổng chặn nguồn giả; preflight VMware/WinRM tùy chọn; manifest và kiểm payload ngoại tuyến. Không lấy tự đóng zlib1g, phê duyệt SoA giả, bấm giờ mô phỏng hoặc số liệu báo cáo không có artifact. Checklist vẫn 11/15; AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. API đợt chính và lịch sử thực không đổi. Nhật ký riêng ngoài Git.
+
 ## Phase 15 · Bàn giao bảo vệ ngoại tuyến · 11/12/2026
 
 Nền `main` **2d94963**. Phát hiện kịch bản cần tệp `work/` riêng để mở T01/T02 và hai trace ReAct; C06/cặp khôi phục cũng thiếu bản lưu độc lập trong repo. Đã thêm trang [Bắt đầu bảo vệ](defense/start.html) và bốn trang minh chứng: T01/T02, hai lượt ReAct, C06, A.8.13. Giữ đúng đầu ra lần đầu, nguồn/rubric/đáp án đã khóa, mã lượt, phạm vi lab và mẫu số. Tệp gốc nhúng dưới dạng byte/base64 cùng SHA-256, tải lại không phụ thuộc xuống dòng Git hoặc DB đã dọn. Không đưa phiếu cá nhân/đáp án của gói chấm mù, thông tin đăng nhập hay hồ sơ vận hành lên Git.

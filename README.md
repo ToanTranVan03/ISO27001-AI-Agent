@@ -108,6 +108,8 @@ Mở [ứng dụng](http://127.0.0.1:8000) và dùng tài khoản `INITIAL_ADMIN
 
 ## Kiểm thử
 
+Phần tích hợp chọn lọc từ KhoaTuan9: [cách mở trace, sinh gói 56 control mô phỏng, fixture A.8.8 và preflight VM](docs/TICH_HOP_KHOA_TUAN9.md). Kiểm bản lưu bảo vệ từ gốc bằng `python scripts/verify_defense_archives.py`; không cần Docker/Ollama và không chạy đồng hồ.
+
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 npm.cmd --prefix frontend-react run lint

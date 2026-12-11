@@ -1,0 +1,12 @@
+{
+  "protocol": "defense-archive-integrity-v1",
+  "reference_commit": "542a16b",
+  "page_hash_scope": "UTF-8 bytes with CRLF normalized to LF; embedded artifacts use exact original bytes",
+  "sha256_lf": {
+    "start.html": "00b27eb92c8ac4280e5430ea8a859d2666090469f158e8ae2fba49feedbeb4a6",
+    "a88-react-archive.html": "fa8527be27f3e97850b3577aa8b9bbbae8b794c250f21116f65d16cfabb1f1d8",
+    "a819-catalog-archive.html": "822f2f3ee3b62c2cababe042981de8ccf36e9eb6e2c91ca4f59e034d816a34a6",
+    "ac06-c06-archive.html": "885a44cb0147893883b87ca5b69691dc83848f6bbaccc92117f8b445b898a0be",
+    "a813-restore-archive.html": "bf86a0c419a9a4a5e18ca9d9a90c06d6bd61bae5c0984efcc2adab53f35fb50c"
+  }
+}

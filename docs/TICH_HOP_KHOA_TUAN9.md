@@ -35,3 +35,15 @@ Lấy bộ dựng hồ sơ và phép đọc container cùng bốn test, không l
 Lấy adapter đọc, CLI, cấu hình và test; import WinRM động để core chạy được khi chưa cài thư viện, sửa mypy thay vì bỏ qua lỗi. Phụ thuộc tùy chọn đã cài/kiểm import: `pip install -r requirements-winrm.txt` (pywinrm 0.5.0; các phụ thuộc mới được ghim theo bản đã cài). Không thêm vào requirements mặc định. Chỉ cho địa chỉ IP riêng/loopback hoặc localhost, không cho hostname public vượt kiểm tra. Không suy snapshot tồn tại từ tên cấu hình; thiếu chứng cứ snapshot phải chặn kể cả WinRM đọc được. Không thêm thao tác ghi VM.
 
 `python -X utf8 scripts/preflight_ac11_windows_vm.py --config configs/lab.vmware-winrm.example.yaml` trả BLOCKED (mã thoát 2): máy hiện tại không tìm thấy vmrun.exe, cấu hình enabled=false, thiếu biến WinRM và chưa xác minh snapshot. `connected=false`, `executed=false`; không tự cài hypervisor, bật WinRM hoặc đổi mạng. **10/10 test** đạt, mypy 38 tệp và Ruff typed prototype đạt. Các ca không cài VMware/WinRM, sai hostname, thiếu quyền Hyper-V và định danh đích đều có kiểm thử. Kết quả đọc/khôi phục trên VM thật chưa được nghiệm thu; AC11 không đổi PASS.
+
+## 6. Kiểm toàn vẹn bản lưu — PASS, không tích hợp bấm giờ
+
+Lấy parser và hàm kiểm payload của nhánh nguồn, tách thành `python -X utf8 scripts/verify_defense_archives.py --output work/khoa-integrity.json`. Thêm `archive-integrity.json` để so hash trang với bản tham chiếu, không chỉ tính hash rồi gọi là hợp lệ. Hash trang chuẩn hóa CRLF thành LF để dùng được trên Windows/Linux; hash payload nhúng đối chiếu byte gốc. Manifest là căn cứ phiên bản Git, không phải chữ ký số hoặc tuyên bố chống sửa đổi tuyệt đối.
+
+Đã mở 5/5 trang, reload 4 trang, tải lại payload JSON/tệp backup đúng hash trên Edge khi chặn mạng. **9 payload** được kiểm. Test riêng bắt trang bị đổi, trang bị thiếu và manifest bị thiếu; giữ các test ràng buộc nguồn/đáp án/mẫu số của main. Không lấy `rehearse_5min_defense.py`, lịch nói mới hoặc thay trang bắt đầu của nhánh nguồn; kịch bản chính và video hiện có giữ nguyên. Các số 3 lượt Qwen/độ trễ, SoA approval_ready, zlib CLOSED, 300 giây trong báo cáo rời chưa có artifact gốc, không dùng như kết quả mới của main.
+
+## Phạm vi còn lại
+
+Kiểm cuối trên toàn bộ diff tích hợp: **807 Python đạt, 8 PostgreSQL skip** tại lệnh mặc định; **27/27 JavaScript**, lint/build, Ruff và mypy 38 tệp đạt. Mỗi commit trước mục này đã đạt CI Ubuntu/Windows/integration; job integration chạy DB thử PostgreSQL và Playwright, không thay DB đợt chính. Không dùng số 798/300 giây trong báo cáo nhánh nguồn thay cho kết quả main.
+
+Không lấy commit/24 tệp nguyên khối. Không nhận hàm tự thẩm định và đóng zlib1g; không dùng nguồn sinh để gỡ thiếu hồ sơ vận hành, không coi preflight là đã đổi cấu hình VM. Gói 56 control hiện kiểm bằng CLI/thuần hàm và HTML ngoại tuyến, không tuyên bố đã thẩm định/phê duyệt trên React của đợt chính. Nhãn chuyên gia AC06/A.8.8, nguồn ISO hợp lệ và quyền VM vẫn là điều kiện bên ngoài. Không đưa phiếu cá nhân hoặc nhật ký riêng vào commit.
