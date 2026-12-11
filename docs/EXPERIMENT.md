@@ -56,6 +56,17 @@ Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và tài liệu đã đượ
 
 ## 3. Dựa vào đâu biết Agent đúng, sai hoặc thiếu bằng chứng?
 
+### Đối chứng trực tiếp quyền ghi Linux với GNU Find
+
+[Mở hai ca cạnh nhau và tải nguồn gốc](a8-results/linux-write-comparison-1211.html) · [Phép kiểm, phạm vi và lệnh tái lập](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). Hai lượt mới trên SHA nền `89d3816` cùng container `08b11382ce92`, tài khoản `labworker`, tiêu chí **A.8.19 / installation_restricted** đã được live probe hỗ trợ. Khóa ánh xạ trước khi chạy; không sửa trạng thái lab. Mã kiểm cục bộ `GNU_FIND_WRITABLE_MAXDEPTH0` không phải mã Lynis/OpenSCAP.
+
+| Trường hợp đã đo | Agent: Qwen qua graph → VERIFY | GNU Find 4.9.0 cùng tài khoản | Kết quả |
+| --- | --- | --- | --- |
+| Thư mục `0755 root:root`, shell test -w rc 1 | Đạt → Đạt, nguồn `PERM-bc825d768b3edc1b773d4018` | Không tìm thấy quyền ghi, rc 0/stderr trống | Khớp |
+| Thư mục `0777 root:root`, shell test -w rc 0 | Không đạt → Không đạt, nguồn `PERM-5a06e4b1fdb75a08e27fd4e2` | Trả đúng thư mục có quyền ghi, rc 0/stderr trống | Khớp |
+
+**2/2 trường hợp so được của một thuộc tính quyền**, không phải hai control hoặc độ đúng toàn hệ thống. Trace giữ hai HTTP 200 Ollama, nguyên prompt/đáp án Qwen, bộ nguồn, hash và stat trước–sau. Graph dùng hook lab cố định, không phải lượt React/ReAct tự chọn công cụ mới. Công cụ và Agent cùng phụ thuộc filesystem/kernel; chỉ đối chiếu cách đọc/diễn giải, chưa chứng minh quyền cài đặt theo danh mục, lịch sử quét hoặc vá VM. Lynis/oscap không có, không tuyên bố đã chạy. Đây là minh chứng kỹ thuật thêm cho AC13; chuyên gia A.8.8 vẫn **0/2**, checklist **11/15 PASS**.
+
 ### A.8.19: kiểm hiệu lực danh mục tại thời điểm đo
 
 Bộ mới đã khóa **5 ca tổng hợp × 2 tiêu chí = 10** quyết định, cùng snapshot/rubric nghiên cứu/đáp án thiết kế. Không đưa đáp án vào đầu vào Qwen. So sánh VERIFY cũ/mới dùng chính đề xuất và viện dẫn gốc, không thay kết quả model để làm đẹp số.

@@ -1,5 +1,13 @@
 # Trạng thái triển khai
 
+## Đối chứng quyền ghi Linux · 11/12/2026
+
+[Hai ca cùng tài sản và nguồn gốc](a8-results/linux-write-comparison-1211.html) · [Ánh xạ/lệnh tái lập](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). SHA nền `89d3816` cộng runner mới được niêm phong theo hash: gọi live probe A.8.19 và Qwen thật qua graph, đối chiếu GNU Find 4.9.0 dưới cùng labworker trên container `08b11382ce92`. Hai trạng thái sẵn có `0755`/`0777` cho kết luận Đạt/Không đạt, khớp **2/2 trường hợp so được**; có hai HTTP 200 và stat trước–sau không đổi. Không cài scanner, đổi mode, ghi DB hoặc cập nhật gói; không gọi đây là lượt ReAct tự chọn công cụ. Phép đo chỉ chứng minh quyền ghi trên thư mục thử, không phải danh mục cấp quyền, toàn A.8.19 hoặc lịch sử quét/vá VM của A.8.8. AC13 giữ IN_PROGRESS, chuyên gia A.8.8 0/2 và checklist11/15; hoãn bấm giờ.
+
+Runner `python -m scripts.compare_linux_write_access <thư mục mới>`; mở lại bản HTML không cần dịch vụ. Tám bài mới kiểm ánh xạ, loại lỗi khỏi mẫu số và ràng buộc hash/nguồn/HTTP của artifact đã lưu; không tính các test offline thành lượt model mới. Bộ nguồn chỉ gồm dữ liệu lab tổng hợp, không có phiếu hoặc nhật ký cá nhân.
+
+Kiểm trên diff: **841 Python đạt, 8 PostgreSQL skip** ở lệnh mặc định; **30/30** nhóm đối chứng và báo cáo đạt, Ruff đạt. Edge đi từ trang bắt đầu → báo cáo → hai ca → tải hai JSON đúng hash → reload khi chặn mạng. Đã kiểm sáu trang bảo vệ/17 payload cũ theo manifest; trang đối chứng mới tự chứa thêm 12 artifact và kiểm hash bằng test riêng. Không nhận số PostgreSQL skip thành PASS cục bộ; CI của commit bàn giao kiểm tích hợp riêng.
+
 ## AC13 · tính lại artifact và truy nguồn tiêu chí · 11/12/2026
 
 [Nguồn điều kiện và kết luận hai lớp](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) · [Artifact audit công khai](defense/ac13-artifact-audit-1211.json). Đã kiểm từng prediction/reference, ba hash khóa và metrics theo evaluator/rubric hiện có: bộ120 M1/M2/M3/M4 **120/72/72/100 trên120**; bộ36 M4 **27/36 → 35/36**, thiếu thật **9/9** cả hai, thiếu nhầm **3/21 → 1/21**. CLI chỉ đọc, không gọi model/DB; snapshot/JSONL thô ngoài Git. **9/9** test benchmark liên quan và Ruff đạt; kết quả gốc không đổi. Phần kỹ thuật đáp ứng dòng AC13 mục16 nhưng hai nhãn A.8.8/nguồn ISO là cổng nhóm rộng hơn, giữ IN_PROGRESS/0 trên2 thay vì tự đổi phạm vi. Lựa chọn model cao cấp hơn trong bản chép không đồng nghĩa công cụ bất kỳ thay được mọi tiêu chí. Chưa có model ngoài mới, source VM hoặc phiếu thật; không diễn tập.

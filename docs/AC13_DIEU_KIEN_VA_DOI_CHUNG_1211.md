@@ -23,6 +23,8 @@ Thoại 045, khoảng **03:46–03:49**, yêu cầu Agent có hành động; kho
 
 ## Công cụ đã thực hiện trên đúng snapshot
 
+Đối chứng Linux mới sau mốc `89d3816`: [hai trạng thái quyền ghi và nguồn hai bên](a8-results/linux-write-comparison-1211.html), [ánh xạ khóa trước, model và giới hạn](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). Agent chạy Qwen qua graph ứng dụng và GNU Find 4.9.0 khớp **2/2** trường hợp của `installation_restricted` trên cùng container/tài khoản; stat không đổi. Không thay dữ liệu benchmark bên dưới hoặc tính thành hai nhãn chuyên gia A.8.8; AC13 vẫn IN_PROGRESS. Phép kiểm không đo lịch sử quét/vá VM và không phải lượt Lynis/OpenSCAP.
+
 CLI mới dùng lại evaluator, reference digest, rubric và cách tính chỉ số hiện có; tính từ **từng dòng prediction/reference**, không chỉ tin số tổng hợp. Nó kiểm cả hash snapshot/rubric/nhãn, thiếu/trùng mã, đầy đủ phương pháp, cùng pool dữ liệu khả dụng và thứ tự khóa trước suy luận. Nguồn JSONL/snapshot đầy đủ giữ ngoài Git. Bản công khai có mã lượt, hash từng artifact, mẫu số và ví dụ bất đồng; không có phiếu cá nhân.
 
 | Bộ được kiểm | Kết quả thực tính lại | Mẫu số/nguồn đối chiếu |
