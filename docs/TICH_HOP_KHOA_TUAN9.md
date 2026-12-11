@@ -23,3 +23,9 @@ Lấy trình sinh và test, bắt buộc thư mục thử riêng, CLI từ chố
 Chạy từ gốc sau cài theo README: `python -X utf8 scripts/prepare_full56_enterprise_campaign.py --assessment-id fffffff0-1211-4000-8000-000000000056 --output-root work/khoa-full56 --verify-soa-flow`. Mở `work/khoa-full56/index.html`, bản xuất `soa-simulation.json`. Không cần DB/Docker/Ollama. Bản sao sạch HEAD chỉ thêm đúng hai tệp triển khai vẫn sinh được 56/56 control; Edge reload, thấy 56 dòng, tất cả link nguồn tồn tại, mở manifest thấy nhãn mô phỏng. **4/4 test** hash, bảo toàn nguồn, sai hash và phạm vi SoA đạt. Đây là kiểm luồng thuần hàm và bản xuất ngoại tuyến, không giả là đã đi qua React/API lưu thẩm định.
 
 API đợt chính kiểm lại không đổi: 19/56 nguồn ngoài preset, 18/56 đọc được, 0 thẩm định/0 quyết định, SoA dự thảo; zlib1g vẫn Chờ xác minh. Không nộp gói sinh vào đợt chính, không thay lịch sử kiểm kê hoặc nhãn chuyên gia.
+
+## 4. Fixture A.8.8 — PASS schema/hash và chặn dùng nguồn giả
+
+Lấy bộ dựng hồ sơ và phép đọc container cùng bốn test, không lấy hàm tự sinh thẩm định met cho mọi tiêu chí hoặc CLI đóng zlib1g. Main chặn nguồn `is_synthetic=true` tại bước attach; giữ nguyên cổng đó. Kết quả CLOSED trong báo cáo nhánh nguồn chỉ thuộc kịch bản trong bộ nhớ, không phải Tú xác minh đầu việc gốc và không được nhập về đợt chính. Phiên bản, patch_present, thời điểm và phê duyệt trong fixture đều do script truyền vào; preflight ready chỉ xác nhận cấu trúc/hash/trình tự, không xác nhận cập nhật thật hoặc vá OS trên VM.
+
+`python -X utf8 scripts/prepare_a88_simulated_dossier.py --output work/khoa-a88-fixture` → `fixture-summary.json` và ba nguồn JSON. **4/4 test đạt**, gồm đọc Docker qua adapter giả, kiểm hồ sơ, lịch thu dữ liệu thử và nguồn giả bị chặn trước đóng hồ sơ. Không áp dụng gói hoặc gọi người xác minh. Biên nhận thật và đầu việc `1a57e315…` giữ nguyên. Không lấy chuỗi ngày/giờ/hash gõ sẵn của nhánh nguồn làm bằng chứng thu lịch sử.
