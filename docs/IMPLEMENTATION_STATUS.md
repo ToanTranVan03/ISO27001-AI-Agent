@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## AC06 · Kiểm nghĩa và giải thích cho người thẩm định · 11/12/2026
+
+Nền `a5b8eb9`; bổ sung kiểm nghĩa viện dẫn bằng lần đọc Qwen cục bộ riêng, giữ nguyên `raw`/trace lần đầu và gợi ý từ khóa. Mọi nhận xét vẫn cần người thẩm định. React/bảng đối chiếu tách `NOT_CITED`, trích sai, chưa kiểm nghĩa, trái ý và hỗ trợ tham khảo; không suy tám ý thiếu viện dẫn thành nhãn absent. Hồ sơ cũ không tự gọi lại mô hình khi mở. [Nguyên nhân, số đo, hồ sơ và lệnh](NGHIEM_THU_DAO_TAO_A63_A68.md#kiểm-tra-ý-nghĩa-viện-dẫn--11122026).
+
+Phát lại 9 đề xuất cũ: thô vẫn **18/19**, sau kiểm nghĩa có **18/18** ý được hỗ trợ khớp phiếu Codex, 1 trái ý; **8** ý chưa viện dẫn, **9/9 HUMAN_REVIEW**. Sáu câu mới khóa trước chạy: thô **11/13**, 12/13 trích đúng nguyên văn; **9/9** ý được hỗ trợ khớp đáp án thiết kế, 5 chưa viện dẫn, 1 trái ý, 1 trích sai và 2 chưa kiểm nghĩa; **6/6 HUMAN_REVIEW**. Đây không phải độ đúng toàn bộ hay mức đồng ý chuyên gia. Edge/PostgreSQL/JSON đã đi trọn luồng đào tạo trên DB thử mới, đợt chính không đổi. Python **763 đạt/8 skip**, JavaScript **24/24**, lint/build, ruff và mypy module mới đạt. Nhãn chuyên gia **0/27** và **0/2**, checklist vẫn **11/15 PASS**; nhật ký và phiếu chi tiết không đưa Git.
+
 ## Đối chiếu kỹ thuật Codex cho AC13/A.8.8 · 11/12/2026
 
 Đã chấm bản sao **2/2 tiêu chí** đúng lượt `a8cb2edc…` từ ba nguồn của ZIP đã khóa, lưu phiếu trước khi đọc lại Agent. Codex đã biết kết quả cũ qua ngữ cảnh, khai đã xem; giữ ngoài kho chuyên gia. Kết luận Codex đều Chưa đủ bằng chứng, khớp Agent cuối **2/2**; đề xuất Qwen đầu khớp **1/2**, sai ở việc suy hiện trạng container thành Không đạt về vá OS, đã bị cổng rubric chặn. Kiểm đủ **14/14** trường viện dẫn Codex và **3/3** nguồn Agent về hash, tài sản, thời điểm; không thấy nhãn cuối khớp nhưng viện dẫn sai. [Bản tổng hợp và hash](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#đánh-giá-kỹ-thuật-codex--11122026).

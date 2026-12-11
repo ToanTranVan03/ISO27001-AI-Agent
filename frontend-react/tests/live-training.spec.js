@@ -69,7 +69,7 @@ test('React interview, gated completion, independent retest and review share one
     await note(member,'Phản hồi phỏng vấn ban đầu của nhân viên tổng hợp.');
     await card(member).getByRole('button',{name:/Nộp phản hồi/}).click();
     await expect(card(member).getByText('Agent gợi ý hỏi thêm')).toBeVisible();
-    await expect(card(member).getByText('A.6.8 · Báo cáo sự kiện · Còn thiếu ý')).toBeVisible();
+    await expect(card(member).getByText('A.6.8 · Báo cáo sự kiện · Từ khóa chưa nhận ra ý')).toBeVisible();
     const interview=(await current()).document.responses[0];
     if(process.env.ISO_CLEAN_DEMO_MODEL){
       expect(interview.feedback.model_assessment.event).toBe('ollama_chat_returned');
@@ -98,7 +98,7 @@ test('React interview, gated completion, independent retest and review share one
     await note(member,'Trả lời tình huống tương đương sau khi tự ghi hoàn thành.');
     await card(member).getByRole('button',{name:/Nộp phản hồi/}).click();
     await expect(card(member).getByRole('heading',{name:'Kết quả kiểm tra lại'})).toBeVisible();
-    await expect(card(member).getByText('A.6.8 · Báo cáo sự kiện · Có ý theo rubric')).toBeVisible();
+    await expect(card(member).getByText('A.6.8 · Báo cáo sự kiện · Từ khóa nhận ra ý')).toBeVisible();
 
     const preReview=await current();
     expect(preReview.document.responses).toHaveLength(2);
@@ -148,7 +148,10 @@ test('React interview, gated completion, independent retest and review share one
     });
     const languagePage=await open('ac06_language_participant',participantPassword);
     const rows=[];
-    for(const sample of [...fixture.cases,...(fixture.holdout||[])]){
+    const meaningProbe=process.env.ISO_AC06_MEANING_PROBE?JSON.parse(await readFile(process.env.ISO_AC06_MEANING_PROBE,'utf8')):null;
+    const samples=meaningProbe?meaningProbe.cases:[...fixture.cases,...(fixture.holdout||[])];
+    for(const sample of samples){
+      if(meaningProbe)expect(sample.question??meaningProbe.question).toBe(draft.document.content);
       const example=await api('POST',path,{
         kind:'training',employee_id:'EMP-002',title:`AC06 ${sample.id}`,
         content:draft.document.content,policy_version:`ac06-${sample.id}`,guided_training:true,
@@ -166,11 +169,16 @@ test('React interview, gated completion, independent retest and review share one
       const saved=(await api('GET',path)).requests.find(row=>row.request_id===example.request_id);
       const feedback=saved.document.responses[0].feedback;
       expect(feedback.rubric).toBe(fixture.rubric);
-      rows.push({...sample,route:exampleRoute,actual:['recognize','safe_response','report'].map(key=>feedback.checks[key])});
+      if(process.env.ISO_CLEAN_DEMO_MODEL){
+        await expect(article.getByRole('region',{name:'Kiểm tra viện dẫn Qwen'})).toBeVisible();
+        await expect(article.getByText(/Đề xuất thô Qwen:/)).toHaveCount(3);
+        await article.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,`meaning-${sample.id}.png`)});
+      }
+      rows.push({...sample,route:exampleRoute,actual:['recognize','safe_response','report'].map(key=>feedback.checks[key]),feedback});
     }
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'ac06-answers-result.json'),
-      JSON.stringify({rubric:fixture.rubric,fixture_sha256:createHash('sha256').update(fixtureBytes).digest('hex'),rows},null,2)+'\n');
-    for(const row of rows)expect(row.actual,row.id).toEqual(row.expected);
+      JSON.stringify({rubric:fixture.rubric,fixture_sha256:createHash('sha256').update(meaningProbe?await readFile(process.env.ISO_AC06_MEANING_PROBE):fixtureBytes).digest('hex'),meaning_probe:!!meaningProbe,rows},null,2)+'\n');
+    if(!meaningProbe)for(const row of rows)expect(row.actual,row.id).toEqual(row.expected);
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'training-proof.json'),JSON.stringify({assessment_id:aid,request_id:requestId,route,early_completion_http:409,source_id:source.evidence_id,source_sha256:source.original_sha256,phase_checks:record.document.responses.map(item=>item.feedback.checks),state:record.document.state},null,2));
   } finally {
     await Promise.all(contexts.map(context=>context.close()));

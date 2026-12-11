@@ -110,18 +110,21 @@ def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA):
             keyword=observation.get('checks',{}).get(criterion) if observation else None
             model=observation.get('model_assessment',{}) if observation else {}
             quotes=[x['quote'] for x in model.get('raw',{}).get('evidence',[]) if x['criterion']==criterion]
+            inspected=next((x for x in model.get('criterion_reviews',[]) if x['criterion']==criterion),None)
+            evidence_status=(inspected['status'] if inspected else
+                'NOT_CITED' if not quotes else 'INVALID_CITATION' if model.get('citations_valid') is False else 'UNVERIFIED_MEANING')
             if expert and isinstance(keyword,bool):
                 if expert==('present' if keyword else 'absent'):agree+=1
                 else:disagree+=1
-            if expert and model.get('status')=='ADVISORY' and model.get('citations_valid') and quotes:
+            if expert and model.get('status')=='ADVISORY' and model.get('citations_valid') and quotes and (not inspected or inspected['status']=='SUPPORTED_ADVISORY'):
                 if expert=='present':model_agree+=1
                 else:model_disagree+=1
-            result.append({'case_id':c['case_id'],'criterion':criterion,'answer':c['answer'],'keyword':keyword,'qwen_status':model.get('status'),'qwen_run_id':model.get('run_id'),'qwen_review':model.get('raw',{}).get('review'),'qwen_quotes':quotes,'qwen_citations_valid':model.get('citations_valid'),'expert':expert})
+            result.append({'case_id':c['case_id'],'criterion':criterion,'answer':c['answer'],'keyword':keyword,'qwen_status':model.get('status'),'qwen_run_id':model.get('run_id'),'qwen_review':model.get('raw',{}).get('review'),'qwen_quotes':quotes,'qwen_citations_valid':model.get('citations_valid'),'qwen_proposed_label':'present' if quotes else None,'qwen_evidence_status':evidence_status,'qwen_rationale':inspected.get('rationale') if inspected else 'Qwen chưa viện dẫn; chưa kết luận thiếu ý.' if not quotes else 'Hồ sơ cũ chưa có kiểm tra ý nghĩa.','expert':expert})
     report={'packet_sha256':expected_sha,'system_results_sha256':system_sha,'rows':result,'valid_expert_labels':sum(x['expert'] is not None for x in result),'agreement_target':'keyword hints; Qwen omission is not an absent label','comparable':agree+disagree,'agreed':agree,'disagreed':disagree,'agreement':agree/(agree+disagree) if agree+disagree else None}
     report.update(qwen_comparable=model_agree+model_disagree,qwen_agreed=model_agree,qwen_disagreed=model_disagree,qwen_agreement=model_agree/(model_agree+model_disagree) if model_agree+model_disagree else None)
     output=Path(output);output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-    cells=lambda r:''.join('<td>'+html.escape(str(r[k] if r[k] is not None else 'Chưa có'))+'</td>' for k in ('case_id','criterion','answer','keyword','qwen_status','qwen_quotes','qwen_citations_valid','expert'))
-    output.with_suffix('.html').write_text('<meta charset="utf-8"><title>AC06 · Điều phối viên</title><h1>AC06 · Chỉ mở sau khi người chấm đã khóa phiếu</h1><p>Trống nhãn chuyên gia không phải bất đồng. Qwen thiếu viện dẫn không suy thành nhãn absent.</p><table border="1"><tr><th>Ca</th><th>Ý</th><th>Câu gốc</th><th>Từ khóa</th><th>Qwen</th><th>Trích dẫn Qwen</th><th>Trích dẫn hợp lệ</th><th>Chuyên gia</th></tr>'+''.join('<tr>'+cells(r)+'</tr>' for r in result)+'</table>',encoding='utf-8')
+    cells=lambda r:''.join('<td>'+html.escape(str(r[k] if r[k] is not None else 'Chưa có'))+'</td>' for k in ('case_id','criterion','answer','keyword','qwen_status','qwen_quotes','qwen_citations_valid','qwen_evidence_status','qwen_rationale','expert'))
+    output.with_suffix('.html').write_text('<meta charset="utf-8"><title>AC06 · Điều phối viên</title><h1>AC06 · Chỉ mở sau khi người chấm đã khóa phiếu</h1><p>Trống nhãn chuyên gia không phải bất đồng. Qwen thiếu viện dẫn không suy thành nhãn absent. Trích đúng chữ chưa chứng minh đúng nghĩa; kiểm tra ý nghĩa từ mô hình vẫn cần người thẩm định.</p><table border="1"><tr><th>Ca</th><th>Ý</th><th>Câu gốc</th><th>Từ khóa</th><th>Qwen</th><th>Trích dẫn Qwen</th><th>Có nguyên văn</th><th>Trạng thái viện dẫn</th><th>Lý do</th><th>Chuyên gia</th></tr>'+''.join('<tr>'+cells(r)+'</tr>' for r in result)+'</table>',encoding='utf-8')
     return report
 
 if __name__=='__main__':

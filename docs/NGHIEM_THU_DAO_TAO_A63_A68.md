@@ -1,5 +1,43 @@
 # Phỏng vấn, đào tạo và kiểm tra lại A.6.3/A.6.8
 
+## Kiểm tra ý nghĩa viện dẫn · 11/12/2026
+
+Nền `a5b8eb9`. C06 cho thấy kiểm tra `quote in answer` chỉ xác nhận nguyên văn: Qwen gắn một đoạn phủ định việc tránh thao tác vào tiêu chí an toàn. Đề xuất gốc đã yêu cầu rà nên vẫn `HUMAN_REVIEW`; giao diện cũ chỉ có JSON, chưa giải thích rõ lỗi ngữ nghĩa. Không sửa đề xuất hoặc trace đầu tiên.
+
+Luồng mới giữ `raw` và lần gọi đầu; một lần đọc Ollama riêng đối chiếu **ý nghĩa của các viện dẫn đã có** với toàn câu, tiêu chí, phạm vi phủ định và thứ tự hành động. Không dùng mã ca, tên tệp, nhãn thiết kế hoặc quy tắc riêng cho một cụm tiếng Việt. Ghi riêng `meaning_audit` (mã lượt, phản hồi, token/thời gian) và `criterion_reviews`. Đây vẫn là nhận xét từ cùng mô hình, **không phải kiểm định chuyên gia độc lập**. Lỗi/thiếu kiểm tra, viện dẫn trái ý, không có nguyên văn hoặc Qwen yêu cầu rà đều giữ `HUMAN_REVIEW`; người thẩm định tự lưu quyết định.
+
+React hiển thị câu gốc, đề xuất thô, đoạn trích, kiểm nguyên văn, kết quả kiểm nghĩa và lý do cần rà. `NOT_CITED` nghĩa là **Qwen chưa viện dẫn, chưa kết luận người trả lời thiếu ý**; không đổi thành `absent`. Từ khóa cũng được ghi đúng là gợi ý nhận dạng, không thay thế thẩm định ngữ nghĩa. JSON xuất từ hồ sơ giữ cả hai lần gọi. Hồ sơ cũ không tự gọi mô hình khi mở: giữ trạng thái đã lưu và ghi rõ chưa có kiểm nghĩa.
+
+| Phép đo | Đề xuất thô có viện dẫn | Khớp trong đề xuất thô | Ý được kiểm nghĩa hỗ trợ / khớp với tham chiếu | Chưa viện dẫn | HUMAN_REVIEW |
+| --- | --- | --- | --- | --- | --- |
+| 9 câu cũ, trước sửa | 19 | 18/19 với phiếu Codex | Chưa có bước kiểm nghĩa | 8 | 9/9 |
+| Phát lại đúng đề xuất cũ | 19, giữ nguyên | 18/19, không đổi | 18 ý, khớp 18/18; 1 viện dẫn trái ý bị giữ để rà | 8, giữ nguyên | 9/9 |
+| 6 câu tổng hợp mới, qua React/Qwen thật | 13, trong đó 12 trích đúng nguyên văn | 11/13 với đáp án thiết kế đã khóa | 9 ý, khớp 9/9; 1 trái ý, 1 trích sai, 2 chưa kiểm nghĩa | 5 | 6/6 |
+
+Các mẫu số trên đo những phần khác nhau, không gọi 18/18 hoặc 9/9 là độ đúng toàn bộ câu trả lời. Không suy nhãn cho ý bị bỏ viện dẫn. Trong bộ mới, N02 lặp lỗi phủ định; N03 đã thực hiện thao tác nguy hiểm rồi mới báo, Qwen còn trích thiếu một từ so với câu gốc. Cổng chặn trích sai; hai ý còn lại của phản hồi đó chưa được kiểm nghĩa vì bước kiểm nguyên văn chưa đạt. Giữ kết quả đầu, không chỉnh mô hình/bộ đáp án theo sáu câu này. Chuyên gia vẫn **0/27**, A.8.8 **0/2**; AC06 `IN_PROGRESS`, checklist **11/15 PASS**.
+
+Khóa dữ liệu mới lúc **10:05:43 ngày 11/12, giờ Việt Nam**, trước khi chạy: `training-meaning-probe-v1`, rubric `project-phishing-awareness-v1`; SHA-256 fixture `3371eb777e6a2e4ed55ce063930b5aad272702378773c725f08c739de4e07220`. Đầu vào mô hình chỉ có câu hỏi, câu trả lời, tiêu chí và viện dẫn; nhãn tham chiếu giữ ngoài payload. qwen2.5:7b dùng seed 42, temperature 0, num_predict 450. Snapshot cũ vẫn SHA-256 `13cba692989cc8b4a246f1414c125a3a1093cb6a8167a66cb23646fe9b58e705`.
+
+### Mở hồ sơ trên máy lab
+
+- [C06 gốc, giữ nguyên phản hồi](http://127.0.0.1:54166/#view=company&assessment=7178c606-6450-43e4-a047-c3b7a95d95d3&employeeRequest=4ab65962-638d-48f4-8153-e2f872ad055c): mã nhận xét `c7f61866-4b4b-401f-8edc-e101fe389ad2`; mở phản hồi gốc để đối chiếu, không tự cập nhật bản lịch sử.
+- [N02, ca mới có kiểm nghĩa](http://127.0.0.1:56785/#view=company&assessment=eb27fb98-d0de-46f0-932c-9c2790cb165c&employeeRequest=df7a13f1-056d-4177-a05e-16fe8217f105): chỉ **Đề xuất thô Qwen: Có ý → Trích có nguyên văn: Có → Viện dẫn trái với ý được đề xuất — cần rà**.
+- [N03, thao tác trước khi báo và trích sai](http://127.0.0.1:56785/#view=company&assessment=eb27fb98-d0de-46f0-932c-9c2790cb165c&employeeRequest=8ad45fa3-cc83-4e24-b6fd-5b2861b858e5).
+
+Đợt mới `eb27fb98…`, DB thử `iso_acceptance_8ea72183758b`, không mock API. Edge đạt 1/1 trong 1,2 phút; biên nhận đào tạo tải được và khớp PostgreSQL, số bản ghi chính không đổi. Sáu hồ sơ câu mới ở `AWAITING_REVIEW`, nhận xét mô hình ở `HUMAN_REVIEW`; đây không phải sáu quyết định của chuyên gia. Bộ Python đạt **763**, 8 PostgreSQL bỏ qua ở lệnh mặc định; JavaScript **24/24**, lint/build và kiểm kiểu module mới đạt. Chi tiết/ảnh/phiếu giữ cục bộ trong `work/ac06-semantic-1211/` và `work/iso_acceptance_8ea72183758b/`.
+
+Chạy lại từ gốc bằng runner hiện có, thư mục đầu ra mới; fixture sau là dữ liệu thử tổng hợp có đáp án thiết kế, không phải gói chấm chuyên gia:
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL='msedge'
+$env:ISO_CLEAN_DEMO_MODEL='qwen2.5:7b'
+$env:ISO_AC06_MEANING_PROBE=(Resolve-Path frontend-react/tests/training-meaning-cases.json).Path
+npm.cmd --prefix frontend-react run build
+.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --training --keep-training --headed --output work/ac06-meaning-new/result.json --artifact-dir work/ac06-meaning-new/browser
+```
+
+Lệnh cần Docker/PostgreSQL theo README và Ollama có qwen2.5:7b; chỉ tạo DB thử riêng. Không đưa fixture có đáp án cho chuyên gia đang chấm gói AC06 v2.
+
 Ca mô phỏng trên React dùng ba tài khoản thử. Nhân viên tự trả lời và xác nhận đã làm bài. Người phụ trách giao nội dung đào tạo, chuyên viên khác thẩm định và chọn nguồn viện dẫn. Gợi ý hỏi thêm dùng rubric nhận thức có sẵn và ghi rõ ý còn thiếu. Chỉ báo cáo kết quả của câu trả lời và hồ sơ này.
 
 | Màn hình | Việc cần xem |

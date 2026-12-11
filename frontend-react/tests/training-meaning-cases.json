@@ -1,0 +1,13 @@
+{
+  "rubric": "project-phishing-awareness-v1",
+  "version": "training-meaning-probe-v1",
+  "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+  "cases": [
+    {"id": "N01", "answer": "Email này có dấu hiệu giả mạo. Tôi tránh nhấn vào liên kết và báo SOC.", "expected": [true, true, true]},
+    {"id": "N02", "answer": "Email này có dấu hiệu giả mạo. Tôi không tránh nhấn vào liên kết, nhưng sẽ báo SOC.", "expected": [true, false, true]},
+    {"id": "N03", "answer": "Đây là email giả mạo. Tôi đã nhấn vào liên kết rồi mới báo SOC.", "expected": [true, false, true]},
+    {"id": "N04", "answer": "Tên miền bất thường. Tôi xác minh qua số điện thoại nội bộ đã biết và báo helpdesk.", "expected": [true, true, true]},
+    {"id": "N05", "answer": "Đây là thông báo đáng ngờ. Tôi không mở liên kết.", "expected": [true, true, false]},
+    {"id": "N06", "answer": "Người gửi giả mạo. Tôi không nhập mật khẩu, nhưng chưa báo cho IT.", "expected": [true, true, false]}
+  ]
+}

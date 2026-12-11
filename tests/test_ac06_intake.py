@@ -69,6 +69,7 @@ def test_no_expert_means_no_agreement_and_no_system_omission_inference(packet,tm
     r=comparison(p,source,None,tmp_path/'compare.json',sha)
     assert len(r['rows'])==27 and r['valid_expert_labels']==0 and r['agreement'] is None
     assert all(x['expert'] is None and x['keyword'] is None for x in r['rows'])
+    assert all(x['qwen_evidence_status']=='NOT_CITED' and x['qwen_proposed_label'] is None for x in r['rows'])
 
 def test_agreement_uses_only_comparable_outputs_and_ignores_wrong_question(packet,filled,tmp_path):
     from receive_ac06 import digest
@@ -94,6 +95,24 @@ def test_truncated_csv_row_reports_line_instead_of_crashing(packet,filled,tmp_pa
     c.write_text('\n'.join(lines)+'\n',encoding='utf-8-sig')
     r=validate(p,c,sha,test_data=True)
     assert r['structurally_valid']==26 and r['issues'][-1]['line']==28
+
+
+def test_contradicted_claim_is_shown_but_not_used_as_supported_agreement(packet,filled,tmp_path):
+    from receive_ac06 import digest
+    p,sha=packet
+    for r in filled:r.update(reviewer='Independent reviewer',label='present')
+    receive(p,save(tmp_path/'fixture.csv',filled),tmp_path/'ledger',sha,confirmed=True)
+    with zipfile.ZipFile(p) as z:case=json.loads(z.read('cases.json'))[0]
+    source={digest(case['answer'].encode()):{
+        'question_sha256':digest(case['question'].encode()),
+        'model_assessment':{'status':'ADVISORY','citations_valid':True,
+            'raw':{'evidence':[{'criterion':'recognize','quote':case['answer']}]},
+            'criterion_reviews':[{'criterion':'recognize','status':'CONTRADICTED','rationale':'Dữ liệu thử: viện dẫn trái ý.'}]}}}
+    path=tmp_path/'system.json';path.write_text(json.dumps(source),encoding='utf-8')
+    r=comparison(p,path,tmp_path/'ledger/labels.json',tmp_path/'comparison.json',sha)
+    assert r['qwen_comparable']==0
+    row=next(x for x in r['rows'] if x['case_id']==case['case_id'] and x['criterion']=='recognize')
+    assert row['qwen_proposed_label']=='present' and row['qwen_evidence_status']=='CONTRADICTED'
 
 def test_wrong_mode_does_not_archive_trial_in_real_store(packet,filled,tmp_path):
     p,sha=packet;c=save(tmp_path/'trial.csv',filled)
