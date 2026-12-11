@@ -6,6 +6,10 @@ Nhóm 11 · Chốt ngày 11/12/2026 · Tác giả tổng hợp: Codex.
 
 [Bắt đầu bảo vệ](defense/start.html) · [Kịch bản trực tiếp và PDF/Excel](CHOT_BAO_VE_A88_A819_A816.md) · [Bảng AC01–AC15 có lịch sử](ACCEPTANCE.md) · [Đặc tả v1.0](../CODEX_BUILD_SPEC.md)
 
+[Bổ sung rà bốn AC còn mở: điều kiện gốc, lời thầy và cổng nhóm](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đã tự tìm phiếu, thu nguồn metadata được phép, kiểm preflight thật và tính lại artifact. Những việc này không tự thêm nhãn chuyên gia hoặc cấp quyền VM; lịch sử 11/15 PASS được giữ theo đúng phạm vi checklist đang công bố.
+
+Mở biên bản gốc của lần rà: [AC06 · kiểm kho nhận phiếu](defense/ac06-intake-audit-1211.json) · [AC13 · tính lại artifact](defense/ac13-artifact-audit-1211.json) · [AC03 · từng mã và nguồn mở](standards/ac03-public-reference-audit-1211.json) · [AC11 · preflight thực tế](defense/ac11-preflight-1211.json).
+
 ## Phạm vi và phiên bản được báo cáo
 
 Nguồn chốt là `origin/main` tại **a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1**, đã fetch và kiểm sạch trước khi biên tập. **d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b là SHA chạy hai ca ReAct**; **a7c3e66 là commit bàn giao minh chứng**, không gán commit bàn giao làm SHA chạy mô hình. Các ca lịch sử khác giữ đúng mã lượt và phiên bản ghi trong từng artifact; trường không có ghi “không ghi nhận”. Không chạy lại model hoặc áp dụng cập nhật để viết báo cáo này.
@@ -86,7 +90,7 @@ Các số AC06 **6/6 câu hồi quy, 3/3 câu mới, 3/3 cặp cùng nghĩa** đ
 | Bộ và nguồn đối chiếu | Kết quả đã lưu | Cách diễn giải |
 | --- | --- | --- |
 | M1–M4: 120 ca / 20 doanh nghiệp tổng hợp, đáp án thiết kế khóa trước | Mốc đầu M1 **120/120**, M2 **72/120**, M3 **72/120**, M4 **100/120**; M4 hồi quy sau sửa **120/120**. | [Báo cáo M1–M4](KIEM_CHUNG_M1_M4_TUAN_09.md), [hai run hồi quy](defense/m4-91211-regression.json). Bộ này đã dùng phân tích/sửa hệ thống, không gọi là held-out mới sau sửa. |
-| M4: 36 ca mới / 6 doanh nghiệp tổng hợp, cùng dữ liệu khóa | **27/36 → 35/36**; nhận thiếu thật **9/9** cả hai; báo thiếu nhầm **3/21 → 1/21** trên ca đủ dữ kiện áp dụng. | [Hai run và input_lock](defense/m4-91216-paired.json). Đầu ra Qwen gốc giống nhau ở phép so này; H03 còn lệch vì thiếu viện dẫn, giữ nguyên. [Phân tích ca lệch](DOI_CHIEU_M4_TRUOC_SAU_91216.md). |
+| M4: 36 ca mới / 6 doanh nghiệp tổng hợp, cùng dữ liệu khóa | **27/36 → 35/36**; nhận thiếu thật **9/9** cả hai; báo thiếu nhầm **3/21 → 1/21** trên ca đủ dữ kiện áp dụng. | [Hai run và input_lock](defense/m4-91216-paired.json). Đề xuất trạng thái/ID viện dẫn Qwen đã lưu và tool records giống nhau; không khẳng định phần response tự do không được ghi cũng giống nhau. H03 còn lệch vì thiếu viện dẫn, giữ nguyên. [Phân tích ca lệch](DOI_CHIEU_M4_TRUOC_SAU_91216.md). |
 | A.8 lịch sử: 108 ca, hai lượt mỗi ca | **214/216 lượt** khớp đáp án thiết kế; A.8.16 có hai lượt của cùng một ca bị rubric chặn. | [Hai trace A.8.16](a8-results/a816-truy-vet-2911-excerpt.json). Đây không phải 214 control đạt hoặc mức đồng ý chuyên gia. |
 
 Không kết luận hệ thống vượt chuyên gia hoặc vượt trội thống kê. Precision/Recall/F1/FPR, chất lượng viện dẫn và thời gian chỉ dùng với mẫu số, cách loại trừ NA/unknown và manifest trong từng báo cáo chuyên biệt; không lấy điểm khớp trạng thái thay các chỉ số đó. M2 tĩnh có chỉ số thực thi N/A.
@@ -107,23 +111,27 @@ Trạng thái theo [bảng nghiệm thu authoritative](ACCEPTANCE.md), đối ch
 | --- | --- | --- |
 | AC01 | PASS | [README cài sạch, migration và demo](../README.md#cài-từ-bản-clone-mới). |
 | AC02 | PASS | [Generator, seed và tái lập](ACCEPTANCE.md); tenant ABC tổng hợp, không phải doanh nghiệp thật. |
-| AC03 | BLOCKED | [Ma trận ánh xạ](CONTROL_TRACEABILITY.md); còn nguồn ISO có quyền sử dụng/phiên bản và bản rà chuyên gia. |
+| AC03 | BLOCKED | [Rà metadata và mã công khai](AC03_NGUON_CONG_KHAI_1211.md) đã nối 26/26 mã đúng năm 2022. Đây là độ phủ định danh; còn quyền dùng nội dung chuẩn đúng phạm vi và bản rà chuyên gia theo cổng nhóm. |
 | AC04 | PASS | [CI PostgreSQL và cách ly tenant/vai trò](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752). |
 | AC05 | PASS | [Trace ReAct, policy và nguồn](defense/a88-react-archive.html). |
-| AC06 | IN_PROGRESS | [Phỏng vấn/C06](defense/ac06-c06-archive.html); kỹ thuật đã chạy, chuyên gia **0/27**, chưa đủ kiểm chứng ngữ nghĩa độc lập. |
+| AC06 | IN_PROGRESS | [Phỏng vấn/C06](defense/ac06-c06-archive.html); [rà gói/phiếu và nguồn điều kiện](AC06_NGUON_NGHIEM_THU_1211.md) xác nhận chưa có phiếu mới, chuyên gia **0/27**, chưa đủ kiểm chứng ngữ nghĩa độc lập. |
 | AC07 | PASS | [Bàn giao laptop và hồ sơ actor mô phỏng](NGHIEM_THU_BAN_GIAO_A65.md). |
 | AC08 | PASS | [Phép đo baseline/phần mềm mô phỏng](ACCEPTANCE.md); không suy thành vá OS trên VM. |
 | AC09 | PASS (mô phỏng) | [Phê duyệt và đo hành động A.8.8](#đo-hành-động-a88-trên-ứng-dụng-mẫu). |
 | AC10 | PASS | [Biên nhận thành công nhưng đo lại vẫn chưa đạt](defense/a88-false-success-receipt.json). |
-| AC11 | BLOCKED | [Preflight và điều kiện VM](TICH_HOP_KHOA_TUAN9.md); thiếu VM cô lập, snapshot, quyền, đích và thao tác được duyệt. Preflight BLOCKED không phải nghiệm thu thực thi VM. |
+| AC11 | BLOCKED | [Preflight hiện trạng và phương án hợp lệ](AC11_PREFLIGHT_1211.md): thiếu đích/snapshot/quyền/phê duyệt; Hyper-V từ chối đọc VM. Thay đổi khóa màn hình/AD có thể thay vá OS nhưng vẫn cần ca VM thật. |
 | AC12 | PASS (mô phỏng) | [React/API, khôi phục lượt gián đoạn và xuất báo cáo](ACCEPTANCE.md). |
-| AC13 | IN_PROGRESS | [Benchmark và so sánh](KIEM_CHUNG_M1_M4_TUAN_09.md); chuyên gia A.8.8 **0/2**, nguồn chuẩn còn chờ theo bảng nghiệm thu. |
+| AC13 | IN_PROGRESS | [Tính lại prediction/reference và đối chiếu điều kiện gốc](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đủ minh chứng benchmark kỹ thuật theo dòng mục 16; cổng kiểm định nhóm vẫn chờ đối chiếu ngoài, chuyên gia A.8.8 **0/2** và nguồn chuẩn theo bảng hiện hành. |
 | AC14 | PASS | [Công thức score/coverage và tách trạng thái](RUBRIC.md). |
 | AC15 | PASS (bàn giao demo) | [Cài sạch và hướng dẫn](../README.md), [CI đúng SHA bàn giao a7c3e66](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752). |
 
 **Tổng 11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. Phiếu Codex, dữ liệu thử hoặc bản xuất mô phỏng không làm tăng số PASS.
 
+Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; hiện chưa có cấu hình model đối chứng phù hợp ngoài hai Qwen3B/7B. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
+
 ## 6. Kiểm thử, đối chiếu báo cáo nhánh và tái lập
+
+Lượt rà bốn AC sau bản báo cáo ban đầu đã chạy **833 Python đạt**, 8 PostgreSQL skip ở lệnh mặc định; **72/72** nhóm liên quan đạt. Đây là kiểm diff hai công cụ audit và nguồn điều kiện mới; không phải lượt benchmark/model mới hoặc nhãn chuyên gia. [Biên bản và lệnh kiểm](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) ghi riêng kết quả này với mốc 812 của bản dưới đây. Edge mở bốn biên bản và nguồn gốc từ báo cáo, tải lại được khi chặn mạng; tổng checklist không tăng.
 
 Trên bản bàn giao **a7c3e66**: **812 Python đạt**, **8 PostgreSQL skip** ở lệnh mặc định; **12/12** kiểm bản lưu/hash đạt. [CI đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752) đạt Ubuntu, Windows và integration; integration chạy runner PostgreSQL bắt buộc đủ tám bài/không skip và Playwright tải báo cáo/đào tạo. Kết quả UI là kiểm thao tác và tính nhất quán báo cáo, không phải nhãn chuyên gia. Lần biên tập tài liệu này không được ghi như lần chạy model mới hoặc thời lượng Toàn diễn tập.
 

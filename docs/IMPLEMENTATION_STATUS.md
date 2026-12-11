@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## AC13 · tính lại artifact và truy nguồn tiêu chí · 11/12/2026
+
+[Nguồn điều kiện và kết luận hai lớp](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) · [Artifact audit công khai](defense/ac13-artifact-audit-1211.json). Đã kiểm từng prediction/reference, ba hash khóa và metrics theo evaluator/rubric hiện có: bộ120 M1/M2/M3/M4 **120/72/72/100 trên120**; bộ36 M4 **27/36 → 35/36**, thiếu thật **9/9** cả hai, thiếu nhầm **3/21 → 1/21**. CLI chỉ đọc, không gọi model/DB; snapshot/JSONL thô ngoài Git. **9/9** test benchmark liên quan và Ruff đạt; kết quả gốc không đổi. Phần kỹ thuật đáp ứng dòng AC13 mục16 nhưng hai nhãn A.8.8/nguồn ISO là cổng nhóm rộng hơn, giữ IN_PROGRESS/0 trên2 thay vì tự đổi phạm vi. Lựa chọn model cao cấp hơn trong bản chép không đồng nghĩa công cụ bất kỳ thay được mọi tiêu chí. Chưa có model ngoài mới, source VM hoặc phiếu thật; không diễn tập.
+
+Kiểm chốt: **833 Python đạt, 8 PostgreSQL skip** tại lệnh mặc định; **72/72** nhóm bốn AC/báo cáo, Ruff/mypy38 tệp đạt. Edge mở báo cáo từ trang bắt đầu và bốn JSON audit cùng các minh chứng cũ, reload ngoại tuyến không lỗi JavaScript. Tổng PASS vẫn11/15. Ba việc trước đã push riêng và đạt CI: AC11 `0f10662`, AC06 `7496fe0`, AC03 `fe7ef09`; việc cuối này gắn minh chứng tính lại và ràng buộc nguồn, giữ phiếu/snapshot gốc và nhật ký riêng ngoài Git.
+
 ## AC03 · nguồn metadata được phép và đối chiếu mã · 11/12/2026
 
 [Nguồn, giấy phép, phiên bản và lệnh tái lập](AC03_NGUON_CONG_KHAI_1211.md) · [JSON từng dòng](standards/ac03-public-reference-audit-1211.json). Tải snapshot ISO Open Data có ODC-By và export NIST, kiểm SHA trước khi ghép; không sao chép toàn văn chuẩn hoặc mô tả bên thứ ba vào Git. Đã nối **26/26 mã, 26 tiêu chí, 20 họ kịch bản, 74 dòng tham chiếu**; phân biệt hai dạng tham chiếu và đúng năm 2022. ISO27007:2020 stage90.92 là đang sửa đổi, không phải rút; không tự nâng phiên bản. Các dòng vẫn `expert_review=NOT_RECORDED`, rubric nghiên cứu, full_acceptance=false. **11/11** test mới và Ruff đạt, validator 26/26/20/3 đạt. Nguồn chuẩn đầy đủ và bản rà chuyên gia chưa có, AC03 giữ BLOCKED; nguồn gốc và phiếu riêng ngoài Git.

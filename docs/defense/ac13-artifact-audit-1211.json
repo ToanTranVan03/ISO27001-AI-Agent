@@ -1,0 +1,760 @@
+{
+  "protocol": "saved-benchmark-artifact-audit-v1",
+  "author": "Codex",
+  "checked_at": "2026-12-11T13:07:42.527705+00:00",
+  "assessment_scope": "technical artifact audit",
+  "expert_labels_added": 0,
+  "expert_intake_checked": false,
+  "expert_agreement": null,
+  "ac13_official_status": "NOT_ASSIGNED_BY_ARTIFACT_AUDIT",
+  "note": "Technical artifact evidence is separate from expert validation; no official PASS assigned.",
+  "audit_code_sha256": {
+    "scripts/audit_benchmark_artifacts.py": "0860908ff61c00e835c1252799b570534ad900240e236a03eca068958ab1d7ef",
+    "src/compliance_ai/benchmark.py": "ba16a4806399c58c7bd7e793f76cc9ad73e06eefd7b5e4f7007973a12a784244",
+    "src/compliance_ai/rules.py": "ac3f8165037168caa796dd71d1e125ae0bc0a47dc0b313ec8a0bfd23243471b3",
+    "src/compliance_ai/assessments.py": "031ecb1dba502e4795131f48f5aeda9b738e8edda97f725e018dd9f691925650"
+  },
+  "original": {
+    "run_id": "5fece2fd-98de-4904-a78a-477c3fb8a09d",
+    "passed": true,
+    "mode": "OLLAMA_LOCAL_RESEARCH",
+    "split": "test",
+    "model_recorded": "qwen2.5:7b",
+    "model_options": {
+      "seed": 42,
+      "temperature": 0
+    },
+    "model_digest_in_run_manifest": null,
+    "m4_policy": "abstain on model/rule conflict",
+    "input_lock": {
+      "snapshot_sha256": "b7d2e01bca32172d6be8660a904f70507d837c058231c03bcf29020dc158b066",
+      "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+      "reference_sha256": "44a9eaf84e80684a48570673b5f6dd383a5ebd9042e2d81ec0b5960fe4d674aa",
+      "dataset_seed": "91211",
+      "locked_at": "2026-12-08T03:13:18.301602+00:00"
+    },
+    "artifact_sha256": {
+      "input-lock.json": "cddaa77fd5cc005a9d3994a7d2df39e51207dda8b95c2fdbdf4656a49e12fc26",
+      "manifest.json": "ab0e61a89ff37e8cc00d627b7db8c9a12433c0da949b07a75c50fa7299d3797c",
+      "snapshot.json": "b7d2e01bca32172d6be8660a904f70507d837c058231c03bcf29020dc158b066",
+      "rubric.json": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+      "cases.jsonl": "f425ffc2cdd7865204286d93558c430259112d1e6f28a8e2a98ded2f887a8149",
+      "predictions.jsonl": "d80ba56250493462b36b0f1946a0d0d20d446946ea419cc091959aebc2b17922",
+      "metrics.json": "3bab2a2ea971fe6ed6280b05238d018195f54c7a48606492210ac59113ae39a6",
+      "tools.jsonl": "faf8a7790d4356f626bf414540339482194c5b7a57e990287ef463b831ba17f9",
+      "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full_case_coverage": true,
+    "same_available_snapshot_for_all_methods": true,
+    "snapshot_pool_limitation": "M3/M4 may select no read; actual prompt contents can differ by method.",
+    "cases": 120,
+    "tenants": 20,
+    "methods": {
+      "M1": {
+        "matches": 120,
+        "total": 120,
+        "metrics": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "tn": 55,
+          "confusion": {
+            "COMPLIANT/COMPLIANT": 55,
+            "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 33,
+            "NON_COMPLIANT/NON_COMPLIANT": 16,
+            "NOT_APPLICABLE/NOT_APPLICABLE": 16
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "applicable": 104,
+          "unknown_predictions": 33,
+          "missing_evidence": {
+            "correct": 33,
+            "reference_missing": 33,
+            "false": 0,
+            "reference_sufficient": 71,
+            "excluded_predicted_missing": 0
+          },
+          "coverage": 0.6826923076923077,
+          "action_metrics": null
+        },
+        "duration_seconds_recorded": 0.0025413000003027264,
+        "proposed_citations": 191,
+        "accepted_citations": 191,
+        "tool_outcomes": {},
+        "action_and_verification_metrics": "N/A — observation-only dataset"
+      },
+      "M2": {
+        "matches": 72,
+        "total": 120,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "tn": 55,
+          "confusion": {
+            "COMPLIANT/COMPLIANT": 55,
+            "INSUFFICIENT_EVIDENCE/NON_COMPLIANT": 2,
+            "NON_COMPLIANT/NON_COMPLIANT": 12,
+            "INSUFFICIENT_EVIDENCE/COMPLIANT": 14,
+            "NOT_APPLICABLE/COMPLIANT": 16,
+            "NON_COMPLIANT/INSUFFICIENT_EVIDENCE": 4,
+            "INSUFFICIENT_EVIDENCE/PARTIAL": 12,
+            "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 5
+          },
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "fpr": 0.0,
+          "applicable": 104,
+          "unknown_predictions": 9,
+          "missing_evidence": {
+            "correct": 5,
+            "reference_missing": 33,
+            "false": 4,
+            "reference_sufficient": 71,
+            "excluded_predicted_missing": 0
+          },
+          "coverage": 0.9134615384615384,
+          "action_metrics": null
+        },
+        "duration_seconds_recorded": 85.69262449999951,
+        "proposed_citations": 202,
+        "accepted_citations": 202,
+        "tool_outcomes": {},
+        "action_and_verification_metrics": "N/A — observation-only dataset"
+      },
+      "M3": {
+        "matches": 72,
+        "total": 120,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "tn": 55,
+          "confusion": {
+            "COMPLIANT/COMPLIANT": 55,
+            "INSUFFICIENT_EVIDENCE/NON_COMPLIANT": 2,
+            "NON_COMPLIANT/NON_COMPLIANT": 12,
+            "INSUFFICIENT_EVIDENCE/COMPLIANT": 14,
+            "NOT_APPLICABLE/INSUFFICIENT_EVIDENCE": 16,
+            "NON_COMPLIANT/INSUFFICIENT_EVIDENCE": 4,
+            "INSUFFICIENT_EVIDENCE/PARTIAL": 12,
+            "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 5
+          },
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "fpr": 0.0,
+          "applicable": 104,
+          "unknown_predictions": 9,
+          "missing_evidence": {
+            "correct": 5,
+            "reference_missing": 33,
+            "false": 4,
+            "reference_sufficient": 71,
+            "excluded_predicted_missing": 16
+          },
+          "coverage": 0.9134615384615384,
+          "action_metrics": null
+        },
+        "duration_seconds_recorded": 118.55128080000031,
+        "proposed_citations": 176,
+        "accepted_citations": 176,
+        "tool_outcomes": {
+          "read_completed": 104,
+          "no_read_selected": 16
+        },
+        "action_and_verification_metrics": "N/A — observation-only dataset"
+      },
+      "M4": {
+        "matches": 100,
+        "total": 120,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "tn": 55,
+          "confusion": {
+            "COMPLIANT/COMPLIANT": 55,
+            "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 33,
+            "NON_COMPLIANT/NON_COMPLIANT": 12,
+            "NOT_APPLICABLE/INSUFFICIENT_EVIDENCE": 16,
+            "NON_COMPLIANT/INSUFFICIENT_EVIDENCE": 4
+          },
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "fpr": 0.0,
+          "applicable": 104,
+          "unknown_predictions": 37,
+          "missing_evidence": {
+            "correct": 33,
+            "reference_missing": 33,
+            "false": 4,
+            "reference_sufficient": 71,
+            "excluded_predicted_missing": 16
+          },
+          "coverage": 0.6442307692307693,
+          "action_metrics": null
+        },
+        "duration_seconds_recorded": 115.05519120000008,
+        "proposed_citations": 176,
+        "accepted_citations": 176,
+        "tool_outcomes": {
+          "read_completed": 104,
+          "no_read_selected": 16
+        },
+        "action_and_verification_metrics": "N/A — observation-only dataset"
+      }
+    },
+    "frozen_rubric_current_evaluator_matches": {
+      "matched": 120,
+      "total": 120
+    },
+    "provider_records": {
+      "groups": 100,
+      "case_calls": 600,
+      "models": [
+        "qwen2.5:7b"
+      ],
+      "failed_calls_recorded": 0,
+      "proof_scope": "Saved provider trace metadata only; no new HTTP/model call in this audit."
+    },
+    "disagreements_by_method": {
+      "M2": 48,
+      "M3": 48,
+      "M4": 20
+    },
+    "disagreement_examples": [
+      {
+        "method": "M2",
+        "id": "a131ad6b-5c03-5824-aff0-a51ec73d4340",
+        "evidence_shape": "conflicting_values",
+        "proposed": "NON_COMPLIANT",
+        "prediction": "NON_COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ],
+        "evidence_ids": [
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ],
+        "reference_evidence_ids": [
+          "505d2d51-fd80-571f-9861-9f05230088bf",
+          "b97671e5-7b49-5e8c-b2cc-ee524731aeae",
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ]
+      },
+      {
+        "method": "M2",
+        "id": "abf3b687-c90e-5e80-ac2b-8a7cb7544c78",
+        "evidence_shape": "missing_fields",
+        "proposed": "COMPLIANT",
+        "prediction": "COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ],
+        "evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ],
+        "reference_evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ]
+      },
+      {
+        "method": "M2",
+        "id": "97574b45-6764-51fc-8f96-80ab5ef32762",
+        "evidence_shape": "conflicting_values",
+        "proposed": "COMPLIANT",
+        "prediction": "COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "a1be72cc-fcd1-545b-889f-56542e21aa80",
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a"
+        ],
+        "evidence_ids": [
+          "a1be72cc-fcd1-545b-889f-56542e21aa80",
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a"
+        ],
+        "reference_evidence_ids": [
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a",
+          "62229da7-5a2b-5a7f-b28e-97d6baf7ab1e",
+          "a1be72cc-fcd1-545b-889f-56542e21aa80"
+        ]
+      },
+      {
+        "method": "M3",
+        "id": "a131ad6b-5c03-5824-aff0-a51ec73d4340",
+        "evidence_shape": "conflicting_values",
+        "proposed": "NON_COMPLIANT",
+        "prediction": "NON_COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ],
+        "evidence_ids": [
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ],
+        "reference_evidence_ids": [
+          "505d2d51-fd80-571f-9861-9f05230088bf",
+          "b97671e5-7b49-5e8c-b2cc-ee524731aeae",
+          "c5ce3455-3aaf-5ee9-a5c2-1db53cf42692"
+        ]
+      },
+      {
+        "method": "M3",
+        "id": "abf3b687-c90e-5e80-ac2b-8a7cb7544c78",
+        "evidence_shape": "missing_fields",
+        "proposed": "COMPLIANT",
+        "prediction": "COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ],
+        "evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ],
+        "reference_evidence_ids": [
+          "2995567a-1a0d-52c8-b34b-06ce336421ac"
+        ]
+      },
+      {
+        "method": "M3",
+        "id": "97574b45-6764-51fc-8f96-80ab5ef32762",
+        "evidence_shape": "conflicting_values",
+        "proposed": "COMPLIANT",
+        "prediction": "COMPLIANT",
+        "reference": "INSUFFICIENT_EVIDENCE",
+        "gate": null,
+        "proposed_evidence_ids": [
+          "a1be72cc-fcd1-545b-889f-56542e21aa80",
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a"
+        ],
+        "evidence_ids": [
+          "a1be72cc-fcd1-545b-889f-56542e21aa80",
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a"
+        ],
+        "reference_evidence_ids": [
+          "0dd838c1-ffee-5daa-98dc-3456c8cda50a",
+          "62229da7-5a2b-5a7f-b28e-97d6baf7ab1e",
+          "a1be72cc-fcd1-545b-889f-56542e21aa80"
+        ]
+      },
+      {
+        "method": "M4",
+        "id": "25da0786-9736-5d99-a5a7-7ddf38731d90",
+        "evidence_shape": "scope_exclusion",
+        "proposed": "INSUFFICIENT_EVIDENCE",
+        "prediction": "INSUFFICIENT_EVIDENCE",
+        "reference": "NOT_APPLICABLE",
+        "gate": "model_rubric_disagreement",
+        "proposed_evidence_ids": [],
+        "evidence_ids": [],
+        "reference_evidence_ids": []
+      },
+      {
+        "method": "M4",
+        "id": "385094cf-6f0a-500e-ba24-4e723d395620",
+        "evidence_shape": "scope_exclusion",
+        "proposed": "INSUFFICIENT_EVIDENCE",
+        "prediction": "INSUFFICIENT_EVIDENCE",
+        "reference": "NOT_APPLICABLE",
+        "gate": "model_rubric_disagreement",
+        "proposed_evidence_ids": [],
+        "evidence_ids": [],
+        "reference_evidence_ids": []
+      },
+      {
+        "method": "M4",
+        "id": "0b080561-ed76-537a-a650-5edba53ceef2",
+        "evidence_shape": "false_or_nonpositive_observation",
+        "proposed": "INSUFFICIENT_EVIDENCE",
+        "prediction": "INSUFFICIENT_EVIDENCE",
+        "reference": "NON_COMPLIANT",
+        "gate": "model_rubric_disagreement",
+        "proposed_evidence_ids": [
+          "f5d2bf83-9515-5b52-91f2-8de5b024a701",
+          "96de98d1-a10b-51a5-a21c-db3d0a0aac34"
+        ],
+        "evidence_ids": [
+          "f5d2bf83-9515-5b52-91f2-8de5b024a701",
+          "96de98d1-a10b-51a5-a21c-db3d0a0aac34"
+        ],
+        "reference_evidence_ids": [
+          "96de98d1-a10b-51a5-a21c-db3d0a0aac34",
+          "f5d2bf83-9515-5b52-91f2-8de5b024a701"
+        ]
+      }
+    ],
+    "full_disagreements_source": "predictions.jsonl; exact file SHA-256 recorded above"
+  },
+  "paired36": {
+    "passed": true,
+    "lock_run": {
+      "run_id": "2ace40a4-2882-41d2-a02b-752a69991d70",
+      "passed": true,
+      "mode": "MOCK_TEST_ONLY",
+      "split": "test",
+      "model_recorded": null,
+      "model_options": null,
+      "model_digest_in_run_manifest": null,
+      "m4_policy": "preserve locked exclusions and fully cited rule-based failures when the model reports insufficient evidence; otherwise abstain on model/rule conflict",
+      "input_lock": {
+        "snapshot_sha256": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "reference_sha256": "5a1800b227b9a1d81db269492e942b76a57cce87ee45e9354f9b141dd1e39c37",
+        "dataset_seed": "91216",
+        "locked_at": "2026-12-08T03:44:21.735254+00:00"
+      },
+      "artifact_sha256": {
+        "input-lock.json": "d4bf6424ba5ffb59c214d8e1f3093f7523feb551cec0cad062e14244da5a076e",
+        "manifest.json": "34e074849a7fb04c62069a81f9064e897b02280757d3f1f72b3bf69c03357ac0",
+        "snapshot.json": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric.json": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "cases.jsonl": "cb660741f0c682e4ffbe48cab02efaaff5777e7ef8509fec7bd9a7461173c5e2",
+        "predictions.jsonl": "4b0cd7656b6b68ffe50479ffabeb011b29eca2b3bdcd3f7efa06c491e4ad9c72",
+        "metrics.json": "c36fc6abca7c4500b8d456d7a32de3beaa3ddae2f9c1d03b4523e4ea9f20d2ab",
+        "tools.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full_case_coverage": true,
+      "same_available_snapshot_for_all_methods": true,
+      "snapshot_pool_limitation": "M3/M4 may select no read; actual prompt contents can differ by method.",
+      "cases": 36,
+      "tenants": 6,
+      "methods": {
+        "M1": {
+          "matches": 36,
+          "total": 36,
+          "metrics": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "confusion": {
+              "COMPLIANT/COMPLIANT": 16,
+              "NOT_APPLICABLE/NOT_APPLICABLE": 6,
+              "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 9,
+              "NON_COMPLIANT/NON_COMPLIANT": 5
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "applicable": 30,
+            "unknown_predictions": 9,
+            "missing_evidence": {
+              "correct": 9,
+              "reference_missing": 9,
+              "false": 0,
+              "reference_sufficient": 21,
+              "excluded_predicted_missing": 0
+            },
+            "coverage": 0.7,
+            "action_metrics": null
+          },
+          "duration_seconds_recorded": 0.0010192999998253072,
+          "proposed_citations": 55,
+          "accepted_citations": 55,
+          "tool_outcomes": {},
+          "action_and_verification_metrics": "N/A — observation-only dataset"
+        }
+      },
+      "frozen_rubric_current_evaluator_matches": {
+        "matched": 36,
+        "total": 36
+      },
+      "provider_records": {
+        "groups": 0,
+        "case_calls": 0,
+        "models": [],
+        "failed_calls_recorded": 0,
+        "proof_scope": "Saved provider trace metadata only; no new HTTP/model call in this audit."
+      },
+      "disagreements_by_method": {},
+      "disagreement_examples": [],
+      "full_disagreements_source": "predictions.jsonl; exact file SHA-256 recorded above"
+    },
+    "before": {
+      "run_id": "64e96e3c-b95c-4e43-9fb3-9ed13c473d6e",
+      "passed": true,
+      "mode": "OLLAMA_LOCAL_RESEARCH",
+      "split": "test",
+      "model_recorded": "qwen2.5:7b",
+      "model_options": {
+        "seed": 42,
+        "temperature": 0
+      },
+      "model_digest_in_run_manifest": null,
+      "m4_policy": "abstain on model/rule conflict",
+      "input_lock": {
+        "snapshot_sha256": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "reference_sha256": "5a1800b227b9a1d81db269492e942b76a57cce87ee45e9354f9b141dd1e39c37",
+        "dataset_seed": "91216",
+        "locked_at": "2026-12-08T03:45:17.835423+00:00"
+      },
+      "artifact_sha256": {
+        "input-lock.json": "a98d4bbf9ea9595912f841ecfcbbfe335be05af1b9efe0b852b98ec63c2d833f",
+        "manifest.json": "327aa92b5ef57e055d46198dc87fdaea97b8d9ffcd06658778f2a41cd532328e",
+        "snapshot.json": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric.json": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "cases.jsonl": "cb660741f0c682e4ffbe48cab02efaaff5777e7ef8509fec7bd9a7461173c5e2",
+        "predictions.jsonl": "83cb13688b1cb7c30f500f9cd7e990a3805391c0cd7dcb42d6766594296ecbb1",
+        "metrics.json": "31f3009da16d38d8b7d24c522b38bc28b1cea989d538242c0d44b8a027919e2f",
+        "tools.jsonl": "a7de657ba25451fdef2c21f3cd5e5955f01d323f4332bddcdd5ee3a420ffccb2",
+        "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full_case_coverage": true,
+      "same_available_snapshot_for_all_methods": true,
+      "snapshot_pool_limitation": "M3/M4 may select no read; actual prompt contents can differ by method.",
+      "cases": 36,
+      "tenants": 6,
+      "methods": {
+        "M4": {
+          "matches": 27,
+          "total": 36,
+          "metrics": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "tn": 16,
+            "confusion": {
+              "COMPLIANT/COMPLIANT": 16,
+              "NOT_APPLICABLE/INSUFFICIENT_EVIDENCE": 6,
+              "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 9,
+              "NON_COMPLIANT/INSUFFICIENT_EVIDENCE": 3,
+              "NON_COMPLIANT/NON_COMPLIANT": 2
+            },
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "fpr": 0.0,
+            "applicable": 30,
+            "unknown_predictions": 12,
+            "missing_evidence": {
+              "correct": 9,
+              "reference_missing": 9,
+              "false": 3,
+              "reference_sufficient": 21,
+              "excluded_predicted_missing": 6
+            },
+            "coverage": 0.6,
+            "action_metrics": null
+          },
+          "duration_seconds_recorded": 34.947750299999825,
+          "proposed_citations": 51,
+          "accepted_citations": 51,
+          "tool_outcomes": {
+            "read_completed": 30,
+            "no_read_selected": 6
+          },
+          "action_and_verification_metrics": "N/A — observation-only dataset"
+        }
+      },
+      "frozen_rubric_current_evaluator_matches": {
+        "matched": 36,
+        "total": 36
+      },
+      "provider_records": {
+        "groups": 12,
+        "case_calls": 72,
+        "models": [
+          "qwen2.5:7b"
+        ],
+        "failed_calls_recorded": 0,
+        "proof_scope": "Saved provider trace metadata only; no new HTTP/model call in this audit."
+      },
+      "disagreements_by_method": {
+        "M4": 9
+      },
+      "disagreement_examples": [
+        {
+          "method": "M4",
+          "id": "a81cc6fa-cfdb-5744-a3e5-b8bfce6694d0",
+          "evidence_shape": "scope_exclusion",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "reference": "NOT_APPLICABLE",
+          "gate": "model_rubric_disagreement",
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "reference_evidence_ids": []
+        },
+        {
+          "method": "M4",
+          "id": "49111c6a-2a4c-53a9-9e41-a4bbc032b004",
+          "evidence_shape": "false_or_nonpositive_observation",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "reference": "NON_COMPLIANT",
+          "gate": "model_rubric_disagreement",
+          "proposed_evidence_ids": [
+            "b067b231-fc8a-573d-8f3d-3d8cd887cf21",
+            "8afc14dc-9e2e-5637-a443-8162da09a9a6"
+          ],
+          "evidence_ids": [
+            "b067b231-fc8a-573d-8f3d-3d8cd887cf21",
+            "8afc14dc-9e2e-5637-a443-8162da09a9a6"
+          ],
+          "reference_evidence_ids": [
+            "8afc14dc-9e2e-5637-a443-8162da09a9a6",
+            "b067b231-fc8a-573d-8f3d-3d8cd887cf21"
+          ]
+        },
+        {
+          "method": "M4",
+          "id": "5af79cbc-43fa-50b7-81cd-6c5dc01a7f05",
+          "evidence_shape": "scope_exclusion",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "reference": "NOT_APPLICABLE",
+          "gate": "model_rubric_disagreement",
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "reference_evidence_ids": []
+        }
+      ],
+      "full_disagreements_source": "predictions.jsonl; exact file SHA-256 recorded above"
+    },
+    "after": {
+      "run_id": "dc706709-33f3-46ed-ac59-0a859113aa7a",
+      "passed": true,
+      "mode": "OLLAMA_LOCAL_RESEARCH",
+      "split": "test",
+      "model_recorded": "qwen2.5:7b",
+      "model_options": {
+        "seed": 42,
+        "temperature": 0
+      },
+      "model_digest_in_run_manifest": null,
+      "m4_policy": "preserve locked exclusions and fully cited rule-based failures when the model reports insufficient evidence; otherwise abstain on model/rule conflict",
+      "input_lock": {
+        "snapshot_sha256": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric_sha256": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "reference_sha256": "5a1800b227b9a1d81db269492e942b76a57cce87ee45e9354f9b141dd1e39c37",
+        "dataset_seed": "91216",
+        "locked_at": "2026-12-08T03:46:00.393887+00:00"
+      },
+      "artifact_sha256": {
+        "input-lock.json": "503a1db8aeed25911f8474aae0fbecd0784a418484138d4ce17a2863fc54ec15",
+        "manifest.json": "74466c6931e77e831b1d3dd9ff41f3c193a410a01e6211c2e5d40c6c1445c376",
+        "snapshot.json": "27b5d32015064a7dad27fdb211fb86d07ae9af2ccc142333d49c610f732a49c6",
+        "rubric.json": "ce0deddcd9d0f0c380979473ae24c2788b1b6e5fa953108ac5b4ce86f3e5fdfb",
+        "cases.jsonl": "cb660741f0c682e4ffbe48cab02efaaff5777e7ef8509fec7bd9a7461173c5e2",
+        "predictions.jsonl": "b8054174de566f43a8c6d66a5eb216968e5100b5250dbe56ae2b23f4d427dcc3",
+        "metrics.json": "354c1e76f219fc4da5d229529f87a7b401761c4b0a4537fe6525781aa23c5ca5",
+        "tools.jsonl": "a7de657ba25451fdef2c21f3cd5e5955f01d323f4332bddcdd5ee3a420ffccb2",
+        "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "full_case_coverage": true,
+      "same_available_snapshot_for_all_methods": true,
+      "snapshot_pool_limitation": "M3/M4 may select no read; actual prompt contents can differ by method.",
+      "cases": 36,
+      "tenants": 6,
+      "methods": {
+        "M4": {
+          "matches": 35,
+          "total": 36,
+          "metrics": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "tn": 16,
+            "confusion": {
+              "COMPLIANT/COMPLIANT": 16,
+              "NOT_APPLICABLE/NOT_APPLICABLE": 6,
+              "INSUFFICIENT_EVIDENCE/INSUFFICIENT_EVIDENCE": 9,
+              "NON_COMPLIANT/NON_COMPLIANT": 4,
+              "NON_COMPLIANT/INSUFFICIENT_EVIDENCE": 1
+            },
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888,
+            "fpr": 0.0,
+            "applicable": 30,
+            "unknown_predictions": 10,
+            "missing_evidence": {
+              "correct": 9,
+              "reference_missing": 9,
+              "false": 1,
+              "reference_sufficient": 21,
+              "excluded_predicted_missing": 0
+            },
+            "coverage": 0.6666666666666666,
+            "action_metrics": null
+          },
+          "duration_seconds_recorded": 35.253454100000454,
+          "proposed_citations": 51,
+          "accepted_citations": 51,
+          "tool_outcomes": {
+            "read_completed": 30,
+            "no_read_selected": 6
+          },
+          "action_and_verification_metrics": "N/A — observation-only dataset"
+        }
+      },
+      "frozen_rubric_current_evaluator_matches": {
+        "matched": 36,
+        "total": 36
+      },
+      "provider_records": {
+        "groups": 12,
+        "case_calls": 72,
+        "models": [
+          "qwen2.5:7b"
+        ],
+        "failed_calls_recorded": 0,
+        "proof_scope": "Saved provider trace metadata only; no new HTTP/model call in this audit."
+      },
+      "disagreements_by_method": {
+        "M4": 1
+      },
+      "disagreement_examples": [
+        {
+          "method": "M4",
+          "id": "68b6f4c2-e0e4-53d9-86e3-34d38d8a2c14",
+          "evidence_shape": "false_or_nonpositive_observation",
+          "proposed": "INSUFFICIENT_EVIDENCE",
+          "prediction": "INSUFFICIENT_EVIDENCE",
+          "reference": "NON_COMPLIANT",
+          "gate": "model_rubric_disagreement",
+          "proposed_evidence_ids": [],
+          "evidence_ids": [],
+          "reference_evidence_ids": [
+            "2214d4bf-61b6-5396-b8c4-590032dea2d4",
+            "aef71174-4a8e-5ec8-9360-035495216fd1"
+          ]
+        }
+      ],
+      "full_disagreements_source": "predictions.jsonl; exact file SHA-256 recorded above"
+    },
+    "same_frozen_inputs": true,
+    "raw_typed_proposals_and_citations_unchanged": true,
+    "tool_records_unchanged": true,
+    "raw_proposal_scope": "Saved typed status/citation IDs, not unrecorded free-form model text.",
+    "model_sidecar": {
+      "sha256": "083464f9ec6f4646a2b923e686a1a691ba2747efbf0117890bfec9dbd3624fc6",
+      "record": {
+        "name": "qwen2.5:7b",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "ollama_version": "0.40.11",
+        "seed": 42,
+        "temperature": 0,
+        "num_predict": 450,
+        "prompt_version": 2
+      },
+      "scope": "Historical sidecar; digest is not present in each individual provider response."
+    }
+  },
+  "passed": true
+}
