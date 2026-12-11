@@ -12,7 +12,7 @@ Mở biên bản gốc của lần rà: [AC06 · kiểm kho nhận phiếu](defe
 
 ## Phạm vi và phiên bản được báo cáo
 
-Nguồn chốt là `origin/main` tại **a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1**, đã fetch và kiểm sạch trước khi biên tập. **d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b là SHA chạy hai ca ReAct**; **a7c3e66 là commit bàn giao minh chứng**, không gán commit bàn giao làm SHA chạy mô hình. Các ca lịch sử khác giữ đúng mã lượt và phiên bản ghi trong từng artifact; trường không có ghi “không ghi nhận”. Không chạy lại model hoặc áp dụng cập nhật để viết báo cáo này.
+Bản nộp kỹ thuật được rà trên `main` và `origin/main` cùng **284055db467f22b836decac45ed181ad1a3a5677**, workspace sạch trước khi chốt tài liệu. Bản báo cáo ban đầu được biên tập từ **a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1**; các bổ sung sau đó giữ SHA riêng trong từng minh chứng. **d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b là SHA chạy hai ca ReAct**; **a7c3e66 là commit bàn giao minh chứng**, không gán commit bàn giao làm SHA chạy mô hình. GNU Find được đo trên nền `89d3816` cộng runner đã niêm phong hash và bàn giao ở `284055d`. Các ca lịch sử khác giữ đúng mã lượt và phiên bản ghi trong từng artifact; trường không có ghi “không ghi nhận”. Lần chốt tài liệu này dùng lại kết quả đã lưu, không chạy lại model hoặc áp dụng cập nhật.
 
 Đáp án lab là rubric nghiên cứu của đề tài, không phải trích dẫn ISO được cấp phép hoặc nhãn chuyên gia. Phân biệt người thực hiện vai trò thử, công cụ thực thi, phép đọc độc lập và người xác minh. Tài liệu ISO có quyền sử dụng, phiếu chuyên gia và VM được cấp quyền vẫn là điều kiện riêng.
 
@@ -66,6 +66,8 @@ Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và tài liệu đã đượ
 | Thư mục `0777 root:root`, shell test -w rc 0 | Không đạt → Không đạt, nguồn `PERM-5a06e4b1fdb75a08e27fd4e2` | Trả đúng thư mục có quyền ghi, rc 0/stderr trống | Khớp |
 
 **2/2 trường hợp so được của một thuộc tính quyền**, không phải hai control hoặc độ đúng toàn hệ thống. Trace giữ hai HTTP 200 Ollama, nguyên prompt/đáp án Qwen, bộ nguồn, hash và stat trước–sau. Graph dùng hook lab cố định, không phải lượt React/ReAct tự chọn công cụ mới. Công cụ và Agent cùng phụ thuộc filesystem/kernel; chỉ đối chiếu cách đọc/diễn giải, chưa chứng minh quyền cài đặt theo danh mục, lịch sử quét hoặc vá VM. Lynis/oscap không có, không tuyên bố đã chạy. Đây là minh chứng kỹ thuật thêm cho AC13; chuyên gia A.8.8 vẫn **0/2**, checklist **11/15 PASS**.
+
+**Nguồn yêu cầu đối chứng:** [biên bản truy nguồn, mục “Góp ý của thầy cho phép đối chứng nào?”](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md#góp-ý-của-thầy-cho-phép-đối-chứng-nào) dẫn bản chép `chieu281126-ban-chep.txt` dòng 60–79 (02:09–03:06), lựa chọn người chuyên môn hoặc model cao cấp hơn hẳn và yêu cầu bên ngoài kiểm định. [Bảng nguồn](RA_SOAT_GOP_Y_VA_DEMO_1202.md#nguồn-và-cách-hiểu) tách tin nhắn Nhóm 11 với prompt triển khai. Trong nguồn hiện có, **không tìm thấy yêu cầu đích danh bắt buộc Lynis/OpenSCAP**; đây là ứng viên kỹ thuật trong tài liệu triển khai, không được gán thành nguyên văn của thầy. Bản chép có lỗi nhận dạng và chưa chốt tên model/thiết bị. GNU Find là đối chứng kỹ thuật cùng thuộc tính theo phạm vi trên, không tự thay kiểm định ngữ nghĩa hoặc hai nhãn chuyên gia A.8.8.
 
 ### A.8.19: kiểm hiệu lực danh mục tại thời điểm đo
 

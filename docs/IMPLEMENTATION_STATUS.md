@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Chốt bản nộp kỹ thuật trên nền 284055d · 11/12/2026
+
+[Bản nộp mở trên Edge](defense/experiment-results.html) · [Trang bắt đầu](defense/start.html). Đọc lại bản chép 28/11 dòng 60–79 (02:09–03:06), Thoại 045 và đặc tả; chưa có yêu cầu đích danh Lynis/OpenSCAP trong nguồn hiện có. Làm rõ công cụ này là ứng viên trong phương án triển khai, dùng lại GNU Find 2/2 đúng phạm vi, không thay nhãn chuyên gia. Sửa phần phiên bản mở đầu báo cáo/trang bắt đầu để mốc cũ a7c3e66/2d94963 không bị hiểu là main hiện tại; giữ nguyên SHA chạy và artifact lịch sử.
+
+**25/25** test báo cáo/toàn vẹn/đối chứng đạt; sáu trang/17 payload cũ đúng hash. Edge kiểm từ trang bắt đầu tới cả hai trace cùng d907ca3, biên nhận cùng đích 1.0.0 → 1.1.0, tải Excel đúng đầu việc và kết luận partial/REWORK, hai nguồn quyền ghi đúng hash và reload ngoại tuyến không lỗi JavaScript. Lượt này chỉ biên tập/kiểm đường mở, không chạy model, collector hoặc áp dụng cập nhật. Dùng lại kết quả mã tại 284055d: 841 Python đạt/8 PostgreSQL skip mặc định và CI ba job đạt. Checklist giữ 11/15: AC06/AC13 một phần (chuyên gia 0/27, 0/2), AC03/AC11 bị chặn; không đổi SoA/zlib1g, nhật ký riêng hoặc bấm giờ.
+
 ## Đối chứng quyền ghi Linux · 11/12/2026
 
 [Hai ca cùng tài sản và nguồn gốc](a8-results/linux-write-comparison-1211.html) · [Ánh xạ/lệnh tái lập](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). SHA nền `89d3816` cộng runner mới được niêm phong theo hash: gọi live probe A.8.19 và Qwen thật qua graph, đối chiếu GNU Find 4.9.0 dưới cùng labworker trên container `08b11382ce92`. Hai trạng thái sẵn có `0755`/`0777` cho kết luận Đạt/Không đạt, khớp **2/2 trường hợp so được**; có hai HTTP 200 và stat trước–sau không đổi. Không cài scanner, đổi mode, ghi DB hoặc cập nhật gói; không gọi đây là lượt ReAct tự chọn công cụ. Phép đo chỉ chứng minh quyền ghi trên thư mục thử, không phải danh mục cấp quyền, toàn A.8.19 hoặc lịch sử quét/vá VM của A.8.8. AC13 giữ IN_PROGRESS, chuyên gia A.8.8 0/2 và checklist11/15; hoãn bấm giờ.
