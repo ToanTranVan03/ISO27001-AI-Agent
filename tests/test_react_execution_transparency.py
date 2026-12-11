@@ -7,6 +7,18 @@ from agent_core.react_trace import summarize_execution_trace
 from backend import team_api, teamwork
 from backend.main import app
 
+
+@pytest.mark.parametrize('reason', ['Cần đối chiếu 检查运行时的系统配置', 'Cần đọc следующий шаг'])
+def test_mixed_language_description_preserves_raw_trace(reason):
+    original = ['REACT SELECT live_os_configuration: ' + reason]
+    result = summarize_execution_trace(original)
+    step = result['react_steps'][0]
+    assert step['description_fallback'] is True
+    assert step['raw_reason'] == reason
+    assert 'Mô tả phép đọc: Đọc thông tin nhận diện' in step['summary']
+    assert reason not in step['summary']
+    assert original == ['REACT SELECT live_os_configuration: ' + reason]
+
 def test_summarize_execution_trace_detects_react_ollama_phases() -> None:
     trail = [
         "PLAN",

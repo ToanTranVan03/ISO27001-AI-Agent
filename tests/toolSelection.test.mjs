@@ -27,6 +27,16 @@ test('Vietnamese model reason stays attributed to the Agent',()=>{
   assert.equal(shown.summary,'Lý do Agent: Cần đọc danh mục cho phép.');
 });
 
+test('Chinese selection reason gets a tool description, not a fabricated translation',()=>{
+  const event='REACT SELECT live_os_configuration: Cần đối chiếu nguồn tiếp检查运行时的系统配置';
+  const shown=describeToolSelection(event);
+  assert.equal(shown.fallback,true);
+  assert.match(shown.summary,/Mô tả phép đọc: Đọc thông tin nhận diện/);
+  assert.doesNotMatch(shown.summary,/\p{Script=Han}/u);
+  assert.match(event,/检查/);
+  assert.equal(describeToolSelection('REACT SELECT read_inventory: Cần đọc hồ sơ đúng phạm vi.').fallback,false);
+});
+
 test('legacy, observation and malformed entries do not create selection or execution steps',()=>{
   for(const event of [undefined,{},'REPORT','REACT SELECT','REACT OBSERVE {"tool":"read_inventory","evidence_ids":["LIVE-1"]}']){
     assert.equal(describeToolSelection(event),null);

@@ -31,7 +31,7 @@ export function describeToolSelection(event){
   const match=/^REACT SELECT ([a-z0-9_]+): (.*)$/su.exec(event);
   if(!match)return null;
   const [,tool,reason]=match;
-  const fallback=/\p{Script=Cyrillic}/u.test(reason);
+  const fallback=[...reason].some(char=>/\p{Letter}/u.test(char)&&!/\p{Script=Latin}/u.test(char));
   return {
     label:`Agent chọn ${TOOL_LABELS[tool]||tool} (${tool})`,
     summary:fallback

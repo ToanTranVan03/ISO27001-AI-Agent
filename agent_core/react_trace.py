@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from typing import Any
 
 TOOL_LABELS_VI: dict[str, str] = {
@@ -15,6 +16,15 @@ TOOL_LABELS_VI: dict[str, str] = {
     "live_package_versions": "Đo phiên bản gói Debian · A.8.8",
     "live_os_configuration": "Đọc thông tin hệ điều hành · A.8.8",
     "live_a819_package": "Đo phiên bản gói base-files · A.8.19",
+}
+
+TOOL_PURPOSES_VI = {
+    "read_probe_receipts": "Thu biên nhận kiểm tra đã lưu để đối chiếu kết quả đo.",
+    "read_inventory": "Thu hồ sơ kiểm kê đã lưu để đối chiếu đối tượng đang đánh giá.",
+    "read_configuration": "Thu cấu hình và tài liệu đã lưu làm căn cứ đánh giá.",
+    "live_package_versions": "Đọc phiên bản gói trên đích Debian được phép của lượt chạy.",
+    "live_os_configuration": "Đọc thông tin nhận diện hệ điều hành trên container được phép.",
+    "live_a819_package": "Đọc phiên bản base-files trên đích được phép để đối chiếu danh mục.",
 }
 
 DEGRADED_STOP_CODES = frozenset(
@@ -107,12 +117,20 @@ def summarize_execution_trace(
             tool, _, reason = body.partition(": ")
             tool_name = tool.strip()
             tool_label = TOOL_LABELS_VI.get(tool_name, tool_name)
+            fallback = any(c.isalpha() and not unicodedata.name(c, "").startswith("LATIN") for c in reason)
+            display = (
+                "Mô tả phép đọc: " + TOOL_PURPOSES_VI.get(tool_name, "Chưa có mô tả cho công cụ này.")
+                + " Lời giải thích gốc có ngôn ngữ khác; xem JSON chi tiết."
+                if fallback else f"Lý do Agent: {reason.strip()}"
+            )
             steps.append(
                 {
                     "phase": "thought",
                     "phase_label": "Suy luận",
                     "tool": tool_name,
-                    "summary": f"Agent cân nhắc và chọn công cụ {tool_label}: {reason.strip()}",
+                    "summary": f"Agent cân nhắc và chọn công cụ {tool_label}: {display}",
+                    "raw_reason": reason.strip(),
+                    "description_fallback": fallback,
                     "evidence_ids": [],
                     "at": None,
                     "degraded": False,

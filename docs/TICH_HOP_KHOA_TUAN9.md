@@ -44,6 +44,12 @@ Lấy parser và hàm kiểm payload của nhánh nguồn, tách thành `python 
 
 ## Phạm vi còn lại
 
+### Sửa phần mô tả khi Qwen lẫn tiếng Trung · 11/12
+
+Lượt `21fe76c8-6f1f-49eb-a88f-16222dcb47af` chạy thật trên `d907ca3` có lý do công cụ thứ ba lẫn chữ Hán. Trước sửa, UI chỉ thay mô tả cho Cyrillic. Nay frontend và trace chuẩn hóa backend dùng mô tả công cụ tiếng Việt khi lý do chứa chữ ngoài hệ Latin; ghi rõ là mô tả phép đọc, không giả là bản dịch/lý do mới. `raw_reason` và audit gốc giữ nguyên. Mô tả không thay lựa chọn, nguồn, ngân sách hoặc kết luận của lượt cũ.
+
+**5/5 Python**, **28/28 JavaScript**, lint/build/Ruff đạt. Edge mở lại cùng job: cả bảng thu nguồn và trace chuẩn hóa không còn đoạn chữ Hán trong mô tả; JSON gốc vẫn có nguyên văn. Không chạy lại Agent. Bằng chứng riêng tại `work/a88-qwen-d907ca3-20261211-185857/presentation-check/`; SHA chạy mô hình vẫn là d907ca3, không gán SHA sửa hiển thị cho lượt đã chạy.
+
 Rà cuối bổ sung fixture lịch quét: luôn `is_synthetic=true`, `source_files_validated=false`, không mặc định kỳ thiếu cờ là đúng lịch; hash nhập phải đủ 64 ký tự hex. Không suy từ hai dòng JSON do script cung cấp thành lịch sử thu thật. **5/5 test fixture A.8.8** đạt sau bổ sung; kết quả toàn bộ 807 bài ở dưới thuộc bản trước test hồi quy bổ sung này.
 
 Kiểm cuối trên toàn bộ diff tích hợp: **807 Python đạt, 8 PostgreSQL skip** tại lệnh mặc định; **27/27 JavaScript**, lint/build, Ruff và mypy 38 tệp đạt. Mỗi commit trước mục này đã đạt CI Ubuntu/Windows/integration; job integration chạy DB thử PostgreSQL và Playwright, không thay DB đợt chính. Không dùng số 798/300 giây trong báo cáo nhánh nguồn thay cho kết quả main.
