@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC11 · kiểm lại VM và phương án nghiệm thu · 11/12/2026
+
+[Kết quả preflight thật và nguồn điều kiện](AC11_PREFLIGHT_1211.md) · [JSON đã lọc](defense/ac11-preflight-1211.json). Trên e34e006, hai cấu hình mẫu trả BLOCKED/exit2, connected=false/executed=false. Hyper-V có cmdlet/dịch vụ nhưng Get-VM bị từ chối quyền cả trong tool require_escalated; không suy có quyền tạo VM. Không có đích/snapshot/allowlist/phê duyệt thực dùng được ở các vị trí đã kiểm. Theo đặc tả, khóa màn hình hoặc tài khoản AD thử là phương án thay vá OS, nhưng đều cần quyền và chứng cứ thật. **10/10** bài kiểm biên đạt; không gọi test adapter là thực thi VM. AC11 giữ BLOCKED, checklist 11/15; không thay host hoặc tạo VM, không diễn tập.
+
 ## Báo cáo kết quả thực nghiệm dùng khi bảo vệ · 11/12/2026
 
 [Báo cáo mở trên Edge](defense/experiment-results.html) là bản HTML cùng nội dung [EXPERIMENT.md](EXPERIMENT.md), thay phần tổng hợp thực nghiệm cũ; README, trang bắt đầu và kịch bản đều dẫn rõ tới đó. Ba câu hỏi được gắn với cặp ReAct cùng d907ca3 (bàn giao a7c3e66), biên nhận ứng dụng mẫu/REWORK, T01/T02 và C06. Mỗi mẫu số giữ đúng bộ dữ liệu, rubric/nguồn đối chiếu; nhãn Codex, phiếu thử, nhãn chuyên gia và SoA mô phỏng được tách riêng. Không nhận số của báo cáo Khoa thiếu artifact gốc. API chỉ đọc xác nhận zlib1g vẫn Chờ xác minh (0 bản, 6 tham chiếu), SoA đợt chính không đổi.

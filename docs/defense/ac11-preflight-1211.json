@@ -1,0 +1,66 @@
+{
+  "protocol": "ac11-readonly-handover-v1",
+  "checked_at": "2026-12-11T19:56:23.439112+07:00",
+  "execution_sha": "e34e0063bac025cffaec7da66880d01792eb9300",
+  "author": "Codex",
+  "source_audit_sha256": "cb09897bda312d6ba44b3f88eefd780b1ad476d5acbf5a2805dcf4caad450aed",
+  "status": "BLOCKED",
+  "connected": false,
+  "executed": false,
+  "host_changes": false,
+  "vm_created": false,
+  "execution_context": "Tool require_escalated; no Windows RunAs/UAC or administrative credentials requested.",
+  "config_checks": [
+    {
+      "config": "configs/lab.vmware-winrm.example.yaml",
+      "config_sha256": "5a31c513b865c0a8d85261953b5b43795d294eb7d97aa1f5ab17cf098df6f422",
+      "exit_code": 2,
+      "status": "BLOCKED",
+      "connected": false,
+      "executed": false,
+      "enabled": false,
+      "vmrun_available": false,
+      "snapshot_verified": false,
+      "winrm_credentials_present": false,
+      "blockers": [
+        "Configuration disabled",
+        "No approved allowlist/target/snapshot evidence",
+        "VMware vmrun unavailable",
+        "WinRM credentials absent"
+      ]
+    },
+    {
+      "config": "configs/lab.example.yaml",
+      "config_sha256": "08f0050cd317c8dc3c113c431ef9bb90e7c9e99b73b1ef98fbe7e0a03c100239",
+      "exit_code": 2,
+      "status": "BLOCKED",
+      "connected": false,
+      "executed": false,
+      "enabled": false,
+      "vmrun_available": false,
+      "snapshot_verified": false,
+      "winrm_credentials_present": false,
+      "blockers": [
+        "Configuration disabled",
+        "No approved allowlist/target/snapshot evidence",
+        "VMware vmrun unavailable",
+        "WinRM credentials absent"
+      ]
+    }
+  ],
+  "hyper_v": {
+    "cmdlets_available": true,
+    "vmms_running": true,
+    "enumeration": "AUTHORIZATION_DENIED",
+    "snapshot_verified": false,
+    "creation_rights_verified": false
+  },
+  "existing_vm_search": "No usable target found in checked conventional directories. This is not an exhaustive disk scan.",
+  "tests": {
+    "command": "python -m pytest -q tests/test_ac11_vmware_winrm_preflight.py tests/test_winrm_optional_boundaries.py",
+    "passed": 10,
+    "seconds": 1.06,
+    "mode": "MOCK_TEST_ONLY for boundary tests; real read-only host checks separately recorded."
+  },
+  "acceptance_scope": "Actual approved VM/AD/GPO change, before/after and recovery; Docker/sample application/preflight alone cannot satisfy AC11."
+}

@@ -1,5 +1,7 @@
 # Nghiệm thu bản mô phỏng
 
+[AC11 kiểm hiện trạng 11/12 và điều kiện gốc/phương án thay thế](AC11_PREFLIGHT_1211.md): hai preflight BLOCKED, Hyper-V từ chối quyền; test biên 10/10 không thay ca thực thi VM. Giữ AC11 BLOCKED và lịch sử trạng thái dưới đây.
+
 **Chốt báo cáo thực nghiệm trên nền `origin/main` đã kiểm `a7c3e66` · 11/12/2026:** [Mở báo cáo khi bảo vệ](defense/experiment-results.html) · [Báo cáo thực nghiệm và nguồn đối chiếu](EXPERIMENT.md). Checklist giữ **11/15 PASS (73,3% checklist)**; AC06/AC13 `IN_PROGRESS`, nhãn chuyên gia độc lập lần lượt **0/27** và **0/2**; AC03/AC11 `BLOCKED`. Bản tổng hợp không đổi trạng thái các mục, không tính phiếu Codex, phiếu thử hoặc SoA mô phỏng thành nhãn chuyên gia hay quyết định vận hành. Các ghi nhận phía dưới giữ nguyên theo mốc lịch sử.
 
 **Bàn giao cuối trên nền main `2d94963` · 11/12:** [Bắt đầu bảo vệ](defense/start.html) có bản lưu T01/T02, hai lượt ReAct, C06 và hai cặp khôi phục A.8.13. Đã sửa đường bấm phụ thuộc `work/` riêng và mô tả AC06 chưa cập nhật. **776 Python đạt, 8 PostgreSQL skip** ở lượt mặc định; **6/6** kiểm ràng buộc nguồn/hash/mã lượt/mẫu số và liên kết đạt. Edge mở năm trang từ bản sao chỉ có HTML khi chặn mạng, bốn lần reload, tải nguồn đúng hash và không có lỗi JavaScript. Luồng A.8.8 sống và PDF/Excel tải mới khớp cùng hồ sơ; kết quả PostgreSQL riêng **8/8** dùng lại từ CI nền `2d94963`, không gọi là lượt DB mới tại máy. **11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. Các đoạn dưới ghi mốc lịch sử.
