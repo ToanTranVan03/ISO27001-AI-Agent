@@ -77,6 +77,16 @@ Trên Windows, runner đặt thư mục tạm của tiến trình con, gồm pro
 
 Để chạy mô hình thật, cài và mở Ollama, tải mô hình bằng `ollama pull qwen2.5:7b` rồi kiểm tra bằng `ollama list`. Chạy lệnh demo với `--real-model qwen2.5:7b --output work/demo-qwen` và mở `work/demo-qwen/browser/clean-demo.json`.
 
+### Thử nhận phiếu từ bản clone mới
+
+Sau các bước cài Python ở trên, chạy từ gốc repo:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/check_intake.py --output work/intake-portable
+```
+
+Mở `work/intake-portable/index.html`: chọn dòng C06 của AC06 hoặc dòng bất đồng vá OS của A.8.8, mở căn cứ rồi tải lại trang. Lệnh tự tạo phiếu thử, nguồn, rubric, snapshot mô phỏng và bảng JSON/HTML; không cần DB, Docker, Ollama, `.env` hay dữ liệu `work/` cũ. AC06 nhận 27 dòng, nhập lại thêm 0; A.8.8 nhận 2 dòng, cố ý đồng ý 1/2. Tất cả mang nhãn **MOCK_TEST_ONLY**, chuyên gia luôn 0. Đây là thử luồng phần mềm; không thay kết quả Qwen, phiếu Codex hoặc hai ZIP chấm mù đã khóa. Chọn thư mục đầu ra mới cho mỗi lượt. [Phạm vi và nghiệm thu từ bản sạch](docs/NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md).
+
 ### Mở ứng dụng để tự thao tác
 
 Sao chép `.env.example` thành `.env` nếu chưa có. Đặt mật khẩu PostgreSQL và mật khẩu quản trị riêng, chỉnh `DATABASE_URL` khớp với `POSTGRES_PORT` và giữ Ollama trên máy cục bộ. Cài mô hình theo `OLLAMA_MODEL` trước khi chạy đánh giá thật. [Cấu hình và cách khởi động](CHAY_LOCAL.md)

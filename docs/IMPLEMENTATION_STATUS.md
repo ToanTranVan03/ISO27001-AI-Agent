@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## Bàn giao nhận phiếu từ bản sạch · 11/12/2026
+
+Nền `78f0b36`; đã tái hiện bản archive sạch thiếu lệnh `work/intake-e2e-1211/run_trials.py`. Bổ sung `scripts/check_intake.py`, tái sử dụng bộ tiếp nhận hiện có, tự tạo dữ liệu thử riêng `MOCK_TEST_ONLY`; không cần kho bằng chứng, DB hoặc môi trường cũ. Chạy bằng Python mới trong bản sao sạch sau cài requirements/package nội bộ; `pip check` đạt. Edge mở AC06/C06 và A.8.8 bất đồng, reload hai trang, mở lại nguồn: 4 kiểm tra đạt, 0 lỗi JavaScript. AC06 nhận 27/27, nhập lại thêm 0; A.8.8 nhận 2/2, cố ý đồng ý 1/2; chuyên gia vẫn 0. Nhóm chịu ảnh hưởng **35/35** đạt ở cả gốc repo và bản sao sạch; bộ đầy đủ **770 đạt/8 PostgreSQL bỏ qua**, Ruff đạt. Cổng gói thật và hai ZIP khóa không đổi. [Lệnh, giới hạn và minh chứng](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Checklist giữ **11/15 PASS**; dữ liệu sinh/phiếu/nhật ký riêng ngoài Git.
+
 ## A.8.8 · Nhận phiếu thử và mở nguồn từ bất đồng · 11/12/2026
 
 Nền `82f985a`; bổ sung chế độ thử và xuất bảng điều phối JSON/HTML từ CLI A.8.8 hiện có. Phiếu thử đủ **2/2**, đồng ý **1/2**, chuyên gia **0/2**, tỷ lệ chuyên gia trống. Edge đã bấm từ tiêu chí vá OS bất đồng đến đúng JSON nguồn/`scope`/`output`: dữ liệu hiện trạng container chưa đủ hồ sơ vá trên VM. Có rubric, hai căn cứ và báo cáo Agent gốc; nguồn sao chép đúng byte từ ZIP. Chặn nâng phiếu thử/AI thành chuyên gia và chặn ghi đè kết quả khác phiếu hoặc nguồn khác hash. [Lệnh và bằng chứng nghiệm thu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#nghiệm-thu-nhận-phiếu-và-mở-nguồn-bất-đồng--11122026).

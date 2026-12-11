@@ -1,5 +1,7 @@
 # Giao chấm độc lập hai tiêu chí A.8.8
 
+**Bản clone mới:** dùng `python -X utf8 scripts/check_intake.py --output work/intake-portable` rồi mở `work/intake-portable/a88-result.html`. Đây là bộ thử riêng có mã lượt/nguồn mô phỏng, nhận đủ 2 nhãn và cố ý đồng ý 1/2; không thay gói hoặc kết luận của lượt `a8cb2edc…`. [Nghiệm thu bản sạch](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Những lệnh dùng ZIP/snapshot trong `work/` ở phần lịch sử bên dưới cần các tệp gốc của máy điều phối.
+
 ## Nghiệm thu nhận phiếu và mở nguồn bất đồng · 11/12/2026
 
 Đã đi qua CLI hiện có bằng phiếu **dữ liệu thử riêng**, đúng gói/lượt đã khóa, đủ hai dòng và cố ý chọn một nhãn khác Agent. Bổ sung `--test-data` để không phải dùng xác nhận chuyên gia cho fixture và `--output` để xuất JSON/HTML có đường bấm về nguồn. Hai cờ `--test-data` và `--reviewer-confirmed` loại trừ nhau; phiếu ghi dữ liệu thử/AI không được nâng thành chuyên gia. Chế độ mặc định vẫn chỉ sàng lọc, chưa tính nhãn chưa xác nhận.
