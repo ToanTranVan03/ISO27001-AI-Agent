@@ -1,5 +1,20 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+## Hai ca chứng minh vòng ReAct · chốt 11/12
+
+[Mở hai báo cáo cạnh nhau](defense/a88-react-archive.html) từ [Bắt đầu bảo vệ](defense/start.html) → **Hai lượt ReAct: mặc định 21fe76c8 và thử dừng sớm 5ae5ab4e**. Mỗi bảng có link nguồn gốc, hash và trace JSON tải lại đúng byte; bản cũ không cần DB/API. [Đồ thị LangGraph chính](../agent_core/graph_builder.py) giữ nhánh VERIFY → thu bổ sung → đánh giá lại → VERIFY.
+
+| Ca | Ngân sách đọc và điều kiện | Sau VERIFY | Nguồn mới | Kết luận cuối |
+| --- | --- | --- | --- | --- |
+| Mặc định `21fe76c8-6f1f-49eb-a88f-16222dcb47af`, SHA chạy `d907ca3` | 3/3 trước VERIFY: `read_probe_receipts` → `live_package_versions` → `live_os_configuration`; hết lượt, dừng `tool_limit`. Ba phản hồi Ollama HTTP 200 khớp đúng thứ tự của lượt này. | Không thu tiếp, còn 0 lượt. | Trước VERIFY: hồ sơ `WEB-d755…` và `WEB-451465…`; LIVE `c5603867863e09e232b9` và `0ba85f712f3f2fdb9313`. | Hai tiêu chí Chưa đủ bằng chứng. Qwen chọn công cụ; rubric chốt nhãn trực tiếp, VERIFY giữ nguyên. |
+| Thử dừng sớm `5ae5ab4e-45cc-46cb-9233-03421582b2f6` | 1/3 trước VERIFY, còn 2. DB thử có hướng dẫn objective; wrapper chat nối system instruction yêu cầu finish sau một quan sát. Không gọi là cấu hình mặc định. | VERIFY thiếu lịch sử quét và bộ hồ sơ vá VM → `REACT RESUME started / verify_insufficient` → đọc một lần → `reevaluate / new_relevant_sources` → VERIFY. Tổng 2/3; còn 1 nhưng luật chỉ cho một vòng quay lại. | `LIVE-A88-d5d9ba1ea8187a4b148b`: phiên bản base-files/dpkg cùng container, hash và nội dung gốc nằm trong trang. | Hai tiêu chí vẫn Chưa đủ bằng chứng; nguồn mới chỉ là hiện trạng container. |
+
+**Giới hạn SHA cũ:** không có manifest SHA runtime của lượt 5ae5. Căn cứ là nền `3dd4a83eccfa57ae157536b727d0ea0f9fe52e1b` cộng diff tích hợp chưa commit. `f4d86b79725604f7ceb7d6e160d6f2dfc202bd6f` đóng gói sau đó; không gán nó làm SHA đã khóa lúc chạy. Hai lượt đều dùng giới hạn 3 lần đọc/35 giây; trace không ghi số giây ngân sách còn lại tại VERIFY. Thời gian đồ thị 5,813 giây và 2,703 giây không phải thời lượng Toàn diễn tập hay phép so tốc độ mô hình.
+
+**Ba câu khi chỉ màn hình:** “Ở lượt mặc định, Qwen chọn ba công cụ trong LangGraph và dừng vì hết ba lượt đọc trước VERIFY. Ở lượt thử có hướng dẫn dừng sớm, VERIFY phát hiện thiếu khi còn hai lượt nên Agent đọc thêm phiên bản gói và đưa nguồn mới vào đánh giá lại. Cả hai vẫn Chưa đủ bằng chứng vì phiên bản container chưa chứng minh lịch sử quét hoặc vá trên VM; rubric chốt hai nhãn, còn người thẩm định quyết định chính thức.”
+
+Đường bấm: **Mở sự kiện quay lại và đánh giá lại** → chỉ `feedback`, `allowed_tools`, `event=started`, `event=reevaluate` → **Mở nguồn gốc LIVE-A88-d5d9…** → so nội dung/hash với JSON. Ở ứng dụng mới, phần mô tả công cụ dùng tiếng Việt khi Qwen lẫn chữ ngoài Latin; JSON vẫn giữ phản hồi nguyên văn. Chỉ sửa trình bày, không chạy lại hai lượt hoặc đổi kết luận. Lượt 21fe có nháp lab Chờ duyệt, không lấy làm lịch sử REWORK của ca khắc phục `17260523…` bên dưới. Checklist và nhãn chuyên gia không đổi.
+
 ## Bàn giao cuối · đối chiếu main 2d94963 · 11/12/2026
 
 **[Bắt đầu bảo vệ](defense/start.html)** → mở luồng A.8.8 trên ứng dụng, hoặc chọn minh chứng đã lưu không cần API. Trang T01/T02, C06, hai cặp khôi phục A.8.13 và hai lượt ReAct nay nằm trong repo; không cần thư mục `work/` của máy cũ. Nguồn/trace có thể tải lại đúng byte và SHA-256. Đây là bản lưu các lượt đã chạy, không phải lượt Qwen hoặc thẩm định mới.
@@ -146,7 +161,7 @@ Nếu thầy hỏi mẫu số, chỉ **9/9 báo thiếu đúng** ở cả hai l�
 
 > Ở ca thử có hướng dẫn dừng sớm, Agent đọc biên nhận rồi chuyển sang VERIFY. Khi VERIFY báo thiếu, Agent gọi thêm công cụ đo phiên bản gói Debian. Nguồn LIVE bổ sung cho biết gói đang cài. Hai tiêu chí vẫn chưa đủ bằng chứng vì còn thiếu lịch sử quét đúng kỳ và hồ sơ đo trước sau khi vá trên cùng máy ảo.
 
-Bản lưu mở trực tiếp sau khi DB thử đã dọn. Lượt Edge cấu hình mặc định `80e8b9f4-290c-4dc7-b6e2-d4dd50bf4df9` dùng cả ba phép đọc trước VERIFY và dừng vì hết lượt đọc. Trong hai lượt nghiệm thu này, chỉ lượt có hướng dẫn dừng sớm cho thấy vòng quay lại. Video có thuyết minh trình bày riêng hai lượt nghiệm thu trước khi chuyển sang hồ sơ khắc phục ứng dụng mẫu. [Bảng đối chiếu hai trace](IMPLEMENTATION_STATUS.md#đối-chiếu-hai-lượt-edge-a88)
+Bản lưu mở trực tiếp sau khi DB thử đã dọn. Lượt mặc định hiện dùng khi trình bày trực tiếp là `21fe76c8…` trên `d907ca3`; lượt mặc định `80e8b9f4…` ngày 05/12 giữ riêng trong phần lịch sử của trang, không xóa trace cũ. Chỉ ca có hướng dẫn dừng sớm chứng minh vòng quay lại trong hai điều kiện này. Video cũ vẫn giữ nguyên hai lượt nghiệm thu lúc ghi hình, không sửa hồi tố. [Bảng đối chiếu hai trace](IMPLEMENTATION_STATUS.md#đối-chiếu-hai-lượt-edge-a88)
 
 **Cách nói về mẫu số.** Tỷ lệ khớp chuyên gia tính trên số tiêu chí có phiếu hợp lệ, hiện **0/2** nên tỷ lệ để trống. Báo thiếu đúng tính trên các ca tham chiếu xác nhận thiếu, **1/1** ở phép kiểm gói A.8.19. Báo thiếu nhầm tính trên các ca tham chiếu xác nhận đủ, **0/2** trong cùng phép kiểm. **3/3** là số tình huống khớp trong phạm vi một gói.
 

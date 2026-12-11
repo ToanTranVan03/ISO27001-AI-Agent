@@ -66,7 +66,7 @@ def test_a819_archive_preserves_locked_inputs_and_denominators():
 def test_react_archive_binds_both_runs_to_read_counts_and_resume_condition():
     files = Archive('a88-react-archive.html').files()
     expected = {
-        'a88-default-confirmation-report.json': ('80e8b9f4-290c-4dc7-b6e2-d4dd50bf4df9', 3, False),
+        'a88-default-confirmation-report.json': ('21fe76c8-6f1f-49eb-a88f-16222dcb47af', 3, False),
         'a88-after-verify-report.json': ('5ae5ab4e-45cc-46cb-9233-03421582b2f6', 1, True),
     }
     for name, (run, before, resumed) in expected.items():
@@ -86,6 +86,28 @@ def test_react_archive_binds_both_runs_to_read_counts_and_resume_condition():
         if resumed:
             assert reads[-1]['tool'] == 'live_package_versions'
             assert reads[-1]['evidence_ids'] == ['LIVE-A88-d5d9ba1ea8187a4b148b']
+
+
+def test_comparison_does_not_invent_historical_runtime_sha_or_model_labels():
+    files = Archive('a88-react-archive.html').files()
+    provenance = json.loads(files['react-comparison-provenance.json'])
+    default = json.loads(files['a88-default-confirmation-report.json'])
+    guided = json.loads(files['a88-after-verify-report.json'])
+    proof = json.loads(files['a88-default-ollama-verification.json'])
+    assert provenance['default']['execution_sha'] == 'd907ca31e3817b68ddf55f46f1ea52c4bfe2b94b'
+    assert proof['job_id'] == default['job_id']
+    assert proof['ollama_http_200'] == 3 and proof['one_job_one_evaluation']
+    assert provenance['guided']['execution_sha'] is None
+    assert provenance['guided']['uncommitted_integration_diff'] is True
+    assert provenance['guided']['config']['early_stop_guidance'] is True
+    assert provenance['guided']['remaining_seconds_at_verify'] is None
+    for name, kind in [('a88-default-confirmation-report.json', 'default'), ('a88-after-verify-report.json', 'guided')]:
+        assert hashlib.sha256(files[name]).hexdigest() == provenance[kind]['source_sha256']
+    for data in (default, guided):
+        report = data['report']
+        assert all(row['gate'] == 'rubric_direct' for row in report['criterion_report']['criteria'])
+        assert all(row['conclusion'] == 'Insufficient Evidence' for row in report['criterion_report']['criteria'])
+    assert json.loads(files['a88-historical-default-report-80e8b9f4.json'])['job_id'] == '80e8b9f4-290c-4dc7-b6e2-d4dd50bf4df9'
 
 
 def test_a819_source_scope_and_expiry_use_saved_measurement_time():

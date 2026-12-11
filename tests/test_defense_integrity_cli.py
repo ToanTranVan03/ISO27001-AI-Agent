@@ -4,11 +4,11 @@ import shutil
 from scripts.verify_defense_archives import DEFENSE_DIR, OFFLINE_PAGES, verify_defense_archives
 
 
-def test_all_pages_and_nine_original_payloads_match_manifest():
+def test_all_pages_and_original_payloads_match_manifest():
     report = verify_defense_archives()
     assert report['passed']
     assert report['pages_checked'] == 5
-    assert sum(p['embedded_artifacts_verified'] for p in report['pages']) == 9
+    assert sum(p['embedded_artifacts_verified'] for p in report['pages']) == 12
 
 
 def copy_archive(tmp_path):

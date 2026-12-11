@@ -1,5 +1,13 @@
 # Trạng thái triển khai
 
+## Chốt minh chứng hai điều kiện ReAct · 11/12/2026
+
+Đã dùng lượt mặc định `21fe76c8…` chạy trên d907ca3 (3/3 đọc, tool_limit, ba HTTP 200) đặt cạnh lượt thử dừng sớm `5ae5ab4e…` (1 trước + 1 sau VERIFY; còn lượt nhưng chỉ một vòng quay lại). [Trang so sánh có nguồn và JSON gốc](defense/a88-react-archive.html) · [Bảng cấu hình, SHA có căn cứ và lời trình bày](CHOT_BAO_VE_A88_A819_A816.md#hai-ca-chứng-minh-vòng-react--chốt-1112). Không chạy Agent mới. Lượt cũ không có manifest SHA runtime; ghi nền3dd4a83+diff chưa commit và phân biệt commit đóng gói sau f4d86b7. Hai nhãn của mỗi lượt do rubric trực tiếp, không phải Qwen phân loại. Không ghi thời lượng diễn tập.
+
+Sửa thiếu sót hiển thị lý do lẫn chữ Hán: mô tả tiếng Việt ở frontend và trace chuẩn hóa, giữ raw_reason/audit gốc. Edge kiểm cùng job qua nguồn, JSON và reload. Bản so sánh mở từ trang Bắt đầu bảo vệ không cần API, kiểm tải nguồn bổ sung đúng SHA. Manifest trang cập nhật theo nội dung mới, tổng payload từ 9 lên 12; lượt mặc định cũ 80e8… giữ lịch sử. Không nhập HTTP request riêng hoặc nhật ký vào Git; không đổi zlib1g, SoA hay số PASS.
+
+Kiểm cuối: **811 Python đạt, 8 PostgreSQL skip** tại lượt mặc định; **11/11** nhóm bản lưu/manifest đạt, **28/28 JavaScript**, lint/build, Ruff và mypy đạt. PostgreSQL/Playwright dùng CI đúng SHA của từng commit; không gọi lần kiểm này là lượt đo Qwen mới hoặc diễn tập của Toàn. Bản sửa hiển thị `cef1ecf` đã đạt [CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48779350431).
+
 ## Tích hợp chọn lọc KhoaTuan9 · 11/12/2026
 
 Nguồn `b53d73c`, nền `542a16b`. [Báo cáo từng phần, lệnh chạy và giới hạn](TICH_HOP_KHOA_TUAN9.md). PASS trong phạm vi kỹ thuật đã kiểm: trace ReAct/API/React với nhãn provider chưa xác nhận; lọc mẫu nhiều dòng trước EVALUATE; trình sinh 56 control mô phỏng ngoài kho đợt chính; fixture A.8.8 và cổng chặn nguồn giả; preflight VMware/WinRM tùy chọn; manifest và kiểm payload ngoại tuyến. Không lấy tự đóng zlib1g, phê duyệt SoA giả, bấm giờ mô phỏng hoặc số liệu báo cáo không có artifact. Checklist vẫn 11/15; AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. API đợt chính và lịch sử thực không đổi. Nhật ký riêng ngoài Git.
