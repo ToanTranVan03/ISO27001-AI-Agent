@@ -1,5 +1,22 @@
 # Chấm độc lập AC06 — câu trả lời A.6.3/A.6.8
 
+## Đánh giá kỹ thuật Codex · 11/12/2026
+
+Đã chấm bản sao đủ **27/27 dòng** từ ZIP v2, theo đúng rubric và mã trong phiếu. Người chấm là **Codex**, khai `seen_system_result=yes`: ngữ cảnh phiên đã chứa kết quả cũ. Phiếu được lưu và khóa SHA-256 trước khi mở lại snapshot từ khóa/Qwen để đối chiếu. Đây là độ phủ đánh giá AI tham khảo; **không phải nhãn chuyên gia độc lập**. AC06 giữ `IN_PROGRESS`, chuyên gia **0/27**, tỷ lệ đồng ý và thời lượng chuyên gia để trống.
+
+| Phép đối chiếu | Kết quả | Mẫu số và giới hạn |
+| --- | --- | --- |
+| Codex với từ khóa | **27/27** nhãn khớp | Cùng 9 câu, cùng câu hỏi và rubric; ghép bằng hash câu hỏi/câu trả lời. |
+| Codex với đề xuất thô Qwen | **18/19** ý có viện dẫn khớp | Qwen chỉ gắn viện dẫn cho 19 ý; 8 ý bị bỏ không được suy thành `absent`. |
+| Nhãn Qwen được dùng như kết luận đã chấp nhận | **0** mục so được; tỷ lệ trống | Cả 9 phản hồi đã lưu đều ở `HUMAN_REVIEW`, không đổi thành 27 nhãn cuối. |
+| Kiểm viện dẫn | Codex **27/27** trích dẫn mở lại được; Qwen **19/19** trích dẫn có nguyên văn | Một trích dẫn Qwen có nguyên văn nhưng phủ định hành động an toàn, nên không hỗ trợ ý được gắn. Trùng chuỗi chưa chứng minh đúng ngữ nghĩa. |
+
+Không thấy trường hợp nhãn khớp nhưng trích dẫn sai trong bộ 9 câu. Rà riêng hai phản hồi React ngoài bộ 27 nhãn: phản hồi đầu có hai đoạn Qwen trích không tồn tại trong câu trả lời và vẫn `HUMAN_REVIEW`; phản hồi kiểm tra lại chỉ viện dẫn hai ý, trong khi từ khóa nhận ba ý. Hai ví dụ này không được cộng vào mẫu số 27.
+
+ZIP v2 giữ nguyên SHA-256 `b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707`; manifest, câu gốc, rubric và phiếu trống đều được kiểm lại. Chi tiết điều phối **chỉ lưu cục bộ**, ngoài thư mục nhận chuyên gia: `work/codex-review-20261211/phieu-ac06-Codex.csv`, `doi-chieu-ac06.json`, `doi-chieu-ac06.html`, `vi-du-react-bo-sung.json`. SHA-256 CSV Codex: `1a2cbd682745a1e4aa5371ad046625c1a9407df249fccbd9c89656fce0c10a66`.
+
+Đây là đối chiếu các phản hồi đã lưu trên nền `5ff299d`, không gọi Qwen mới, không nhập phiếu Codex vào kho chuyên gia và không sửa gói chấm mù. Không gửi bảng điều phối cho người chấm trước khi họ khóa phiếu.
+
 Gói riêng AC06 gồm 9 câu trả lời tổng hợp đã khóa, câu hỏi gốc tình huống kỹ thuật trên React, rubric `project-phishing-awareness-v1`, manifest SHA-256, hướng dẫn và phiếu CSV trống 27 dòng (9 câu × 3 ý). Mã trung tính, thứ tự đã xáo; không đưa nhóm ca, nhãn thiết kế, kết quả máy, cặp tương đương hoặc giải thích đáp án vào ZIP. Đây là dữ liệu mô phỏng; không đánh giá năng lực nhân viên thật.
 
 Tạo từ gốc repo bằng `python prepare_ac06_handoff.py work/ac06-review.zip`. Kiểm bằng `python -m pytest -q tests/test_ac06_handoff.py`. Script từ chối ghi đè gói cũ. Nguồn nhãn thiết kế dùng cho kiểm thử ở máy điều phối; người chấm chỉ nhận ZIP.

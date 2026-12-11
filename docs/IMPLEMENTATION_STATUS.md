@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Đối chiếu kỹ thuật Codex cho AC06 · 11/12/2026
+
+Nền `5ff299d`; đã khóa phiếu Codex **27/27 dòng** từ ZIP v2 trước khi đọc lại snapshot hệ thống. Phiên có kết quả cũ trong ngữ cảnh, khai đã xem kết quả; không tính nhãn chuyên gia. Khớp từ khóa **27/27**, khớp đề xuất thô Qwen **18/19** ý có viện dẫn; 8 ý không viện dẫn để N/A, không suy thành absent. Một trích dẫn có nguyên văn nhưng không hỗ trợ ý an toàn do phủ định; cả 9 phản hồi vẫn `HUMAN_REVIEW`, nên số nhãn Qwen đã chấp nhận so được là 0. Hai ví dụ React ngoài bộ 27 dòng giữ mẫu số riêng. [Phạm vi, hash và kết quả](CHAM_DOC_LAP_AC06.md#đánh-giá-kỹ-thuật-codex--11122026).
+
+CSV và bảng đối chiếu từng dòng nằm riêng tại `work/codex-review-20261211/`, không nhập kho chuyên gia, không đưa lên Git. Đã kiểm đủ mã không trùng, trích dẫn nguyên văn và hash gói/nguồn/rubric. Lệnh `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_ac06_handoff.py tests/test_ac06_intake.py tests/test_training_semantic.py tests/test_a88_criterion_handoff.py tests/test_a88_criterion_report.py` đạt **49/49**, 0 bỏ qua. Không đổi mã ứng dụng; AC06 giữ `IN_PROGRESS`, chuyên gia **0/27**, mức đồng ý trống; checklist **11/15 PASS**. Nhật ký cá nhân giữ nguyên.
+
 ## Bàn giao sau khôi phục · 11/12/2026
 
 Sửa thiếu lệnh mở lại hồ sơ AC06 đã giữ: `run_isolated_acceptance.py --resume-training work/ac06-1210/final.json`. Chỉ nhận biên bản trong work/, DB thử loopback hợp lệ, URL/cổng hợp lệ và bản ghi training đúng mã đợt/yêu cầu. Kiểm định danh bằng SELECT trong kết nối read-only; không seed hay gọi lại Qwen, tắt các adapter lab khi mở lại. Đã mở Edge sau reload cùng hồ sơ `03f7cc15…`, hai nhận xét Qwen cũ giữ nguyên. [Hướng dẫn](NGHIEM_THU_DAO_TAO_A63_A68.md#khôi-phục-hồ-sơ-đã-giữ-sau-khi-dừng-dịch-vụ).
