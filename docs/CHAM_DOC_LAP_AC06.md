@@ -13,7 +13,9 @@
 
 Không thấy trường hợp nhãn khớp nhưng trích dẫn sai trong bộ 9 câu. Rà riêng hai phản hồi React ngoài bộ 27 nhãn: phản hồi đầu có hai đoạn Qwen trích không tồn tại trong câu trả lời và vẫn `HUMAN_REVIEW`; phản hồi kiểm tra lại chỉ viện dẫn hai ý, trong khi từ khóa nhận ba ý. Hai ví dụ này không được cộng vào mẫu số 27.
 
-ZIP v2 giữ nguyên SHA-256 `b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707`; manifest, câu gốc, rubric và phiếu trống đều được kiểm lại. Chi tiết điều phối **chỉ lưu cục bộ**, ngoài thư mục nhận chuyên gia: `work/codex-review-20261211/phieu-ac06-Codex.csv`, `doi-chieu-ac06.json`, `doi-chieu-ac06.html`, `vi-du-react-bo-sung.json`. SHA-256 CSV Codex: `1a2cbd682745a1e4aa5371ad046625c1a9407df249fccbd9c89656fce0c10a66`.
+ZIP v2 giữ nguyên SHA-256 `b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707`; manifest, câu gốc, rubric và phiếu trống đều được kiểm lại. Chi tiết điều phối **chỉ lưu cục bộ**, ngoài thư mục nhận chuyên gia: `work/codex-review-20261211/phieu-ac06-Codex-v2.csv`, `doi-chieu-ac06.json`, `doi-chieu-ac06.html`, `vi-du-react-bo-sung.json`. SHA-256 CSV Codex v2: `a90e5864c8b991bc403dd07ccc48d76011961c3908ce1945756e12da03286f91`.
+
+Bản xuất đầu đã khóa trước khi đối chiếu (`phieu-ac06-Codex.csv`, SHA-256 `1a2cbd682745a1e4aa5371ad046625c1a9407df249fccbd9c89656fce0c10a66`) vẫn giữ nguyên. Bản CSV v2 chỉ sửa cách biểu diễn hai cột giờ sang ISO 8601 có `+07:00`, do bộ xuất đã chuyển thành chuỗi ngày giờ dạng chữ. Đã kiểm từng trường: cùng thời điểm, nhãn, viện dẫn và lý do không đổi sau khi mở kết quả hệ thống. `grade-freeze.json` và `grade-freeze-v2.json` giữ hash của cả hai bản.
 
 Đây là đối chiếu các phản hồi đã lưu trên nền `5ff299d`, không gọi Qwen mới, không nhập phiếu Codex vào kho chuyên gia và không sửa gói chấm mù. Không gửi bảng điều phối cho người chấm trước khi họ khóa phiếu.
 
