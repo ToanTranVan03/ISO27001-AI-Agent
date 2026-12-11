@@ -1,5 +1,16 @@
 # Trạng thái triển khai
 
+## Phase 15 · Bàn giao bảo vệ ngoại tuyến · 11/12/2026
+
+Nền `main` **2d94963**. Phát hiện kịch bản cần tệp `work/` riêng để mở T01/T02 và hai trace ReAct; C06/cặp khôi phục cũng thiếu bản lưu độc lập trong repo. Đã thêm trang [Bắt đầu bảo vệ](defense/start.html) và bốn trang minh chứng: T01/T02, hai lượt ReAct, C06, A.8.13. Giữ đúng đầu ra lần đầu, nguồn/rubric/đáp án đã khóa, mã lượt, phạm vi lab và mẫu số. Tệp gốc nhúng dưới dạng byte/base64 cùng SHA-256, tải lại không phụ thuộc xuống dòng Git hoặc DB đã dọn. Không đưa phiếu cá nhân/đáp án của gói chấm mù, thông tin đăng nhập hay hồ sơ vận hành lên Git.
+
+Lệnh mới: `python -m pytest -q tests/test_defense_archives.py` **6/6 đạt**; bộ đầy đủ `python -m pytest -q` **776 đạt, 8 PostgreSQL bỏ qua** (15,34 giây). Edge bản lưu **5/5 trang**, 4 reload, 0 yêu cầu mạng, 0 lỗi JavaScript; kiểm hash tải JSON đầu vào T01/T02 và tệp backup 22 byte đạt. Dùng lại PostgreSQL **8/8** và frontend của CI nền `2d94963` ([lượt CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48721064732)); không đổi DB/API/React. Các kết quả 770/763 phía dưới là mốc trước, không phải kết quả mới của lượt này.
+
+Edge đã đi lại đúng hồ sơ A.8.8 từ ba phép đọc đến phê duyệt, biên nhận cùng Linux 1.0.0 → 1.1.0, REQUEST_REVIEW và xác minh partial/REWORK; tải PDF/Excel mới khớp mã đầu việc, phiên bản, nguồn và người xác minh. Hồ sơ legacy thiếu snapshot nguồn hiển thị đúng thiếu hụt. Bản lưu mở trên Edge từ thư mục chỉ sao chép HTML, chặn toàn bộ mạng; tải lại nguồn giữ hash. Chi tiết/log nằm cục bộ ở `work/defense-final-1211/`, bản xuất mới ở `work/main-a88-1203/final-handoff-1211/`. Các bản PDF/Excel trong repo giữ làm dự phòng.
+
+Sửa mô tả AC06 đã cũ: React thực sự có Qwen và kiểm nghĩa; nhãn chuyên gia vẫn 0/27. A.8.8 vẫn 0/2, hai CSV cũ không độc lập. Checklist **11/15 PASS**; AC06/AC13 một phần, AC03/AC11 bị chặn. `validate-catalog` đạt 26 mã/26 tiêu chí/20 họ; `lab-check --read-only` BLOCKED, Get-VM bị từ chối quyền. Không có nguồn ISO/bản rà chuyên gia mới. zlib1g Chờ xác minh, 0 kết luận, 6 tham chiếu không đổi hash; SoA đợt chính dự thảo với 19/56 nguồn ngoài preset, 18/56 đọc được, 37/56 thiếu, 0 thẩm định hiện hành và 0 quyết định áp dụng. Không đổi quyết định thay con người; hoãn bấm giờ diễn tập.
+
+
 ## Phase 10/13/15 · Chốt kỹ thuật A.8.13 trên lab · 11/12/2026
 
 Trên nền `c2c87c2`, đã đối chiếu ca conforming tệp 22 byte, ca mixed có biên nhận ngày 01/12 và hai capture mixed ngày 11/11. Mỗi báo cáo/cặp artifact khớp nguồn gốc; ca cũ cố ý làm lệch dữ liệu, không phải lỗi ghép nguồn hoặc so hash. Tách hash byte dữ liệu khỏi hash JSON biên nhận; thiếu mã bản sao/biên nhận ở nguồn cũ được ghi đúng thiếu hụt, không sửa lịch sử. [Bảng ca, hash, phạm vi và lệnh](DOI_CHIEU_KHOI_PHUC_A813_1211.md).

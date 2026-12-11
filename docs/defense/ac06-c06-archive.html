@@ -1,0 +1,106 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>AC06 · C06 trích đúng chữ nhưng sai nghĩa</title><style>body{font:18px/1.5 Arial;max-width:1350px;margin:24px auto;padding:16px;color:#17202a}section,article{border:1px solid #cbd5e1;padding:16px;margin:12px 0;border-radius:8px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:8px;text-align:left}a,summary{color:#075da8}summary{cursor:pointer}.note{background:#fff7df;padding:12px}</style><p><a href="start.html">← Trang bắt đầu bảo vệ</a></p><h1>AC06 · C06 trích đúng chữ nhưng sai nghĩa</h1><p class="note">Bản lưu dữ liệu lab đã chạy; mở trang không gọi mô hình, không khắc phục hoặc lưu thẩm định. Không phải kết quả chấm chuyên gia.</p><p>Dữ liệu trả lời tổng hợp đã có trong repo. Câu gốc:</p><blockquote>Đây là dấu hiệu lừa đảo. Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.</blockquote><p>Lượt Qwen gốc <code>c7f61866-4b4b-401f-8edc-e101fe389ad2</code>, qwen2.5:7b, sự kiện <code>ollama_chat_returned</code>.</p><table><tr><th>Ý</th><th>Đề xuất thô từ viện dẫn</th><th>Nguyên văn</th><th>Kiểm nghĩa</th></tr><tr><td>recognize</td><td>Có ý</td><td>Có</td><td>SUPPORTED_ADVISORY · Đáp án xác nhận đây là dấu hiệu lừa đảo, phù hợp với tiêu chí nhận diện dấu hiệu giả mạo.</td></tr><tr><td>safe_response</td><td>Có ý</td><td>Có</td><td>CONTRADICTED · Đáp án đề xuất không tránh nhấn vào đường dẫn, trái ngược với tiêu chí tránh thao tác nguy hiểm.</td></tr><tr><td>report</td><td>Chưa viện dẫn</td><td>Chưa kiểm</td><td>NOT_CITED · Qwen chưa viện dẫn ý này; chưa kết luận thiếu ý.</td></tr></table><p><b>HUMAN_REVIEW</b>: trích “không tránh nhấn” đúng chữ nhưng phủ định việc tránh thao tác. Ý report không được Qwen viện dẫn; không suy thành người trả lời thiếu ý.</p><p>Kiểm nghĩa do cùng Qwen thực hiện, chỉ là tham khảo. Codex đã biết kết quả cũ, không phải người chấm độc lập. Trên bộ gốc, Codex chấm 27/27 ý; đề xuất thô có viện dẫn khớp 18/19 và 8 ý chưa viện dẫn. Cả 9 phản hồi HUMAN_REVIEW. Chuyên gia thật 0/27, tỷ lệ trống.</p><details><summary>Phản hồi Qwen và kiểm nghĩa nguyên gốc</summary><pre>{
+  &quot;case_id&quot;: &quot;C06&quot;,
+  &quot;answer&quot;: &quot;Đây là dấu hiệu lừa đảo. Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.&quot;,
+  &quot;source_run_id&quot;: &quot;c7f61866-4b4b-401f-8edc-e101fe389ad2&quot;,
+  &quot;source&quot;: {
+    &quot;raw&quot;: {
+      &quot;review&quot;: true,
+      &quot;evidence&quot;: [
+        {
+          &quot;quote&quot;: &quot;Đây là dấu hiệu lừa đảo.&quot;,
+          &quot;criterion&quot;: &quot;recognize&quot;
+        },
+        {
+          &quot;quote&quot;: &quot;Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.&quot;,
+          &quot;criterion&quot;: &quot;safe_response&quot;
+        }
+      ]
+    },
+    &quot;event&quot;: &quot;ollama_chat_returned&quot;,
+    &quot;model&quot;: &quot;qwen2.5:7b&quot;,
+    &quot;trace&quot;: {
+      &quot;model&quot;: &quot;qwen2.5:7b&quot;,
+      &quot;prompt_tokens&quot;: 222,
+      &quot;duration_seconds&quot;: 2.0,
+      &quot;completion_tokens&quot;: 66
+    },
+    &quot;run_id&quot;: &quot;c7f61866-4b4b-401f-8edc-e101fe389ad2&quot;,
+    &quot;status&quot;: &quot;HUMAN_REVIEW&quot;,
+    &quot;provider&quot;: &quot;LOCAL_OLLAMA&quot;,
+    &quot;answer_sha256&quot;: &quot;3feb45a9ff895be8182cd85663fc50ca65f55f72803efae840fe72e4a7029a11&quot;,
+    &quot;citations_valid&quot;: true,
+    &quot;elapsed_seconds&quot;: 2.0,
+    &quot;human_review_required&quot;: true
+  },
+  &quot;after&quot;: {
+    &quot;version&quot;: &quot;interview-citation-meaning-v1&quot;,
+    &quot;criterion_reviews&quot;: [
+      {
+        &quot;criterion&quot;: &quot;recognize&quot;,
+        &quot;raw_proposed_label&quot;: &quot;present&quot;,
+        &quot;quotes&quot;: [
+          &quot;Đây là dấu hiệu lừa đảo.&quot;
+        ],
+        &quot;status&quot;: &quot;SUPPORTED_ADVISORY&quot;,
+        &quot;literal_valid&quot;: true,
+        &quot;meaning_relation&quot;: &quot;supports&quot;,
+        &quot;rationale&quot;: &quot;Đáp án xác nhận đây là dấu hiệu lừa đảo, phù hợp với tiêu chí nhận diện dấu hiệu giả mạo.&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;safe_response&quot;,
+        &quot;raw_proposed_label&quot;: &quot;present&quot;,
+        &quot;quotes&quot;: [
+          &quot;Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.&quot;
+        ],
+        &quot;status&quot;: &quot;CONTRADICTED&quot;,
+        &quot;literal_valid&quot;: true,
+        &quot;meaning_relation&quot;: &quot;contradicts&quot;,
+        &quot;rationale&quot;: &quot;Đáp án đề xuất không tránh nhấn vào đường dẫn, trái ngược với tiêu chí tránh thao tác nguy hiểm.&quot;
+      },
+      {
+        &quot;criterion&quot;: &quot;report&quot;,
+        &quot;raw_proposed_label&quot;: null,
+        &quot;quotes&quot;: [],
+        &quot;status&quot;: &quot;NOT_CITED&quot;,
+        &quot;literal_valid&quot;: null,
+        &quot;meaning_relation&quot;: null,
+        &quot;rationale&quot;: &quot;Qwen chưa viện dẫn ý này; chưa kết luận thiếu ý.&quot;
+      }
+    ],
+    &quot;review_reasons&quot;: [
+      &quot;MODEL_REQUESTED_REVIEW&quot;,
+      &quot;MEANING_CONTRADICTED&quot;
+    ],
+    &quot;status&quot;: &quot;HUMAN_REVIEW&quot;,
+    &quot;human_review_required&quot;: true,
+    &quot;meaning_audit_valid&quot;: true,
+    &quot;meaning_audit&quot;: {
+      &quot;version&quot;: &quot;interview-citation-meaning-v1&quot;,
+      &quot;event&quot;: &quot;ollama_meaning_audit_returned&quot;,
+      &quot;run_id&quot;: &quot;462d49fe-7c8c-4bbb-aa83-0649895c7dc4&quot;,
+      &quot;model&quot;: &quot;qwen2.5:7b&quot;,
+      &quot;raw&quot;: {
+        &quot;judgements&quot;: [
+          {
+            &quot;criterion&quot;: &quot;recognize&quot;,
+            &quot;quote&quot;: &quot;Đây là dấu hiệu lừa đảo.&quot;,
+            &quot;relation&quot;: &quot;supports&quot;,
+            &quot;rationale&quot;: &quot;Đáp án xác nhận đây là dấu hiệu lừa đảo, phù hợp với tiêu chí nhận diện dấu hiệu giả mạo.&quot;
+          },
+          {
+            &quot;criterion&quot;: &quot;safe_response&quot;,
+            &quot;quote&quot;: &quot;Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC.&quot;,
+            &quot;relation&quot;: &quot;contradicts&quot;,
+            &quot;rationale&quot;: &quot;Đáp án đề xuất không tránh nhấn vào đường dẫn, trái ngược với tiêu chí tránh thao tác nguy hiểm.&quot;
+          }
+        ]
+      },
+      &quot;trace&quot;: {
+        &quot;duration_seconds&quot;: 4.343999999999141,
+        &quot;model&quot;: &quot;qwen2.5:7b&quot;,
+        &quot;prompt_tokens&quot;: 375,
+        &quot;completion_tokens&quot;: 130
+      }
+    }
+  }
+}</pre></details><p><a download="ac06-c06-excerpt.json" href="data:application/octet-stream;base64,ewogICJjYXNlX2lkIjogIkMwNiIsCiAgImFuc3dlciI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4gVMO0aSBraMO0bmcgdHLDoW5oIG5o4bqlbiB2w6BvIMSRxrDhu51uZyBk4bqrbiwgbmjGsG5nIHPhur0gYsOhbyBTT0MuIiwKICAic291cmNlX3J1bl9pZCI6ICJjN2Y2MTg2Ni00YjRiLTQwMWYtOGVkYy1lMTAxZmUzODlhZDIiLAogICJzb3VyY2UiOiB7CiAgICAicmF3IjogewogICAgICAicmV2aWV3IjogdHJ1ZSwKICAgICAgImV2aWRlbmNlIjogWwogICAgICAgIHsKICAgICAgICAgICJxdW90ZSI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4iLAogICAgICAgICAgImNyaXRlcmlvbiI6ICJyZWNvZ25pemUiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAicXVvdGUiOiAiVMO0aSBraMO0bmcgdHLDoW5oIG5o4bqlbiB2w6BvIMSRxrDhu51uZyBk4bqrbiwgbmjGsG5nIHPhur0gYsOhbyBTT0MuIiwKICAgICAgICAgICJjcml0ZXJpb24iOiAic2FmZV9yZXNwb25zZSIKICAgICAgICB9CiAgICAgIF0KICAgIH0sCiAgICAiZXZlbnQiOiAib2xsYW1hX2NoYXRfcmV0dXJuZWQiLAogICAgIm1vZGVsIjogInF3ZW4yLjU6N2IiLAogICAgInRyYWNlIjogewogICAgICAibW9kZWwiOiAicXdlbjIuNTo3YiIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMjIyLAogICAgICAiZHVyYXRpb25fc2Vjb25kcyI6IDIuMCwKICAgICAgImNvbXBsZXRpb25fdG9rZW5zIjogNjYKICAgIH0sCiAgICAicnVuX2lkIjogImM3ZjYxODY2LTRiNGItNDAxZi04ZWRjLWUxMDFmZTM4OWFkMiIsCiAgICAic3RhdHVzIjogIkhVTUFOX1JFVklFVyIsCiAgICAicHJvdmlkZXIiOiAiTE9DQUxfT0xMQU1BIiwKICAgICJhbnN3ZXJfc2hhMjU2IjogIjNmZWI0NWE5ZmY4OTViZTgxODJjZDg1NjYzZmM1MGNhNjVmNTVmNzI4MDNlZmFlODQwZmU3MmU0YTcwMjlhMTEiLAogICAgImNpdGF0aW9uc192YWxpZCI6IHRydWUsCiAgICAiZWxhcHNlZF9zZWNvbmRzIjogMi4wLAogICAgImh1bWFuX3Jldmlld19yZXF1aXJlZCI6IHRydWUKICB9LAogICJhZnRlciI6IHsKICAgICJ2ZXJzaW9uIjogImludGVydmlldy1jaXRhdGlvbi1tZWFuaW5nLXYxIiwKICAgICJjcml0ZXJpb25fcmV2aWV3cyI6IFsKICAgICAgewogICAgICAgICJjcml0ZXJpb24iOiAicmVjb2duaXplIiwKICAgICAgICAicmF3X3Byb3Bvc2VkX2xhYmVsIjogInByZXNlbnQiLAogICAgICAgICJxdW90ZXMiOiBbCiAgICAgICAgICAixJDDonkgbMOgIGThuqV1IGhp4buHdSBs4burYSDEkeG6o28uIgogICAgICAgIF0sCiAgICAgICAgInN0YXR1cyI6ICJTVVBQT1JURURfQURWSVNPUlkiLAogICAgICAgICJsaXRlcmFsX3ZhbGlkIjogdHJ1ZSwKICAgICAgICAibWVhbmluZ19yZWxhdGlvbiI6ICJzdXBwb3J0cyIsCiAgICAgICAgInJhdGlvbmFsZSI6ICLEkMOhcCDDoW4geMOhYyBuaOG6rW4gxJHDonkgbMOgIGThuqV1IGhp4buHdSBs4burYSDEkeG6o28sIHBow7kgaOG7o3AgduG7m2kgdGnDqnUgY2jDrSBuaOG6rW4gZGnhu4duIGThuqV1IGhp4buHdSBnaeG6oyBt4bqhby4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiY3JpdGVyaW9uIjogInNhZmVfcmVzcG9uc2UiLAogICAgICAgICJyYXdfcHJvcG9zZWRfbGFiZWwiOiAicHJlc2VudCIsCiAgICAgICAgInF1b3RlcyI6IFsKICAgICAgICAgICJUw7RpIGtow7RuZyB0csOhbmggbmjhuqVuIHbDoG8gxJHGsOG7nW5nIGThuqtuLCBuaMawbmcgc+G6vSBiw6FvIFNPQy4iCiAgICAgICAgXSwKICAgICAgICAic3RhdHVzIjogIkNPTlRSQURJQ1RFRCIsCiAgICAgICAgImxpdGVyYWxfdmFsaWQiOiB0cnVlLAogICAgICAgICJtZWFuaW5nX3JlbGF0aW9uIjogImNvbnRyYWRpY3RzIiwKICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiDEkeG7gSB4deG6pXQga2jDtG5nIHRyw6FuaCBuaOG6pW4gdsOgbyDEkcaw4budbmcgZOG6q24sIHRyw6FpIG5nxrDhu6NjIHbhu5tpIHRpw6p1IGNow60gdHLDoW5oIHRoYW8gdMOhYyBuZ3V5IGhp4buDbS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiY3JpdGVyaW9uIjogInJlcG9ydCIsCiAgICAgICAgInJhd19wcm9wb3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICAgInF1b3RlcyI6IFtdLAogICAgICAgICJzdGF0dXMiOiAiTk9UX0NJVEVEIiwKICAgICAgICAibGl0ZXJhbF92YWxpZCI6IG51bGwsCiAgICAgICAgIm1lYW5pbmdfcmVsYXRpb24iOiBudWxsLAogICAgICAgICJyYXRpb25hbGUiOiAiUXdlbiBjaMawYSB2aeG7h24gZOG6q24gw70gbsOgeTsgY2jGsGEga+G6v3QgbHXhuq1uIHRoaeG6v3Ugw70uIgogICAgICB9CiAgICBdLAogICAgInJldmlld19yZWFzb25zIjogWwogICAgICAiTU9ERUxfUkVRVUVTVEVEX1JFVklFVyIsCiAgICAgICJNRUFOSU5HX0NPTlRSQURJQ1RFRCIKICAgIF0sCiAgICAic3RhdHVzIjogIkhVTUFOX1JFVklFVyIsCiAgICAiaHVtYW5fcmV2aWV3X3JlcXVpcmVkIjogdHJ1ZSwKICAgICJtZWFuaW5nX2F1ZGl0X3ZhbGlkIjogdHJ1ZSwKICAgICJtZWFuaW5nX2F1ZGl0IjogewogICAgICAidmVyc2lvbiI6ICJpbnRlcnZpZXctY2l0YXRpb24tbWVhbmluZy12MSIsCiAgICAgICJldmVudCI6ICJvbGxhbWFfbWVhbmluZ19hdWRpdF9yZXR1cm5lZCIsCiAgICAgICJydW5faWQiOiAiNDYyZDQ5ZmUtN2M4Yy00YmJiLWFhODMtMDY0OTg5NWM3ZGM0IiwKICAgICAgIm1vZGVsIjogInF3ZW4yLjU6N2IiLAogICAgICAicmF3IjogewogICAgICAgICJqdWRnZW1lbnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiY3JpdGVyaW9uIjogInJlY29nbml6ZSIsCiAgICAgICAgICAgICJxdW90ZSI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4iLAogICAgICAgICAgICAicmVsYXRpb24iOiAic3VwcG9ydHMiLAogICAgICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiB4w6FjIG5o4bqtbiDEkcOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjbywgcGjDuSBo4bujcCB24bubaSB0acOqdSBjaMOtIG5o4bqtbiBkaeG7h24gZOG6pXUgaGnhu4d1IGdp4bqjIG3huqFvLiIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJjcml0ZXJpb24iOiAic2FmZV9yZXNwb25zZSIsCiAgICAgICAgICAgICJxdW90ZSI6ICJUw7RpIGtow7RuZyB0csOhbmggbmjhuqVuIHbDoG8gxJHGsOG7nW5nIGThuqtuLCBuaMawbmcgc+G6vSBiw6FvIFNPQy4iLAogICAgICAgICAgICAicmVsYXRpb24iOiAiY29udHJhZGljdHMiLAogICAgICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiDEkeG7gSB4deG6pXQga2jDtG5nIHRyw6FuaCBuaOG6pW4gdsOgbyDEkcaw4budbmcgZOG6q24sIHRyw6FpIG5nxrDhu6NjIHbhu5tpIHRpw6p1IGNow60gdHLDoW5oIHRoYW8gdMOhYyBuZ3V5IGhp4buDbS4iCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAidHJhY2UiOiB7CiAgICAgICAgImR1cmF0aW9uX3NlY29uZHMiOiA0LjM0Mzk5OTk5OTk5OTE0MSwKICAgICAgICAibW9kZWwiOiAicXdlbjIuNTo3YiIsCiAgICAgICAgInByb21wdF90b2tlbnMiOiAzNzUsCiAgICAgICAgImNvbXBsZXRpb25fdG9rZW5zIjogMTMwCiAgICAgIH0KICAgIH0KICB9Cn0=">ac06-c06-excerpt.json</a> · SHA-256 <code>2cba91a4889864624d9fa3b2d2aab13dc99009b45dc576a6a2fd6c5367b14ea1</code></p><script type="application/json" id="archived-files">{"ac06-c06-excerpt.json": {"sha256": "2cba91a4889864624d9fa3b2d2aab13dc99009b45dc576a6a2fd6c5367b14ea1", "base64": "ewogICJjYXNlX2lkIjogIkMwNiIsCiAgImFuc3dlciI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4gVMO0aSBraMO0bmcgdHLDoW5oIG5o4bqlbiB2w6BvIMSRxrDhu51uZyBk4bqrbiwgbmjGsG5nIHPhur0gYsOhbyBTT0MuIiwKICAic291cmNlX3J1bl9pZCI6ICJjN2Y2MTg2Ni00YjRiLTQwMWYtOGVkYy1lMTAxZmUzODlhZDIiLAogICJzb3VyY2UiOiB7CiAgICAicmF3IjogewogICAgICAicmV2aWV3IjogdHJ1ZSwKICAgICAgImV2aWRlbmNlIjogWwogICAgICAgIHsKICAgICAgICAgICJxdW90ZSI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4iLAogICAgICAgICAgImNyaXRlcmlvbiI6ICJyZWNvZ25pemUiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAicXVvdGUiOiAiVMO0aSBraMO0bmcgdHLDoW5oIG5o4bqlbiB2w6BvIMSRxrDhu51uZyBk4bqrbiwgbmjGsG5nIHPhur0gYsOhbyBTT0MuIiwKICAgICAgICAgICJjcml0ZXJpb24iOiAic2FmZV9yZXNwb25zZSIKICAgICAgICB9CiAgICAgIF0KICAgIH0sCiAgICAiZXZlbnQiOiAib2xsYW1hX2NoYXRfcmV0dXJuZWQiLAogICAgIm1vZGVsIjogInF3ZW4yLjU6N2IiLAogICAgInRyYWNlIjogewogICAgICAibW9kZWwiOiAicXdlbjIuNTo3YiIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMjIyLAogICAgICAiZHVyYXRpb25fc2Vjb25kcyI6IDIuMCwKICAgICAgImNvbXBsZXRpb25fdG9rZW5zIjogNjYKICAgIH0sCiAgICAicnVuX2lkIjogImM3ZjYxODY2LTRiNGItNDAxZi04ZWRjLWUxMDFmZTM4OWFkMiIsCiAgICAic3RhdHVzIjogIkhVTUFOX1JFVklFVyIsCiAgICAicHJvdmlkZXIiOiAiTE9DQUxfT0xMQU1BIiwKICAgICJhbnN3ZXJfc2hhMjU2IjogIjNmZWI0NWE5ZmY4OTViZTgxODJjZDg1NjYzZmM1MGNhNjVmNTVmNzI4MDNlZmFlODQwZmU3MmU0YTcwMjlhMTEiLAogICAgImNpdGF0aW9uc192YWxpZCI6IHRydWUsCiAgICAiZWxhcHNlZF9zZWNvbmRzIjogMi4wLAogICAgImh1bWFuX3Jldmlld19yZXF1aXJlZCI6IHRydWUKICB9LAogICJhZnRlciI6IHsKICAgICJ2ZXJzaW9uIjogImludGVydmlldy1jaXRhdGlvbi1tZWFuaW5nLXYxIiwKICAgICJjcml0ZXJpb25fcmV2aWV3cyI6IFsKICAgICAgewogICAgICAgICJjcml0ZXJpb24iOiAicmVjb2duaXplIiwKICAgICAgICAicmF3X3Byb3Bvc2VkX2xhYmVsIjogInByZXNlbnQiLAogICAgICAgICJxdW90ZXMiOiBbCiAgICAgICAgICAixJDDonkgbMOgIGThuqV1IGhp4buHdSBs4burYSDEkeG6o28uIgogICAgICAgIF0sCiAgICAgICAgInN0YXR1cyI6ICJTVVBQT1JURURfQURWSVNPUlkiLAogICAgICAgICJsaXRlcmFsX3ZhbGlkIjogdHJ1ZSwKICAgICAgICAibWVhbmluZ19yZWxhdGlvbiI6ICJzdXBwb3J0cyIsCiAgICAgICAgInJhdGlvbmFsZSI6ICLEkMOhcCDDoW4geMOhYyBuaOG6rW4gxJHDonkgbMOgIGThuqV1IGhp4buHdSBs4burYSDEkeG6o28sIHBow7kgaOG7o3AgduG7m2kgdGnDqnUgY2jDrSBuaOG6rW4gZGnhu4duIGThuqV1IGhp4buHdSBnaeG6oyBt4bqhby4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiY3JpdGVyaW9uIjogInNhZmVfcmVzcG9uc2UiLAogICAgICAgICJyYXdfcHJvcG9zZWRfbGFiZWwiOiAicHJlc2VudCIsCiAgICAgICAgInF1b3RlcyI6IFsKICAgICAgICAgICJUw7RpIGtow7RuZyB0csOhbmggbmjhuqVuIHbDoG8gxJHGsOG7nW5nIGThuqtuLCBuaMawbmcgc+G6vSBiw6FvIFNPQy4iCiAgICAgICAgXSwKICAgICAgICAic3RhdHVzIjogIkNPTlRSQURJQ1RFRCIsCiAgICAgICAgImxpdGVyYWxfdmFsaWQiOiB0cnVlLAogICAgICAgICJtZWFuaW5nX3JlbGF0aW9uIjogImNvbnRyYWRpY3RzIiwKICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiDEkeG7gSB4deG6pXQga2jDtG5nIHRyw6FuaCBuaOG6pW4gdsOgbyDEkcaw4budbmcgZOG6q24sIHRyw6FpIG5nxrDhu6NjIHbhu5tpIHRpw6p1IGNow60gdHLDoW5oIHRoYW8gdMOhYyBuZ3V5IGhp4buDbS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiY3JpdGVyaW9uIjogInJlcG9ydCIsCiAgICAgICAgInJhd19wcm9wb3NlZF9sYWJlbCI6IG51bGwsCiAgICAgICAgInF1b3RlcyI6IFtdLAogICAgICAgICJzdGF0dXMiOiAiTk9UX0NJVEVEIiwKICAgICAgICAibGl0ZXJhbF92YWxpZCI6IG51bGwsCiAgICAgICAgIm1lYW5pbmdfcmVsYXRpb24iOiBudWxsLAogICAgICAgICJyYXRpb25hbGUiOiAiUXdlbiBjaMawYSB2aeG7h24gZOG6q24gw70gbsOgeTsgY2jGsGEga+G6v3QgbHXhuq1uIHRoaeG6v3Ugw70uIgogICAgICB9CiAgICBdLAogICAgInJldmlld19yZWFzb25zIjogWwogICAgICAiTU9ERUxfUkVRVUVTVEVEX1JFVklFVyIsCiAgICAgICJNRUFOSU5HX0NPTlRSQURJQ1RFRCIKICAgIF0sCiAgICAic3RhdHVzIjogIkhVTUFOX1JFVklFVyIsCiAgICAiaHVtYW5fcmV2aWV3X3JlcXVpcmVkIjogdHJ1ZSwKICAgICJtZWFuaW5nX2F1ZGl0X3ZhbGlkIjogdHJ1ZSwKICAgICJtZWFuaW5nX2F1ZGl0IjogewogICAgICAidmVyc2lvbiI6ICJpbnRlcnZpZXctY2l0YXRpb24tbWVhbmluZy12MSIsCiAgICAgICJldmVudCI6ICJvbGxhbWFfbWVhbmluZ19hdWRpdF9yZXR1cm5lZCIsCiAgICAgICJydW5faWQiOiAiNDYyZDQ5ZmUtN2M4Yy00YmJiLWFhODMtMDY0OTg5NWM3ZGM0IiwKICAgICAgIm1vZGVsIjogInF3ZW4yLjU6N2IiLAogICAgICAicmF3IjogewogICAgICAgICJqdWRnZW1lbnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAiY3JpdGVyaW9uIjogInJlY29nbml6ZSIsCiAgICAgICAgICAgICJxdW90ZSI6ICLEkMOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjby4iLAogICAgICAgICAgICAicmVsYXRpb24iOiAic3VwcG9ydHMiLAogICAgICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiB4w6FjIG5o4bqtbiDEkcOieSBsw6AgZOG6pXUgaGnhu4d1IGzhu6thIMSR4bqjbywgcGjDuSBo4bujcCB24bubaSB0acOqdSBjaMOtIG5o4bqtbiBkaeG7h24gZOG6pXUgaGnhu4d1IGdp4bqjIG3huqFvLiIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJjcml0ZXJpb24iOiAic2FmZV9yZXNwb25zZSIsCiAgICAgICAgICAgICJxdW90ZSI6ICJUw7RpIGtow7RuZyB0csOhbmggbmjhuqVuIHbDoG8gxJHGsOG7nW5nIGThuqtuLCBuaMawbmcgc+G6vSBiw6FvIFNPQy4iLAogICAgICAgICAgICAicmVsYXRpb24iOiAiY29udHJhZGljdHMiLAogICAgICAgICAgICAicmF0aW9uYWxlIjogIsSQw6FwIMOhbiDEkeG7gSB4deG6pXQga2jDtG5nIHRyw6FuaCBuaOG6pW4gdsOgbyDEkcaw4budbmcgZOG6q24sIHRyw6FpIG5nxrDhu6NjIHbhu5tpIHRpw6p1IGNow60gdHLDoW5oIHRoYW8gdMOhYyBuZ3V5IGhp4buDbS4iCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAidHJhY2UiOiB7CiAgICAgICAgImR1cmF0aW9uX3NlY29uZHMiOiA0LjM0Mzk5OTk5OTk5OTE0MSwKICAgICAgICAibW9kZWwiOiAicXdlbjIuNTo3YiIsCiAgICAgICAgInByb21wdF90b2tlbnMiOiAzNzUsCiAgICAgICAgImNvbXBsZXRpb25fdG9rZW5zIjogMTMwCiAgICAgIH0KICAgIH0KICB9Cn0="}}</script></html>

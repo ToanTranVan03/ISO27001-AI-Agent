@@ -10,6 +10,14 @@
 
 Video trình bày cách Agent chọn công cụ, thu thêm bằng chứng và đề nghị khắc phục. Người xem có thể lần từ kết luận về báo cáo, nguồn và biên nhận trước–sau.
 
+[Bắt đầu bảo vệ và mở minh chứng ngoại tuyến](docs/defense/start.html). Sau khi clone, chạy từ gốc repo để mở trang trên Edge; các bản lưu T01/T02, C06, A.8.13 và PDF/Excel không cần API hoặc dữ liệu `work/` cũ:
+
+```powershell
+Start-Process msedge.exe (Resolve-Path 'docs/defense/start.html').Path
+```
+
+Liên kết ứng dụng trên trang dùng DB lab đã giữ ở máy trình bày. Để chạy đánh giá mới, dùng lệnh demo tổng hợp bên dưới; bản lưu không tạo lượt mới hoặc quyết định thay con người.
+
 ## Mục tiêu và phạm vi
 
 Hệ thống hỗ trợ người đánh giá thu thập bằng chứng, kiểm tra tiêu chí, theo dõi khắc phục và lập bản tuyên bố áp dụng dự thảo (SoA). Phạm vi quản lý gồm **56 control**, chia thành 8 control về con người (A.6), 14 về vật lý (A.7) và 34 về công nghệ (A.8). Các lượt demo kiểm chứng những tiêu chí đại diện trên lab cô lập. [Ma trận 56 control](docs/MA_TRAN_56_CONTROL.md)

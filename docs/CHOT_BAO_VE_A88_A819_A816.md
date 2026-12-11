@@ -1,5 +1,29 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+## Bàn giao cuối · đối chiếu main 2d94963 · 11/12/2026
+
+**[Bắt đầu bảo vệ](defense/start.html)** → mở luồng A.8.8 trên ứng dụng, hoặc chọn minh chứng đã lưu không cần API. Trang T01/T02, C06, hai cặp khôi phục A.8.13 và hai lượt ReAct nay nằm trong repo; không cần thư mục `work/` của máy cũ. Nguồn/trace có thể tải lại đúng byte và SHA-256. Đây là bản lưu các lượt đã chạy, không phải lượt Qwen hoặc thẩm định mới.
+
+```powershell
+Start-Process msedge.exe (Resolve-Path 'docs/defense/start.html').Path
+```
+
+### Em biết Agent đánh giá đúng hay sai bằng cách nào?
+
+> “Em đối chiếu từng kết luận với nguồn và rubric đã khóa, rồi tách đề xuất Qwen khỏi quyết định VERIFY. T01 đo trước hạn nên Đạt; T02 đo đúng lúc danh mục hết hạn, Qwen vẫn đề xuất Đạt nhưng VERIFY đổi thành Chưa đủ bằng chứng. Trên năm ca lab, cùng mười tiêu chí, Qwen khớp 7/10 và VERIFY mới 10/10 theo đáp án thiết kế. Hồ sơ vá OS chỉ có dữ liệu container thì vẫn thiếu bằng chứng cho VM. Đây là đối chiếu lab; mức đồng ý chuyên gia được tính riêng khi có phiếu hợp lệ.”
+
+| Ca và đường bấm trên Edge | Agent đã thấy và đề xuất đầu | Căn cứ quyết định kết quả cuối | Mẫu số, nguồn đối chiếu |
+| --- | --- | --- | --- |
+| [T01 · đúng](defense/a819-catalog-archive.html#T01) → **Nguồn thực sự đưa vào mô hình** → **Đề xuất Qwen, viện dẫn, VERIFY cũ/mới và trace** | Kiểm kê `base-files 12.4+deb12u15`, đúng tài sản `debian-holdout-42`; danh mục cho phép phiên bản đó. Qwen: Đạt. | `effective_at <= finished_at < expires_at`: đo trước hạn một microgiây, VERIFY giữ Đạt. | T01 là một ca trong 5 ca tổng hợp × 2 tiêu chí; dữ liệu, rubric và đáp án khóa trước chạy, tải ở cuối trang. |
+| [T02 · Qwen sai, VERIFY phát hiện](defense/a819-catalog-archive.html#T02) → chỉ `finished_at` và `expires_at` → mở trace | Cùng phạm vi/gói/danh mục; Qwen và VERIFY cũ ghi Đạt. | Đo đúng `2026-12-08T13:00:00+00:00`, bằng thời điểm hết hạn. Không có danh mục còn hiệu lực khác, VERIFY mới ghi Chưa đủ bằng chứng; giữ nguyên đề xuất Qwen gốc. | Cùng 10 tiêu chí: Qwen **7/10**, VERIFY cũ **7/10**, VERIFY mới **10/10**. Riêng danh mục **2/5 → 5/5**, quyền ghi **5/5** ở cả ba cột. |
+| [A.8.8 · chưa đủ bằng chứng](defense/a88-criterion-archive.html#os_patch_verification) → **Mở phép đọc gốc** | Lượt `a8cb2edc…` có phiên bản gói/nhận diện container, không có bộ hồ sơ vá trên VM. Qwen lần đầu đề xuất Không đạt cho vá OS. | `criterion_rubric_mismatch` chặn đề xuất đầu; nguồn không đủ để xác định bản vá vắng mặt trên VM hợp lệ. Lần sửa và kết luận cuối: Chưa đủ bằng chứng. | Codex chấm kỹ thuật **2/2** tiêu chí, không phải chuyên gia. Phiếu thử nhận **2/2**, cố ý đồng ý **1/2**; nhãn độc lập thật **0/2**, mức đồng ý trống. |
+
+**Đường chính đã mở lại trên Edge:** lượt `17260523-43c4-4b3b-b8da-63e8c7b780ff` → phát hiện `fc582718-ac39-4cff-ad04-d0d3242bfc89` → đầu việc `08fff1c9-7d24-49dd-a9b1-86588b443478` → phê duyệt → biên nhận `1.0.0 → 1.1.0` cùng đích Linux → `REQUEST_REVIEW` → người xác minh ghi **Cải thiện một phần / REWORK**. PDF và Excel tải mới khớp mã đầu việc, phiên bản, nguồn sau, người xác minh và kết luận. Hồ sơ cũ chưa lưu snapshot nguồn hiển thị đúng thiếu hụt, không tạo snapshot hồi tố.
+
+**Dự phòng mở thêm:** [C06: đúng chữ, sai nghĩa](defense/ac06-c06-archive.html) giữ `HUMAN_REVIEW`, ý `report` chưa viện dẫn không suy thành absent; [A.8.13: cặp khớp/sai khác](defense/a813-restore-archive.html) có mã bản sao riêng, tải được tệp dữ liệu và biên nhận để so hash. Các ca lab không thay thẩm định vận hành. Bộ PDF/Excel dự phòng trong repo và video **4 phút 54,36 giây** giữ nguyên.
+
+**Kết quả kiểm tra trạng thái:** AC06 **0/27** nhãn chuyên gia; A.8.8 **0/2**, tỷ lệ và thời lượng chuyên gia trống. Checklist **11/15 PASS**; điều kiện bốn mục còn mở ở [bảng nghiệm thu](ACCEPTANCE.md#điều-kiện-còn-lại-của-bốn-mục-ac--rà-trên-9e27d41). zlib1g vẫn Chờ xác minh, 0 kết luận và 6 tài liệu tham chiếu không đổi hash. Đợt chính: 19/56 có nguồn ngoài preset, 18/56 đọc được, 37/56 thiếu nguồn, 0 thẩm định hiện hành, 0 quyết định áp dụng, SoA dự thảo. Không có đầu vào mới để thay kết luận. Hoãn diễn tập/bấm giờ của Toàn.
+
 **Mở thêm khi thầy hỏi về viện dẫn · 11/12:** [AC06 C06 gốc](http://127.0.0.1:54166/#view=company&assessment=7178c606-6450-43e4-a047-c3b7a95d95d3&employeeRequest=4ab65962-638d-48f4-8153-e2f872ad055c) → [N02 mới trên React](http://127.0.0.1:56785/#view=company&assessment=eb27fb98-d0de-46f0-932c-9c2790cb165c&employeeRequest=df7a13f1-056d-4177-a05e-16fe8217f105) → [A.8.8, báo cáo lưu trữ không cần API](defense/a88-criterion-archive.html#os_patch_verification). Không đổi đường demo chính hoặc video dự phòng; thời gian Toàn diễn tập vẫn để trống.
 
 | Bấm ở đâu | Nói trong khoảng 20–30 giây | Bằng chứng cần chỉ |
@@ -118,7 +142,7 @@ Mở khi thầy hỏi về M4. Các mốc tính từ lúc bắt đầu trả l�
 
 Nếu thầy hỏi mẫu số, chỉ **9/9 báo thiếu đúng** ở cả hai lượt trên ca thật sự thiếu trường hoặc có nguồn mâu thuẫn. Trong **21 ca áp dụng và đủ bằng chứng**, báo thiếu nhầm giảm từ **3/21 xuống 1/21**. Sáu ca ngoài phạm vi được đếm riêng. Bộ 120 ca dùng kiểm tra hồi quy sau sửa. Bộ 36 ca mới đã khóa snapshot, rubric và đáp án trước khi chạy, dùng cùng Qwen và cấu hình. [Bảng hồi quy 120 ca](HOI_QUY_CONG_M4_91211.md) · [Bảng 36 ca và ba SHA-256](DOI_CHIEU_M4_TRUOC_SAU_91216.md) · [Trace H08 trước sửa](defense/m4-91211-audit.json#L289)
 
-**Khi thầy hỏi Agent có thể quay lại sau VERIFY không (20–30 giây).** Mở `work/post-verify-20261205/doi-chieu-edge.html` trên Edge, chọn **Có hướng dẫn dừng sớm** và bung ảnh mục **Các bước thu bằng chứng** của lượt `5ae5ab4e-45cc-46cb-9233-03421582b2f6`. Chỉ lần đọc **1. Đọc biên nhận kiểm tra**, mốc **VERIFY · Quay lại thu bằng chứng**, rồi lần đọc **2. Đo phiên bản gói Debian · A.8.8**, nguồn `LIVE-A88-d5d9ba1ea8187a4b148b` và dòng **Đánh giá lại với nguồn mới**.
+**Khi thầy hỏi Agent có thể quay lại sau VERIFY không (20–30 giây).** Mở [hai lượt ReAct đã lưu trong repo](defense/a88-react-archive.html) trên Edge, chọn **Lượt thử có hướng dẫn dừng sớm** và xem bảng lần gọi công cụ cùng **Trace gốc, quyết định dừng/quay lại và nguồn** của lượt `5ae5ab4e-45cc-46cb-9233-03421582b2f6`. Chỉ dòng **1. Trước VERIFY**, công cụ **Đọc biên nhận kiểm tra**, rồi dòng **2. Sau VERIFY**, công cụ **Đo phiên bản gói Debian** và nguồn `LIVE-A88-d5d9ba1ea8187a4b148b`. Trong trace, chỉ sự kiện `REACT RESUME` có `event=started` để giải thích căn cứ quay lại; kết quả từng tiêu chí ghi phần còn thiếu sau đánh giá lại.
 
 > Ở ca thử có hướng dẫn dừng sớm, Agent đọc biên nhận rồi chuyển sang VERIFY. Khi VERIFY báo thiếu, Agent gọi thêm công cụ đo phiên bản gói Debian. Nguồn LIVE bổ sung cho biết gói đang cài. Hai tiêu chí vẫn chưa đủ bằng chứng vì còn thiếu lịch sử quét đúng kỳ và hồ sơ đo trước sau khi vá trên cùng máy ảo.
 
@@ -128,7 +152,7 @@ Bản lưu mở trực tiếp sau khi DB thử đã dọn. Lượt Edge cấu h�
 
 ### Đoạn nói 20 giây về hiệu lực danh mục
 
-Mở `work/a819-holdout-1208/first/compare-catalogs.html` trong Edge. Chỉ cùng `effective_at` và `expires_at` ở hai bên, rồi chỉ `finished_at` và nhãn **Sau VERIFY**. [Kết quả bộ ca mới và lệnh tạo lại trang](NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md#nghiệm-thu-trên-năm-ca-mới-về-hiệu-lực-danh-mục--08122026)
+Mở [T01/T02 đã lưu trong repo](defense/a819-catalog-archive.html) bằng Edge (không cần API). Chỉ cùng `effective_at` và `expires_at` ở hai bên, rồi chỉ `finished_at` và nhãn **VERIFY mới**. [Kết quả bộ ca mới và lệnh tạo lại trang](NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md#nghiệm-thu-trên-năm-ca-mới-về-hiệu-lực-danh-mục--08122026)
 
 > “Hai ca cùng danh mục. Trước hạn một microgiây thì Đạt, đúng lúc hết hạn thì Chưa đủ bằng chứng. Trên cùng năm ca tổng hợp, Qwen gốc khớp 7/10, VERIFY cũ 7/10, VERIFY mới 10/10 tiêu chí.”
 
@@ -140,7 +164,7 @@ Dùng lời ở mốc **2:30–3:10**. Trong **Tài liệu tham chiếu · 6**, 
 
 ### Minh chứng mở thêm khi thầy hỏi
 
-- **A.8.13** · Chỉ mã bản sao, kết quả khôi phục và dấu vết khi thẩm định cũ cần rà lại. [Hồ sơ A.8.13 và SoA lab](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md)
+- **A.8.13** · [Mở cặp tệp khớp/sai khác](defense/a813-restore-archive.html), chỉ mã bản sao riêng, hash dữ liệu và hash JSON biên nhận; sau đó xem dấu vết khi thẩm định cũ cần rà lại. [Hồ sơ A.8.13 và SoA lab](NGHIEM_THU_THAM_DINH_LAI_A813_1201.md)
 - **A.8.15** · Chỉ cùng mã sự kiện ở log nguồn và biên nhận máy thu, rồi mở dòng SoA. [Hồ sơ giao nhận log và SoA lab](NGHIEM_THU_NHAT_KY_A815_1201.md#từ-sự-kiện-máy-thu-đến-dòng-soa--08122026)
 - **A.6.3/A.6.8** · Mở báo cáo đã lưu để chỉ lần đầu 1/3 ý, kiểm tra lại 3/3 ý và thẩm định của người đánh giá thử. [Báo cáo đào tạo tổng hợp](defense/a63-a68-training-report.json) · [Biên bản nghiệm thu](NGHIEM_THU_DAO_TAO_A63_A68.md)
 
