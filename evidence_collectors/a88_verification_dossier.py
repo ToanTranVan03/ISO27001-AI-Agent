@@ -224,7 +224,7 @@ def build_periodic_scan_dossier(
         parsed_times.append(obs_dt)
 
         digest = str(scan.get("sha256", ""))
-        if len(digest) != 64 or digest in seen_hashes:
+        if len(digest) != 64 or any(c not in '0123456789abcdefABCDEF' for c in digest) or digest in seen_hashes:
             raise ValueError(f"Kỳ quét #{idx} thiếu SHA-256 hợp lệ hoặc bị trùng bản ghi.")
         seen_hashes.add(digest)
         normalized_scans.append(
@@ -234,7 +234,7 @@ def build_periodic_scan_dossier(
                 "observed_at": obs_str,
                 "package_count": int(scan.get("package_count", 0)),
                 "matched_advisories": int(scan.get("matched_advisories", 0)),
-                "on_schedule": bool(scan.get("on_schedule", True)),
+                "on_schedule": scan.get("on_schedule") is True,
                 "sha256": digest,
             }
         )
@@ -244,6 +244,9 @@ def build_periodic_scan_dossier(
     dossier: dict[str, Any] = {
         "protocol": DOSSIER_PROTOCOL,
         "kind": "a88_periodic_scan_history",
+        "is_synthetic": True,
+        "value_origin": "SCRIPTED_FIXTURE_NOT_MEASURED",
+        "source_files_validated": False,
         "asset_id": asset_id,
         "cadence_policy": cadence_policy,
         "advisory_source": advisory_source,
@@ -252,7 +255,7 @@ def build_periodic_scan_dossier(
             "Dùng danh mục cảnh báo mô phỏng lab; cần ghép Debian Security Tracker "
             "khi đánh giá lỗ hổng thực tế."
             if is_simulated_advisory
-            else "Đối chiếu snapshot Debian Security Tracker chính thức có kiểm SHA-256."
+            else "Tên nguồn do bên gọi cung cấp; fixture không đọc hoặc xác minh snapshot gốc."
         ),
         "total_periods": len(normalized_scans),
         "on_schedule_periods": on_schedule_count,

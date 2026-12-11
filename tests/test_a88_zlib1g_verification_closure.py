@@ -20,6 +20,23 @@ from evidence_collectors.a88_verification_dossier import (
 ASSESSMENT_ID = "fffffff0-1211-4000-8000-000000000088"
 
 
+def test_periodic_fixture_is_not_measured_history(tmp_path):
+    scans = [dict(asset_id='SIM', observed_at=f'2026-12-{day}T06:00:00+00:00',
+                  sha256=str(i)*64) for i, day in [(1, '04'), (2, '05')]]
+    result = build_periodic_scan_dossier(tmp_path, asset_id='SIM', cadence_policy='fixture',
+                                        advisory_source='provided', is_simulated_advisory=False,
+                                        scans=scans)
+    raw = json.loads(Path(result['file']).read_text(encoding='utf8'))
+    assert raw['is_synthetic'] is True
+    assert raw['source_files_validated'] is False
+    assert result['on_schedule_periods'] == 0
+    assert result['ready_for_review'] is False
+    scans[0]['sha256'] = 'z'*64
+    with pytest.raises(ValueError, match='SHA-256'):
+        build_periodic_scan_dossier(tmp_path, asset_id='SIM', cadence_policy='fixture',
+                                   advisory_source='provided', is_simulated_advisory=True, scans=scans)
+
+
 def _setup_awaiting_zlib1g_finding() -> tuple[dict, str, dict, dict]:
     baseline_ev = {
         "evidence_id": "SIM-A88-BEFORE",

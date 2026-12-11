@@ -44,6 +44,8 @@ Lấy parser và hàm kiểm payload của nhánh nguồn, tách thành `python 
 
 ## Phạm vi còn lại
 
+Rà cuối bổ sung fixture lịch quét: luôn `is_synthetic=true`, `source_files_validated=false`, không mặc định kỳ thiếu cờ là đúng lịch; hash nhập phải đủ 64 ký tự hex. Không suy từ hai dòng JSON do script cung cấp thành lịch sử thu thật. **5/5 test fixture A.8.8** đạt sau bổ sung; kết quả toàn bộ 807 bài ở dưới thuộc bản trước test hồi quy bổ sung này.
+
 Kiểm cuối trên toàn bộ diff tích hợp: **807 Python đạt, 8 PostgreSQL skip** tại lệnh mặc định; **27/27 JavaScript**, lint/build, Ruff và mypy 38 tệp đạt. Mỗi commit trước mục này đã đạt CI Ubuntu/Windows/integration; job integration chạy DB thử PostgreSQL và Playwright, không thay DB đợt chính. Không dùng số 798/300 giây trong báo cáo nhánh nguồn thay cho kết quả main.
 
 Không lấy commit/24 tệp nguyên khối. Không nhận hàm tự thẩm định và đóng zlib1g; không dùng nguồn sinh để gỡ thiếu hồ sơ vận hành, không coi preflight là đã đổi cấu hình VM. Gói 56 control hiện kiểm bằng CLI/thuần hàm và HTML ngoại tuyến, không tuyên bố đã thẩm định/phê duyệt trên React của đợt chính. Nhãn chuyên gia AC06/A.8.8, nguồn ISO hợp lệ và quyền VM vẫn là điều kiện bên ngoài. Không đưa phiếu cá nhân hoặc nhật ký riêng vào commit.
