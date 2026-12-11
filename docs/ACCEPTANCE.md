@@ -1,5 +1,7 @@
 # Nghiệm thu bản mô phỏng
 
+[Bổ sung hai phiên chấm mù bằng model thứ hai](DOI_CHIEU_MODEL_CHAM_MU_1211.md): gpt-6.2-astra chấm 27/27 ý AC06 và 2/2 tiêu chí A.8.8 từ hai ZIP khóa, không nhận kết quả cũ. AC06 khớp từ khóa 27/27, Qwen 18/19; A.8.8 khớp Qwen lần đầu 1/2 và sau VERIFY 2/2. Đây là đánh giá model kỹ thuật, chưa chứng minh model cao cấp hơn hẳn hoặc thay nhãn chuyên gia; giữ 0/27, 0/2 và **11/15 PASS**. Các trạng thái và lịch sử bên dưới không được nâng bằng nhãn AI.
+
 [AC11 kiểm hiện trạng 11/12 và điều kiện gốc/phương án thay thế](AC11_PREFLIGHT_1211.md): hai preflight BLOCKED, Hyper-V từ chối quyền; test biên 10/10 không thay ca thực thi VM. Giữ AC11 BLOCKED và lịch sử trạng thái dưới đây.
 
 [AC06 đối chiếu nguyên văn điều kiện và phiếu tiếp nhận](AC06_NGUON_NGHIEM_THU_1211.md): chức năng phỏng vấn/retest đã có, gói 9 câu/27 ý do nhóm thiết kế; nhãn độc lập theo mục 9.2 vẫn thiếu. Không dùng câu “đánh giá người thật là tùy chọn” để bỏ điều kiện kiểm chứng chất lượng. Giữ IN_PROGRESS, chuyên gia 0/27.

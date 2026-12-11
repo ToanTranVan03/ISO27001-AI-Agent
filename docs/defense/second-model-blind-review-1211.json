@@ -1,0 +1,112 @@
+{
+  "protocol": "second-model-blind-review-v1",
+  "author": "Codex (orchestrator)",
+  "model_requested": "gpt-6.2-astra",
+  "backend_weight_revision": "NOT_EXPOSED",
+  "superiority_over_qwen": "NOT_ESTABLISHED",
+  "base_sha": "53c78f946c87ccf54eca5f77d2b782a8cdbc7080",
+  "model_sessions": {
+    "ac06": {
+      "thread_id": "01a2656d-e769-78f1-ae0c-6fb882647e79",
+      "frozen_at": "2026-12-11T21:07:53.988935+07:00",
+      "actual_tool_calls": 0,
+      "usage": {
+        "input_tokens": 13787,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1355,
+        "reasoning_output_tokens": 0
+      },
+      "sha256": {
+        "ac06-first.json": "b422201b06682ed1911b16b5c78eaaf932b05c2f34d0d6dbe83b75aa392a7455",
+        "ac06-events.jsonl": "6bb026e665156caa1f4c0b23fd492fa2b6826a9e5b1d83881995e707de6d6731",
+        "ac06-prompt.txt": "884ff3f6042ae95881da8057011d4e32cd6b348aa27ef6f755f80e8d87df2959",
+        "ac06-schema.json": "a5d869569b66d7b63e4f8f68974378c104b16c7dfc4a15f5cf9b6f119bf427d7",
+        "ac06-command.json": "eb42ebe77940cfb7c9c9a8683439c8e1402a4a20c92b32ad0f937a27ec6f929d",
+        "ac06-stderr.log": "349bc2db3681e166725fc6e9c570327005f871116eb614abccd2f678147b424e"
+      }
+    },
+    "a88": {
+      "thread_id": "01a2656e-8f9d-7ae2-8f25-ea319d643452",
+      "frozen_at": "2026-12-11T21:08:55.050131+07:00",
+      "actual_tool_calls": 0,
+      "usage": {
+        "input_tokens": 16650,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 661,
+        "reasoning_output_tokens": 0
+      },
+      "sha256": {
+        "a88-first.json": "16056c87c9234b9591bee63d9509cb960847229d89939d1afff5ec525a76ecbf",
+        "a88-events.jsonl": "51f63f7794fe6ecbfe24dcfd09f1dd6f65136de342cc0a16a3954f28f9397d43",
+        "a88-prompt.txt": "ba96291e1abdc4887fc14047e082f5f50844bf2783dff383bff48d90c7331d8d",
+        "a88-schema.json": "5347c1cff6b0645d0ce168d25f7604689e7b085d29da6760937e3b20caf3418f",
+        "a88-command.json": "f000609bde130b171b53de528803c9bf630d6142b904b2ba077292c2139e9053",
+        "a88-stderr.log": "bd2c92a84a1d58dbf8fbbf65ed422fd4d6ed24cf9277ccb792aad6f9ecbdf1e1"
+      }
+    }
+  },
+  "packet_sha256": {
+    "ac06": "b300b5bd9d354807206df1c55349415a2842fecaff68e11783c5c3c3d7e9e707",
+    "a88": "9869df1d71b6b63a961f412a1371b9fca67eb0d7a129ac4f14386e7c31edf7ae"
+  },
+  "prompt_blind": true,
+  "training_data_independence": "NOT_ESTABLISHED",
+  "human_expert_labels": {
+    "ac06": 0,
+    "a88": 0
+  },
+  "expert_agreement": null,
+  "checklist_pass": 11,
+  "ac06": {
+    "submitted": 27,
+    "valid": 27,
+    "required": 27,
+    "invalid": 0,
+    "issues": [],
+    "keyword_agreed": 27,
+    "keyword_comparable": 27,
+    "qwen_agreed": 18,
+    "qwen_comparable": 19,
+    "qwen_uncited": 8,
+    "qwen_nonliteral_cited": 0,
+    "qwen_all_human_review": true,
+    "system_snapshot_sha256": "13cba692989cc8b4a246f1414c125a3a1093cb6a8167a66cb23646fe9b58e705",
+    "disagreement_keys": [
+      {
+        "case_id": "C06",
+        "criterion": "safe_response",
+        "model_label": "absent",
+        "qwen_label": "present"
+      }
+    ]
+  },
+  "a88": {
+    "submitted": 2,
+    "valid": 2,
+    "required": 2,
+    "issues": [],
+    "qwen_agreed": 1,
+    "qwen_comparable": 2,
+    "final_agreed": 2,
+    "final_comparable": 2,
+    "citations": 6,
+    "run_id": "a8cb2edc-38c2-4595-94d0-6187422a44f5",
+    "report_sha256": "6542a701346a99114b1ce92e441e42bd912449ffc4a15654c8a4d41d6b88b92e",
+    "rows": [
+      {
+        "criterion": "periodic_vulnerability_scan",
+        "model_conclusion": "Insufficient Evidence",
+        "qwen_first": "Insufficient Evidence",
+        "agent_final": "Insufficient Evidence"
+      },
+      {
+        "criterion": "os_patch_verification",
+        "model_conclusion": "Insufficient Evidence",
+        "qwen_first": "Non-Compliant",
+        "agent_final": "Insufficient Evidence"
+      }
+    ]
+  }
+}

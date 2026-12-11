@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Hai phiên chấm mù bằng model thứ hai · 11/12/2026
+
+[Biên bản phương pháp và kết quả](DOI_CHIEU_MODEL_CHAM_MU_1211.md) · [Tổng hợp công khai/hash](defense/second-model-blind-review-1211.json). Nền 53c78f9; dùng tag gpt-6.2-astra qua tài khoản Codex/ChatGPT hiện có, hai phiên ephemeral ngoài repo, không lịch sử/bộ nhớ, tắt công cụ và project docs. Chỉ cấp nội dung hai ZIP khóa; ghi và khóa phản hồi đầu bằng SHA trước khi mở snapshot hệ thống. Hai event stream có turn.completed, không tool call; không sửa/lặp để chọn kết quả. Tag/backend revision được phân biệt, không tự tuyên bố cao cấp hơn Qwen hoặc chuyên gia.
+
+AC06 nhận 27/27 dòng/viện dẫn nguyên văn, khớp từ khóa 27/27 và đề xuất Qwen 18/19; tám ý chưa viện dẫn không suy thành absent. C06 mới chọn absent cho safe_response phủ định, khác đề xuất Qwen. A.8.8 nhận 2/2 dòng, sáu trường/giá trị viện dẫn đúng, hai nhãn đều Chưa đủ bằng chứng; khớp Qwen lần đầu 1/2, Agent sau VERIFY 2/2. CLI audit mới kiểm khóa/phiên và viện dẫn, không nhập kho chuyên gia hoặc ghi DB. Phiếu/prompt/raw response và nhật ký riêng ngoài Git; chuyên gia 0/27 và 0/2, checklist 11/15 giữ nguyên. Hoãn bấm giờ.
+
+Kiểm trên diff này: **854 Python đạt, 8 PostgreSQL skip** mặc định; **61/61** nhóm chấm mù/nhận phiếu/báo cáo đạt, Ruff và mypy 38 tệp đạt. Mười ba test mới là kiểm dữ liệu thử và hợp đồng chấm, không phải 13 phiếu thực. Báo cáo HTML giữ cùng nguồn Markdown/hash; chỉ bản tổng hợp và mã audit được đưa vào Git. Dùng tài khoản model hiện có, không tải model hoặc đổi cấu hình lab.
+
+Edge đã mở từ trang bắt đầu tới tổng hợp mới, bảng chi tiết cục bộ C06/ý phủ định, bất đồng A.8.8 và nguồn JSON đúng phạm vi; reload ngoại tuyến không lỗi. Hash hai phản hồi đầu vẫn khớp biên bản khóa. Bảng chi tiết/prompt và event stream ở work, không liên kết chúng từ bản công khai hoặc đưa vào kho chuyên gia.
+
 ## Chốt bản nộp kỹ thuật trên nền 284055d · 11/12/2026
 
 [Bản nộp mở trên Edge](defense/experiment-results.html) · [Trang bắt đầu](defense/start.html). Đọc lại bản chép 28/11 dòng 60–79 (02:09–03:06), Thoại 045 và đặc tả; chưa có yêu cầu đích danh Lynis/OpenSCAP trong nguồn hiện có. Làm rõ công cụ này là ứng viên trong phương án triển khai, dùng lại GNU Find 2/2 đúng phạm vi, không thay nhãn chuyên gia. Sửa phần phiên bản mở đầu báo cáo/trang bắt đầu để mốc cũ a7c3e66/2d94963 không bị hiểu là main hiện tại; giữ nguyên SHA chạy và artifact lịch sử.

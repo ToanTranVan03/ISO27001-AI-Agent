@@ -1,5 +1,7 @@
 # AC13 · nguồn điều kiện và đối chứng artifact ngày 11/12/2026
 
+[Bổ sung sau rà nguồn: hai phiên model chấm mù](DOI_CHIEU_MODEL_CHAM_MU_1211.md) trên nền 53c78f9: dùng gpt-6.2-astra qua Codex đã đăng nhập, khác Qwen và không nhận kết quả cũ. Có thêm đối chiếu model thực, nhưng không tự xác nhận model cao cấp hơn hẳn; A.8.8 đồng ý Qwen đầu 1/2, Agent cuối 2/2, chuyên gia vẫn 0/2. Phân biệt dữ kiện mới này với trạng thái môi trường Ollama ở lần rà nguồn phía dưới.
+
 Tác giả: **Codex**. [Kết quả tính lại đầy đủ](defense/ac13-artifact-audit-1211.json). Công cụ chỉ đọc artifact đã lưu, không gọi model, chạy benchmark mới, sửa nhãn hoặc ghi DB. **Cổng kiểm định của checklist nhóm vẫn IN_PROGRESS; chuyên gia A.8.8 0/2.**
 
 ## Nguồn gốc của điều kiện
@@ -53,4 +55,4 @@ Hai tiêu chí A.8.8 khóa tại lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` 
 
 Phép đọc gói trên snapshot container chỉ xác nhận gói/phiên bản/phạm vi container; không đo được chính sách/lịch sử quét định kỳ đúng phạm vi hoặc vá OS trên cùng VM được cấp quyền. [Nguồn gốc và trường thiếu của hai tiêu chí](defense/a88-criterion-archive.html). Công cụ không thể tạo ra hồ sơ chưa tồn tại; phép đo ứng dụng 1.0.0 → 1.1.0, đầu việc zlib1g và ca VM AC11 theo dõi riêng.
 
-**Kết luận hai lớp:** phần minh chứng kỹ thuật benchmark theo dòng AC13 mục 16 đã có và nay được tính lại từ artifact. Cổng kiểm định rộng hơn mà nhóm đang công bố còn thiếu đối chiếu ngoài hợp lệ và điều kiện nguồn chuẩn đã cam kết; vì vậy **AC13 của checklist hiện hành vẫn IN_PROGRESS, tổng 11/15 PASS**. Không tự đổi bảng cũ thành đạt toàn bộ bằng một cách tính mới. Theo góp ý thầy, phần đối chiếu ngoài và xác nhận thiết bị/model cụ thể chưa có căn cứ mới; theo checklist nhóm, bốn mục còn mở được ghi đúng điều kiện ở từng biên bản liên kết phía trên.
+**Kết luận hai lớp:** phần minh chứng kỹ thuật benchmark theo dòng AC13 mục 16 đã có và nay được tính lại từ artifact. Cổng kiểm định rộng hơn mà nhóm đang công bố còn thiếu nhãn chuyên gia hợp lệ và điều kiện nguồn chuẩn đã cam kết; vì vậy **AC13 của checklist hiện hành vẫn IN_PROGRESS, tổng 11/15 PASS**. Không tự đổi bảng cũ thành đạt toàn bộ bằng một cách tính mới. Theo góp ý thầy, đã có thêm phép đối chiếu bằng model mới như ghi ở đầu biên bản, nhưng mức năng lực cao hơn hẳn và thiết bị/model mà thầy muốn dùng chưa có xác nhận; theo checklist nhóm, bốn mục còn mở vẫn giữ đúng điều kiện riêng.

@@ -98,6 +98,17 @@ Qwen gắn cụm “Tôi không tránh nhấn…” vào `safe_response`; bộ n
 
 Các số AC06 **6/6 câu hồi quy, 3/3 câu mới, 3/3 cặp cùng nghĩa** đo theo đáp án thiết kế, không chứng minh độ chính xác ngữ nghĩa đối với chuyên gia. [Bộ câu và kết quả gốc](defense/training-ac06-vietnamese.json). Phỏng vấn, học bài và trả lời lại là actor mô phỏng; không suy tác động hành vi của nhân viên thật.
 
+### Kiểm định chéo bằng model thứ hai · 11/12
+
+[Phương pháp, hai phiên chấm mới và bất đồng](DOI_CHIEU_MODEL_CHAM_MU_1211.md) · [Tổng hợp và hash phản hồi đầu tiên](defense/second-model-blind-review-1211.json). Dùng **gpt-6.2-astra** qua Codex CLI/ChatGPT đã đăng nhập, hai phiên mới ngoài repo, không resume, tắt bộ nhớ/công cụ và không nạp tài liệu dự án. Dữ liệu chấm chỉ là nội dung ZIP đã khóa và hướng dẫn định dạng trung tính; không cấp đáp án, kết quả Qwen/VERIFY hay phiếu Codex cũ. Cả hai phản hồi đầu được khóa SHA trước khi đối chiếu, event stream ghi **0 tool call**. Đây là chấm mù theo đầu vào phiên; không khẳng định độc lập về dữ liệu huấn luyện hoặc model chính xác hơn Qwen. Backend không công bố revision trọng số.
+
+| Bộ chấm | Độ phủ có viện dẫn kiểm được | So với hệ thống đã lưu | Phần không được gộp |
+| --- | --- | --- | --- |
+| AC06, 9 câu × 3 ý | **27/27** dòng, không thiếu/trùng, 27/27 trích dẫn nguyên văn | Model thứ hai khớp từ khóa **27/27**, khớp đề xuất Qwen **18/19** ý so được. C06/safe_response: model mới `absent`, Qwen chiếu từ viện dẫn thành `present` dù câu nói “không tránh nhấn”. | **8** ý Qwen chưa viện dẫn giữ ngoài mẫu số 19; cả chín phản hồi vẫn HUMAN_REVIEW. Khớp chuỗi/nhãn không chứng minh độ đúng toàn bộ hoặc nhãn chuyên gia. |
+| A.8.8, lượt a8cb2edc | **2/2** dòng, **6/6** tệp/trường/giá trị viện dẫn khớp | Hai tiêu chí đều Chưa đủ bằng chứng; khớp Qwen lần đầu **1/2**, khớp Agent sau VERIFY **2/2**. Qwen ban đầu ghi Không đạt cho vá OS; model mới và VERIFY giữ thiếu hồ sơ VM. | Đây là độ phủ/đồng ý của model, không phải hai nhãn chuyên gia. Nguồn container không thay hồ sơ vá OS trên VM. |
+
+Hai gói và phiếu Codex cũ giữ nguyên; phản hồi/prompt/phiếu từng dòng mới giữ ngoài Git. Model thứ hai bổ sung căn cứ đối chiếu kỹ thuật theo góp ý, nhưng chưa có phép đo chứng minh nó “cao cấp hơn hẳn” trên tác vụ này. Theo điều kiện AC06/AC13 đang công bố, **chuyên gia AC06 0/27, A.8.8 0/2**, mức đồng ý chuyên gia trống và checklist **11/15 PASS** không đổi. Không ghi đè hai trace ReAct, xác minh zlib1g hoặc SoA; tiếp tục hoãn bấm giờ.
+
 ### Các kết quả lịch sử không gộp mẫu số
 
 | Bộ và nguồn đối chiếu | Kết quả đã lưu | Cách diễn giải |
