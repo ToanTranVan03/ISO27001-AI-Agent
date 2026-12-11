@@ -93,39 +93,71 @@ def receive(packet,returned,store,expected_sha=LOCKED_SHA,*,test_data=False,conf
         return result
     finally:lock.unlink(missing_ok=True)
 
-def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA):
+def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA,*,test_data=False):
     _,cases,rubric,_=load_packet(packet,expected_sha)
     system_sha=digest(Path(system).read_bytes())
     system=json.loads(Path(system).read_text(encoding='utf-8'))
     state=json.loads(Path(ledger).read_text(encoding='utf-8')) if ledger and Path(ledger).exists() else None
-    if state and (state['packet_sha256']!=expected_sha or state['test_data']):raise ValueError('Không dùng kho thử hoặc khác gói để tính chuyên gia.')
+    if state and (state['packet_sha256']!=expected_sha or state['test_data']!=test_data):raise ValueError('Kho khác gói hoặc chế độ thử/thật không khớp; không dùng kho thử để tính chuyên gia.')
     labels=state['labels'].values() if state else []
     result=[];agree=disagree=0;model_agree=model_disagree=0
     for c in cases:
         observation=system.get(digest(c['answer'].encode()))
         if observation and observation.get('question_sha256')!=digest(c['question'].encode()):observation=None
         for criterion in rubric['criteria']:
-            experts=[x['row']['label'] for x in labels if x['row']['case_id']==c['case_id'] and x['row']['criterion']==criterion]
+            returned=[x['row'] for x in labels if x['row']['case_id']==c['case_id'] and x['row']['criterion']==criterion]
+            experts=[x['label'] for x in returned]
             expert=experts[0] if len(set(experts))==1 and experts else None
+            reviewer=returned[0] if expert else None
             keyword=observation.get('checks',{}).get(criterion) if observation else None
             model=observation.get('model_assessment',{}) if observation else {}
             quotes=[x['quote'] for x in model.get('raw',{}).get('evidence',[]) if x['criterion']==criterion]
             inspected=next((x for x in model.get('criterion_reviews',[]) if x['criterion']==criterion),None)
+            literal=all(q in c['answer'] for q in quotes) if quotes else None
             evidence_status=(inspected['status'] if inspected else
-                'NOT_CITED' if not quotes else 'INVALID_CITATION' if model.get('citations_valid') is False else 'UNVERIFIED_MEANING')
+                'NOT_CITED' if not quotes else 'INVALID_CITATION' if not literal else 'UNVERIFIED_MEANING')
             if expert and isinstance(keyword,bool):
                 if expert==('present' if keyword else 'absent'):agree+=1
                 else:disagree+=1
             if expert and model.get('status')=='ADVISORY' and model.get('citations_valid') and quotes and (not inspected or inspected['status']=='SUPPORTED_ADVISORY'):
                 if expert=='present':model_agree+=1
                 else:model_disagree+=1
-            result.append({'case_id':c['case_id'],'criterion':criterion,'answer':c['answer'],'keyword':keyword,'qwen_status':model.get('status'),'qwen_run_id':model.get('run_id'),'qwen_review':model.get('raw',{}).get('review'),'qwen_quotes':quotes,'qwen_citations_valid':model.get('citations_valid'),'qwen_proposed_label':'present' if quotes else None,'qwen_evidence_status':evidence_status,'qwen_rationale':inspected.get('rationale') if inspected else 'Qwen chưa viện dẫn; chưa kết luận thiếu ý.' if not quotes else 'Hồ sơ cũ chưa có kiểm tra ý nghĩa.','expert':expert})
-    report={'packet_sha256':expected_sha,'system_results_sha256':system_sha,'rows':result,'valid_expert_labels':sum(x['expert'] is not None for x in result),'agreement_target':'keyword hints; Qwen omission is not an absent label','comparable':agree+disagree,'agreed':agree,'disagreed':disagree,'agreement':agree/(agree+disagree) if agree+disagree else None}
+            raw_match=(expert=='present') if expert and quotes else None
+            reason=('Chưa so được: Qwen chưa viện dẫn, không suy thành absent.' if not quotes else
+                'Chưa có nhãn trên phiếu để so.' if expert is None else
+                'Nhãn phiếu khớp đề xuất thô; vẫn phải kiểm căn cứ.' if raw_match else
+                'Nhãn phiếu khác đề xuất thô Có ý; đọc lý do trên phiếu và câu gốc, không tự thay nhãn.')
+            result.append({'case_id':c['case_id'],'criterion':criterion,'question':c['question'],'answer':c['answer'],'keyword':keyword,'qwen_status':model.get('status'),'qwen_run_id':model.get('run_id'),'qwen_review':model.get('raw',{}).get('review'),'qwen_quotes':quotes,'qwen_citations_valid':model.get('citations_valid'),'qwen_quote_literal_valid':literal,'qwen_proposed_label':'present' if quotes else None,'qwen_evidence_status':evidence_status,'qwen_rationale':inspected.get('rationale') if inspected else 'Qwen chưa viện dẫn; chưa kết luận thiếu ý.' if not quotes else 'Hồ sơ cũ chưa có kiểm tra ý nghĩa.','expert':expert if not test_data else None,'reviewer_label':expert,'reviewer':reviewer['reviewer'] if reviewer else None,'reviewer_citation':reviewer['citation'] if reviewer else None,'reviewer_rationale':reviewer['rationale'] if reviewer else None,'qwen_raw':model.get('raw'),'raw_match':raw_match,'comparison_reason':reason})
+    valid=sum(x['reviewer_label'] is not None for x in result)
+    raw_pairs=[x for x in result if x['raw_match'] is not None]
+    report={'packet_sha256':expected_sha,'system_results_sha256':system_sha,'rows':result,'test_data':test_data,'valid_labels':valid,'valid_test_labels':valid if test_data else 0,'valid_expert_labels':valid if not test_data else 0,'expert_agreement':agree/(agree+disagree) if agree+disagree and not test_data else None,'agreement_target':'keyword hints; Qwen omission is not an absent label','comparable':agree+disagree,'agreed':agree,'disagreed':disagree,'agreement':agree/(agree+disagree) if agree+disagree else None,'qwen_raw_comparable':len(raw_pairs),'qwen_raw_agreed':sum(x['raw_match'] for x in raw_pairs),'qwen_raw_disagreed':sum(not x['raw_match'] for x in raw_pairs)}
     report.update(qwen_comparable=model_agree+model_disagree,qwen_agreed=model_agree,qwen_disagreed=model_disagree,qwen_agreement=model_agree/(model_agree+model_disagree) if model_agree+model_disagree else None)
+    report.update(rubric_version=rubric['version'],rubric=rubric)
     output=Path(output);output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-    cells=lambda r:''.join('<td>'+html.escape(str(r[k] if r[k] is not None else 'Chưa có'))+'</td>' for k in ('case_id','criterion','answer','keyword','qwen_status','qwen_quotes','qwen_citations_valid','qwen_evidence_status','qwen_rationale','expert'))
-    output.with_suffix('.html').write_text('<meta charset="utf-8"><title>AC06 · Điều phối viên</title><h1>AC06 · Chỉ mở sau khi người chấm đã khóa phiếu</h1><p>Trống nhãn chuyên gia không phải bất đồng. Qwen thiếu viện dẫn không suy thành nhãn absent. Trích đúng chữ chưa chứng minh đúng nghĩa; kiểm tra ý nghĩa từ mô hình vẫn cần người thẩm định.</p><table border="1"><tr><th>Ca</th><th>Ý</th><th>Câu gốc</th><th>Từ khóa</th><th>Qwen</th><th>Trích dẫn Qwen</th><th>Có nguyên văn</th><th>Trạng thái viện dẫn</th><th>Lý do</th><th>Chuyên gia</th></tr>'+''.join('<tr>'+cells(r)+'</tr>' for r in result)+'</table>',encoding='utf-8')
+    write_comparison_html(output.with_suffix('.html'),report)
     return report
+
+
+def write_comparison_html(output,report):
+    esc=lambda value:html.escape(str(value if value is not None else 'Chưa có'))
+    rows=[]
+    for r in report['rows']:
+        evidence=(f'<details id="{esc(r["case_id"])}-{esc(r["criterion"])}"><summary>Mở bằng chứng {esc(r["case_id"])} · {esc(r["criterion"])}</summary>'
+            f'<p>Câu hỏi: {esc(r["question"])}</p><blockquote>{esc(r["answer"])}</blockquote>'
+            f'<p>Người ghi phiếu: {esc(r["reviewer"])} · Nhãn: {esc(r["reviewer_label"])}</p>'
+            f'<p>Viện dẫn trên phiếu: {esc(r["reviewer_citation"])}</p><p>Lý do trên phiếu: {esc(r["reviewer_rationale"])}</p>'
+            f'<p>Mã nhận xét Qwen: {esc(r["qwen_run_id"])}</p><pre>{esc(json.dumps(r["qwen_raw"],ensure_ascii=False,indent=2))}</pre></details>')
+        rows.append('<tr>'+''.join('<td>'+esc(r[k])+'</td>' for k in ('case_id','criterion','reviewer_label','keyword','qwen_proposed_label','qwen_status','qwen_evidence_status'))+'<td>'+esc(r['comparison_reason'])+'<br>'+esc(r['qwen_rationale'])+'</td><td>'+evidence+'</td></tr>')
+    mode='DỮ LIỆU THỬ — không tính nhãn chuyên gia' if report['test_data'] else 'Đối chiếu phiếu đã tiếp nhận'
+    text=('<!doctype html><html lang="vi"><meta charset="utf-8"><title>AC06 · Đối chiếu phiếu</title>'
+        '<style>body{font:16px/1.5 Arial;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:10px;text-align:left;vertical-align:top}pre{white-space:pre-wrap}blockquote{margin:8px 0;border-left:3px solid #64748b;padding:8px}summary{cursor:pointer;color:#075da8}td:last-child{min-width:280px}</style>'
+        f'<h1>AC06 · {mode}</h1><p>Nhãn tham chiếu: {report["valid_labels"]}/27 · Nhãn chuyên gia thật: {report["valid_expert_labels"]}/27.</p>'
+        f'<p>Từ khóa khớp {report["agreed"]}/{report["comparable"]}; đề xuất thô Qwen khớp {report["qwen_raw_agreed"]}/{report["qwen_raw_comparable"]}; nhận xét Qwen ADVISORY so được {report["qwen_comparable"]}.</p>'
+        '<p>Chỉ mở sau khi người chấm khóa phiếu. Qwen chưa viện dẫn không có nghĩa người trả lời thiếu ý. Nhãn khớp vẫn cần kiểm căn cứ; HUMAN_REVIEW chưa phải kết luận của người thẩm định.</p>'
+        f'<details><summary>Mở rubric đã khóa</summary><pre>{esc(json.dumps(report["rubric"],ensure_ascii=False,indent=2))}</pre></details>'
+        f'<p>SHA-256 snapshot hệ thống: <code>{esc(report["system_results_sha256"])}</code> · <a href="{esc(output.with_suffix(".json").name)}">Mở JSON đối chiếu đầy đủ</a></p>'
+        '<table><tr><th>Ca</th><th>Ý</th><th>Nhãn phiếu</th><th>Từ khóa</th><th>Đề xuất thô Qwen</th><th>Qwen đã lưu</th><th>Viện dẫn</th><th>Giải thích</th><th>Mở nguồn và phiếu</th></tr>'+''.join(rows)+'</table></html>')
+    output.write_text(text,encoding='utf-8')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
@@ -136,6 +168,6 @@ if __name__=='__main__':
     p.add_argument('--system-results');p.add_argument('--comparison-output')
     a=p.parse_args();r=receive(a.packet,a.returned,a.store,a.packet_sha256,test_data=a.test_data,confirmed=a.confirm_reviewer)
     if a.system_results and a.comparison_output:
-        r['comparison']=comparison(a.packet,a.system_results,Path(a.store)/'labels.json',a.comparison_output,a.packet_sha256)
+        r['comparison']=comparison(a.packet,a.system_results,Path(a.store)/'labels.json',a.comparison_output,a.packet_sha256,test_data=a.test_data)
     print(json.dumps(r,ensure_ascii=False,indent=2))
     raise SystemExit(1 if r['issues'] or r['missing_pairs'] or r['conflicts'] else 0)

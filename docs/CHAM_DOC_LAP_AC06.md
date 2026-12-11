@@ -1,5 +1,23 @@
 # Chấm độc lập AC06 — câu trả lời A.6.3/A.6.8
 
+## Nghiệm thu nhận phiếu → đối chiếu → mở bằng chứng · 11/12/2026
+
+Nền `adbb19d`. Đã tái hiện lỗi CLI: `--test-data` nhận đủ 27 dòng vào kho thử, nhưng bước tạo đối chiếu từ chối kho đó. Sửa bằng chế độ đối chiếu thử **tường minh**, chuyển đúng cờ từ CLI; kho thử/thật hoặc gói khác nhau vẫn bị chặn. Không dùng `--confirm-reviewer` cho lượt thử. JSON/HTML ghi `test_data=true`, 27 nhãn thử, **0 nhãn chuyên gia**, mức đồng ý chuyên gia trống. Không nới điều kiện nhập phiếu thật.
+
+Đã chạy từ kho trống: nhận **27/27**, lần đầu thêm 27, nhập lại thêm **0**, tổng vẫn 27. Snapshot gốc và CSV trả về giữ nguyên hash. Từ khóa khớp **27/27**, đề xuất thô Qwen khớp **18/19** ý có viện dẫn; 8 ý không viện dẫn không suy thành absent. Cả chín nhận xét vẫn HUMAN_REVIEW, nên số nhận xét ADVISORY so được là 0. Đây là số đo **trên phiếu thử**, không phải đồng ý chuyên gia.
+
+Bảng mới hiện nhãn/căn cứ/lý do trên phiếu, từ khóa, đề xuất thô, trạng thái Qwen, giải thích đối chiếu và nút **Mở bằng chứng C06 · safe_response**. Bấm để đọc câu hỏi/câu trả lời gốc, đoạn trích trên phiếu, lý do phủ định, mã lượt và phản hồi Qwen nguyên gốc; rubric mở ngay trên cùng trang. Dòng C06/report giữ NOT_CITED và chưa gán nhãn Qwen dù phiếu có nhãn. Edge đã mở cả hai dòng và đối chiếu JSON xuất. Không gọi lại Qwen hay sửa lịch sử phỏng vấn.
+
+Kết quả trên máy: `work/intake-e2e-1211/ac06-result.html`, `ac06-result.json`, `ac06-first.json`, `ac06-repeat.json`, `ac06-ui-check.json`. CSV và kho thử nằm cùng thư mục này, ngoài thư mục chuyên gia. **36/36** kiểm thử liên quan đạt, gồm chặn lẫn kho, phiếu lỗi, nhập trùng, giữ mẫu số và mở căn cứ. AC06 vẫn IN_PROGRESS, chuyên gia **0/27**, checklist **11/15 PASS**.
+
+Lệnh tái lập từ gốc, dùng đúng phiếu thử đã lưu trên máy này:
+
+```powershell
+.\.venv\Scripts\python.exe receive_ac06.py --returned work/intake-e2e-1211/phieu-ac06-du-lieu-thu.csv --store work/intake-e2e-1211/ac06-lab-final --test-data --system-results work/ac06-intake-1210/system-results.json --comparison-output work/intake-e2e-1211/ac06-result.json
+```
+
+Máy khác cần phiếu thử và snapshot đúng gói đã được điều phối viên chuẩn bị; không giả định có sẵn work/. Không đặt phiếu thử vào hộp nhận phiếu chuyên gia. Người chấm thật chỉ nhận ZIP chấm mù, không nhận các bảng điều phối này trước khi khóa phiếu.
+
 ## Đánh giá kỹ thuật Codex · 11/12/2026
 
 Đã chấm bản sao đủ **27/27 dòng** từ ZIP v2, theo đúng rubric và mã trong phiếu. Người chấm là **Codex**, khai `seen_system_result=yes`: ngữ cảnh phiên đã chứa kết quả cũ. Phiếu được lưu và khóa SHA-256 trước khi mở lại snapshot từ khóa/Qwen để đối chiếu. Đây là độ phủ đánh giá AI tham khảo; **không phải nhãn chuyên gia độc lập**. AC06 giữ `IN_PROGRESS`, chuyên gia **0/27**, tỷ lệ đồng ý và thời lượng chuyên gia để trống.

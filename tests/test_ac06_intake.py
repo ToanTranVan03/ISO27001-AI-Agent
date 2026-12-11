@@ -122,3 +122,39 @@ def test_wrong_mode_does_not_archive_trial_in_real_store(packet,filled,tmp_path)
     with pytest.raises(ValueError):receive(p,c,tmp_path/'real-store',sha,test_data=True)
     after={f.name:f.read_bytes() for f in (tmp_path/'real-store').iterdir()}
     assert before==after
+
+
+def test_trial_intake_comparison_exposes_raw_disagreement_and_omission(packet,filled,tmp_path):
+    from receive_ac06 import digest
+    p,sha=packet
+    with zipfile.ZipFile(p) as z:case=next(x for x in json.loads(z.read('cases.json')) if x['case_id']=='C06')
+    for row in filled:row['label']='absent' if (row['case_id'],row['criterion'])==('C06','safe_response') else 'present'
+    returned=save(tmp_path/'trial.csv',filled);original=returned.read_bytes()
+    receive(p,returned,tmp_path/'lab',sha,test_data=True)
+    snapshot={digest(case['answer'].encode()):{'question_sha256':digest(case['question'].encode()),
+        'checks':{'recognize':True,'safe_response':False,'report':True},
+        'model_assessment':{'status':'HUMAN_REVIEW','run_id':'saved-model-run','citations_valid':True,
+            'raw':{'review':True,'evidence':[{'criterion':'recognize','quote':case['answer']},
+                                           {'criterion':'safe_response','quote':case['answer']}]}}}}
+    source=tmp_path/'system.json';source.write_text(json.dumps(snapshot),encoding='utf-8')
+    result=comparison(p,source,tmp_path/'lab/labels.json',tmp_path/'compare.json',sha,test_data=True)
+    assert (result['valid_test_labels'],result['valid_expert_labels'],result['expert_agreement'])==(27,0,None)
+    assert (result['qwen_raw_agreed'],result['qwen_raw_comparable'])==(1,2)
+    assert result['qwen_comparable']==0
+    disputed=next(x for x in result['rows'] if (x['case_id'],x['criterion'])==('C06','safe_response'))
+    assert disputed['raw_match'] is False and disputed['reviewer_label']=='absent' and disputed['expert'] is None
+    omitted=next(x for x in result['rows'] if (x['case_id'],x['criterion'])==('C06','report'))
+    assert omitted['qwen_evidence_status']=='NOT_CITED' and omitted['raw_match'] is None
+    page=(tmp_path/'compare.html').read_text(encoding='utf-8')
+    assert 'DỮ LIỆU THỬ' in page and 'Mở bằng chứng C06' in page
+    assert disputed['reviewer_rationale'] in page and 'saved-model-run' in page
+    assert returned.read_bytes()==original
+
+
+def test_comparison_requires_matching_explicit_trial_mode(packet,filled,tmp_path):
+    p,sha=packet;c=save(tmp_path/'trial.csv',filled)
+    receive(p,c,tmp_path/'lab',sha,test_data=True)
+    source=tmp_path/'system.json';source.write_text('{}')
+    target=tmp_path/'comparison.json'
+    with pytest.raises(ValueError):comparison(p,source,tmp_path/'lab/labels.json',target,sha)
+    assert not target.exists()

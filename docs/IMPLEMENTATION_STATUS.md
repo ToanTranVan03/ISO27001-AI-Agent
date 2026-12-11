@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## AC06 · Nghiệm thu tiếp nhận và mở căn cứ · 11/12/2026
+
+Nền `adbb19d`; tái hiện CLI nhận 27 dòng thử rồi lỗi ở bước đối chiếu. Bổ sung đối chiếu thử theo đúng cờ `--test-data`, tiếp tục chặn lẫn kho/gói. Nhận 27, nhập lại thêm 0; thống kê chuyên gia luôn 0 trong chế độ thử. HTML hiện nhãn/lý do/viện dẫn trên phiếu, đề xuất thô Qwen, từ khóa và phần mở câu gốc/phản hồi gốc/rubric. Edge đã mở C06/safe_response bất đồng và C06/report chưa viện dẫn. [Lệnh và kết quả](CHAM_DOC_LAP_AC06.md#nghiệm-thu-nhận-phiếu--đối-chiếu--mở-bằng-chứng--11122026).
+
+**36/36** test liên quan đạt. Kết quả thử: 27/27 nhãn, từ khóa khớp 27/27, đề xuất thô Qwen khớp 18/19, 8 ý chưa viện dẫn; không thay số đo mô hình đã lưu hoặc coi phiếu thử là chuyên gia. Phiếu/ảnh/JSON chi tiết ở `work/intake-e2e-1211/`, ngoài Git. Chuyên gia AC06 vẫn **0/27**, A.8.8 **0/2**, checklist **11/15 PASS**; ZIP và nhật ký riêng giữ nguyên.
+
 ## Bằng chứng A.8.8 lưu trữ và đường hỏi thêm · 11/12/2026
 
 Đã mở [bản lưu trữ A.8.8](defense/a88-criterion-archive.html) bằng Edge, đúng lượt `a8cb2edc…`, rubric, ba nguồn/hash và hai kết luận; mở được phép đọc LIVE với `scope` container, lý do thiếu bộ hồ sơ VM và đề xuất Không đạt bị chặn. Dùng JSON gốc SHA-256 `6542a701346a99114b1ce92e441e42bd912449ffc4a15654c8a4d41d6b88b92e`, không sửa hoặc gọi lại Agent. DB thử gốc đã dọn theo biên bản 01/12, API hiện trả 404; trang HTML mở offline và dẫn JSON gốc, không giả lập một lượt đang chạy. [Đường bấm và lời thoại hỏi thêm](CHOT_BAO_VE_A88_A819_A816.md).
