@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Phase 10/13/15 · Chốt kỹ thuật A.8.13 trên lab · 11/12/2026
+
+Trên nền `c2c87c2`, đã đối chiếu ca conforming tệp 22 byte, ca mixed có biên nhận ngày 01/12 và hai capture mixed ngày 11/11. Mỗi báo cáo/cặp artifact khớp nguồn gốc; ca cũ cố ý làm lệch dữ liệu, không phải lỗi ghép nguồn hoặc so hash. Tách hash byte dữ liệu khỏi hash JSON biên nhận; thiếu mã bản sao/biên nhận ở nguồn cũ được ghi đúng thiếu hụt, không sửa lịch sử. [Bảng ca, hash, phạm vi và lệnh](DOI_CHIEU_KHOI_PHUC_A813_1211.md).
+
+Runner Docker chỉ đọc lại ca đã có, **4/4** đúng rubric. Mở rộng nghiệm thu Edge A.8.13 để nộp hai gói cặp tệp, viện dẫn cả hai trong thẩm định, đi từ dòng SoA đến nguồn và tải đúng byte; **1/1** đạt trên DB thử `iso_acceptance_99c8d87ae8b5`, cổng 53450. Lần mở lại kiểm reload và hash hai gói; hai vai trò thử tách biệt, thẩm định hiện hành vẫn Chưa đủ bằng chứng vận hành, SoA vẫn dự thảo/chặn duyệt. Bộ đếm bảng chính không đổi. **79/79 Python liên quan**, frontend lint đạt. Không sửa logic ứng dụng/rubric; chỉ mở rộng kiểm thử và làm rõ tài liệu. Chốt phần kỹ thuật **hai tiêu chí sao lưu/khôi phục tệp mẫu trong lab**, không chốt A.8.13 vận hành hay tăng checklist 11/15. Không gọi Qwen mới, không diễn tập; hiện vật và nhật ký riêng ngoài Git.
+
 ## Chốt nhận định kỹ thuật Codex từ nguồn · 11/12/2026
 
 Đã kiểm hash/đủ mã/viện dẫn của hai CSV Codex còn nguyên bản: AC06 27/27, A.8.8 2/2. Đối chiếu lại C02 an toàn và C06 trích đúng chữ nhưng trái ý; giữ 18/19 đề xuất thô có viện dẫn, 8 chưa viện dẫn và HUMAN_REVIEW. Tách kết quả phiếu thử A.8.8 2/2, cố ý đồng ý 1/2 khỏi nhãn chuyên gia. Đã reload hai báo cáo lưu trên Edge và mở lại JSON gốc. [Nhận định kỹ thuật có tác giả Codex và bảng 15 mục](RA_SOAT_KY_THUAT_CODEX_1211.md).

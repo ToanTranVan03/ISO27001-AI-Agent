@@ -1,5 +1,7 @@
 # A.8.13 · Sao lưu và khôi phục tệp mẫu
 
+**Chốt truy vết ngày 11/12:** [Đặt ca 22 byte khớp và các ca cố ý sai khác cạnh nhau](DOI_CHIEU_KHOI_PHUC_A813_1211.md). Hai capture sai khác là lượt mixed ngày 11/11 trên tài sản 08b11382ce92; ca khớp ngày 01/12 dùng tài sản 27188ef438ce, dữ liệu mẫu và mã bản sao khác. Không có kết quả mâu thuẫn của cùng một bản sao. Đã kiểm lại Docker 4/4, thẩm định/SoA lab truy được hai gói cặp tệp riêng; không đổi hồ sơ vận hành đợt chính.
+
 Ngày 01/12/2026 · Mốc kiểm tra `ab46854` · Container lab riêng, đối tượng `lab-business-records`.
 
 ## Truy vết hai nguồn đã bàn giao

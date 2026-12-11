@@ -29,6 +29,8 @@ Mở [bản báo cáo A.8.8 lưu trữ](defense/a88-criterion-archive.html); có
 
 ## Rà độc lập hồ sơ còn mở
 
+**Làm rõ A.8.13 sau truy vết:** “hai mẫu khác bản sao” bên dưới là hai lượt **mixed ngày 11/11**, không phải ca conforming 22 byte đã nghiệm thu ngày 01/12. Báo cáo gốc, asset, profile và artifact đều khớp; không phát hiện ghép nhầm hoặc lỗi so hash. Các capture cũ thiếu biên nhận ràng buộc bản sao nên phát lại theo rubric hiện hành cho thiếu bằng chứng, tách khỏi kết luận lịch sử. [Bảng đối chiếu từng ca và SoA lab mở được](DOI_CHIEU_KHOI_PHUC_A813_1211.md). Nguồn/SoA vận hành của đợt chính không thay đổi.
+
 | Hồ sơ | Codex đã tự kiểm | Nhận định kỹ thuật và điều kiện chưa đủ |
 | --- | --- | --- |
 | [zlib1g](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707) | Tải lại biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và 6 tài liệu qua API; cả 7 hash khớp. Biên nhận SHA-256 `e6e07a23e973e0d49a45c22bd405ee366655b0f96362982cee7ead160dd56f67`. Đọc mới bằng `dpkg-query` trên `08b11382ce92`. | Biên nhận cho thấy chỉ đổi `zlib1g:amd64`, `1:1.2.13.dfsg-1 → 1:1.2.13.dfsg-1+deb12u1`, phép thử nén/giải nén đạt; lần đọc hiện tại khớp bản sau. Có đủ căn cứ kỹ thuật cho phép cập nhật **một gói container lab**. API vẫn `AWAITING_VERIFICATION`, 0 bản xác minh; Codex không ghi kết luận chính thức thay người có quyền. |

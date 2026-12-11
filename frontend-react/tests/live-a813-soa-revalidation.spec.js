@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {readFile,writeFile,copyFile,mkdtemp} from 'node:fs/promises';
 import {join} from 'node:path';
 import {button,sha256,login,openReview,upload,readBoard,saveReview,assertOriginal,openOriginal} from './scope56-lab-helpers.js';
+import {mkdir} from 'node:fs/promises';
 
 const id='A.8.13';
 const directory=process.env.ISO_ISOLATED_DIRECTORY;
@@ -70,10 +71,51 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   await openControl(page);
   const first=await upload(page,path,headers,id,'backup-receipt.json',Buffer.from(archived['backup-receipt.json'].content),sample.asset_id,backupReceipt.created_at);
   const originalRestore=await upload(page,path,headers,id,'restore-receipt.json',Buffer.from(archived['restore-receipt.json'].content),sample.asset_id,restoreReceipt.restored_at);
+  // Keep the passing and deliberately different restores as distinct source records.
+  // Receipt JSON hashes identify documents; input/restored_sha256 identify data bytes.
+  const pairs=[];
+  for (const profile of ['conforming','mixed']) {
+    const trial=JSON.parse(saved).cases.find(c=>c.profile===profile);
+    const artifacts=Object.fromEntries(trial.evidence.artifacts.map(a=>[a.artifact,a]));
+    const backup=JSON.parse(artifacts['backup-receipt.json'].content);
+    const restore=JSON.parse(artifacts['restore-receipt.json'].content);
+    for (const a of Object.values(artifacts)) expect(sha256(Buffer.from(a.content))).toBe(a.sha256);
+    for (const field of ['asset_id','object_id','backup_id']) expect(backup[field]).toBe(restore[field]);
+    expect(backup.asset_id).toBe(trial.evidence.asset_id);
+    expect(backup.backup_sha256).toBe(artifacts['backup.dat'].sha256);
+    expect(restore.input_sha256).toBe(artifacts['backup.dat'].sha256);
+    expect(restore.restored_sha256).toBe(artifacts['restored.dat'].sha256);
+    const matches=artifacts['backup.dat'].content===artifacts['restored.dat'].content;
+    expect(matches).toBe(profile==='conforming');
+    expect(trial.result.status).toBe(matches?'Compliant':'Partially Compliant');
+    const name=`a813-${profile}-pair.json`;
+    const bundle={classification:'SYNTHETIC_LAB_RESTORE_PAIR',profile,
+      technical_summary:matches?'Khôi phục khớp nội dung bản sao đã niêm phong.':'Ca đối chứng cố ý: bản khôi phục khác nội dung bản sao.',
+      scope:'Một tệp mẫu trong Docker lab; không phải kết luận vận hành của đợt chính.',
+      archive_report_sha256:sha256(saved),observation_id:trial.evidence.evidence_id,
+      backup_id:backup.backup_id,restore_id:restore.restore_id,asset_id:backup.asset_id,
+      object_id:backup.object_id,observed_at:trial.evidence.observed_at,
+      data_matches:matches,lab_rubric_conclusion:trial.result.status,
+      hash_meaning:'artifacts[*].sha256 là hash byte của từng tệp; backup_sha256/input_sha256/restored_sha256 trong biên nhận là hash dữ liệu, không phải hash JSON biên nhận.',
+      artifacts:trial.evidence.artifacts};
+    const bytes=Buffer.from(JSON.stringify(bundle,null,2)+'\n');
+    await writeFile(join(directory,name),bytes,{flag:'wx'});
+    await openControl(page);
+    const source=await upload(page,path,headers,id,name,bytes,backup.asset_id,trial.evidence.observed_at);
+    const local=join(directory,'a813-pairs',profile);await mkdir(local,{recursive:true});
+    for(const [name,a] of Object.entries(artifacts)) await writeFile(join(local,name),a.content,{flag:'wx'});
+    pairs.push({...source,filename:name,backup_id:backup.backup_id,restore_id:restore.restore_id,
+      asset_id:backup.asset_id,observation_id:trial.evidence.evidence_id,data_matches:matches,
+      backup_data_sha256:artifacts['backup.dat'].sha256,restored_data_sha256:artifacts['restored.dat'].sha256,
+      backup_receipt_sha256:artifacts['backup-receipt.json'].sha256,
+      restore_receipt_sha256:artifacts['restore-receipt.json'].sha256,
+      lab_rubric_conclusion:trial.result.status});
+  }
+  const pairIds=pairs.map(p=>p.id);
   await openControl(page);
   const notes=['Bản sao lab của một tệp khớp seal. Còn thiếu log sao lưu vận hành theo kỳ.',
-               'Biên nhận lab khớp hash khôi phục. Còn thiếu biên bản đúng hệ thống và chứng cứ RPO/RTO.'];
-  await saveReview(page,[[first.id],[first.id,originalRestore.id]],notes);
+               'Hai ca độc lập: conforming khớp 22 byte; mixed cố ý khác dữ liệu. Hai mã bản sao khác nhau, không ghép chéo biên nhận. Kết luận kỹ thuật lần lượt Tuân thủ/Tuân thủ một phần; còn thiếu biên bản vận hành và chứng cứ RPO/RTO.'];
+  await saveReview(page,[[first.id,...pairIds],[first.id,originalRestore.id,...pairIds]],notes);
   await page.getByText('03 · Tính áp dụng & kế hoạch xử lý',{exact:true}).click();
   await page.getByLabel('Tính áp dụng',{exact:true}).selectOption('true');
   await page.getByLabel('Lý do áp dụng',{exact:true}).fill('DỮ LIỆU THỬ · Dịch vụ trong phạm vi cần kiểm tra sao lưu và khôi phục.');
@@ -87,7 +129,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(initial.row.human_review_current).toBe(true);
   expect(initial.row.applicable).toBe(true);
   expect(initial.blockers).toEqual([]);
-  expect(initial.row.human_review.evidence_ids.toSorted()).toEqual([first.id,originalRestore.id].sort());
+  expect(initial.row.human_review.evidence_ids.toSorted()).toEqual([first.id,originalRestore.id,...pairIds].sort());
   expect(initial.row.human_review.conclusion).toBe('Insufficient Evidence');
 
   // Restore the same archived backup into the isolated run directory and measure the new file.
@@ -136,8 +178,8 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
     expect(session.aid).toBe(admin.aid);
     await openControl(reviewerPage);
     const reviewResponse=reviewerPage.waitForResponse(response=>response.url().endsWith('/scope56/reviews')&&response.request().method()==='POST');
-    await saveReview(reviewerPage,[[first.id],[first.id,originalRestore.id,second.id]],[
-      notes[0],'Biên nhận mới đo lại cùng bản sao, tài sản và tệp mẫu với SHA-256 khớp. Còn thiếu biên bản vận hành và chứng cứ RPO/RTO.',
+    await saveReview(reviewerPage,[[first.id,...pairIds],[first.id,originalRestore.id,second.id,...pairIds]],[
+      notes[0],notes[1]+' Biên nhận mới đo lại đúng bản sao của ca conforming, hash vẫn khớp.',
     ]);
     expect((await (await reviewResponse).json()).reviewed_by).toBe(reviewer.user_id);
   } finally {
@@ -152,7 +194,7 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(final.row.human_review.reviewed_by).toBe(reviewer.user_id);
   expect(final.row.human_review.reviewed_by).not.toBe(initial.row.human_review.reviewed_by);
   expect(final.row.human_review.conclusion).toBe('Insufficient Evidence');
-  expect(final.row.human_review.criteria_reviews[1].evidence_ids.toSorted()).toEqual([first.id,originalRestore.id,second.id].sort());
+  expect(final.row.human_review.criteria_reviews[1].evidence_ids.toSorted()).toEqual([first.id,originalRestore.id,second.id,...pairIds].sort());
   const board=await readBoard(page,path,headers);
   const latest=board.controls.find(c=>c.control_id===id);
   expect(final.row.human_review).toEqual(latest.human_review);
@@ -180,6 +222,16 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   await expect(reason).toHaveValue(final.row.applicability_reason);
   await openOriginal(page,'backup-receipt.json',first.sha256);
   await openOriginal(page,'restore-receipt.json',originalRestore.sha256);
+  for (const pair of pairs) {
+    await assertOriginal(page,path,headers,id,pair.id,pair.sha256);
+    await openOriginal(page,pair.filename,pair.sha256);
+  }
+  if (!await button(page,'Đọc nội dung bằng chứng').isVisible())
+    await page.getByText('01 · Đọc tiêu chí & bổ sung bằng chứng',{exact:true}).click();
+  await button(page,'Đọc nội dung bằng chứng').click();
+  const visibleSources=page.locator('pre').filter({hasText:'SYNTHETIC_LAB_RESTORE_PAIR'});
+  await expect(visibleSources.first()).toBeVisible();
+  for (const pair of pairs) await expect(visibleSources.first()).toContainText(pair.backup_id);
   const approval=await page.request.post(path+'/approval',{headers,data:{
     fingerprint:final.fingerprint,note:'DỮ LIỆU THỬ · Yêu cầu bị chặn vì hồ sơ và rubric toàn phạm vi chưa đủ.',
   }});
@@ -189,7 +241,8 @@ test('A.8.13 retains the stale review and revalidates it against new evidence',a
   expect(reviews).toEqual([initial.row.human_review,final.row.human_review]);
   await page.getByRole('region',{name:'Thẩm định đã lưu',exact:true}).screenshot({path:join(directory,'a813-current-review.png')});
   const proof={assessment_id:admin.aid,classification:'SYNTHETIC_ISOLATED_TEST_ONLY',control_id:id,
-    sources:[first,originalRestore,second],stages:{initial,stale,final},approval_http_status:approval.status(),
+    sources:[first,originalRestore,second,...pairs],paired_cases:pairs,
+    stages:{initial,stale,final},approval_http_status:approval.status(),
     archive:{sha256:sha256(saved),backup_id:backupReceipt.backup_id,restore_id:restoreReceipt.restore_id,
       asset_id:backupReceipt.asset_id,object_id:backupReceipt.object_id,backup_created_at:backupReceipt.created_at,
       restored_at:restoreReceipt.restored_at,data_sha256:backupReceipt.backup_sha256},

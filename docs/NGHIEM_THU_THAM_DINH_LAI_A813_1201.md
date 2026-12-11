@@ -1,5 +1,11 @@
 # A.8.13 · Thẩm định lại khi bộ nguồn thay đổi
 
+## Chốt hai cặp tệp trên SoA lab · 11/12/2026
+
+[Mở hồ sơ lab hiện tại](http://127.0.0.1:53450/#view=scope56&control=A.8.13&assessment=7f7c009b-bdcd-5b33-934e-15251ad2c976), DB thử `iso_acceptance_99c8d87ae8b5`. Đã bổ sung hai tài liệu `a813-conforming-pair.json` và `a813-mixed-pair.json` qua cùng luồng React. Mỗi gói giữ đủ byte cặp tệp, hash từng artifact, mã bản sao và hai biên nhận. Từ dòng SoA → Bổ sung → Thẩm định đã lưu → Bản gốc mở được đúng hai ca; Edge tải lại và kiểm hash thành công. Các tài khoản/quyết định là dữ liệu thử, người thẩm định khác người ghi tính áp dụng. [Bảng nguồn, hash, giải thích khác biệt lịch sử và lệnh chạy lại](DOI_CHIEU_KHOI_PHUC_A813_1211.md).
+
+SoA lab có 5 nguồn viện dẫn, thẩm định hiện hành **Chưa đủ bằng chứng** cho phạm vi vận hành, vẫn dự thảo và chặn phê duyệt toàn đợt. Kết luận kỹ thuật của phép thử tệp riêng: conforming Tuân thủ, mixed Tuân thủ một phần. Hai capture cũ không có biên nhận ghép bản sao; không tự sửa kết luận lịch sử của đợt chính. **79 Python liên quan**, frontend lint và **1/1 Edge/PostgreSQL thử** đạt. Hiện vật tại `work/a813-closeout-1211/`, ngoài Git; dữ liệu đợt chính giữ nguyên.
+
 ## Hồ sơ mở trực tiếp · 08/12/2026
 
 Lượt Edge trên DB thử `iso_acceptance_91f30bca4dd4` dùng cặp biên nhận Docker đã lưu cho tệp mẫu `lab-business-records`. Đã đối chiếu tài sản **27188ef438ce**, mã bản sao **93cc71dc-14b6-4098-8a27-d6c0c17bbaf0** và mã lần khôi phục **94763835-70e9-46ed-80d8-72d07ed89b93**. Sao lưu lúc 09:47:46.930567 và khôi phục lúc 09:47:46.931063 ngày 01/12, giờ Việt Nam. Hai tệp 22 byte chứa chuỗi mẫu `enterprise-backup-v2` kèm xuống dòng. SHA-256 của bản sao, tệp khôi phục và seal đều khớp `1f288f4b30e86e7c818ed91db0c54ea2bf71299cf467a7752c234228be2cb88f`. Đối chiếu toàn vẹn trên [báo cáo Docker gốc](a8-results/a813-backup-restore-lab-1201.json).
