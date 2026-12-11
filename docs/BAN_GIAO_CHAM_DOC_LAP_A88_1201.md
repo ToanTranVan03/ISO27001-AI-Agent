@@ -1,5 +1,21 @@
 # Giao chấm độc lập hai tiêu chí A.8.8
 
+## Nghiệm thu nhận phiếu và mở nguồn bất đồng · 11/12/2026
+
+Đã đi qua CLI hiện có bằng phiếu **dữ liệu thử riêng**, đúng gói/lượt đã khóa, đủ hai dòng và cố ý chọn một nhãn khác Agent. Bổ sung `--test-data` để không phải dùng xác nhận chuyên gia cho fixture và `--output` để xuất JSON/HTML có đường bấm về nguồn. Hai cờ `--test-data` và `--reviewer-confirmed` loại trừ nhau; phiếu ghi dữ liệu thử/AI không được nâng thành chuyên gia. Chế độ mặc định vẫn chỉ sàng lọc, chưa tính nhãn chưa xác nhận.
+
+Kết quả: **2/2 nhãn thử hợp lệ, đồng ý 1/2**, `expert_labels=0`, `expert_match_rate=null`. Bất đồng không làm mất nhãn hợp lệ. Đây là kiểm thử đường tiếp nhận, không phải kết quả chấm của người thật. Phiếu gốc không đổi, ZIP chấm mù vẫn nguyên hash; bộ nguồn xuất ra sao chép đúng byte từ ZIP. Đầu ra điều phối nằm riêng tại `work/intake-e2e-1211/a88-result.json`, `a88-result.html`, thư mục `a88-result-sources/`; không đưa vào gói gửi người chấm.
+
+Edge đã mở dòng **Xác minh bản vá hệ điều hành → Bất đồng → Mở các trường được viện dẫn → LIVE-A88-06457c490873cf651358.json**. Cả hai nhãn, lý do, quy tắc rubric và các trường `scope`/`output` hiện cùng một hồ sơ. Nguồn chỉ mô tả hiện trạng container Debian; chưa có bộ vá trên cùng VM được duyệt. Nhãn Không đạt trong phiếu thử được cố ý dùng để kiểm tranh luận, không thay kết luận Agent hoặc hồ sơ thật. Có link rubric gốc và báo cáo Agent đầy đủ, đúng mã lượt `a8cb2edc…`.
+
+Lệnh từ gốc repo, dùng đúng phiếu thử đã chuẩn bị trên máy:
+
+```powershell
+.\.venv\Scripts\python.exe prepare_a88_criterion_handoff.py check work/Goi-cham-mu-A88-a8cb2edc-1201.zip --returned work/intake-e2e-1211/phieu-a88-du-lieu-thu.csv --test-data --output work/intake-e2e-1211/a88-result.json
+```
+
+Với phiếu thật: giữ nguyên CSV, sàng lọc trước không có hai cờ trên; chỉ dùng `--reviewer-confirmed` sau khi có căn cứ về danh tính/chuyên môn và điều kiện độc lập. Dùng `--output` vào thư mục điều phối riêng để mở kết quả. Báo cáo khác phiếu/gói/chế độ không được ghi đè; bản nguồn xuất có byte khác cũng bị chặn. Chưa có phiếu thật mới, chuyên gia vẫn **0/2**, AC13 IN_PROGRESS, checklist **11/15 PASS**. Nhóm A.8.8 **32/32** test đạt; bộ Python toàn phần trên nền `82f985a` cùng diff này đạt **768**, 8 PostgreSQL bỏ qua ở lệnh mặc định.
+
 ## Đánh giá kỹ thuật Codex · 11/12/2026
 
 Đã chấm bản sao đủ **2/2 tiêu chí** của đúng lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5`, từ ba nguồn và rubric trong ZIP đã khóa. Người chấm **Codex** khai `seen_agent_result=yes` vì ngữ cảnh phiên đã chứa kết quả cũ. CSV được lưu và khóa SHA-256 trước khi đọc lại kết luận Agent trong lượt này. Đây là đánh giá AI tham khảo, không phải phiếu chuyên gia độc lập.

@@ -1,5 +1,6 @@
 import csv
 import io
+import json
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -115,3 +116,58 @@ def test_zip_with_extra_trace_is_rejected(tmp_path):
         archive.writestr("trace.json", "{}")
     with pytest.raises(ValueError, match="Danh sách tệp"):
         handoff.open_packet(path, REPORT)
+
+
+def test_trial_counts_disagreement_without_promoting_to_expert(returned):
+    run,manifest,sources,path,rows=returned
+    rows[1]['conclusion']=FAIL
+    for row in rows:row['reviewer']='Điều phối — dữ liệu thử'
+    save_fixture(path,rows);before=path.read_bytes()
+    result=handoff.checked_return(run,manifest,sources,path,test_data=True)
+    assert (result['structurally_valid'],result['test_labels'],result['expert_labels'])==(2,2,0)
+    assert (result['comparison']['valid_labels'],result['comparison']['matched'])==(2,1)
+    assert result['expert_match_rate'] is None
+    assert result['reviewer_confirmed'] is False and path.read_bytes()==before
+    pending=handoff.checked_return(run,manifest,sources,path)
+    assert pending['comparison']['valid_labels']==0 and pending['expert_labels']==0
+    with pytest.raises(ValueError,match='phiếu thử/AI'):
+        handoff.checked_return(run,manifest,sources,path,confirmed=True)
+
+
+def test_confirmed_human_uses_both_labels_even_when_one_differs(returned):
+    run,manifest,sources,path,rows=returned
+    for row in rows:row['reviewer']='Independent reviewer'
+    rows[1]['conclusion']=FAIL
+    save_fixture(path,rows)
+    result=handoff.checked_return(run,manifest,sources,path,confirmed=True)
+    assert (result['expert_labels'],result['test_labels'],result['comparison']['matched'])==(2,0,1)
+    assert result['expert_match_rate']==0.5
+
+
+def test_output_keeps_exact_source_bytes_and_openable_disputed_fields(returned,tmp_path):
+    run,manifest,sources,path,rows=returned
+    rows[1]['conclusion']=FAIL
+    rows[1]['rationale']='Dữ liệu thử: <script>alert(1)</script> cần đọc nguồn.'
+    save_fixture(path,rows)
+    raw={name:json.dumps(value).encode() for name,value in sources.items()}
+    manifest['sources']={name:handoff.sha256(value) for name,value in raw.items()}
+    packet=tmp_path/'packet.zip'
+    with ZipFile(packet,'w') as z:
+        for name,value in raw.items():z.writestr(name,value)
+        z.writestr(handoff.RUBRIC,b'Test rubric only')
+    result={'packet_sha256':manifest['packet_sha256'],**handoff.checked_return(run,manifest,sources,path,test_data=True)}
+    output=tmp_path/'result.json'
+    handoff.write_comparison_output(output,packet,REPORT,manifest,sources,result)
+    loaded=json.loads(output.read_text(encoding='utf-8'))
+    assert loaded['comparison']['valid_labels']==2 and loaded['comparison']['matched']==1
+    for name,value in raw.items():assert (tmp_path/loaded['source_files'][name]).read_bytes()==value
+    assert (tmp_path/loaded['source_files']['agent-report.json']).read_bytes()==REPORT.read_bytes()
+    page=output.with_suffix('.html').read_text(encoding='utf-8')
+    assert 'DỮ LIỆU THỬ' in page and 'Bất đồng' in page and 'Mở các trường được viện dẫn' in page
+    assert '<script>' not in page and '&lt;script&gt;' in page
+    # Reopening the same report is safe; another return cannot overwrite it.
+    handoff.write_comparison_output(output,packet,REPORT,manifest,sources,result)
+    before=output.read_bytes()
+    with pytest.raises(ValueError,match='chọn tên đầu ra mới'):
+        handoff.write_comparison_output(output,packet,REPORT,manifest,sources,{**result,'returned_sha256':'0'*64})
+    assert output.read_bytes()==before

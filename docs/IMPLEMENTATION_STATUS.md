@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## A.8.8 · Nhận phiếu thử và mở nguồn từ bất đồng · 11/12/2026
+
+Nền `82f985a`; bổ sung chế độ thử và xuất bảng điều phối JSON/HTML từ CLI A.8.8 hiện có. Phiếu thử đủ **2/2**, đồng ý **1/2**, chuyên gia **0/2**, tỷ lệ chuyên gia trống. Edge đã bấm từ tiêu chí vá OS bất đồng đến đúng JSON nguồn/`scope`/`output`: dữ liệu hiện trạng container chưa đủ hồ sơ vá trên VM. Có rubric, hai căn cứ và báo cáo Agent gốc; nguồn sao chép đúng byte từ ZIP. Chặn nâng phiếu thử/AI thành chuyên gia và chặn ghi đè kết quả khác phiếu hoặc nguồn khác hash. [Lệnh và bằng chứng nghiệm thu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#nghiệm-thu-nhận-phiếu-và-mở-nguồn-bất-đồng--11122026).
+
+**32/32** test nhóm A.8.8 đạt; bộ Python đầy đủ **768 đạt, 8 PostgreSQL bỏ qua**, 15,04 giây trên nền trên và diff A.8.8. Phần AC06 đã push [`82f985a`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/82f985ab722c5f2f18900c1f83ae3352c1eb5dbe), [CI đúng SHA đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48708472197). Kiểm đầu vào sau hai luồng: chưa có CSV chuyên gia mới; zlib1g vẫn AWAITING_VERIFICATION, 0 kết luận và 6 tài liệu; SoA đợt chính vẫn 19/56 có nguồn ngoài preset, 18/56 đọc được, 37/56 còn thiếu, 0 thẩm định và 0 quyết định; 56 manifest tiếp nhận trống. Chưa có bộ A.8.13 vận hành, nguồn ISO/quyền/rà ánh xạ hoặc VM được duyệt để gỡ các mục còn mở. Giữ **AC06 0/27, A.8.8 0/2, checklist 11/15 PASS**. Phiếu, nguồn xuất, log và nhật ký riêng ngoài Git.
+
 ## AC06 · Nghiệm thu tiếp nhận và mở căn cứ · 11/12/2026
 
 Nền `adbb19d`; tái hiện CLI nhận 27 dòng thử rồi lỗi ở bước đối chiếu. Bổ sung đối chiếu thử theo đúng cờ `--test-data`, tiếp tục chặn lẫn kho/gói. Nhận 27, nhập lại thêm 0; thống kê chuyên gia luôn 0 trong chế độ thử. HTML hiện nhãn/lý do/viện dẫn trên phiếu, đề xuất thô Qwen, từ khóa và phần mở câu gốc/phản hồi gốc/rubric. Edge đã mở C06/safe_response bất đồng và C06/report chưa viện dẫn. [Lệnh và kết quả](CHAM_DOC_LAP_AC06.md#nghiệm-thu-nhận-phiếu--đối-chiếu--mở-bằng-chứng--11122026).

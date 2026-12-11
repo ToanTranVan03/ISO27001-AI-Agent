@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import re
@@ -266,6 +267,80 @@ def comparison(run, labels):
     }
 
 
+def checked_return(run, manifest, sources, returned, *, test_data=False, confirmed=False):
+    """Keep fixture labels and unconfirmed labels out of expert statistics."""
+    labels, issues = validate_return(returned, manifest, sources)
+    trial = any(any(marker in row['reviewer'].casefold() for marker in ('codex', 'dữ liệu thử', 'fixture test'))
+                for row in labels.values())
+    if confirmed and (test_data or trial):
+        raise ValueError('Không xác nhận phiếu thử/AI thành chuyên gia; dùng --test-data cho kiểm thử.')
+    paired = labels if test_data or confirmed else {}
+    paired_result = comparison(run,paired)
+    return {
+        'structurally_valid': len(labels), 'issues': issues, 'reviewer_confirmed': confirmed,
+        'test_data': test_data, 'expert_labels': len(labels) if confirmed else 0,
+        'test_labels': len(labels) if test_data else 0, 'returned_sha256': sha256(returned.read_bytes()),
+        'expert_match_rate': paired_result['match_rate'] if confirmed else None,
+        'comparison': paired_result,
+    }
+
+
+def write_comparison_output(path, packet, report_path, manifest, sources, result):
+    """Export a coordinator-only report and exact original source bytes outside the ZIP."""
+    path = path.resolve()
+    folder = path.with_name(path.stem+'-sources')
+    with ZipFile(packet) as archive:
+        originals = {name: archive.read(name) for name in manifest['sources']}
+        originals[RUBRIC] = archive.read(RUBRIC)
+    for name in manifest['sources']:
+        if sha256(originals[name]) != manifest['sources'][name]:
+            raise ValueError('Nguồn xuất không khớp hash đã khóa.')
+    originals['agent-report.json'] = report_path.read_bytes()
+    if path.exists():
+        previous = json.loads(path.read_text(encoding='utf-8'))
+        if any(previous.get(key) != result.get(key) for key in ('packet_sha256','returned_sha256','test_data')):
+            raise ValueError('Báo cáo khác phiếu/gói/chế độ; chọn tên đầu ra mới, giữ bản trước.')
+    for name, raw in originals.items():
+        target = folder/name
+        if target.exists() and target.read_bytes() != raw:
+            raise ValueError('Bản nguồn đã xuất khác hash; giữ nguyên để điều phối viên kiểm tra.')
+    folder.mkdir(parents=True,exist_ok=True)
+    for name, raw in originals.items():
+        (folder/name).write_bytes(raw)
+    result['source_files'] = {name: folder.name+'/'+name for name in originals}
+    result['agent_report_sha256'] = sha256(originals['agent-report.json'])
+    esc = lambda value: html.escape(str(value if value is not None else 'Chưa có'))
+    names = {'periodic_vulnerability_scan':'Quét lỗ hổng định kỳ','os_patch_verification':'Xác minh bản vá hệ điều hành'}
+    verdict = {PASS:'Đạt',FAIL:'Không đạt',MISSING:'Chưa đủ bằng chứng'}
+    blocks = []
+    for row in result['comparison']['rows']:
+        fields = []
+        for citation in (row['reviewer_citations'] or '').split(';'):
+            if not citation.strip(): continue
+            name, _, field = citation.strip().partition(':$')
+            value = sources[name]
+            for key, index in re.findall(r'\.([A-Za-z_][A-Za-z_0-9]*)|\[(\d+)\]',field):
+                value = value[key] if key else value[int(index)]
+            fields.append({'file':name,'field':'$'+field,'value':value})
+        links = ''.join('<li><a target="_blank" rel="noopener" href="'+esc(result['source_files'][key+'.json'])+'">'+esc(key+'.json')+'</a><br>SHA-256: <code>'+esc(manifest['sources'][key+'.json'])+'</code></li>' for key in row['agent_sources'])
+        relation = 'Đồng ý' if row['match'] is True else 'Bất đồng — giữ nguyên hai nhãn' if row['match'] is False else 'Chưa có nhãn đã xác nhận'
+        blocks.append('<section id="'+esc(row['criterion'])+'"><h2>'+esc(names[row['criterion']])+' · '+relation+'</h2><p><code>'+esc(row['criterion'])+'</code></p>'
+            '<p>Agent: <strong>'+esc(verdict.get(row['agent_conclusion'],row['agent_conclusion']))+'</strong> · Phiếu: <strong>'+esc(verdict.get(row['reviewer_conclusion'],row['reviewer_conclusion']))+'</strong></p>'
+            '<p>Căn cứ Agent: '+esc(row['agent_rationale'])+'</p><p>Quy tắc rubric: '+esc(row['rubric_requirement'])+'</p>'
+            '<p>Viện dẫn trên phiếu: '+esc(row['reviewer_citations'])+'</p><p>Lý do trên phiếu: '+esc(row['reviewer_rationale'])+'</p>'
+            '<details><summary>Mở các trường được viện dẫn</summary><pre>'+esc(json.dumps(fields,ensure_ascii=False,indent=2))+'</pre></details><ul>'+links+'</ul></section>')
+    mode='DỮ LIỆU THỬ — không tính nhãn chuyên gia' if result['test_data'] else 'Đối chiếu phiếu đã tiếp nhận'
+    c=result['comparison']
+    page=('<!doctype html><html lang="vi"><meta charset="utf-8"><title>A.8.8 · Đối chiếu phiếu</title>'
+        '<style>body{font:18px/1.5 Arial;max-width:1100px;margin:24px auto;padding:16px}section{border:1px solid #cbd5e1;padding:16px;margin:16px 0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}a,summary{color:#075da8}summary{cursor:pointer}</style>'
+        '<h1>A.8.8 · '+mode+'</h1><p>Lượt <code>'+esc(c['run_id'])+'</code></p>'
+        '<p>Nhãn dùng để so: '+str(c['valid_labels'])+'/2 · Đồng ý: '+esc(c['matched'])+'/'+str(c['valid_labels'])+' · Nhãn chuyên gia thật: '+str(result['expert_labels'])+'/2.</p>'
+        '<p>Bất đồng không làm mất một nhãn hợp lệ và không tự đổi kết luận của người chấm. Chỉ mở sau khi khóa phiếu; không gửi bảng này trong gói chấm mù.</p>'
+        '<p><a href="'+esc(result['source_files'][RUBRIC])+'">Mở rubric gốc</a> · <a href="'+esc(result['source_files']['agent-report.json'])+'">Mở báo cáo Agent gốc</a> · <a href="'+esc(path.name)+'">Mở JSON đối chiếu</a></p>'+''.join(blocks)+'</html>')
+    path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    path.with_suffix('.html').write_text(page,encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=Path("docs/a8-results/a88-criterion-edge-1201.json"))
@@ -277,18 +352,22 @@ def main():
     export.add_argument("baseline", type=Path)
     export.add_argument("rubric_zip", type=Path)
     check.add_argument("--returned", type=Path)
-    check.add_argument("--reviewer-confirmed", action="store_true",
+    mode = check.add_mutually_exclusive_group()
+    mode.add_argument("--reviewer-confirmed", action="store_true",
                        help="Điều phối viên đã xác minh danh tính, chuyên môn và điều kiện chấm của phiếu thật.")
+    mode.add_argument('--test-data',action='store_true',help='Đối chiếu dữ liệu thử riêng, không tính nhãn chuyên gia.')
+    check.add_argument('--output',type=Path,help='Xuất JSON/HTML điều phối và bản sao nguồn gốc; lưu ngoài gói gửi người chấm.')
     args = parser.parse_args()
     if args.command == "export":
         write_packet(args.report, args.baseline, args.rubric_zip, args.packet)
     run, manifest, sources = open_packet(args.packet, args.report)
     output = {"packet_sha256": manifest["packet_sha256"], "zip_sha256": sha256(args.packet.read_bytes())}
     if getattr(args, "returned", None):
-        labels, issues = validate_return(args.returned, manifest, sources)
-        output.update(structurally_valid=len(labels), issues=issues, reviewer_confirmed=args.reviewer_confirmed,
-                      returned_sha256=sha256(args.returned.read_bytes()),
-                      comparison=comparison(run, labels if args.reviewer_confirmed else {}))
+        output.update(checked_return(run,manifest,sources,args.returned,test_data=args.test_data,confirmed=args.reviewer_confirmed))
+        if args.output:
+            write_comparison_output(args.output,args.packet,args.report,manifest,sources,output)
+    elif getattr(args,'output',None):
+        parser.error('--output cần --returned để xuất bảng đối chiếu.')
     print(json.dumps(output, ensure_ascii=False, indent=2))
     return 1 if output.get("issues") else 0
 
