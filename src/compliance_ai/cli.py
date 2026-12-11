@@ -69,6 +69,11 @@ def main() -> None:
         lab = commands.add_parser(name)
         lab.add_argument("--config", required=True, type=Path)
         lab.add_argument(flag, action="store_true", required=True)
+        lab.add_argument(
+            "--probe",
+            action="store_true",
+            help="Chạy kiểm tra tiền điều kiện chỉ đọc tới VMware/Hyper-V/WinRM",
+        )
     args = parser.parse_args()
     if args.command == "demo-asset-receive":
         Settings.load()
@@ -117,7 +122,12 @@ def main() -> None:
         count = ingest(args.tenant, args.file, metadata, permit=args.confirm_rights)
         print(f"Đã xử lý {count} đoạn cho tenant đã chọn.")
     if args.command in {"lab-check", "lab-plan"}:
-        print(dumps(preview(args.config, dry_run=args.command == "lab-plan"), ensure_ascii=False))
+        print(
+            dumps(
+                preview(args.config, dry_run=args.command == "lab-plan", probe=args.probe),
+                ensure_ascii=False,
+            )
+        )
     if args.command in {"seed-demo", "generate"}:
         config = (
             GeneratorConfig(args.seed, 1, None, "demo")

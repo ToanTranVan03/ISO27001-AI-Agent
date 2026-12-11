@@ -1,0 +1,20 @@
+{
+  "enabled": false,
+  "network": "isolated",
+  "targets": [
+    {
+      "id": "windows-vmware-client-01",
+      "hostname": "LAB-WIN11-01",
+      "snapshot": "clean-before-ac11",
+      "provider": "vmware",
+      "vmx_path": "C:\\VMs\\LAB-WIN11-01\\LAB-WIN11-01.vmx",
+      "winrm_host": "192.168.159.130",
+      "winrm_port": 5985,
+      "winrm_transport": "ntlm",
+      "winrm_user_env": "LAB_WINRM_USER",
+      "winrm_password_env": "LAB_WINRM_PASSWORD",
+      "allowed_user": "lab-test-user",
+      "approval_ticket": "APR-AC11-LOCAL-TEMPLATE"
+    }
+  ]
+}
