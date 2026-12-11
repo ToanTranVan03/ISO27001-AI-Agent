@@ -44,6 +44,8 @@ Mã giao diện ở `frontend-react/`, API ở `backend/`, luồng Agent ở `ag
 
 ## Kết quả kiểm chứng
 
+[Báo cáo kết quả thực nghiệm · mở trên Edge](docs/defense/experiment-results.html) · [Bản Markdown gốc](docs/EXPERIMENT.md). Báo cáo tổng hợp ba câu hỏi bảo vệ, mẫu số, kết luận và đường tới trace/nguồn/biên nhận; giữ riêng nhãn chuyên gia và kết quả lab.
+
 **Trạng thái bàn giao 11/12:** nguyên mẫu đã chạy demo trên lab, checklist **11/15 PASS**. [Bản rà yêu cầu và các điều kiện còn thiếu](docs/RA_SOAT_GOP_Y_VA_DEMO_1202.md#chốt-khả-năng-bàn-giao--11122026) · [AC01–AC15](docs/ACCEPTANCE.md). Danh mục nghiên cứu 26 mã/20 họ kịch bản trong đặc tả được theo dõi riêng với giao diện quản lý 56 control. Chưa tuyên bố đã kiểm đủ 56 control hoặc hoàn tất kiểm định độc lập.
 
 | Minh chứng | Kết quả |

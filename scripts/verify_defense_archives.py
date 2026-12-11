@@ -9,7 +9,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFENSE_DIR = ROOT / 'docs/defense'
-OFFLINE_PAGES = ('start.html','a88-react-archive.html','a819-catalog-archive.html','ac06-c06-archive.html','a813-restore-archive.html')
+OFFLINE_PAGES = (
+    'start.html', 'a88-react-archive.html', 'a819-catalog-archive.html',
+    'ac06-c06-archive.html', 'a813-restore-archive.html', 'experiment-results.html',
+)
 
 class _ArchiveExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -30,7 +33,7 @@ class _ArchiveExtractor(HTMLParser):
             self.payload += data
 
 def verify_defense_archives(folder: Path = DEFENSE_DIR) -> dict[str, Any]:
-    """Verify file SHA-256 and embedded base64 payload SHA-256 across all 5 offline pages."""
+    """Verify page SHA-256 and exact embedded payload hashes across the portable report set."""
     try:
         expected = json.loads((folder / "archive-integrity.json").read_text(encoding="utf8"))["sha256_lf"]
         if not isinstance(expected, dict):

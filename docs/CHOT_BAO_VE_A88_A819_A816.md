@@ -1,5 +1,7 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+[Báo cáo kết quả thực nghiệm để mở trên Edge](defense/experiment-results.html) · [Markdown gốc](EXPERIMENT.md). Trang này giữ vai trò kịch bản và hồ sơ bảo vệ; số liệu tổng hợp, mẫu số và bốn tiêu chí còn mở được chốt ở báo cáo.
+
 ## Hai ca chứng minh vòng ReAct · chốt 11/12
 
 [Mở hai báo cáo cạnh nhau](defense/a88-react-archive.html) từ [Bắt đầu bảo vệ](defense/start.html) → **Hai lượt ReAct cùng SHA: 21fe76c8 và 2f5af8fe**. Cả hai chạy đúng mã `d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b`, cùng Qwen2.5:7b/digest, hai nguồn ban đầu, rubric và giới hạn 3 lần đọc/35 giây. Mỗi bảng mở được nguồn gốc, hash và trace JSON đúng byte, không cần DB/API. [Đồ thị LangGraph chính](../agent_core/graph_builder.py) giữ nhánh VERIFY → thu bổ sung → đánh giá lại → VERIFY.

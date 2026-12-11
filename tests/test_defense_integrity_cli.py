@@ -7,8 +7,8 @@ from scripts.verify_defense_archives import DEFENSE_DIR, OFFLINE_PAGES, verify_d
 def test_all_pages_and_original_payloads_match_manifest():
     report = verify_defense_archives()
     assert report["passed"]
-    assert report["pages_checked"] == 5
-    assert sum(p["embedded_artifacts_verified"] for p in report["pages"]) == 16
+    assert report["pages_checked"] == 6
+    assert sum(p["embedded_artifacts_verified"] for p in report["pages"]) == 17
 
 
 def copy_archive(tmp_path):

@@ -2,12 +2,13 @@
   "protocol": "defense-archive-integrity-v1",
   "page_hash_scope": "UTF-8 bytes with CRLF normalized to LF; embedded artifacts use exact original bytes",
   "sha256_lf": {
-    "start.html": "2a8aaa9d3b2f2e92350e643059c60b1396b53ff579a4058b484ae432bb104cfb",
+    "start.html": "0ce214a43bdd45bde73f255d187d0585cad8442578196f7ec5f546b8192fb9fd",
     "a88-react-archive.html": "6a8e4420928323c9ccc80871a172867caf5dc2f171f6374aeaa19dd8bddaa53d",
     "a819-catalog-archive.html": "822f2f3ee3b62c2cababe042981de8ccf36e9eb6e2c91ca4f59e034d816a34a6",
     "ac06-c06-archive.html": "885a44cb0147893883b87ca5b69691dc83848f6bbaccc92117f8b445b898a0be",
-    "a813-restore-archive.html": "bf86a0c419a9a4a5e18ca9d9a90c06d6bd61bae5c0984efcc2adab53f35fb50c"
+    "a813-restore-archive.html": "bf86a0c419a9a4a5e18ca9d9a90c06d6bd61bae5c0984efcc2adab53f35fb50c",
+    "experiment-results.html": "fc9e5cf7f2aafcf6caf45640e7691a11e7c7fe225d14f2194a00dcc95f4e19ce"
   },
-  "reference_base_commit": "44d149835bd4913b2273b5df522550b9e7abef71",
-  "page_version": "react-comparison-v3-same-sha-d907ca3"
+  "reference_base_commit": "a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1",
+  "page_version": "experiment-report-v1-on-a7c3e66"
 }
