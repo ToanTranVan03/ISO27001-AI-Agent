@@ -1,5 +1,7 @@
 # Ma trận tiêu chí đánh giá an toàn thông tin
 
+[Rà nguồn công khai Codex v1 · 11/12/2026](AC03_NGUON_CONG_KHAI_1211.md) · [26 dòng ánh xạ có hash và chỉ mục nguồn](standards/ac03-public-reference-audit-1211.json). Đã nối 26/26 mã tới metadata ISO Open Data và mã tham chiếu NIST 2022; đây là độ phủ định danh, không xác nhận nội dung chuẩn. Mỗi dòng vẫn pending expert review; bảng rubric dưới đây giữ nguyên phiên bản nghiên cứu.
+
 Ma trận truy vết 26 mã tham chiếu đến 26 tiêu chí và 20 họ kịch bản gồm 12 nhóm con người, 4 nhóm phần cứng và 4 nhóm phần mềm. Nội dung là rubric nghiên cứu. Các mã và cách hiểu đang chờ đối chiếu với tài liệu ISO được cấp phép và chuyên gia.
 
 Tên công cụ đọc là hợp đồng trong danh mục. Cột mức triển khai cho biết hàng nào đã đọc hoặc khắc phục qua API mô phỏng. Ca dữ liệu mẫu kiểm tra kết luận từ bằng chứng có cấu trúc. Thời hạn ở cột bằng chứng là ngưỡng độ mới của rubric dữ liệu mẫu. Trạng thái thi hành và điều kiện chính sách của luồng mô phỏng được kiểm tra riêng theo phiên bản nguồn.

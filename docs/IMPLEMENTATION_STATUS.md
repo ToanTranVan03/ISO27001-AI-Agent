@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC03 · nguồn metadata được phép và đối chiếu mã · 11/12/2026
+
+[Nguồn, giấy phép, phiên bản và lệnh tái lập](AC03_NGUON_CONG_KHAI_1211.md) · [JSON từng dòng](standards/ac03-public-reference-audit-1211.json). Tải snapshot ISO Open Data có ODC-By và export NIST, kiểm SHA trước khi ghép; không sao chép toàn văn chuẩn hoặc mô tả bên thứ ba vào Git. Đã nối **26/26 mã, 26 tiêu chí, 20 họ kịch bản, 74 dòng tham chiếu**; phân biệt hai dạng tham chiếu và đúng năm 2022. ISO27007:2020 stage90.92 là đang sửa đổi, không phải rút; không tự nâng phiên bản. Các dòng vẫn `expert_review=NOT_RECORDED`, rubric nghiên cứu, full_acceptance=false. **11/11** test mới và Ruff đạt, validator 26/26/20/3 đạt. Nguồn chuẩn đầy đủ và bản rà chuyên gia chưa có, AC03 giữ BLOCKED; nguồn gốc và phiếu riêng ngoài Git.
+
 ## AC06 · rà phiếu và nguồn điều kiện · 11/12/2026
 
 [Biên bản AC06](AC06_NGUON_NGHIEM_THU_1211.md) · [JSON đã lọc](defense/ac06-intake-audit-1211.json). Gói v2 đúng hash, 9 câu/27 ý; hộp nhận thật trống, không có dòng độc lập mới hợp lệ trong phạm vi đã tìm. Phiếu Codex 27/27 và trace C06 được kiểm lại; không sửa CSV/khóa gói hoặc xác nhận người chấm. Tách chức năng AC06 mục 16 đã có khỏi đo chất lượng bằng nhãn độc lập mục 9.2 còn thiếu; cỡ 27 nhãn là thiết kế nhóm. Giữ IN_PROGRESS, chuyên gia 0/27 và mức đồng ý trống. Bản chép cho lựa chọn người chuyên môn hoặc model cao cấp hơn hẳn, không có căn cứ dùng cùng Qwen thay nhãn độc lập. Không diễn tập.

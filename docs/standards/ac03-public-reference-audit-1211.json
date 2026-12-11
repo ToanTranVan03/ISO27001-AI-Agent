@@ -1,0 +1,1448 @@
+{
+  "protocol": "ac03-public-reference-audit-v1",
+  "author": "Codex",
+  "checked_at": "2026-12-11T20:04:28.962437+07:00",
+  "review_scope": "Factual reference IDs and edition metadata, not normative criterion validation",
+  "sources": {
+    "iso_open_data": {
+      "dataset": "iso_deliverables_metadata",
+      "publisher": "ISO",
+      "url": "https://www.iso.org/open-data.html#iso_deliverables_metadata",
+      "download_url": "https://isopublicstorageprod.blob.core.windows.net/opendata/_latest/iso_deliverables_metadata/json/iso_deliverables_metadata.jsonl",
+      "sha256": "fffe9668a8e7722521fd1b0cbfc5672eff173d5dcd92987e4afb8551fb834690",
+      "license": "ODC Attribution License (ODC-By) v1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "Nguồn: ISO Open Data, iso_deliverables_metadata; giấy phép ODC-By v1.0.",
+      "usage_scope": "Selected metadata only; no license to reproduce full ISO standards is asserted."
+    },
+    "nist_informative_references": {
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/cyberframework/informative-references",
+      "download_url": "https://csrc.nist.gov/extensions/nudp/services/json/csf/download?olirids=all",
+      "sha256": "08fbe01569876ea7d98e25e3e71eebce2e2325a7280994b36a36fc8a99f55e7a",
+      "terms_url": "https://www.nist.gov/copyrights-disclaimers",
+      "attribution": "Nguồn mã tham chiếu: NIST CSF 2.0 Reference Tool export.",
+      "usage_scope": "Factual identifiers and row numbers only; no third-party descriptive text copied.",
+      "mapping_correctness_endorsed_by_nist": false,
+      "sheet": "CSF 2.0",
+      "export_kind": "USER_GENERATED_REFERENCE_TOOL_EXPORT",
+      "official_nist_publication": false,
+      "generated_at_as_recorded": "2026-12-11T07:59:08.534000",
+      "generated_timezone": "not_recorded",
+      "ignored_other_iso_27001_editions": []
+    }
+  },
+  "catalog_sha256_lf": {
+    "controls.yaml": "a55461ebf1623b00ae57bc65e8939f6f7507d9da335fa7a35dfc85ff46598045",
+    "criteria.yaml": "1f2d09e29c5ccf97737603c0ffb36699fac753a94090b9e0d4e99c0be3172246",
+    "scenarios.yaml": "1efafe1df278a918022d1e1a37b821391d32b7152991f3bf683d8bfa934f9e31"
+  },
+  "standard_metadata": [
+    {
+      "id": 82875,
+      "reference": "ISO/IEC 27001:2022",
+      "edition": 3,
+      "publicationDate": "2022-10-25",
+      "currentStage": 6060,
+      "replacedBy": null,
+      "iso_url": "https://www.iso.org/standard/82875.html",
+      "replacement_metadata": [],
+      "project_reference_retained": true,
+      "stage_code_source": "https://www.iso.org/stage-codes.html",
+      "version_notice": "PUBLISHED_REFERENCE"
+    },
+    {
+      "id": 75652,
+      "reference": "ISO/IEC 27002:2022",
+      "edition": 3,
+      "publicationDate": "2022-02-15",
+      "currentStage": 6060,
+      "replacedBy": [
+        94703
+      ],
+      "iso_url": "https://www.iso.org/standard/75652.html",
+      "replacement_metadata": [
+        {
+          "id": 94703,
+          "metadata_found": false
+        }
+      ],
+      "project_reference_retained": true,
+      "stage_code_source": "https://www.iso.org/stage-codes.html",
+      "version_notice": "PUBLISHED_REFERENCE_WITH_REPLACEMENT_LINK"
+    },
+    {
+      "id": 77802,
+      "reference": "ISO/IEC 27007:2020",
+      "edition": 3,
+      "publicationDate": "2020-01-21",
+      "currentStage": 9092,
+      "replacedBy": [
+        92416
+      ],
+      "iso_url": "https://www.iso.org/standard/77802.html",
+      "replacement_metadata": [
+        {
+          "id": 92416,
+          "metadata_found": true,
+          "reference": "ISO/IEC DIS 27007",
+          "edition": 4,
+          "publicationDate": null,
+          "currentStage": 4060,
+          "replacedBy": null
+        }
+      ],
+      "project_reference_retained": true,
+      "stage_code_source": "https://www.iso.org/stage-codes.html",
+      "version_notice": "PROJECT_REFERENCE_UNDER_REVISION"
+    }
+  ],
+  "mappings": [
+    {
+      "control_id": "A.6.1",
+      "criterion_ids": [
+        "H01"
+      ],
+      "scenario_ids": [
+        "SC-H01"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H01",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.1"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.1",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.1",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.1",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 106,
+          "csf_subcategory_id": "PR.DS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.1",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 113,
+          "csf_subcategory_id": "PR.DS-10",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.1",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.2",
+      "criterion_ids": [
+        "H02"
+      ],
+      "scenario_ids": [
+        "SC-H02"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H02",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.2"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.2",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 106,
+          "csf_subcategory_id": "PR.DS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 113,
+          "csf_subcategory_id": "PR.DS-10",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.3",
+      "criterion_ids": [
+        "H03"
+      ],
+      "scenario_ids": [
+        "SC-H03",
+        "SC-H04"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H03",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.3"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.3",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 99,
+          "csf_subcategory_id": "PR.AT-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.3",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 100,
+          "csf_subcategory_id": "PR.AT-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.3",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.4",
+      "criterion_ids": [
+        "H04"
+      ],
+      "scenario_ids": [
+        "SC-H06"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H04",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.4"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.4",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.4",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.5",
+      "criterion_ids": [
+        "H05"
+      ],
+      "scenario_ids": [
+        "SC-H09",
+        "SC-H12"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H05",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.5"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.5",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 106,
+          "csf_subcategory_id": "PR.DS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 113,
+          "csf_subcategory_id": "PR.DS-10",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.6",
+      "criterion_ids": [
+        "H06"
+      ],
+      "scenario_ids": [
+        "SC-H05"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H06",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.6"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 21,
+          "csf_subcategory_id": "GV.RR-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.6",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.6",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.7",
+      "criterion_ids": [
+        "H07"
+      ],
+      "scenario_ids": [
+        "SC-H07"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H07",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.7"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.7",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.7",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.6.8",
+      "criterion_ids": [
+        "H08"
+      ],
+      "scenario_ids": [
+        "SC-H04",
+        "SC-H08"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H08",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.6.8"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 22,
+          "csf_subcategory_id": "GV.RR-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.8",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 24,
+          "csf_subcategory_id": "GV.PO-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.8",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 188,
+          "csf_subcategory_id": "RS.MA-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.6.8",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.5.16",
+      "criterion_ids": [
+        "H09"
+      ],
+      "scenario_ids": [
+        "SC-H09"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "H09",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.5.16"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 92,
+          "csf_subcategory_id": "PR.AA-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.16",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 94,
+          "csf_subcategory_id": "PR.AA-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.16",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 95,
+          "csf_subcategory_id": "PR.AA-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.16",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 96,
+          "csf_subcategory_id": "PR.AA-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.16",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.5.18",
+      "criterion_ids": [
+        "M01"
+      ],
+      "scenario_ids": [
+        "SC-H09",
+        "SC-H10"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "M01",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.5.18"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 92,
+          "csf_subcategory_id": "PR.AA-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 94,
+          "csf_subcategory_id": "PR.AA-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 96,
+          "csf_subcategory_id": "PR.AA-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.5.9",
+      "criterion_ids": [
+        "D01"
+      ],
+      "scenario_ids": [
+        "SC-D01"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D01",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.5.9"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 44,
+          "csf_subcategory_id": "ID.AM-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 45,
+          "csf_subcategory_id": "ID.AM-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 48,
+          "csf_subcategory_id": "ID.AM-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 50,
+          "csf_subcategory_id": "ID.AM-07",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 51,
+          "csf_subcategory_id": "ID.AM-08",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 117,
+          "csf_subcategory_id": "PR.PS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 118,
+          "csf_subcategory_id": "PR.PS-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.9",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.5.11",
+      "criterion_ids": [
+        "D02"
+      ],
+      "scenario_ids": [
+        "SC-H12"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D02",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.5.11"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 51,
+          "csf_subcategory_id": "ID.AM-08",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.5.11",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.7.7",
+      "criterion_ids": [
+        "D03"
+      ],
+      "scenario_ids": [
+        "SC-D02"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D03",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.7.7"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.7",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 124,
+          "csf_subcategory_id": "PR.IR-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.7",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.7.9",
+      "criterion_ids": [
+        "D04"
+      ],
+      "scenario_ids": [
+        "SC-D04",
+        "SC-H07"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D04",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.7.9"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.9",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.7.10",
+      "criterion_ids": [
+        "D05"
+      ],
+      "scenario_ids": [
+        "SC-D03"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D05",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.7.10"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 51,
+          "csf_subcategory_id": "ID.AM-08",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.10",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.10",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.7.14",
+      "criterion_ids": [
+        "D06"
+      ],
+      "scenario_ids": [
+        "SC-D03"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D06",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.7.14"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 51,
+          "csf_subcategory_id": "ID.AM-08",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.14",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 124,
+          "csf_subcategory_id": "PR.IR-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.7.14",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.1",
+      "criterion_ids": [
+        "D07"
+      ],
+      "scenario_ids": [
+        "SC-D02",
+        "SC-D04"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D07",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.1"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 118,
+          "csf_subcategory_id": "PR.PS-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.1",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.24",
+      "criterion_ids": [
+        "D08"
+      ],
+      "scenario_ids": [
+        "SC-D04"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "D08",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.24"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 106,
+          "csf_subcategory_id": "PR.DS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.24",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.2",
+      "criterion_ids": [
+        "S01"
+      ],
+      "scenario_ids": [
+        "SC-H10",
+        "SC-S04"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S01",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.2"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 92,
+          "csf_subcategory_id": "PR.AA-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 93,
+          "csf_subcategory_id": "PR.AA-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 96,
+          "csf_subcategory_id": "PR.AA-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 106,
+          "csf_subcategory_id": "PR.DS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 113,
+          "csf_subcategory_id": "PR.DS-10",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.2",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.5",
+      "criterion_ids": [
+        "S02"
+      ],
+      "scenario_ids": [
+        "SC-H11"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S02",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.5"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 92,
+          "csf_subcategory_id": "PR.AA-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 93,
+          "csf_subcategory_id": "PR.AA-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 94,
+          "csf_subcategory_id": "PR.AA-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.5",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 96,
+          "csf_subcategory_id": "PR.AA-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.5",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.7",
+      "criterion_ids": [
+        "S03"
+      ],
+      "scenario_ids": [
+        "SC-S03"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S03",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.7"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 117,
+          "csf_subcategory_id": "PR.PS-02",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.8",
+      "criterion_ids": [
+        "S04"
+      ],
+      "scenario_ids": [
+        "SC-S01"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S04",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.8"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 53,
+          "csf_subcategory_id": "ID.RA-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.8",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.8",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 116,
+          "csf_subcategory_id": "PR.PS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.8",
+          "reference_forms": [
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.9",
+      "criterion_ids": [
+        "S05"
+      ],
+      "scenario_ids": [
+        "SC-S02"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S05",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.9"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 116,
+          "csf_subcategory_id": "PR.PS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.9",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.15",
+      "criterion_ids": [
+        "S06"
+      ],
+      "scenario_ids": [
+        "SC-S03"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S06",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.15"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 119,
+          "csf_subcategory_id": "PR.PS-04",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 160,
+          "csf_subcategory_id": "DE.CM-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 172,
+          "csf_subcategory_id": "DE.AE-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.19",
+      "criterion_ids": [
+        "S07"
+      ],
+      "scenario_ids": [
+        "SC-S04"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S07",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.19"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 105,
+          "csf_subcategory_id": "PR.DS-01",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.19",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 120,
+          "csf_subcategory_id": "PR.PS-05",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.19",
+          "reference_forms": [
+            "annex_a_controls",
+            "control"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    },
+    {
+      "control_id": "A.8.32",
+      "criterion_ids": [
+        "S08"
+      ],
+      "scenario_ids": [
+        "SC-S02"
+      ],
+      "rubric_sources": [
+        {
+          "criterion_id": "S08",
+          "version": 1,
+          "source_type": "research_rubric",
+          "reference": "A.8.32"
+        }
+      ],
+      "public_identifier_references": [
+        {
+          "sheet": "CSF 2.0",
+          "row": 29,
+          "csf_subcategory_id": "GV.OV-03",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.32",
+          "reference_forms": [
+            "control"
+          ]
+        },
+        {
+          "sheet": "CSF 2.0",
+          "row": 59,
+          "csf_subcategory_id": "ID.RA-07",
+          "iso_reference": "ISO/IEC 27001:2022",
+          "control_id": "A.8.32",
+          "reference_forms": [
+            "annex_a_controls"
+          ]
+        }
+      ],
+      "status": "PUBLIC_IDENTIFIER_REFERENCED",
+      "normative_equivalence_verified": false,
+      "expert_review": "NOT_RECORDED"
+    }
+  ],
+  "coverage": {
+    "catalog_controls": 26,
+    "catalog_criteria": 26,
+    "scenario_families": 20,
+    "controls_with_public_ids": 26,
+    "missing_public_identifiers": [],
+    "reference_rows": 74
+  },
+  "identifier_audit_passed": true,
+  "ac03_result": "PARTIAL_PUBLIC_REFERENCE_AUDIT",
+  "full_standard_usage_rights_recorded": false,
+  "expert_mapping_review_recorded": false,
+  "ac03_full_acceptance_met": false,
+  "limitations": [
+    "Public identifier cross-references do not validate the project's rubric or full control semantics.",
+    "A NIST-hosted informative reference does not imply NIST correctness testing or endorsement.",
+    "ISO metadata rights do not grant rights to copy normative ISO content.",
+    "The frozen project edition is retained; historical or replacement records require explicit review."
+  ]
+}
