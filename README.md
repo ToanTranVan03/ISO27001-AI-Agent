@@ -36,6 +36,8 @@ Mã giao diện ở `frontend-react/`, API ở `backend/`, luồng Agent ở `ag
 
 ## Kết quả kiểm chứng
 
+**Trạng thái bàn giao 11/12:** nguyên mẫu đã chạy demo trên lab, checklist **11/15 PASS**. [Bản rà yêu cầu và các điều kiện còn thiếu](docs/RA_SOAT_GOP_Y_VA_DEMO_1202.md#chốt-khả-năng-bàn-giao--11122026) · [AC01–AC15](docs/ACCEPTANCE.md). Danh mục nghiên cứu 26 mã/20 họ kịch bản trong đặc tả được theo dõi riêng với giao diện quản lý 56 control. Chưa tuyên bố đã kiểm đủ 56 control hoặc hoàn tất kiểm định độc lập.
+
 | Minh chứng | Kết quả |
 | --- | --- |
 | A.8.8 · Thu bổ sung | Lượt mặc định dùng đủ **3/3 lần đọc trước VERIFY**. Lượt thử có hướng dẫn dừng sớm đọc thêm phiên bản gói Debian sau VERIFY và vẫn kết luận **Chưa đủ bằng chứng**. |

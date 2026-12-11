@@ -1,5 +1,7 @@
 # NGHIỆM THU KỸ THUẬT VÀ NGHIỆP VỤ TOÀN DIỆN — ISO27001-AI-AGENT (2026)
 
+> Hồ sơ lịch sử ngày 22/11. Trạng thái hiện hành xem [AC01–AC15](ACCEPTANCE.md) và [bản rà 11/12](RA_SOAT_GOP_Y_VA_DEMO_1202.md#chốt-khả-năng-bàn-giao--11122026); không dùng kết luận cũ làm xác nhận hoàn tất checklist hiện tại.
+
 Ngày nghiệm thu: **22/11/2026**  
 Repository: `https://github.com/ToanTranVan03/ISO27001-AI-Agent`  
 Phạm vi hệ thống: **56 Control ISO/IEC 27001:2022** (8 A.6 Con người, 14 A.7 Vật lý/Phần cứng, 34 A.8 Kỹ thuật/Phần mềm), thực nghiệm chuyên sâu **18 Control A.8**, quản lý đa khách hàng/đợt đánh giá và vòng đời tư vấn – khắc phục – xác minh độc lập – báo cáo trước/sau.

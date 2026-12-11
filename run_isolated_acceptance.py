@@ -329,6 +329,47 @@ def seal_a88_handoff_access(path, accounts):
         stream.write(encrypted.strip())
 
 
+def resume_training_handoff(path):
+    """Reopen a retained synthetic interview without reseeding or model calls."""
+    from urllib.parse import parse_qs, urlsplit
+    from uuid import UUID
+    path = Path(path).resolve()
+    root = (ROOT/'work').resolve()
+    if not path.is_relative_to(root):
+        raise ValueError('Retained receipts must be stored in work/')
+    receipt = json.loads(path.read_text(encoding='utf-8'))
+    retained = receipt.get('retained_training', {})
+    if not (receipt.get('passed') is True and receipt.get('test_data_only') is True
+            and receipt.get('database_dropped') is False and retained):
+        raise ValueError('Receipt must describe a successful retained synthetic training run')
+    source = conninfo_to_dict(os.environ['DATABASE_URL'])
+    if source.get('host') not in ('localhost','127.0.0.1','::1'):
+        raise ValueError('Local PostgreSQL only')
+    name = receipt['database']
+    validate_database(name, source['dbname'])
+    directory = root/name
+    port = retained.get('port')
+    url = urlsplit(retained.get('url',''))
+    if (type(port) is not int or not 1024 <= port <= 65535
+            or url.scheme != 'http' or url.hostname != '127.0.0.1' or url.port != port
+            or not directory.is_dir()):
+        raise ValueError('Invalid retained training storage, port or URL')
+    query = parse_qs(url.fragment)
+    aid = UUID(query['assessment'][0]);rid = UUID(query['employeeRequest'][0])
+    database_url = make_conninfo(**{**source,'dbname':name})
+    with psycopg.connect(database_url, options='-c default_transaction_read_only=on') as con:
+        row = con.execute('SELECT document FROM employee_workflow_requests WHERE assessment_id=%s AND request_id=%s',
+                          (aid,rid)).fetchone()
+        if not row or row[0].get('kind') != 'training' or row[0].get('guided_training') is not True:
+            raise ValueError('Retained training identity does not match the receipt')
+    os.environ.update(DATABASE_URL=database_url, ISO_SOURCE_DBNAME=source['dbname'],
+        ISO_ISOLATED_DIRECTORY=str(directory), ISO_ISOLATED_PORT=str(port),
+        ISO_TRAINING_SEMANTIC_MODEL='', ISO_A88_REACT_LIVE_READS='0',
+        ISO_A819_REACT_LIVE_READS='0', ISO_MFA_DEMO_ENABLED='0', ISO_CLEAN_DEMO='0')
+    serve()
+    return 0
+
+
 def resume_a88_handoff(path):
     path = Path(path).resolve()
     root = (ROOT/'work').resolve()
@@ -398,6 +439,7 @@ def main():
     parser.add_argument('--a88-action-benchmark', action='store_true', help='Measure approved sample updates in disposable Linux targets')
     parser.add_argument('--verify-job-retry', action='store_true')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
+    parser.add_argument('--resume-training',help='Reopen a retained synthetic interview without recreating data')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
@@ -424,6 +466,8 @@ def main():
     parser.add_argument('--clients',action='store_true',help='Also verify client isolation and real UI on disposable records')
     parser.add_argument('--employee-workflows',action='store_true',help='Verify employee participation on disposable clients')
     args=parser.parse_args()
+    if args.resume_training:
+        return resume_training_handoff(args.resume_training)
     if args.resume_a88_draft:
         return resume_a88_handoff(args.resume_a88_draft)
     if not args.output:

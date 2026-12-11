@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Bàn giao sau khôi phục · 11/12/2026
+
+Sửa thiếu lệnh mở lại hồ sơ AC06 đã giữ: `run_isolated_acceptance.py --resume-training work/ac06-1210/final.json`. Chỉ nhận biên bản trong work/, DB thử loopback hợp lệ, URL/cổng hợp lệ và bản ghi training đúng mã đợt/yêu cầu. Kiểm định danh bằng SELECT trong kết nối read-only; không seed hay gọi lại Qwen, tắt các adapter lab khi mở lại. Đã mở Edge sau reload cùng hồ sơ `03f7cc15…`, hai nhận xét Qwen cũ giữ nguyên. [Hướng dẫn](NGHIEM_THU_DAO_TAO_A63_A68.md#khôi-phục-hồ-sơ-đã-giữ-sau-khi-dừng-dịch-vụ).
+
+25/25 test liên quan đạt; bộ cuối 749 Python/8 skip; PostgreSQL DB thử riêng 8/8. Edge A.8.8 và PDF/Excel tải mới khớp 7/7 trường truy vết. Chưa có nhãn chuyên gia hoặc nguồn vận hành mới, checklist giữ 11/15. [Bảng yêu cầu → minh chứng → giới hạn](RA_SOAT_GOP_Y_VA_DEMO_1202.md#chốt-khả-năng-bàn-giao--11122026). Mốc 722/727/741 phía dưới là lịch sử; nhật ký riêng không thay đổi.
+
 ## Tiếp nhận phiếu AC06 · 10/12/2026
 
 Bổ sung `receive_ac06.py` và [hướng dẫn nhận phiếu](CHAM_DOC_LAP_AC06.md#nhận-phiếu-và-đối-chiếu-từng-ý). Kiểm 27 cặp theo manifest ZIP v2, bảo toàn phiếu gốc, phân biệt thử/thật, yêu cầu điều phối viên xác minh độc lập trước nhập; lưu theo hash và không nhân nhãn khi nhập lại. Phiếu thử đủ 27 dòng nhập lại thêm 0; ca thiếu/trùng/sai mã được báo chính xác. Bộ đầy đủ tại mốc `71fb541` đạt 741 Python, 8 PostgreSQL bỏ qua; bản sửa thứ tự kiểm chế độ kho chạy lại 17 bài liên quan đều đạt. Không đổi DB/API/React nên dùng lại nghiệm thu PostgreSQL 8/8, frontend và Qwen đã lưu.

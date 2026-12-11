@@ -70,3 +70,13 @@ $env:ISO_PLAYWRIGHT_CHANNEL='msedge'
 ```
 
 Runner dọn DB ở lệnh trên. Muốn giữ hồ sơ trên Windows: đặt `$env:ISO_CLEAN_DEMO_MODEL='qwen2.5:7b'` rồi dùng `run_isolated_acceptance.py --execute --training --keep-training --output work/ac06-kept/result.json --artifact-dir work/ac06-kept/browser`. Tài khoản thử được giữ bằng DPAPI, không đưa lên Git.
+
+## Khôi phục hồ sơ đã giữ sau khi dừng dịch vụ
+
+Sau khi bật đúng PostgreSQL và cài môi trường theo README, chạy từ gốc repo:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 run_isolated_acceptance.py --resume-training work/ac06-1210/final.json
+```
+
+Chỉ áp dụng trên máy đang giữ biên bản và DB thử đó. Máy clone mới phải tạo ca tổng hợp bằng runner training phía trên; không giả định có sẵn thư mục work/ hoặc tài khoản của máy khác. Biên bản phải mô tả ca thử đã đạt và DB còn giữ; mã đợt/yêu cầu được kiểm lại bằng truy vấn chỉ đọc trước khi khởi động loopback. URL lấy từ `retained_training.url`; tài khoản giữ trong DPAPI như hướng dẫn. Không seed lại, không tạo bài hoặc gọi mô hình lại, không sửa lịch sử thẩm định. Lượt mở lại 11/12 đã giữ hai mã nhận xét Qwen và cùng request_id, kể cả HUMAN_REVIEW/trích dẫn sai. Lệnh phục vụ mở lại; quyền API vẫn theo tài khoản/đợt, không biến toàn bộ dịch vụ thành read-only. Các adapter A.8.8/A.8.19/MFA và nhận xét mô hình mới được tắt ở cấu hình resume.
