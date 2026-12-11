@@ -1,6 +1,16 @@
 # Trạng thái triển khai
 
-## Chốt minh chứng hai điều kiện ReAct · 11/12/2026
+## Chốt cặp ReAct cùng SHA d907ca3 · 11/12/2026
+
+[Mở hai ca cùng phiên bản](defense/a88-react-archive.html): giữ nguyên `21fe76c8…` và tạo đúng một lượt thử `2f5af8fe-16db-49d0-8ca6-78841f74a35f` từ worktree sạch `d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b`. Cùng hai nguồn ban đầu/hash, model Qwen2.5:7b/digest, rubric, 3 lần đọc/35 giây. Tái dùng hướng dẫn dừng sớm của ca 5ae5 qua objective và system instruction có điều kiện; không giả phản hồi, không chạy lặp để chọn kết quả. Mã main hiện hành không bị thay bằng mã d907.
+
+Lượt mặc định 3 trước/0 sau VERIFY, dừng tool_limit. Lượt thử 1 trước/1 sau: Qwen chọn receipt → finish → sau VERIFY chọn live_package_versions; ba HTTP 200 thật khớp thời gian job và thứ tự quyết định. Nguồn mới `LIVE-A88-7a1634a4247b3b3f7c05`, hash và nội dung tải được từ trang. Hai tiêu chí do rubric trực tiếp kết luận Chưa đủ bằng chứng, VERIFY giữ nguyên sau đánh giá lại. Graph 3,344 giây chỉ là thời gian đồ thị. Số giây còn lại và STOP riêng sau VERIFY cuối không được trace ghi; giới hạn một vòng lấy từ mã. Nhãn REACT_TRACE gốc giữ nguyên, bằng chứng Ollama nằm ở kiểm HTTP riêng.
+
+DB thử đã dọn; API chỉ đọc xác nhận SoA chính và zlib1g không đổi. Hai trace cũ 80e8/5ae5 giữ nguyên byte và giới hạn SHA cũ; bộ lưu ngoại tuyến có 16 payload trên năm trang, gồm hai nguồn đầu vào và kiểm provider của hai job. [Cấu hình, đường bấm, ba câu trình bày](CHOT_BAO_VE_A88_A819_A816.md#hai-ca-chứng-minh-vòng-react--chốt-1112). Checklist giữ **11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED; chuyên gia 0/27 và 0/2. Tiếp tục hoãn diễn tập. Minh chứng riêng, HTTP đầy đủ và nhật ký cá nhân ngoài Git.
+
+Kiểm trên diff bàn giao: `python -m pytest -q` đạt **812**, 8 PostgreSQL skip ở lệnh mặc định; nhóm bản lưu/manifest **12/12**, Ruff trên hai tệp test đạt. `python scripts/verify_defense_archives.py` kiểm năm trang/16 payload đúng hash. Edge: từ trang bắt đầu → hai báo cáo → sự kiện RESUME → tải nguồn mới đúng SHA → tải cả hai JSON đúng mã lượt → reload, vẫn mở được khi chặn mạng. Worktree d907 sạch sau chạy; chỉ một lượt Qwen mới (Playwright 1/1 đạt), không chạy khắc phục hoặc đổi lịch sử.
+
+## Lịch sử đối chiếu hai điều kiện trước khi có cặp cùng SHA · 11/12/2026
 
 Đã dùng lượt mặc định `21fe76c8…` chạy trên d907ca3 (3/3 đọc, tool_limit, ba HTTP 200) đặt cạnh lượt thử dừng sớm `5ae5ab4e…` (1 trước + 1 sau VERIFY; còn lượt nhưng chỉ một vòng quay lại). [Trang so sánh có nguồn và JSON gốc](defense/a88-react-archive.html) · [Bảng cấu hình, SHA có căn cứ và lời trình bày](CHOT_BAO_VE_A88_A819_A816.md#hai-ca-chứng-minh-vòng-react--chốt-1112). Không chạy Agent mới. Lượt cũ không có manifest SHA runtime; ghi nền3dd4a83+diff chưa commit và phân biệt commit đóng gói sau f4d86b7. Hai nhãn của mỗi lượt do rubric trực tiếp, không phải Qwen phân loại. Không ghi thời lượng diễn tập.
 
