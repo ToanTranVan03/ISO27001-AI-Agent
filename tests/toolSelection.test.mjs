@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {describeToolSelection,TOOL_LABELS} from '../frontend-react/src/toolSelection.js';
+import {
+  buildStructuredTrace,
+  classifyExecutionMode,
+  describeToolSelection,
+  TOOL_LABELS,
+} from '../frontend-react/src/toolSelection.js';
 
 test('real mixed-language Qwen explanation uses a labeled tool description, preserving raw audit',()=>{
   // b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba, LOCAL_OLLAMA, 09/12/2026.
@@ -35,4 +40,52 @@ test('A.8.8 and A.8.19 tools have descriptions without inventing scope for unkno
     assert.doesNotMatch(shown.summary,/Chưa có mô tả/);
   }
   assert.match(describeToolSelection('REACT SELECT future_tool: источник').summary,/Chưa có mô tả/);
+});
+
+
+test('classifyExecutionMode surfaces REACT_DEGRADED_MODEL_ERROR distinctly from missing evidence',()=>{
+  const degraded=classifyExecutionMode({
+    audit_trail:[
+      'PLAN',
+      'REACT DECISION {"outcome":"provider_error","detail":"timeout"}',
+      'REACT STOP: provider_error: Ollama connection refused',
+      'EVALUATE NO USER EVIDENCE; NO MODEL CALL',
+      'VERIFY',
+      'REPORT',
+    ],
+  });
+  assert.equal(degraded.mode,'REACT_DEGRADED_MODEL_ERROR');
+  assert.equal(degraded.tone,'error');
+  assert.match(degraded.warning,/không đồng nghĩa thiếu tài liệu|Ollama/);
+});
+
+test('classifyExecutionMode distinguishes REACT_OLLAMA and LINEAR_LEGACY on old and new reports',()=>{
+  const reactRun=classifyExecutionMode({
+    execution_mode:'REACT_OLLAMA',
+    execution_mode_label:'ReAct · Ollama (tự chủ chọn công cụ)',
+    audit_trail:['PLAN','REACT SELECT read_inventory: Đọc kiểm kê','VERIFY','REPORT'],
+  });
+  assert.equal(reactRun.mode,'REACT_OLLAMA');
+  assert.equal(reactRun.tone,'ok');
+  assert.equal(reactRun.warning,'');
+
+  const linear=classifyExecutionMode({
+    audit_trail:['PLAN','COLLECT','EVALUATE','VERIFY','REPORT'],
+  });
+  assert.equal(linear.mode,'LINEAR_LEGACY');
+  assert.equal(linear.tone,'warn');
+  assert.match(linear.warning,/tuyến tính/);
+});
+
+test('buildStructuredTrace emits Vietnamese Thought -> Action -> Observation -> Verify phases',()=>{
+  const phases=buildStructuredTrace([
+    'REACT SELECT read_inventory: Cần đọc kiểm kê gói.',
+    'REACT OBSERVE {"tool":"read_inventory","status":"new_sources","evidence_ids":["EV-1"]}',
+    'VERIFY',
+  ]);
+  assert.deepEqual(
+    phases.map(p=>p.phase_label),
+    ['Suy luận','Hành động','Quan sát','Xác minh'],
+  );
+  assert.deepEqual(phases[2].evidence_ids,['EV-1']);
 });

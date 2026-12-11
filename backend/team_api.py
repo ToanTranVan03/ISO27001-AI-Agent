@@ -451,7 +451,18 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         package_report = saved_report(evaluation['audit_trail'])
         if package_report:
             evaluation = {**evaluation, 'package_catalog_report': package_report}
-    return {**data, **evaluation, 'report_scope': 'ISO/IEC 27001:2022 assessment evidence'}
+    from agent_core.react_trace import summarize_execution_trace
+    trace_info = summarize_execution_trace(evaluation.get('audit_trail'))
+    return {
+        **data,
+        **evaluation,
+        'execution_mode': trace_info['execution_mode'],
+        'execution_mode_label': trace_info['mode_label'],
+        'execution_degraded': trace_info['degraded'],
+        'execution_degraded_reason': trace_info['degraded_reason'],
+        'react_steps': trace_info['react_steps'],
+        'report_scope': 'ISO/IEC 27001:2022 assessment evidence',
+    }
 
 
 @router.post('/jobs/{job_id}/retry', status_code=202)
