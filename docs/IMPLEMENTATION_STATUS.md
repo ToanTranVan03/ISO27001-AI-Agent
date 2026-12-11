@@ -1,5 +1,11 @@
 # Trạng thái triển khai
 
+## Chốt nhận định kỹ thuật Codex từ nguồn · 11/12/2026
+
+Đã kiểm hash/đủ mã/viện dẫn của hai CSV Codex còn nguyên bản: AC06 27/27, A.8.8 2/2. Đối chiếu lại C02 an toàn và C06 trích đúng chữ nhưng trái ý; giữ 18/19 đề xuất thô có viện dẫn, 8 chưa viện dẫn và HUMAN_REVIEW. Tách kết quả phiếu thử A.8.8 2/2, cố ý đồng ý 1/2 khỏi nhãn chuyên gia. Đã reload hai báo cáo lưu trên Edge và mở lại JSON gốc. [Nhận định kỹ thuật có tác giả Codex và bảng 15 mục](RA_SOAT_KY_THUAT_CODEX_1211.md).
+
+Đọc mới API zlib1g: biên nhận + 6 tài liệu khớp hash; `dpkg-query` xác nhận bản sau trên đúng container, trạng thái chính thức vẫn AWAITING_VERIFICATION. Đọc nguồn A.8.13 đợt chính: cả hai capture lab khớp hash nội dung/artifact, nhưng restored khác backup đã niêm phong; chưa có hồ sơ vận hành mới, thẩm định hoặc quyết định. Kỳ 06/12 vẫn đúng giờ/105 dòng/hash. Catalog nghiên cứu hợp lệ; chưa có tài liệu ISO/quyền/rà chuyên gia đủ điều kiện. Get-VM hiện bị từ chối quyền, cấu hình mẫu vẫn BLOCKED. Chưa đủ điều kiện đổi AC06/AC13/AC03/AC11; giữ **11/15 PASS**, chuyên gia **0/27** và **0/2**, SoA dự thảo. Không gửi tài liệu hoặc ghi quyết định thay người có quyền, không đổi nhật ký riêng. Phần mã bàn giao `8d664f7` đã đạt CI cả ba job; bản tổng hợp này chỉ thay tài liệu.
+
 ## Bàn giao nhận phiếu từ bản sạch · 11/12/2026
 
 Nền `78f0b36`; đã tái hiện bản archive sạch thiếu lệnh `work/intake-e2e-1211/run_trials.py`. Bổ sung `scripts/check_intake.py`, tái sử dụng bộ tiếp nhận hiện có, tự tạo dữ liệu thử riêng `MOCK_TEST_ONLY`; không cần kho bằng chứng, DB hoặc môi trường cũ. Chạy bằng Python mới trong bản sao sạch sau cài requirements/package nội bộ; `pip check` đạt. Edge mở AC06/C06 và A.8.8 bất đồng, reload hai trang, mở lại nguồn: 4 kiểm tra đạt, 0 lỗi JavaScript. AC06 nhận 27/27, nhập lại thêm 0; A.8.8 nhận 2/2, cố ý đồng ý 1/2; chuyên gia vẫn 0. Nhóm chịu ảnh hưởng **35/35** đạt ở cả gốc repo và bản sao sạch; bộ đầy đủ **770 đạt/8 PostgreSQL bỏ qua**, Ruff đạt. Cổng gói thật và hai ZIP khóa không đổi. [Lệnh, giới hạn và minh chứng](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Checklist giữ **11/15 PASS**; dữ liệu sinh/phiếu/nhật ký riêng ngoài Git.

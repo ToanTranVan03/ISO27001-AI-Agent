@@ -1,5 +1,7 @@
 # Rà soát góp ý giảng viên và kịch bản demo · 02/12/2026
 
+**Rà nguồn và bàn giao lần cuối ngày 11/12:** [Nhận định kỹ thuật Codex, hai phiếu, trạng thái hồ sơ và từng mục AC](RA_SOAT_KY_THUAT_CODEX_1211.md). Đã sửa lệnh nhận phiếu lệ thuộc `work/` bằng runner trong Git; bản sao sạch/Python mới/Edge đã chạy. Codex chấm 27/27 và 2/2; phiếu thử A.8.8 đồng ý 1/2; chuyên gia 0/27 và 0/2. Checklist 11/15, zlib1g Chờ xác minh, SoA dự thảo theo API. Không gửi tài liệu, không diễn tập hay ghi thời lượng Toàn trong lượt này.
+
 ## Chốt khả năng bàn giao · 11/12/2026
 
 **Kết luận:** có thể demo và bàn giao nguyên mẫu trên dữ liệu tổng hợp/lab, kèm báo cáo và giới hạn; chưa đủ căn cứ ghi hoàn tất toàn bộ đề tài hay nghiệm thu hệ thống vận hành. Checklist vẫn **11/15 PASS (73,3%)**, AC06/AC13 một phần, AC03/AC11 bị chặn. Chấm AC06 **0/27**, A.8.8 **0/2**; không gộp hai bộ nhãn hoặc lấy điểm lab thay chuyên gia.
