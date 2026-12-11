@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {describeToolSelection,TOOL_LABELS} from './toolSelection.js';
+import {buildStructuredTrace,classifyExecutionMode,describeToolSelection,TOOL_LABELS} from './toolSelection.js';
 
 const CRITERIA_LABELS={
   periodic_vulnerability_scan:'Quét lỗ hổng định kỳ',
@@ -48,6 +48,33 @@ const STOP_REASONS={
 const traceTime=new Intl.DateTimeFormat('vi-VN',{
   timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'medium',
 });
+
+function ExecutionModeBanner({report}) {
+  const info=classifyExecutionMode(report);
+  const badgeClass=info.tone==='error'
+    ? 'rounded border border-red-500 bg-red-950/60 p-2 text-red-200'
+    : info.tone==='warn'
+      ? 'rounded border border-amber-500 bg-amber-950/50 p-2 text-amber-200'
+      : 'rounded border border-emerald-600 bg-emerald-950/40 p-2 text-emerald-200';
+  const steps=Array.isArray(report?.react_steps)&&report.react_steps.length
+    ? report.react_steps
+    : buildStructuredTrace(report?.audit_trail);
+  return <section aria-label="Chế độ thực thi Agent" className="space-y-2">
+    <div role={info.tone==='error'?'alert':'status'} className={badgeClass}>
+      <p className="font-semibold">Chế độ thực thi: {info.label} (<code>{info.mode}</code>)</p>
+      {info.warning&&<p className="text-sm">{info.warning}</p>}
+    </div>
+    {steps.length>0&&<details>
+      <summary>Luồng ReAct chuẩn hóa (Suy luận → Hành động → Quan sát → Xác minh · {steps.length} bước)</summary>
+      <ol className="mt-2 space-y-1 text-sm">
+        {steps.map((step,idx)=><li key={idx} className={step.degraded?'rounded border border-red-600 p-1 text-red-200':'rounded border border-slate-700 p-1'}>
+          <strong>[{step.phase_label}]</strong> {step.summary}
+          {Array.isArray(step.evidence_ids)&&step.evidence_ids.length>0&&<span className="ml-2 text-xs"><code>{step.evidence_ids.join(' · ')}</code></span>}
+        </li>)}
+      </ol>
+    </details>}
+  </section>;
+}
 
 function EvidenceSteps({trail}) {
   let readNumber=0;
@@ -206,6 +233,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
     {job?.retried_from&&onOpenJob&&<button type="button" onClick={()=>onOpenJob(job.retried_from)}>Xem lượt bị gián đoạn</button>}
     {job?.status==='SUCCEEDED'&&<button type="button" onClick={open}>Mở báo cáo lượt này</button>}
     {report&&<>
+      <ExecutionModeBanner report={report}/>
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
       {report.criterion_report&&<CriterionReport report={report.criterion_report}/>}
