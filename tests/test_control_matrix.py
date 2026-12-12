@@ -111,3 +111,12 @@ def test_stale_key_rotation_is_not_a_fresh_record():
 def test_a5_mvp_falls_through_to_existing_evaluator():
     for cid in ('A.5.9','A.5.11','A.5.16','A.5.18'):
         assert evaluate(cid,[],'test-campaign',now=NOW) is None
+
+
+def test_structured_summary_cannot_silently_override_another_source():
+    result=evaluate('A.8.19',[source(fixture('A.8.19')),
+        dict(evidence_id='original-catalog',content='A separate catalog with unreviewed validity and approvals.')],
+        'test-campaign',now=NOW)
+    assert result['conclusion']=='Insufficient Evidence'
+    assert result['uninterpreted_source_ids']==['original-catalog']
+    assert 'original-catalog' in result['criteria'][0]['missing_evidence'][0]

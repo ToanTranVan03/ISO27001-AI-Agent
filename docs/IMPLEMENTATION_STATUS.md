@@ -549,3 +549,13 @@ SoA hoặc biến112 phép so nghiên cứu thành toàn nội dung ISO. [Bảng
 triển khai và thiếu hụt](CONTROL_56_DELIVERY_1212.md) · [Bản trình bày](defense/control-records-56.html).
 AC giữ11/15, nguồn chính19/56 (18 đọc được), thẩm định/quyết định chính0; zlib1g
 AWAITING_VERIFICATION. Nhật ký riêng và các tệp đang sửa riêng không được đưa vào commit.
+
+### Chặn bản tổng hợp bỏ qua nguồn khác
+
+Đã thêm gate cho dữ liệu hỗn hợp: có packet protocol mới cùng nguồn chưa diễn giải
+thì giữ Chưa đủ bằng chứng và ghi uninterpreted_source_ids. Nguồn cũ không có packet
+mới vẫn đi evaluator cũ. Kiểm riêng qua graph chính A.6.2/A.7.2/A.8.28 và hồi quy
+A.8.8/A.8.19; không gọi model mới hoặc sửa kết quả lịch sử cho việc này.
+Kiểm chốt **1.024 Python đạt/8 PostgreSQL skip mặc định**, 156/156 nhóm luật/graph/
+A.8.8/A.8.19 và Ruff đạt. PostgreSQL riêng8/8, JavaScript28/28, lint/build và mypy
+dùng kết quả cùng phần mã không đổi; CI kiểm lại đúng SHA của gate.

@@ -89,11 +89,13 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
     now=now or datetime.now(timezone.utc)
     profile=profiles().get(control_id)
     if profile is None:return None  # Preserve A.5 MVP evaluators outside this 56-control registry.
-    packets=[];issues=[];recognized=False
+    packets=[];issues=[];recognized=False;uninterpreted=[]
     for source in sources:
         try:packet=unpack(source)
         except ValueError as exc:issues.append(str(exc));continue
-        if packet is None:continue
+        if packet is None:
+            uninterpreted.append(source.get('evidence_id','Không ghi mã nguồn'))
+            continue
         recognized=True
         try:
             if packet['control_id']!=control_id or packet['assessment_id']!=str(assessment_id):raise ValueError('Nguồn sai control/đợt')
@@ -113,6 +115,8 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
         except (ValueError,KeyError,TypeError) as exc:issues.append(str(exc))
     excluded=bool(decision and decision.get('applicable') is False and decision.get('recorded_by') and decision.get('reason'))
     if not recognized and not excluded:return None
+    if recognized and uninterpreted:
+        issues.append('Còn nguồn cùng lượt chưa được bộ luật hồ sơ diễn giải; không dùng bản tổng hợp thay thế nguồn đó: '+', '.join(uninterpreted))
     targets={p['target_id'] for _,p in packets};versions={p.get('policy_version') for _,p in packets}
     if len(targets)>1 or len(versions)>1:issues.append('Nguồn mâu thuẫn về đích hoặc phiên bản chính sách')
     rows=[]
@@ -143,6 +147,7 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
     return dict(protocol=VERSION,control_id=control_id,conclusion=verdict,criteria=rows,
         rule_profile_sha256=sha256(json.dumps(profile,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
         assessed_at=now.isoformat(),evidence_ids=sorted({eid for eid,_ in packets}),
+        uninterpreted_source_ids=uninterpreted,
         source_bindings=[dict(evidence_id=eid,**{key:p[key] for key in ('target_id','observed_at','valid_until','policy_version','policy_scope','origin_reference')}) for eid,p in packets],
         applicability_decision=decision if excluded else None,
         scope='Đối chiếu hồ sơ có cấu trúc do người dùng nộp; không xác nhận toàn bộ control ISO.',

@@ -40,6 +40,11 @@ và binding nguồn/đích/thời điểm/chính sách. SoA xuất giữ SUPPLIE
 nhãn mô phỏng và cờ không xác nhận toàn control. Kết luận hai trường không bị nâng
 thành kết luận ISO chỉ vì xuất sang SoA.
 
+Nếu cùng lượt có nguồn ngoài protocol mà bộ luật chưa diễn giải được, giữ Chưa đủ
+bằng chứng và liệt kê `uninterpreted_source_ids`. Không để một bản tổng hợp có cấu
+trúc âm thầm thay thế danh mục hoặc tài liệu khác. Khi toàn bộ nguồn không dùng
+protocol mới, giữ luồng đánh giá gốc; không đổi evaluator cũ chỉ vì định dạng tài liệu.
+
 Kiểm thử nền: `python -m pytest -q tests/test_control_matrix.py`.
 56 mã đều có ca đạt, không đạt, một phần, thiếu trường, mâu thuẫn và không áp dụng
 có quyết định tin cậy; thêm ca sai scope, thời gian và kiểu dữ liệu.

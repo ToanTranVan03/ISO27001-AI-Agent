@@ -105,6 +105,13 @@ Edge kiểm đủ56 dòng báo cáo, mẫu hồ sơ trống, nguồn đúng hash
 phạm vi SUPPLIED_RECORD_FIELDS_ONLY. Lượt source sạch cục bộ dùng dependency Python
 đã cài; CI cài dependency mới. Cả hai không dùng DB hoặc dữ liệu work cũ làm đầu vào.
 
+Bổ sung sau bàn giao: bộ luật không bỏ qua nguồn khác chưa được diễn giải khi cùng
+lượt có hồ sơ có cấu trúc. Giữ Chưa đủ bằng chứng, chỉ mã nguồn cần thẩm định;
+kiểm qua graph chính cho ba nhóm. Các lượt dương tính đã lưu trên2763376 chỉ có
+nguồn protocol phù hợp nên không đổi kết quả hoặc gán SHA mới cho lượt model cũ.
+Sau bổ sung này: **1.024 Python đạt**, 8 PostgreSQL skip ở lệnh mặc định; bốn ca
+gate mới gồm một ca bộ luật và ba ca graph. Bộ392 và các phép đo model cũ giữ nguyên.
+
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_control_record_matrix.py --output work/luat-56-moi
 $env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
