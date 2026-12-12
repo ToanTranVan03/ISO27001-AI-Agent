@@ -40,6 +40,7 @@ def resolve_company(user, assessment_id=None):
 
 @asynccontextmanager
 async def lifespan(app):
+    from backend.team_api import start_executor, shutdown_executor
     database.initialize_database()
     teamwork.init_teamwork()
     remediation_api.initialize()
@@ -49,9 +50,12 @@ async def lifespan(app):
     company_storage.initialize_company_inventory()
     employee_workflow_api.initialize()
     recover_interrupted()
+    start_executor()
     stop_reminders=remediation_notifications.start()
     try:yield
-    finally:stop_reminders()
+    finally:
+        stop_reminders()
+        shutdown_executor(wait=False)
 
 app=FastAPI(title='ISO 27001 AI Agent API',version='1.0',lifespan=lifespan)
 agent_graph=build_iso_agent_graph()
@@ -68,6 +72,7 @@ app.mount('/assets',StaticFiles(directory=REACT_DIST/'assets',check_dir=False),n
 
 class EvaluationRequest(BaseModel):
     control_id: str = Field(min_length=1, max_length=20)
+    react_enabled: bool = False
 
 
 
@@ -206,9 +211,16 @@ def evaluate_control(req: EvaluationRequest, user: dict = Depends(require_user),
     if control is None:
         raise HTTPException(status_code=404, detail="Control not found.")
 
+    source_mode = "user_evidence_only" if teamwork.inventory_mode(aid) == 'client' else "shared_lab"
+    use_evidence_only = bool(req.react_enabled and source_mode == "user_evidence_only")
+
     # Legacy synchronous endpoint must share the same claim as the primary API.
     try:
-        job=teamwork.claim_job(aid,req.control_id,user['user_id'])
+        job = (
+            teamwork.claim_job(aid, req.control_id, user['user_id'], True)
+            if use_evidence_only
+            else teamwork.claim_job(aid, req.control_id, user['user_id'])
+        )
     except ValueError as exc:
         raise HTTPException(409,'Control đang chạy hoặc không thuộc đợt đánh giá.') from exc
     except PostgresError as exc:
@@ -217,7 +229,8 @@ def evaluate_control(req: EvaluationRequest, user: dict = Depends(require_user),
 
     initial_state = {
         "assessment_id": aid,
-        "source_mode": "user_evidence_only" if teamwork.inventory_mode(aid)=='client' else "shared_lab",
+        "source_mode": source_mode,
+        "react_enabled": bool(req.react_enabled),
         "control_id": control["control_id"],
         "control_name": control["name"],
         "objective": control["objective"],
@@ -230,7 +243,12 @@ def evaluate_control(req: EvaluationRequest, user: dict = Depends(require_user),
     }
 
     try:
+        from agent_core.react_trace import summarize_execution_trace
         final_state = agent_graph.invoke(initial_state)
+        trace_info = summarize_execution_trace(
+            final_state["audit_trail"],
+            react_enabled=bool(req.react_enabled),
+        )
         result = {
             "control_id": final_state["control_id"],
             "status": final_state["compliance_status"],
@@ -238,6 +256,12 @@ def evaluate_control(req: EvaluationRequest, user: dict = Depends(require_user),
             "rationale": final_state["rationale"],
             "evidence_ids": final_state.get("validated_evidence_ids", []),
             "audit_trail": final_state["audit_trail"],
+            "react_enabled": bool(req.react_enabled),
+            "execution_mode": trace_info["execution_mode"],
+            "execution_mode_label": trace_info["mode_label"],
+            "execution_degraded": trace_info["degraded"],
+            "execution_degraded_reason": trace_info["degraded_reason"],
+            "react_trace_vi": trace_info["react_steps"],
         }
         result.update(assessment_id=aid, evaluated_by=user["user_id"])
         teamwork.finish_job(job['job_id'],result)

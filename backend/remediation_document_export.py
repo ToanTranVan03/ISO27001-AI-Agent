@@ -171,6 +171,37 @@ def xlsx_report(report):
             'Tiêu chí', 'Rubric', 'Quyết định Agent', 'Căn cứ', 'Phiên bản quan sát', 'Phiên bản yêu cầu',
             'Mã nguồn', 'SHA-256 nguồn', 'SHA-256 gói quan sát', 'Kết quả thực thi của công cụ',
         ], agent_decisions)
+    from backend.remediation_detail_helpers import collect_detail_rows
+    detail_rows = [
+        [
+            item['group'],
+            item['control_id'],
+            item['finding_id'],
+            item['criterion_id'],
+            item['problematic_ids_text'],
+            item['evidence_id'],
+            item['file'],
+            item['location_label'],
+            item['preview'],
+        ]
+        for item in collect_detail_rows(report)
+    ]
+    if detail_rows:
+        sheet(
+            'Doi_tuong_&_Toa_do_nguon',
+            [
+                'Nhóm',
+                'Control',
+                'Mã phát hiện',
+                'Tiêu chí',
+                'Đối tượng vi phạm / thiếu (problematic_ids)',
+                'Mã nguồn',
+                'Tệp nguồn',
+                'Tọa độ nguồn (source_locations)',
+                'Trích đoạn dữ liệu',
+            ],
+            detail_rows,
+        )
     stream=BytesIO();workbook.save(stream);return stream.getvalue()
 
 
@@ -254,7 +285,17 @@ def pdf_report(report):
         initial_review=baseline.get('human_review')
         if initial_review:
             paragraph('Thẩm định ban đầu: '+text(initial_review['conclusion'])+' | '+text(initial_review['rationale']))
-        paragraph('Baseline: '+text(baseline['review_token']),'small')
+        baseline_text = text(baseline['review_token'])
+        paragraph('Baseline: '+baseline_text,'small')
+        from backend.remediation_detail_helpers import normalize_row_trace_details
+        prob_ids, _, source_locs = normalize_row_trace_details(row)
+        if prob_ids:
+            paragraph('Đối tượng vi phạm / thiếu (problematic_ids): ' + ', '.join(prob_ids))
+        for loc in source_locs[:15]:
+            loc_parts = [loc['evidence_id'], loc['file'], loc['location_label']]
+            if loc.get('preview'):
+                loc_parts.append(loc['preview'])
+            paragraph('Tọa độ nguồn: ' + ' | '.join(part for part in loc_parts if part), 'small')
         for criterion in baseline.get('criteria',[]):paragraph('Tiêu chí: '+text(criterion),'small')
         for evidence in baseline['evidence']:paragraph('Nguồn ban đầu: '+text(evidence.get('evidence_id'))+' | '+text(evidence.get('sha256_hash')),'small')
         if row.get('verification_stale'):paragraph('CẢNH BÁO: xác minh đã cũ, cần rà trên nguồn và thẩm định hiện hành.')
@@ -297,6 +338,20 @@ def pdf_report(report):
                 if v.get('cited_evidence_ids'):
                     paragraph('Nguồn viện dẫn khi xác minh đạt: '+', '.join(v['cited_evidence_ids']),'small')
         flow.append(Spacer(1,8))
+    extra_control_details = [
+        entry for entry in report.get('control_details') or []
+        if isinstance(entry, dict) and entry.get('control_id') not in {r['document'].get('control_id') for r in report.get('records', [])}
+    ]
+    if extra_control_details:
+        paragraph('Chi tiết đối tượng vi phạm & Tọa độ nguồn theo control (A.6 / A.7 / A.8)', 'heading')
+        for entry in extra_control_details:
+            cid = text(entry.get('control_id'))
+            paragraph(f"{text(entry.get('group'))} — {cid}", 'small')
+            if entry.get('problematic_ids'):
+                paragraph('Đối tượng vi phạm / thiếu (problematic_ids): ' + ', '.join(text(x) for x in entry['problematic_ids']))
+            for loc in (entry.get('source_locations') or [])[:15]:
+                loc_parts = [text(loc.get('evidence_id')), text(loc.get('file')), text(loc.get('location_label'))]
+                paragraph('Tọa độ nguồn: ' + ' | '.join(p for p in loc_parts if p), 'small')
     def footer(canvas,document):
         canvas.saveState();canvas.setFont(font,8);canvas.setFillColor(colors.HexColor('#526575'))
         canvas.drawString(42,25,'Hỗ trợ đánh giá / khắc phục — không phải chứng nhận ISO')

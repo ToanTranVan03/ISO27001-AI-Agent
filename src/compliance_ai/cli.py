@@ -18,7 +18,7 @@ from compliance_ai.asset_return import receive_asset
 from compliance_ai.benchmark import run_benchmark
 from compliance_ai.catalog import load_catalog
 from compliance_ai.config import Settings
-from compliance_ai.lab import preview
+from compliance_ai.lab import apply_screenlock_timeout, preview, revert_vmware_snapshot
 from compliance_ai.mfa_simulator import record_observation
 from compliance_ai.rag import KnowledgeSource, ingest
 from compliance_ai.simulator import GeneratorConfig, persist
@@ -74,6 +74,25 @@ def main() -> None:
             action="store_true",
             help="Chạy kiểm tra tiền điều kiện chỉ đọc tới VMware/Hyper-V/WinRM",
         )
+    lab_apply = commands.add_parser(
+        "lab-apply-screenlock",
+        help="Chạy dry-run (-WhatIf) hoặc ghi ScreenSaveTimeOut có kiểm soát trên VM lab",
+    )
+    lab_apply.add_argument("--config", required=True, type=Path)
+    lab_apply.add_argument("--target", required=True)
+    lab_apply.add_argument("--seconds", required=True, type=int)
+    lab_apply.add_argument("--approval-ticket", required=True)
+    lab_apply.add_argument("--execute", action="store_true")
+    lab_apply.add_argument("--approved", action="store_true")
+    lab_apply.add_argument("--auto-rollback", action="store_true")
+    lab_revert = commands.add_parser(
+        "lab-revert-snapshot",
+        help="Khôi phục snapshot VMware đã phê duyệt qua vmrun revertToSnapshot",
+    )
+    lab_revert.add_argument("--config", required=True, type=Path)
+    lab_revert.add_argument("--target", required=True)
+    lab_revert.add_argument("--approval-ticket", required=True)
+    lab_revert.add_argument("--start", action="store_true")
     args = parser.parse_args()
     if args.command == "demo-asset-receive":
         Settings.load()
@@ -125,6 +144,33 @@ def main() -> None:
         print(
             dumps(
                 preview(args.config, dry_run=args.command == "lab-plan", probe=args.probe),
+                ensure_ascii=False,
+            )
+        )
+    if args.command == "lab-apply-screenlock":
+        print(
+            dumps(
+                apply_screenlock_timeout(
+                    args.config,
+                    target_id=args.target,
+                    seconds=args.seconds,
+                    approval_ticket=args.approval_ticket,
+                    what_if=not args.execute,
+                    approved=args.approved,
+                    auto_rollback=args.auto_rollback,
+                ),
+                ensure_ascii=False,
+            )
+        )
+    if args.command == "lab-revert-snapshot":
+        print(
+            dumps(
+                revert_vmware_snapshot(
+                    args.config,
+                    target_id=args.target,
+                    approval_ticket=args.approval_ticket,
+                    start_after_revert=args.start,
+                ),
                 ensure_ascii=False,
             )
         )

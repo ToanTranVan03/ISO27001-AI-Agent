@@ -9,7 +9,7 @@ import httpx
 import ollama
 from pydantic import BaseModel, ConfigDict, Field
 
-from agent_core import a88_criteria
+from agent_core import a88_criteria, runtime_config
 from evidence_collectors import a88_live_reads, a819_live_reads
 
 TOOLS = ("read_probe_receipts", "read_inventory", "read_configuration")
@@ -24,6 +24,12 @@ TOOL_DESCRIPTIONS = {
 MAX_STEPS = 3
 DEADLINE_SECONDS = 35
 RESUME_TRACE = "REACT RESUME "
+
+
+def _effective_deadline_seconds() -> float:
+    if DEADLINE_SECONDS != 35:
+        return float(DEADLINE_SECONDS)
+    return runtime_config.react_deadline_seconds()
 
 
 class Decision(BaseModel):
@@ -76,7 +82,7 @@ def select_tool(state, remaining, timeout, *, retry=False):
         host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=timeout
     ).chat(
         model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b"), messages=messages,
-        format="json", options={"temperature": 0, "num_predict": 384, "num_ctx": 4096},
+        format="json", options={"temperature": 0, "num_predict": 384, "num_ctx": runtime_config.ollama_num_ctx()},
     )
     return Decision.model_validate_json(response["message"]["content"])
 
@@ -150,7 +156,7 @@ def reconsider_evidence(state):
 
 
 def react_decide(state):
-    state.setdefault("react_deadline", time.monotonic() + DEADLINE_SECONDS)
+    state.setdefault("react_deadline", time.monotonic() + _effective_deadline_seconds())
     observed = state.setdefault("react_observations", [])
     remaining = remaining_tools(state)
     timeout = state["react_deadline"] - time.monotonic()

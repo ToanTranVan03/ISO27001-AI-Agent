@@ -550,3 +550,476 @@ def preview(
         }
     )
     return base
+
+
+def _load_lab_config(path_or_config: Path | LabConfig) -> LabConfig:
+    if isinstance(path_or_config, LabConfig):
+        config = path_or_config
+    else:
+        config = LabConfig.model_validate_json(path_or_config.read_bytes())
+    if len({target.id for target in config.targets}) != len(config.targets):
+        raise ValueError("Mã máy trong allowlist phải duy nhất.")
+    return config
+
+
+def _open_winrm_session(
+    target: Target,
+    *,
+    session_factory: Any | None = None,
+) -> tuple[Any | None, str | None]:
+    username = os.getenv(target.winrm_user_env, "").strip()
+    password = os.getenv(target.winrm_password_env, "")
+    if not (username and password):
+        return (
+            None,
+            f"Thiếu biến môi trường {target.winrm_user_env} / {target.winrm_password_env}.",
+        )
+    if session_factory is not None:
+        return session_factory(target, username, password), None
+    try:
+        winrm = importlib.import_module("winrm")
+    except ImportError:
+        return None, "Thiếu thư viện pywinrm trong môi trường Python."
+    endpoint = f"http://{target.winrm_host}:{target.winrm_port}/wsman"
+    session = winrm.Session(
+        endpoint,
+        auth=(username, password),
+        transport=target.winrm_transport,
+        read_timeout_sec=20,
+        operation_timeout_sec=15,
+    )
+    return session, None
+
+
+def _set_screenlock_powershell(
+    target: Target,
+    *,
+    seconds: int,
+    expected_previous_seconds: int,
+    what_if: bool,
+    approved: bool,
+) -> str:
+    """Parameterized PowerShell matching lab/Set-ScreenLockTimeout.ps1 (no raw LLM input)."""
+    host = target.hostname.replace("'", "''")
+    user = target.allowed_user.replace("'", "''")
+    snapshot = target.snapshot.replace("'", "''")
+    what_if_lit = "$true" if what_if else "$false"
+    approved_lit = "$true" if approved else "$false"
+    return (
+        "$ErrorActionPreference = 'Stop'\n"
+        f"$AllowedComputer = '{host}'\n"
+        f"$AllowedUser = '{user}'\n"
+        f"$Seconds = {int(seconds)}\n"
+        f"$ExpectedPreviousSeconds = {int(expected_previous_seconds)}\n"
+        f"$SnapshotReference = '{snapshot}'\n"
+        f"$WhatIfMode = {what_if_lit}\n"
+        f"$Approved = {approved_lit}\n"
+        "if ($env:COMPUTERNAME -ine $AllowedComputer -or $env:USERNAME -ine $AllowedUser) {\n"
+        "  throw 'Target computer or test user does not match the allowlist.'\n"
+        "}\n"
+        "if ($Seconds -lt 60 -or $Seconds -gt 900 -or $Seconds -gt $ExpectedPreviousSeconds) {\n"
+        "  throw 'Only tightening timeout within 60..900 seconds is permitted.'\n"
+        "}\n"
+        "$path = 'HKCU:\\Control Panel\\Desktop'\n"
+        "$watched = Get-ItemProperty -LiteralPath $path\n"
+        "if ($watched.ScreenSaveTimeOut -ne [string]$ExpectedPreviousSeconds -or\n"
+        "    $watched.ScreenSaveActive -ne '1' -or $watched.ScreenSaverIsSecure -ne '1') {\n"
+        "  throw 'Baseline changed or secure screen saver is not enabled. Recheck the VM.'\n"
+        "}\n"
+        "if (-not $WhatIfMode -and -not $Approved) {\n"
+        "  throw 'Explicit operator approval is required.'\n"
+        "}\n"
+        "if (-not $WhatIfMode) {\n"
+        "  Set-ItemProperty -LiteralPath $path -Name ScreenSaveTimeOut -Value ([string]$Seconds)\n"
+        "}\n"
+        "[pscustomobject]@{\n"
+        "  computer = $env:COMPUTERNAME\n"
+        "  user = $env:USERNAME\n"
+        "  what_if = $WhatIfMode\n"
+        "  written = (-not $WhatIfMode)\n"
+        "  previous_seconds = [string]$ExpectedPreviousSeconds\n"
+        "  target_seconds = [string]$Seconds\n"
+        "  snapshot = $SnapshotReference\n"
+        "} | ConvertTo-Json -Compress\n"
+    )
+
+
+def revert_vmware_snapshot(
+    path_or_config: Path | LabConfig,
+    *,
+    target_id: str,
+    approval_ticket: str,
+    start_after_revert: bool = False,
+    vmrun_path: Path | None = None,
+    runner: Any | None = None,
+) -> dict[str, Any]:
+    """Fail-closed VMware snapshot recovery via `vmrun revertToSnapshot`."""
+    config = _load_lab_config(path_or_config)
+    ticket = approval_ticket.strip()
+    blockers: list[str] = []
+    if not config.enabled:
+        blockers.append("Cấu hình lab đang tắt (enabled=false theo mặc định an toàn).")
+    target = next((item for item in config.targets if item.id == target_id), None)
+    if target is None:
+        blockers.append(f"Target '{target_id}' không nằm trong allowlist.")
+    if len(ticket) < 3:
+        blockers.append("Thiếu mã phiếu phê duyệt hợp lệ (approval_ticket >= 3 ký tự).")
+    elif target is not None and target.approval_ticket and target.approval_ticket != ticket:
+        blockers.append("Mã approval_ticket không khớp phiếu duyệt đã gắn cho target.")
+
+    if target is not None and target.provider != "vmware":
+        blockers.append("Chỉ hỗ trợ khôi phục snapshot qua vmrun cho provider 'vmware'.")
+
+    if blockers or target is None:
+        return {
+            "status": "BLOCKED",
+            "reverted": False,
+            "target_id": target_id,
+            "snapshot": target.snapshot if target else None,
+            "approval_ticket": ticket or None,
+            "blockers": blockers,
+            "error": blockers[0] if blockers else "Không hợp lệ.",
+        }
+
+    vmware_state = probe_vmware(target, vmrun_path=vmrun_path)
+    if not vmware_state.get("snapshot_verified"):
+        msg = str(
+            vmware_state.get("error")
+            or f"Không xác minh được snapshot khôi phục '{target.snapshot}' trong vmrun."
+        )
+        return {
+            "status": "BLOCKED",
+            "reverted": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [msg],
+            "error": msg,
+        }
+
+    executable = str(vmware_state.get("vmrun_path") or vmrun_path or locate_vmrun() or "")
+    exec_fn = runner or subprocess.run
+    try:
+        proc = exec_fn(
+            [executable, "revertToSnapshot", str(target.vmx_path), target.snapshot],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+    except OSError as exc:
+        return {
+            "status": "FAILED",
+            "reverted": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [],
+            "error": f"Lỗi gọi vmrun revertToSnapshot: {exc}",
+        }
+
+    if proc.returncode != 0:
+        err = (proc.stderr or proc.stdout or "").strip() or "vmrun revertToSnapshot thất bại."
+        return {
+            "status": "FAILED",
+            "reverted": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [],
+            "error": err,
+        }
+
+    started = False
+    if start_after_revert:
+        start_proc = exec_fn(
+            [executable, "start", str(target.vmx_path), "nogui"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        started = start_proc.returncode == 0
+
+    return {
+        "status": "REVERTED",
+        "reverted": True,
+        "started_after_revert": started,
+        "target_id": target.id,
+        "snapshot": target.snapshot,
+        "approval_ticket": ticket,
+        "blockers": [],
+        "error": None,
+    }
+
+
+def apply_screenlock_timeout(
+    path_or_config: Path | LabConfig,
+    *,
+    target_id: str,
+    seconds: int,
+    approval_ticket: str,
+    what_if: bool = True,
+    approved: bool = False,
+    auto_rollback: bool = False,
+    vmrun_path: Path | None = None,
+    session_factory: Any | None = None,
+    tcp_check: Any | None = None,
+    runner: Any | None = None,
+) -> dict[str, Any]:
+    """Apply ScreenSaveTimeOut with 6 fail-closed gates, post-write re-read, and rollback."""
+    config = _load_lab_config(path_or_config)
+    ticket = approval_ticket.strip()
+    blockers: list[str] = []
+
+    # Gate 1: lab enabled
+    if not config.enabled:
+        blockers.append("Cấu hình lab đang tắt (enabled=false theo mặc định an toàn).")
+
+    # Gate 2: allowlist + valid seconds bounds
+    target = next((item for item in config.targets if item.id == target_id), None)
+    if target is None:
+        blockers.append(f"Target '{target_id}' không nằm trong allowlist.")
+    if not (60 <= int(seconds) <= 900):
+        blockers.append("Tham số seconds phải nằm trong khoảng 60..900 giây.")
+
+    # Gate 3: approval ticket + explicit operator approval for real writes
+    if len(ticket) < 3:
+        blockers.append("Thiếu mã phiếu phê duyệt hợp lệ (approval_ticket >= 3 ký tự).")
+    elif target is not None and target.approval_ticket and target.approval_ticket != ticket:
+        blockers.append("Mã approval_ticket không khớp phiếu duyệt đã gắn cho target.")
+    if not what_if and not approved:
+        blockers.append("Thao tác ghi thật bắt buộc có cờ xác nhận phê duyệt (approved=True).")
+
+    if blockers or target is None:
+        return {
+            "status": "BLOCKED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target_id,
+            "approval_ticket": ticket or None,
+            "blockers": blockers,
+            "before_observation": None,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    # Gate 4: hypervisor running + snapshot verified + fresh pre-write WinRM read
+    preflight = evaluate_target_preflight(
+        target,
+        dry_run=True,
+        vmrun_path=vmrun_path,
+        session_factory=session_factory,
+        tcp_check=tcp_check,
+    )
+    pre_blockers = list(preflight.get("blockers") or [])
+    if pre_blockers:
+        return {
+            "status": "BLOCKED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": pre_blockers,
+            "before_observation": preflight.get("winrm", {}).get("observation"),
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    # Gate 5: baseline screen saver active/secure + monotonic tightening only
+    before_obs = preflight["winrm"]["observation"]
+    try:
+        current_seconds = int(str(before_obs.get("timeout_seconds", "")).strip())
+    except ValueError:
+        current_seconds = -1
+    if (
+        str(before_obs.get("screen_saver_active")) != "1"
+        or str(before_obs.get("password_protected")) != "1"
+        or not (60 <= current_seconds <= 900)
+    ):
+        msg = "Trạng thái nền ScreenSaver không hợp lệ hoặc chưa bật bảo vệ mật khẩu."
+        return {
+            "status": "BLOCKED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [msg],
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    if int(seconds) > current_seconds:
+        msg = (
+            f"Chỉ cho phép siết chặt timeout ({seconds}s > hiện tại {current_seconds}s). "
+            "Nếu muốn nới lỏng, hãy khôi phục bằng snapshot được duyệt."
+        )
+        return {
+            "status": "BLOCKED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [msg],
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    # Gate 6: parameterized WinRM execution + independent post-write verification
+    session, session_err = _open_winrm_session(target, session_factory=session_factory)
+    if session is None:
+        return {
+            "status": "BLOCKED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [session_err or "Không thể mở phiên WinRM."],
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    ps_script = _set_screenlock_powershell(
+        target,
+        seconds=int(seconds),
+        expected_previous_seconds=current_seconds,
+        what_if=what_if,
+        approved=approved,
+    )
+    try:
+        response = session.run_ps(ps_script)
+    except Exception as exc:
+        return {
+            "status": "FAILED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [],
+            "error": f"Lỗi thực thi WinRM: {type(exc).__name__}",
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    if getattr(response, "status_code", 1) != 0:
+        err_raw = getattr(response, "std_err", b"")
+        err_text = (
+            err_raw.decode("utf-8", errors="replace").strip()
+            if isinstance(err_raw, bytes)
+            else str(err_raw).strip()
+        )
+        return {
+            "status": "FAILED",
+            "mode": "DRY_RUN" if what_if else "EXECUTE",
+            "what_if": what_if,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "blockers": [],
+            "error": err_text or "Thực thi Set-ScreenLockTimeout thất bại.",
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    if what_if:
+        return {
+            "status": "DRY_RUN_READY",
+            "mode": "DRY_RUN",
+            "what_if": True,
+            "executed": False,
+            "verified": False,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "previous_seconds": current_seconds,
+            "target_seconds": int(seconds),
+            "blockers": [],
+            "before_observation": before_obs,
+            "after_observation": None,
+            "rollback": None,
+        }
+
+    # Independent fresh post-write read (never trust write exit code alone!)
+    after_probe = probe_winrm_screenlock(
+        target,
+        session_factory=session_factory,
+        tcp_check=tcp_check,
+    )
+    after_obs = after_probe.get("observation") if after_probe.get("connected") else None
+    verified = bool(
+        after_obs
+        and str(after_obs.get("timeout_seconds")) == str(int(seconds))
+        and str(after_obs.get("screen_saver_active")) == "1"
+        and str(after_obs.get("password_protected")) == "1"
+    )
+    if verified:
+        return {
+            "status": "VERIFIED",
+            "mode": "EXECUTE",
+            "what_if": False,
+            "executed": True,
+            "verified": True,
+            "target_id": target.id,
+            "snapshot": target.snapshot,
+            "approval_ticket": ticket,
+            "previous_seconds": current_seconds,
+            "target_seconds": int(seconds),
+            "blockers": [],
+            "before_observation": before_obs,
+            "after_observation": after_obs,
+            "rollback": None,
+        }
+
+    rollback_result: dict[str, Any] | None = None
+    final_status = "VERIFICATION_FAILED"
+    if auto_rollback and target.provider == "vmware":
+        rollback_result = revert_vmware_snapshot(
+            config,
+            target_id=target.id,
+            approval_ticket=ticket,
+            vmrun_path=vmrun_path,
+            runner=runner,
+        )
+        final_status = "ROLLED_BACK" if rollback_result.get("reverted") else "ROLLBACK_FAILED"
+
+    return {
+        "status": final_status,
+        "mode": "EXECUTE",
+        "what_if": False,
+        "executed": True,
+        "verified": False,
+        "target_id": target.id,
+        "snapshot": target.snapshot,
+        "approval_ticket": ticket,
+        "previous_seconds": current_seconds,
+        "target_seconds": int(seconds),
+        "blockers": [],
+        "error": "Đọc xác minh độc lập sau ghi không khớp giá trị timeout mục tiêu.",
+        "before_observation": before_obs,
+        "after_observation": after_obs,
+        "rollback": rollback_result,
+    }

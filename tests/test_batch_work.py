@@ -39,7 +39,7 @@ def worker(monkeypatch):
         if status:state['status']=status
         state['error']=error
     monkeypatch.setattr(batch,'persist',persist)
-    monkeypatch.setattr(batch.teamwork,'claim_job',lambda aid,cid,uid:{'job_id':cid+'-job'})
+    monkeypatch.setattr(batch.teamwork,'claim_job',lambda aid,cid,uid,evidence_only=False:{'job_id':cid+'-job'})
     finish=MagicMock();monkeypatch.setattr(batch.teamwork,'finish_job',finish)
     monkeypatch.setattr(batch.teamwork,'get_job',lambda jid:{'status':'SUCCEEDED'})
     return state,rows,finish
@@ -64,8 +64,9 @@ def test_stop_request_survives_progress_update_and_stops_before_next_control(wor
 
 def test_changed_sources_before_or_after_job_claim_never_reach_model(worker,monkeypatch):
     state,rows,finish=worker;rows[0]['evidence'][0]['sha256_hash']='changed'
-    def claim(aid,cid,uid):
-        assert uid=='coordinator';rows[1]['evidence'][0]['sha256_hash']='changed-after-claim';return {'job_id':'job'}
+    def claim(aid,cid,uid,evidence_only=False):
+        assert uid=='coordinator' and evidence_only is True
+        rows[1]['evidence'][0]['sha256_hash']='changed-after-claim';return {'job_id':'job'}
     monkeypatch.setattr(batch.teamwork,'claim_job',claim)
     execute=MagicMock();batch.process('assessment','batch',execute)
     assert all(r['status']=='SKIPPED_SOURCE_CHANGED' for r in state['results'])

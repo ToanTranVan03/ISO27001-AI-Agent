@@ -150,11 +150,10 @@ def init_teamwork() -> None:
             cur.execute('''INSERT INTO control_progress (assessment_id, control_id)
                            SELECT %s, control_id FROM controls
                            ON CONFLICT DO NOTHING''', (DEMO_ASSESSMENT_ID,))
-            # Interrupted thread-based jobs must never leave controls locked after API restart.
-            cur.execute("UPDATE agent_jobs SET status='INTERRUPTED', finished_at=NOW(), error_message='API restarted during evaluation' WHERE status='RUNNING'")
-            cur.execute("UPDATE control_progress SET workflow_status='FAILED', active_job_id=NULL, updated_at=NOW() WHERE workflow_status='RUNNING'")
             from backend.batch_work import init_schema as init_batch_schema
             init_batch_schema(cur)
+            # Interrupted thread-based jobs/batches must never leave controls locked after API restart.
+            recover_interrupted_jobs(cur)
             # Default team is shared intentionally in this single-enterprise MVP.
             cur.execute('''INSERT INTO assessment_members (assessment_id, user_id)
                            SELECT %s, u.user_id FROM team_users u WHERE NOT EXISTS(
@@ -350,6 +349,61 @@ def claim_job(assessment_id: str, control_id: str, user_id: str, evidence_only=F
     """Only one concurrent click may claim the control."""
     with get_connection() as con, con.cursor() as cur:
         return _claim_job(cur, assessment_id, control_id, user_id, evidence_only)
+
+
+def _recover_interrupted_jobs(
+    cur,
+    *,
+    reason: str = 'API restarted during evaluation',
+) -> dict[str, int]:
+    from backend.batch_work import recover_interrupted_batches
+
+    cur.execute(
+        """UPDATE agent_jobs
+           SET status='INTERRUPTED', finished_at=NOW(), error_message=%s
+           WHERE status='RUNNING'
+           RETURNING job_id, assessment_id, control_id, user_id, evidence_only""",
+        (reason,),
+    )
+    interrupted_jobs = cur.fetchall()
+    for job_id, assessment_id, control_id, user_id, evidence_only in interrupted_jobs:
+        log_event(
+            cur,
+            str(assessment_id),
+            control_id,
+            str(user_id) if user_id else None,
+            'JOB_INTERRUPTED',
+            {
+                'job_id': str(job_id),
+                'reason': reason,
+                'evidence_only': bool(evidence_only),
+            },
+        )
+    cur.execute(
+        """UPDATE control_progress
+           SET workflow_status='FAILED', active_job_id=NULL, updated_at=NOW()
+           WHERE workflow_status='RUNNING'
+           RETURNING assessment_id, control_id"""
+    )
+    unlocked_controls = cur.fetchall()
+    interrupted_batches = recover_interrupted_batches(cur, reason=reason)
+    return {
+        'jobs_interrupted': len(interrupted_jobs),
+        'controls_unlocked': len(unlocked_controls),
+        'batches_interrupted': len(interrupted_batches),
+    }
+
+
+def recover_interrupted_jobs(
+    cur=None,
+    *,
+    reason: str = 'API restarted during evaluation',
+) -> dict[str, int]:
+    """Mark unfinished RUNNING jobs and batches INTERRUPTED, unlock controls, and audit."""
+    if cur is not None:
+        return _recover_interrupted_jobs(cur, reason=reason)
+    with get_connection() as con, con.cursor() as own_cur:
+        return _recover_interrupted_jobs(own_cur, reason=reason)
 
 
 def retry_interrupted_job(job_id: str, user_id: str) -> tuple[str, bool]:

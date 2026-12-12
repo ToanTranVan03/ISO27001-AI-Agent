@@ -56,10 +56,18 @@ def read_locations(filename: str, raw: bytes) -> dict:
             else:add(dict(json_pointer=path),value)
         walk(doc,'')
     elif extension=='.pdf':
-        from pypdf import PdfReader
-        doc=PdfReader(BytesIO(raw))
-        if doc.is_encrypted:raise ValueError('PDF mã hóa chưa hỗ trợ.')
-        for number,page in enumerate(doc.pages,1):add(dict(page=number),page.extract_text() or '')
+        from evidence_collectors.document_parser import inspect_pdf_document
+        pdf_info=inspect_pdf_document(raw,run_ocr=True)
+        for number,page_text in enumerate(pdf_info['pages'],1):
+            add(dict(page=number),page_text or '')
+        pdf_diagnostics={
+            'page_count':pdf_info['page_count'],
+            'image_pages':pdf_info['image_pages'],
+            'scanned_or_low_text':pdf_info['scanned_or_low_text'],
+            'ocr_used':pdf_info['ocr_used'],
+            'ocr_status':pdf_info['ocr_status'],
+            'ocr_engine':pdf_info['ocr_engine'],
+        }
     elif extension=='.docx':
         from docx import Document
         doc=Document(BytesIO(raw))
@@ -72,5 +80,8 @@ def read_locations(filename: str, raw: bytes) -> dict:
     # Excel date objects are represented, never coerced into trusted measurement times.
     normalized=json.loads(json.dumps(entries,ensure_ascii=False,default=str))
     if len(json.dumps(normalized,ensure_ascii=False))>400000:raise ValueError('Bản tọa độ quá lớn; chia nhỏ nguồn.')
-    return dict(reader_version='located-reader-v1',file=filename,original_sha256=sha256(raw).hexdigest(),
+    result=dict(reader_version='located-reader-v1',file=filename,original_sha256=sha256(raw).hexdigest(),
                 authenticity_verified=False,entries=normalized)
+    if extension=='.pdf':
+        result['pdf_diagnostics']=pdf_diagnostics
+    return result

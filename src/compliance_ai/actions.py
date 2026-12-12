@@ -69,6 +69,15 @@ class Plan(BaseModel):
     nda_document: NdaDocument | None = None
 
 
+def ensure_simulation_mode(execution_mode: str = "SIMULATION") -> None:
+    """Keep simulator actions strictly separated from optional authorized VM lab writes."""
+    if execution_mode != "SIMULATION":
+        raise ValueError(
+            "Luồng actions.py chỉ chạy ở chế độ SIMULATION; mọi thao tác VM thật phải "
+            "đi qua adapter riêng compliance_ai.lab với enabled=true và phiếu duyệt."
+        )
+
+
 class Action(BaseModel):
     id: UUID
     run_id: UUID

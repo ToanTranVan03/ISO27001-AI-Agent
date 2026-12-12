@@ -6,18 +6,25 @@ import json
 
 
 def csv_report(report):
+    from backend.remediation_detail_helpers import normalize_row_trace_details
     stream=StringIO(newline='');writer=csv.writer(stream)
-    writer.writerow(['Control','Finding','Baseline','Current machine result','Current human result','Action','State','Department','Assignee','Due','Priority','After evidence','Verification stale','Collaborators','Objective','Required evidence','Recheck method'])
+    writer.writerow(['Control','Finding','Baseline','Current machine result','Current human result','Action','State','Department','Assignee','Due','Priority','After evidence','Verification stale','Collaborators','Problematic IDs','Source locations','Objective','Required evidence','Recheck method'])
     def safe(value):
         text=str(value if value is not None else '')
         return "'"+text if text.lstrip().startswith(('=','+','-','@')) else text
     for row in report['records']:
         doc=row['document']
+        prob_ids, _, source_locs = normalize_row_trace_details(row)
+        prob_text = '; '.join(prob_ids)
+        loc_text = '; '.join(
+            ' | '.join(part for part in (loc['evidence_id'], loc['file'], loc['location_label']) if part)
+            for loc in source_locs[:15]
+        )
         for a in doc['actions'] or [{}]:
             writer.writerow([safe(v) for v in [doc['control_id'],doc['description'],doc['baseline']['conclusion'],
                 row['current_conclusion'],row['current_human_conclusion'],a.get('title'),a.get('state'),a.get('department'),
                 a.get('assignee'),a.get('due_date'),a.get('priority'),'; '.join(e['evidence_id'] for e in a.get('evidence',[])),row['verification_stale'],
-                '; '.join(a.get('collaborator_ids',[])),a.get('objective'),a.get('required_evidence'),a.get('recheck_method')]])
+                '; '.join(a.get('collaborator_ids',[])),prob_text,loc_text,a.get('objective'),a.get('required_evidence'),a.get('recheck_method')]])
     return '\ufeff'+stream.getvalue()
 
 
@@ -49,6 +56,12 @@ def print_report(report):
             '<p>Trước: '+e(doc['baseline']['conclusion'])+'<br>Máy hiện tại: '+e(row['current_conclusion'])+'<br>Thẩm định hiện hành: '+e(row['current_human_conclusion'] or 'Chưa có')+'</p>',
             '<small>Baseline: '+e(doc['baseline']['review_token'])+'</small>',
             '<p>Nguồn ban đầu: '+e(', '.join(s['evidence_id'] for s in doc['baseline']['evidence']))+'</p>']
+        from backend.remediation_detail_helpers import normalize_row_trace_details
+        prob_ids, _, source_locs = normalize_row_trace_details(row)
+        if prob_ids:
+            parts+=['<p><strong>Đối tượng vi phạm / thiếu (problematic_ids):</strong> '+e(', '.join(prob_ids))+'</p>']
+        if source_locs:
+            parts+=['<ul>'+''.join('<li>Tọa độ nguồn: '+e(' | '.join(part for part in (loc['evidence_id'], loc['file'], loc['location_label'], loc.get('preview','')) if part))+'</li>' for loc in source_locs[:15])+'</ul>']
         if row['verification_stale']:parts+=['<p><strong>Xác minh đã cũ — cần rà trên nguồn hiện hành.</strong></p>']
         for a in doc['actions']:
             parts+=['<h3>'+e(a['title'])+' — '+e(a['state'])+'</h3>',
@@ -64,5 +77,18 @@ def print_report(report):
             parts+=['<ul>'+''.join('<li>'+('[x] ' if t['done'] else '[ ] ')+e(t['title'])+(f" ({e(t['assignee'])})" if t.get('assignee') else '')+'</li>' for t in a['tasks'])+'</ul>',
                 '<p>Nguồn sau: '+e(', '.join(s['evidence_id'] for s in a['evidence']))+'</p>']
             parts+=['<p>'+e(v['at'])+' · '+e(v['outcome'])+' · '+e(v['note'])+'</p>' for v in a['verifications']]
+        parts+=['</section>']
+    extra_control_details = [
+        entry for entry in report.get('control_details') or []
+        if isinstance(entry, dict) and entry.get('control_id') not in {r['document'].get('control_id') for r in report.get('records', [])}
+    ]
+    if extra_control_details:
+        parts+=['<section><h2>Chi tiết đối tượng & Tọa độ nguồn (A.6 / A.7 / A.8)</h2>']
+        for entry in extra_control_details:
+            parts+=['<h3>'+e(entry.get('group'))+' — '+e(entry.get('control_id'))+'</h3>']
+            if entry.get('problematic_ids'):
+                parts+=['<p>Đối tượng vi phạm / thiếu: '+e(', '.join(str(x) for x in entry['problematic_ids']))+'</p>']
+            if entry.get('source_locations'):
+                parts+=['<ul>'+''.join('<li>'+e(' | '.join(part for part in (loc.get('evidence_id'), loc.get('file'), loc.get('location_label')) if part))+'</li>' for loc in entry['source_locations'][:15])+'</ul>']
         parts+=['</section>']
     return ''.join(parts)+'</html>'

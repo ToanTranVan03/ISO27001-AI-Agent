@@ -11,6 +11,42 @@ logger=logging.getLogger(__name__)
 ACTIVE=('RUNNING','STOP_REQUESTED')
 
 
+def recover_interrupted_batches(
+    cur,
+    *,
+    reason: str = 'API restarted; review persisted jobs before starting a new batch',
+) -> list[dict[str, str]]:
+    """Mark in-flight source batches INTERRUPTED and emit audit events."""
+    cur.execute("SELECT to_regclass('public.assessment_batches')")
+    has_table = cur.fetchone()
+    if not has_table or not has_table[0]:
+        return []
+    cur.execute(
+        """UPDATE assessment_batches
+           SET status='INTERRUPTED', error=%s, updated_at=NOW()
+           WHERE status IN ('RUNNING','STOP_REQUESTED')
+           RETURNING batch_id, assessment_id, created_by""",
+        (reason,),
+    )
+    recovered: list[dict[str, str]] = []
+    for batch_id, assessment_id, created_by in cur.fetchall():
+        entry = {
+            'batch_id': str(batch_id),
+            'assessment_id': str(assessment_id),
+            'created_by': str(created_by) if created_by else '',
+        }
+        recovered.append(entry)
+        teamwork.log_event(
+            cur,
+            entry['assessment_id'],
+            None,
+            entry['created_by'] or None,
+            'SOURCE_BATCH_INTERRUPTED',
+            {'batch_id': entry['batch_id'], 'reason': reason},
+        )
+    return recovered
+
+
 def init_schema(cur):
     cur.execute('''CREATE TABLE IF NOT EXISTS assessment_batches (
         batch_id UUID PRIMARY KEY,assessment_id UUID NOT NULL REFERENCES assessment_campaigns(assessment_id),
@@ -18,7 +54,6 @@ def init_schema(cur):
         plan JSONB NOT NULL,results JSONB NOT NULL DEFAULT '[]'::jsonb,
         error TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())''')
     cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_active_batch_per_assessment ON assessment_batches(assessment_id) WHERE status IN ('RUNNING','STOP_REQUESTED')")
-    cur.execute("UPDATE assessment_batches SET status='INTERRUPTED',error='API restarted; review persisted jobs before starting a new batch',updated_at=NOW() WHERE status IN ('RUNNING','STOP_REQUESTED')")
 
 
 def source_token(control):
@@ -108,7 +143,7 @@ def process(assessment_id,batch_id,execute):
                 if not control or shared_work.execution_mode(control)!='user_evidence_only' or source_token(control)!=item['source_token']:
                     result=dict(control_id=cid,status='SKIPPED_SOURCE_CHANGED')
                 else:
-                    try:job=teamwork.claim_job(assessment_id,cid,batch['created_by'])
+                    try:job=teamwork.claim_job(assessment_id,cid,batch['created_by'],True)
                     except ValueError:
                         results.append(dict(control_id=cid,status='SKIPPED_BUSY'));persist(assessment_id,batch_id,results);seen.add(cid);continue
                     running_job=job['job_id']

@@ -46,31 +46,58 @@ def compare(rule: dict[str,Any], facts: dict[str,Any], policy: dict[str,Any], no
     raise ValueError('Phép so không được đăng ký')
 
 
-def unpack(source: dict[str,Any]) -> dict[str,Any] | None:
+def unpack(
+    source: dict[str,Any],
+    *,
+    control_id: str | None=None,
+    assessment_id: str | None=None,
+) -> dict[str,Any] | None:
     raw=source.get('content','')
     for _ in range(3):
         if isinstance(raw,str):
             if len(raw)>100000:raise ValueError('Nguồn quá lớn')
             try:raw=json.loads(raw)
-            except ValueError:return None
-        if not isinstance(raw,dict):return None
+            except ValueError:break
+        if not isinstance(raw,dict):break
         if raw.get('protocol')=='control-record-evidence-v1':return raw
         raw=raw.get('content')
+    if control_id:
+        from evidence_collectors.domain_readers import adapt_source_to_record_packet
+        adapted=adapt_source_to_record_packet(
+            source,
+            control_id=control_id,
+            assessment_id=str(assessment_id or ''),
+        )
+        if adapted is not None:
+            return adapted
     return None
 
 
-def materialize(packet: dict[str,Any]) -> dict[str,Any]:
-    """Project optional inspection/HR rows, retaining their provenance for review."""
-    if 'record_rows' not in packet:return packet['facts']
+def materialize(packet: dict[str,Any], profile: dict[str,Any] | None=None) -> dict[str,Any]:
+    """Project optional inspection/HR/technical rows, retaining provenance for review."""
+    if 'record_rows' not in packet:
+        if packet.get('require_record_rows') is True:
+            raise ValueError('Thiếu record_rows khi yêu cầu kiểm tra mức bản ghi')
+        return packet['facts']
     rows=packet['record_rows']
     if not isinstance(rows,list) or not 1<=len(rows)<=500:raise ValueError('Số dòng hồ sơ không hợp lệ')
     grouped={}
     required=('record_id','field','target_id','observed_at','origin_reference','recorded_by')
+    allowed_asset_types: set[str] | None=None
     if packet['control_id'].startswith('A.6.'):required+=('subject_id',)
     if packet['control_id'].startswith('A.7.'):required+=('site_id','asset_id','inspection_id','confirmed_by')
+    if packet['control_id'].startswith('A.8.'):
+        row_schema=(profile or {}).get('record_row_schema') or {}
+        extra_fields=tuple(row_schema.get('required_fields') or ('asset_id','asset_type'))
+        required+=extra_fields
+        raw_allowed=row_schema.get('allowed_asset_types')
+        if isinstance(raw_allowed,list) and raw_allowed:
+            allowed_asset_types=set(raw_allowed)
     seen=set()
     for row in rows:
         if not isinstance(row,dict) or any(not isinstance(row.get(k),str) or not row[k].strip() for k in required):raise ValueError('Dòng hồ sơ thiếu định danh/nguồn/người ghi nhận')
+        if allowed_asset_types is not None and row.get('asset_type') not in allowed_asset_types:
+            raise ValueError(f"Loại tài sản '{row.get('asset_type')}' không thuộc họ tài sản của {packet['control_id']}")
         if row['record_id'] in seen:raise ValueError('Trùng mã dòng hồ sơ')
         seen.add(row['record_id'])
         if row['target_id']!=packet['target_id'] or date(row['observed_at'])>date(packet['observed_at']):raise ValueError('Dòng sai đích hoặc thời điểm')
@@ -95,7 +122,7 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
     if profile is None:return None  # Preserve A.5 MVP evaluators outside this 56-control registry.
     packets=[];issues=[];recognized=False;uninterpreted=[]
     for source in sources:
-        try:packet=unpack(source)
+        try:packet=unpack(source,control_id=control_id,assessment_id=assessment_id)
         except ValueError as exc:issues.append(str(exc));continue
         if packet is None:
             uninterpreted.append(source.get('evidence_id','Không ghi mã nguồn'))
@@ -114,7 +141,7 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
                 raise ValueError('Chính sách chưa có hiệu lực hoặc hết hạn tại thời điểm đo')
             if not packet.get('origin_reference'):raise ValueError('Thiếu nguồn gốc hồ sơ')
             if not source.get('evidence_id'):raise ValueError('Thiếu mã nguồn')
-            packet={**packet,'facts':materialize(packet)}
+            packet={**packet,'facts':materialize(packet,profile=profile)}
             packets.append((source['evidence_id'],packet))
         except (ValueError,KeyError,TypeError) as exc:issues.append(str(exc))
     excluded=bool(decision and decision.get('applicable') is False and decision.get('recorded_by') and decision.get('reason'))
@@ -153,7 +180,14 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
         rule_profile_sha256=sha256(json.dumps(profile,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
         assessed_at=now.isoformat(),evidence_ids=sorted({eid for eid,_ in packets}),
         uninterpreted_source_ids=uninterpreted,
-        source_bindings=[dict(evidence_id=eid,**{key:p[key] for key in ('target_id','observed_at','valid_until','policy_version','policy_scope','origin_reference')}) for eid,p in packets],
+        source_bindings=[
+            dict(
+                evidence_id=eid,
+                **{key:p[key] for key in ('target_id','observed_at','valid_until','policy_version','policy_scope','origin_reference')},
+                **({k:p[k] for k in ('adapter_kind','original_sha256','provenance_verified') if k in p}),
+            )
+            for eid,p in packets
+        ],
         applicability_decision=decision if excluded else None,
         scope='Đối chiếu hồ sơ có cấu trúc do người dùng nộp; không xác nhận toàn bộ control ISO.',
         certification_claim=False,professional_confirmation=False,

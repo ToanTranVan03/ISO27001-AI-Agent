@@ -1,0 +1,176 @@
+{
+  "protocol": "qwen56-checkpoint-v1",
+  "model": "qwen2.5:7b",
+  "ollama_host": "http://127.0.0.1:11434",
+  "ollama_num_ctx": 8192,
+  "timeout_seconds": 180.0,
+  "selection_mode_target": "REAL_OLLAMA_QWEN25_7B",
+  "is_synthetic_trial": true,
+  "updated_at": "2026-12-12T05:34:40.300605+00:00",
+  "summary": {
+    "total_controls_56": 56,
+    "recorded_count": 6,
+    "completed_count": 6,
+    "degraded_count": 0,
+    "matched_expected_count": 6,
+    "remaining_56_count": 50,
+    "avg_elapsed_seconds": 49.63,
+    "executed_in_this_run": [
+      "A.6.1",
+      "A.6.3"
+    ],
+    "skipped_from_checkpoint": []
+  },
+  "results": {
+    "A.6.1": {
+      "control_id": "A.6.1",
+      "group": "A.6",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-6-1"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 114.906,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:34:13.876917+00:00"
+    },
+    "A.6.3": {
+      "control_id": "A.6.3",
+      "group": "A.6",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-6-3"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 26.422,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:34:40.300605+00:00"
+    },
+    "A.7.1": {
+      "control_id": "A.7.1",
+      "group": "A.7",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-7-1"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 63.703,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:17:44.391397+00:00"
+    },
+    "A.7.2": {
+      "control_id": "A.7.2",
+      "group": "A.7",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-7-2"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 26.922,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:18:11.378616+00:00"
+    },
+    "A.8.4": {
+      "control_id": "A.8.4",
+      "group": "A.8",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-8-4"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 27.75,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:18:42.939889+00:00"
+    },
+    "A.8.8": {
+      "control_id": "A.8.8",
+      "group": "A.8",
+      "case": "met",
+      "status": "COMPLETED",
+      "selection_mode": "REAL_OLLAMA_QWEN25_7B",
+      "execution_mode": "REACT_TRACE",
+      "degraded": false,
+      "degraded_reason": null,
+      "selected_tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "compliance_status": "Compliant",
+      "expected_status": "Compliant",
+      "matched_expected": true,
+      "verified_evidence_ids": [
+        "TRIAL-A-8-8"
+      ],
+      "react_steps_count": 11,
+      "elapsed_seconds": 38.078,
+      "ollama_num_ctx": 8192,
+      "completed_at": "2026-12-12T05:19:21.024724+00:00"
+    }
+  }
+}

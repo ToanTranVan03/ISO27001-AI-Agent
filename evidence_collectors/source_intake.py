@@ -28,7 +28,22 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
         except (TypeError,ValueError) as exc:raise ValueError('Thời điểm quan sát không hợp lệ.') from exc
         if observed.tzinfo is None or observed>datetime.now(timezone.utc):raise ValueError('Thời điểm quan sát phải có múi giờ và không ở tương lai.')
         observed_at=observed.astimezone(timezone.utc).isoformat()
-    text=extract_document_text(filename,raw) if extension in {'.pdf','.docx','.xlsx'} else raw.decode('utf-8-sig')
+    pdf_meta={}
+    if extension=='.pdf':
+        from evidence_collectors.document_parser import inspect_pdf_document,DocumentParseError,PDF_NEEDS_OCR_ERROR_CODE
+        pdf_info=inspect_pdf_document(raw,run_ocr=True)
+        if pdf_info['ocr_status']==PDF_NEEDS_OCR_ERROR_CODE:
+            raise DocumentParseError(
+                f"{PDF_NEEDS_OCR_ERROR_CODE}: PDF là bản quét ảnh/ít chữ và máy chưa có engine OCR ngoại tuyến.",
+                error_code=PDF_NEEDS_OCR_ERROR_CODE,
+                details={k:pdf_info[k] for k in ('ocr_status','ocr_used','scanned_or_low_text','page_count','image_pages','extracted_chars')},
+            )
+        text=pdf_info['text']
+        pdf_meta={'ocr_used':pdf_info['ocr_used'],'ocr_status':pdf_info['ocr_status'],'ocr_engine':pdf_info['ocr_engine']}
+    elif extension in {'.docx','.xlsx'}:
+        text=extract_document_text(filename,raw)
+    else:
+        text=raw.decode('utf-8-sig')
     if '\x00' in text or len(text)>100000 or not text_quality(text)['usable']:
         raise ValueError('Nguồn không phải văn bản dùng được, quá ít/lặp ký tự hoặc quá 100000 ký tự; kiểm tra nội dung/OCR.')
     if extension=='.json':
@@ -45,7 +60,7 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
         document_version=None,identity_scope_verified=False)
     payload=dict(source_kind='USER_PROVIDED_WEB_SOURCE',control_id=control_id,file=filename,
         origin=origin,observed_at=observed_at,note=note,content=text,provenance_verified=False,
-        original_sha256=raw_hash,original_preserved=True,source_locations=locations)
+        original_sha256=raw_hash,original_preserved=True,source_locations=locations,**pdf_meta)
     content=json.dumps(payload,ensure_ascii=False,sort_keys=True)
     identity=f'{aid}:{control_id}:{evidence_type}:{raw_hash}:{content}'
     return dict(evidence_id='WEB-'+hashlib.sha256(identity.encode()).hexdigest()[:32],

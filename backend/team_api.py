@@ -16,9 +16,40 @@ from psycopg.types.json import Jsonb
 from backend import database, teamwork
 from evidence_collectors.document_parser import extract_document_text
 
+class _ManagedExecutor:
+    """ThreadPoolExecutor wrapper preserving object identity across lifespan restarts."""
+
+    def __init__(self, max_workers: int = 2, thread_name_prefix: str = 'iso-agent') -> None:
+        self._max_workers = max_workers
+        self._thread_name_prefix = thread_name_prefix
+        self._pool: ThreadPoolExecutor | None = ThreadPoolExecutor(
+            max_workers=max_workers,
+            thread_name_prefix=thread_name_prefix,
+        )
+
+    @property
+    def _shutdown(self) -> bool:
+        return self._pool is None or getattr(self._pool, '_shutdown', True)
+
+    def ensure_started(self) -> '_ManagedExecutor':
+        if self._pool is None or getattr(self._pool, '_shutdown', True):
+            self._pool = ThreadPoolExecutor(
+                max_workers=self._max_workers,
+                thread_name_prefix=self._thread_name_prefix,
+            )
+        return self
+
+    def submit(self, fn, /, *args, **kwargs):
+        return self.ensure_started()._pool.submit(fn, *args, **kwargs)
+
+    def shutdown(self, wait: bool = True, *, cancel_futures: bool = False) -> None:
+        if self._pool is not None and not getattr(self._pool, '_shutdown', True):
+            self._pool.shutdown(wait=wait, cancel_futures=cancel_futures)
+
+
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix='/api')
-executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='iso-agent')
+executor = _ManagedExecutor(max_workers=2, thread_name_prefix='iso-agent')
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
 
@@ -349,6 +380,24 @@ def progress(assessment_id: UUID, user: dict = Depends(require_user)):
                        'waiting_evidence':sum(x['workflow_status']=='WAITING_EVIDENCE' for x in data)}}
 
 
+def start_executor():
+    """Ensure module executor is active; recreate cleanly if previously shut down."""
+    global executor
+    if isinstance(executor, _ManagedExecutor):
+        return executor.ensure_started()
+    if isinstance(executor, ThreadPoolExecutor) and getattr(executor, '_shutdown', False):
+        executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='iso-agent')
+    return executor
+
+
+def shutdown_executor(*, wait: bool = False) -> None:
+    """Shutdown worker pool cleanly on API shutdown."""
+    if isinstance(executor, (_ManagedExecutor, ThreadPoolExecutor)) and not getattr(
+        executor, '_shutdown', False
+    ):
+        executor.shutdown(wait=wait, cancel_futures=True)
+
+
 def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence_only: bool = False) -> None:
     """Prototype in-process worker. Persistent lock/job survives browser refresh.
 
@@ -419,6 +468,7 @@ def start_agent(assessment_id: UUID, control_id: str, user: dict = Depends(requi
     except ValueError as exc:
         raise HTTPException(409,detail='Control đang chạy bởi thành viên khác hoặc không tồn tại.') from exc
     try:
+        start_executor()
         if evidence_only:executor.submit(execute_agent_job,job['job_id'],str(assessment_id),control_id,True)
         else:executor.submit(execute_agent_job,job['job_id'],str(assessment_id),control_id)
     except RuntimeError as exc:
@@ -482,6 +532,7 @@ def retry_job(job_id: UUID, user: dict = Depends(require_user)):
         raise HTTPException(409, detail=detail) from exc
     if created:
         try:
+            start_executor()
             executor.submit(execute_agent_job, new_id, previous['assessment_id'], previous['control_id'], True)
         except RuntimeError as exc:
             teamwork.finish_job(new_id, None, 'Không thể khởi tạo worker.')
