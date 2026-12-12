@@ -535,6 +535,8 @@ def node_verify(state: AgentState):
         if state.get('control_record_report'):
             state['control_record_report']['conclusion']='Insufficient Evidence'
             state['control_record_report'].setdefault('issues',[]).append(state['rationale'])
+            from agent_core.control_matrix import TRACE as RECORD_TRACE
+            state['audit_trail'].append(RECORD_TRACE+json.dumps(state['control_record_report'],ensure_ascii=False))
     state['audit_trail'].append('VERIFY')
     return state
 
