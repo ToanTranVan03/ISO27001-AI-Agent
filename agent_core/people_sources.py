@@ -63,12 +63,14 @@ def evaluate(control_id: str,sources: list[dict],assessment_id: str) -> dict | N
             identity=person.get('event_id',pid) if control_id=='A.6.8' else pid
             if not pid or not identity or identity in seen:issues.append('Thiếu/trùng mã đối tượng trong roster');continue
             seen.add(identity)
-            if person.get('system_id')!=policy['system_id'] or person.get('period')!=policy['period']:
+            invalid_scope=person.get('system_id')!=policy['system_id'] or person.get('period')!=policy['period']
+            if invalid_scope:
                 issues.append('Đối tượng sai hệ thống/kỳ: '+pid)
             def record(role,multiple=False,key='employee_id'):
                 rows=one(role,pid,key,multiple);evidence.extend(c for _,c in rows);return [r for r,_ in rows] if multiple else rows[0][0]
             def check(index,operation):
                 try:
+                    if invalid_scope:raise ValueError('Đối tượng trong danh sách sai hệ thống/kỳ đánh giá')
                     met,reason=operation();states.append('Compliant' if met else 'Non-Compliant');reasons.append(reason)
                 except (ValueError,KeyError,TypeError) as exc:states.append('Insufficient Evidence');reasons.append(str(exc))
                 checks[index].append(states[-1])
@@ -149,12 +151,15 @@ def evaluate(control_id: str,sources: list[dict],assessment_id: str) -> dict | N
                     return r['sender_id']==pid and r['recipient_id']==policy['recipient_id'],'Liên kết cùng event_id, bên gửi/nhận và hai thời điểm; không dùng số tổng hợp.'
                 check(0,form);check(1,received)
             subjects.append(dict(subject_id=person.get('event_id',pid) if control_id=='A.6.8' else pid,conclusion=aggregate(states),reasons=reasons,evidence=evidence,
+                criterion_results=[dict(criterion_index=i,conclusion=value,source_fields=[]) for i,value in enumerate(states)],
                 remediation='Bổ sung hoặc xử lý đúng hồ sơ được nêu; nhân sự/người thẩm định xác nhận theo quyền, không tự hoàn tất thay con người.'))
         people={str(r.get('employee_id','')) for r,_ in roster}
         for role,(_,_,rows) in loaded.items():
             if role!='roster' and any('employee_id' in r and str(r['employee_id']) not in people for r,_ in rows):issues.append('Hồ sơ ngoài danh sách đối tượng: '+role)
     except (ValueError,KeyError,TypeError) as exc:issues.append(str(exc))
-    criteria=[criterion('people_criterion_'+str(i+1),'Đối chiếu hồ sơ '+ROLES[control_id][i],aggregate(values),[]) for i,values in enumerate(checks)]
+    from evidence_collectors.source_intake import controls
+    descriptions=next(c for c in controls() if c['control_id']==control_id)['pass_criteria']
+    criteria=[criterion('people_criterion_'+str(i+1),descriptions[i],aggregate(values),[]) for i,values in enumerate(checks)]
     result=report(control_id,'people-source-join-v1',subjects,issues,ids,criteria,policy.get('is_synthetic') is True)
     if not issues:result['conclusion']=aggregate([c['conclusion'] for c in criteria])
     result['scope']='Đối chiếu các trường/biên nhận và tài liệu nguồn theo từng đối tượng; chưa xác thực chữ ký, hành vi hoặc dữ liệu nhân sự ngoài lab.'

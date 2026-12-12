@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Hậu kiểm tiêu chí nhân sự · 12/12/2026
+
+Sửa tên nguồn bị dùng làm tên tiêu chí và trường hợp roster sai kỳ còn hiện
+Đạt ở dòng cá nhân. Tên tiêu chí theo catalog, per-subject giữ cả hai trạng thái;
+38 bài nguồn đạt, bảy ca sai kỳ giữ unknown. Phát lại21 nguồn cũ không đổi nhãn;
+lượt mới A.6.2 trên Edge3/3,9 HTTP200. [Minh chứng](PEOPLE_RAW_SOURCE_1212.md).
+Không sửa trace lịch sử hoặc nhãn chuyên gia. Các kết quả1291 bài ở mục trước
+là mốc trước bảy bài hồi quy mới này; full suite mới1298 đạt/tám skip,
+Ruff/mypy đạt. PostgreSQL8/8 gần nhất và JavaScript28/28 được ghi riêng.
+
 ## Chốt nguồn nghiệp vụ56 · 12/12/2026
 
 PASS cho phạm vi hợp đồng nguồn được hỗ trợ của56 mã/113 tiêu chí nghiên cứu:

@@ -28,35 +28,43 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "07a826379cb5e18424fa502f5df9fc107d2d04c75f328d8d58747ce865405176"
+      "report_payload_sha256_canonical": "07a826379cb5e18424fa502f5df9fc107d2d04c75f328d8d58747ce865405176",
+      "catalog_criteria": [
+        "Tồn tại hồ sơ kiểm tra lý lịch",
+        "Có xác nhận từ bộ phận nhân sự (HR)"
+      ]
     },
     {
       "control_id": "A.6.2",
-      "assessment_id": "ffe4fef7-c04c-4d38-9525-7891082bcdf7",
-      "job_id": "f7cd72fa-a18e-472c-b1d4-d5db34774cb6",
-      "url": "http://127.0.0.1:57395/#view=scope56&assessment=ffe4fef7-c04c-4d38-9525-7891082bcdf7&control=A.6.2&job=f7cd72fa-a18e-472c-b1d4-d5db34774cb6",
+      "assessment_id": "077f826a-5ce7-408b-8d6e-dd1cdd57d26b",
+      "job_id": "2519f738-5b64-4f50-b5d7-7bde6d23f841",
+      "url": "http://127.0.0.1:57870/#view=scope56&assessment=077f826a-5ce7-408b-8d6e-dd1cdd57d26b&control=A.6.2&job=2519f738-5b64-4f50-b5d7-7bde6d23f841",
       "mapper": "agent_core/people_sources.py",
       "test": "tests/test_people_sources.py",
       "formats": "CSV/DOCX/JSON",
       "name": "Terms and conditions of employment",
       "criterion_count": 2,
       "criteria": [
-        "Đối chiếu hồ sơ contracts",
-        "Đối chiếu hồ sơ template"
+        "Hợp đồng lao động có điều khoản an toàn thông tin",
+        "Nhân viên đã ký xác nhận"
       ],
       "subject_count": 3,
       "protocol": "people-source-join-v1",
       "conclusion": "Compliant",
       "execution_mode": "REACT_TRACE",
       "evidence_ids": [
-        "WEB-11aafb714dd890ae4f248bc842acd212",
-        "WEB-8c20f6ada21aefba7de572b9a3fbd4ea",
-        "WEB-94ccad41f151b9442ca3a628caef066c",
-        "WEB-adc61bb634310191fd78d8138411618f"
+        "WEB-454666107ea40df3df2d8de77a7869aa",
+        "WEB-a60c57cd4d841a6a71590e2b23c8aaab",
+        "WEB-b9a8b0969bc29fcb0aacdcb66b9ff67c",
+        "WEB-d1f6a078738c294f33f9d92a991f12e0"
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "f4aefa371762f8ec67b1526ce5fa50da2216545299242bb3a9759c1cf08e74a7"
+      "report_payload_sha256_canonical": "d6fe18097c5c94981ab04fef47472fabf04ead79b65d6fa9b1d3f0321aac7551",
+      "catalog_criteria": [
+        "Hợp đồng lao động có điều khoản an toàn thông tin",
+        "Nhân viên đã ký xác nhận"
+      ]
     },
     {
       "control_id": "A.6.3",
@@ -87,7 +95,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "9f825bff81cc349d0fa83f3aea57f9056f2ba38f202a741a18780210d004cc22"
+      "report_payload_sha256_canonical": "9f825bff81cc349d0fa83f3aea57f9056f2ba38f202a741a18780210d004cc22",
+      "catalog_criteria": [
+        "Tỷ lệ nhân sự hoàn thành khóa học đạt 100%",
+        "Có bài kiểm tra đánh giá nhận thức"
+      ]
     },
     {
       "control_id": "A.6.4",
@@ -115,7 +127,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "aec1206f47c74c5e3658a68cfea50a78419d5d9cebbf837b4c74db3528cd9dc7"
+      "report_payload_sha256_canonical": "aec1206f47c74c5e3658a68cfea50a78419d5d9cebbf837b4c74db3528cd9dc7",
+      "catalog_criteria": [
+        "Có tài liệu quy trình xử lý kỷ luật đã ban hành",
+        "Được truyền đạt đến toàn bộ nhân viên"
+      ]
     },
     {
       "control_id": "A.6.5",
@@ -143,7 +159,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "e97bae270bfc6666552addb945a9cb0d0f70e650d515fba165b029f6174f6511"
+      "report_payload_sha256_canonical": "e97bae270bfc6666552addb945a9cb0d0f70e650d515fba165b029f6174f6511",
+      "catalog_criteria": [
+        "Có checklist thu hồi tài sản",
+        "Biên bản xác nhận cắt quyền truy cập hệ thống"
+      ]
     },
     {
       "control_id": "A.6.6",
@@ -171,7 +191,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "cdcc7638be28c6584ca07f28005b85077d111f263ca1654dd246acffd39f7096"
+      "report_payload_sha256_canonical": "cdcc7638be28c6584ca07f28005b85077d111f263ca1654dd246acffd39f7096",
+      "catalog_criteria": [
+        "Danh sách nhân sự/đối tác đã ký NDA",
+        "Văn bản NDA còn hiệu lực"
+      ]
     },
     {
       "control_id": "A.6.7",
@@ -199,7 +223,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "4de7c23b59753a43b340f6d313d4000b19bfc556bef607ba6000ad89950e4a05"
+      "report_payload_sha256_canonical": "4de7c23b59753a43b340f6d313d4000b19bfc556bef607ba6000ad89950e4a05",
+      "catalog_criteria": [
+        "Có chính sách remote work",
+        "Thiết bị từ xa được cài đặt bảo mật và VPN"
+      ]
     },
     {
       "control_id": "A.6.8",
@@ -227,7 +255,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "2c8edd644659141b98d27c1e29c3ff752ef248c295f6e9823da69492c1452c65"
+      "report_payload_sha256_canonical": "2c8edd644659141b98d27c1e29c3ff752ef248c295f6e9823da69492c1452c65",
+      "catalog_criteria": [
+        "Có kênh/biểu mẫu báo cáo sự cố",
+        "Nhật ký ghi nhận sự kiện ATTT"
+      ]
     },
     {
       "control_id": "A.7.1",
@@ -255,7 +287,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "72e32458e4a7faff49faf0a4006ba3212404c30ae4efc38623ac5f60a10fef57"
+      "report_payload_sha256_canonical": "72e32458e4a7faff49faf0a4006ba3212404c30ae4efc38623ac5f60a10fef57",
+      "catalog_criteria": [
+        "Sơ đồ phân chia khu vực an ninh",
+        "Checklist kiểm tra cửa/khóa vật lý đạt yêu cầu"
+      ]
     },
     {
       "control_id": "A.7.2",
@@ -283,7 +319,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "71e3c0711d16459084feb267fe124a563d01a7251465c6d6468afff395fdfcb8"
+      "report_payload_sha256_canonical": "71e3c0711d16459084feb267fe124a563d01a7251465c6d6468afff395fdfcb8",
+      "catalog_criteria": [
+        "Có nhật ký quẹt thẻ/sinh trắc học",
+        "Chỉ những người được cấp quyền mới được vào phòng Server"
+      ]
     },
     {
       "control_id": "A.7.3",
@@ -311,7 +351,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "b4de26adc2d3aa77b34add05e68fb5beb66a209a2dcaa3aa457b3f22859a9115"
+      "report_payload_sha256_canonical": "b4de26adc2d3aa77b34add05e68fb5beb66a209a2dcaa3aa457b3f22859a9115",
+      "catalog_criteria": [
+        "Biên bản kiểm tra an toàn định kỳ",
+        "Quy định khóa cửa ngoài giờ làm việc"
+      ]
     },
     {
       "control_id": "A.7.4",
@@ -339,7 +383,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "52b2c1491d47a42f827b0bec91be898083b56d4898ac38ff7c7fe26dacdfe9d8"
+      "report_payload_sha256_canonical": "52b2c1491d47a42f827b0bec91be898083b56d4898ac38ff7c7fe26dacdfe9d8",
+      "catalog_criteria": [
+        "Hệ thống CCTV hoạt động",
+        "Thời gian lưu trữ video đáp ứng quy định"
+      ]
     },
     {
       "control_id": "A.7.5",
@@ -367,7 +415,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "5674764891ec5386b7a5126947be50612abb3cfdcc56e85d684c41c28cb89284"
+      "report_payload_sha256_canonical": "5674764891ec5386b7a5126947be50612abb3cfdcc56e85d684c41c28cb89284",
+      "catalog_criteria": [
+        "Biên bản nghiệm thu/bảo trì PCCC",
+        "Cảm biến nhiệt độ, độ ẩm hoạt động"
+      ]
     },
     {
       "control_id": "A.7.6",
@@ -395,7 +447,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "3ba41314d3ac6d63fa233eb1089f56d359d8e983ffcb57cc4da94b582413569c"
+      "report_payload_sha256_canonical": "3ba41314d3ac6d63fa233eb1089f56d359d8e983ffcb57cc4da94b582413569c",
+      "catalog_criteria": [
+        "Nhật ký giám sát khách/nhà thầu",
+        "Quy định cấm quay phim/chụp ảnh"
+      ]
     },
     {
       "control_id": "A.7.7",
@@ -423,7 +479,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "a0803a033dcea5f55cf07783374238095a9329d59eb3cef2331d2bd65de254d0"
+      "report_payload_sha256_canonical": "a0803a033dcea5f55cf07783374238095a9329d59eb3cef2331d2bd65de254d0",
+      "catalog_criteria": [
+        "Biên bản kiểm tra bàn làm việc sạch",
+        "Máy tính có cấu hình tự khóa màn hình"
+      ]
     },
     {
       "control_id": "A.7.8",
@@ -451,7 +511,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "238b64125d7a20494d9cc8dd0ea1060b3951947d820bb806dd1bd1ebf19c040c"
+      "report_payload_sha256_canonical": "238b64125d7a20494d9cc8dd0ea1060b3951947d820bb806dd1bd1ebf19c040c",
+      "catalog_criteria": [
+        "Danh mục tài sản có ghi nhận vị trí vật lý",
+        "Thiết bị quan trọng được đặt trong tủ rack có khóa"
+      ]
     },
     {
       "control_id": "A.7.9",
@@ -479,7 +543,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "e3ca15537072f6f58914ec45947b152136ceb3c1c4ec9889f431f62d1d8e034b"
+      "report_payload_sha256_canonical": "e3ca15537072f6f58914ec45947b152136ceb3c1c4ec9889f431f62d1d8e034b",
+      "catalog_criteria": [
+        "Biên bản bàn giao thiết bị mang ra ngoài",
+        "Thiết bị được mã hóa ổ cứng"
+      ]
     },
     {
       "control_id": "A.7.10",
@@ -507,7 +575,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "eb89f7e36f1d16f26fa409a7649407c634014a96f0eb6be3175f92b0b5641f1a"
+      "report_payload_sha256_canonical": "eb89f7e36f1d16f26fa409a7649407c634014a96f0eb6be3175f92b0b5641f1a",
+      "catalog_criteria": [
+        "Danh mục thiết bị lưu trữ (USB, ổ cứng rời)",
+        "Chính sách kiểm soát sử dụng USB"
+      ]
     },
     {
       "control_id": "A.7.11",
@@ -535,7 +607,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "dc84483c0b60038d29f8ab794f39916bd3f0f3f34df82934401ffd97d32684e4"
+      "report_payload_sha256_canonical": "dc84483c0b60038d29f8ab794f39916bd3f0f3f34df82934401ffd97d32684e4",
+      "catalog_criteria": [
+        "Nhật ký bảo trì UPS, máy phát điện",
+        "Biên bản kiểm tra hệ thống làm mát"
+      ]
     },
     {
       "control_id": "A.7.12",
@@ -563,7 +639,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "0dde32a34c60da3fdccd5cb71e50375f465e614d374ce4749e28fb280d9b73d5"
+      "report_payload_sha256_canonical": "0dde32a34c60da3fdccd5cb71e50375f465e614d374ce4749e28fb280d9b73d5",
+      "catalog_criteria": [
+        "Hệ thống dây cáp được đi trong máng/ống bảo vệ",
+        "Biên bản kiểm tra hạ tầng vật lý"
+      ]
     },
     {
       "control_id": "A.7.13",
@@ -591,7 +671,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "508c7c7e137bb03b101ad1d0c60078866769a53a54824cbf2332aa0893621b99"
+      "report_payload_sha256_canonical": "508c7c7e137bb03b101ad1d0c60078866769a53a54824cbf2332aa0893621b99",
+      "catalog_criteria": [
+        "Có hợp đồng/lịch bảo trì",
+        "Biên bản bảo trì thiết bị lưu hệ thống"
+      ]
     },
     {
       "control_id": "A.7.14",
@@ -619,7 +703,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "86b63d436e511160a2c9227193f6898e5e228b29307d288f4d1c018003eadf30"
+      "report_payload_sha256_canonical": "86b63d436e511160a2c9227193f6898e5e228b29307d288f4d1c018003eadf30",
+      "catalog_criteria": [
+        "Biên bản xóa dữ liệu (wiping) đạt chuẩn",
+        "Biên bản tiêu hủy vật lý đối với ổ cứng hỏng"
+      ]
     },
     {
       "control_id": "A.8.1",
@@ -648,7 +736,12 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "6aa075bec9e060c446f92d572c5cdf94c5530e707414667d427f356fdb1bd840"
+      "report_payload_sha256_canonical": "6aa075bec9e060c446f92d572c5cdf94c5530e707414667d427f356fdb1bd840",
+      "catalog_criteria": [
+        "Bật mã hóa ổ đĩa (BitLocker/LUKS)",
+        "Phần mềm diệt virus đang chạy",
+        "Khóa màn hình tự động"
+      ]
     },
     {
       "control_id": "A.8.2",
@@ -676,7 +769,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "040549e5ec95b4a315463cb1e8fe894d3a91a5e4e3f1779ccead5f7dd4351157"
+      "report_payload_sha256_canonical": "040549e5ec95b4a315463cb1e8fe894d3a91a5e4e3f1779ccead5f7dd4351157",
+      "catalog_criteria": [
+        "Danh sách tài khoản admin/sudoers giới hạn tối thiểu",
+        "Có bằng chứng rà soát quyền định kỳ"
+      ]
     },
     {
       "control_id": "A.8.3",
@@ -704,7 +801,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "f0ff74c3feae30726932099415ed4c6b454d7a096087f764e57acf4d9c79d697"
+      "report_payload_sha256_canonical": "f0ff74c3feae30726932099415ed4c6b454d7a096087f764e57acf4d9c79d697",
+      "catalog_criteria": [
+        "Ma trận phân quyền hệ thống",
+        "Cấu hình phân quyền ACL/RBAC trùng khớp với ma trận"
+      ]
     },
     {
       "control_id": "A.8.4",
@@ -732,7 +833,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "055fd022c5ddc4c58d04ce46b7f6a0df2603058e415cc56090670420a1573d03"
+      "report_payload_sha256_canonical": "055fd022c5ddc4c58d04ce46b7f6a0df2603058e415cc56090670420a1573d03",
+      "catalog_criteria": [
+        "Cấu hình Git bảo vệ branch (branch protection)",
+        "Phân quyền read/write kho mã nguồn rõ ràng"
+      ]
     },
     {
       "control_id": "A.8.5",
@@ -761,7 +866,12 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "50a8d191c7b203c02fb84b1203e5304bfb6f05b0fc59022a4f0975df94d8e064"
+      "report_payload_sha256_canonical": "50a8d191c7b203c02fb84b1203e5304bfb6f05b0fc59022a4f0975df94d8e064",
+      "catalog_criteria": [
+        "Độ dài mật khẩu tối thiểu 12 ký tự",
+        "Bật MFA cho tài khoản đặc quyền",
+        "Vô hiệu hóa SSH root login bằng mật khẩu"
+      ]
     },
     {
       "control_id": "A.8.6",
@@ -789,7 +899,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "909ee358e9b783915bdeac60ea80ce6e609fde60239b56dcb37c79ca2b052f14"
+      "report_payload_sha256_canonical": "909ee358e9b783915bdeac60ea80ce6e609fde60239b56dcb37c79ca2b052f14",
+      "catalog_criteria": [
+        "Hệ thống giám sát CPU/RAM/Disk đang thu thập dữ liệu",
+        "Cấu hình cảnh báo khi quá ngưỡng dung lượng"
+      ]
     },
     {
       "control_id": "A.8.7",
@@ -817,7 +931,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "647ba1c621a7e1044bd92d28589739f2f3c0acc8ad00df916c40ba8c6cc7cb4c"
+      "report_payload_sha256_canonical": "647ba1c621a7e1044bd92d28589739f2f3c0acc8ad00df916c40ba8c6cc7cb4c",
+      "catalog_criteria": [
+        "Dịch vụ Antivirus/EDR trạng thái Active",
+        "Mẫu nhận diện (Signature) được cập nhật thường xuyên"
+      ]
     },
     {
       "control_id": "A.8.8",
@@ -845,7 +963,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "5e4ef3c8365854c8ca5e346ab4a1dd6ec4af25260a450ff477e342808b869856"
+      "report_payload_sha256_canonical": "5e4ef3c8365854c8ca5e346ab4a1dd6ec4af25260a450ff477e342808b869856",
+      "catalog_criteria": [
+        "Báo cáo quét lỗ hổng định kỳ",
+        "Hệ thống được cập nhật bản vá bảo mật (Patch OS)"
+      ]
     },
     {
       "control_id": "A.8.9",
@@ -873,7 +995,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "486b138b23d07b438ef8cfd6bcc4314955d74e6ba8bc485451a7cc63e97e1aa0"
+      "report_payload_sha256_canonical": "486b138b23d07b438ef8cfd6bcc4314955d74e6ba8bc485451a7cc63e97e1aa0",
+      "catalog_criteria": [
+        "Bản chụp cấu hình baseline",
+        "Bằng chứng giám sát sự thay đổi cấu hình trái phép"
+      ]
     },
     {
       "control_id": "A.8.10",
@@ -901,7 +1027,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "e43925711290846c6c603258d192919e4cd493261b392636ef41d27560716004"
+      "report_payload_sha256_canonical": "e43925711290846c6c603258d192919e4cd493261b392636ef41d27560716004",
+      "catalog_criteria": [
+        "Cấu hình retention policy để tự động xóa dữ liệu cũ",
+        "Log hệ thống ghi nhận việc xóa dữ liệu"
+      ]
     },
     {
       "control_id": "A.8.11",
@@ -929,7 +1059,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "1be7ae0b9eb86fc93358dc09247a34d749ad2ad4dbb6fcb15a5b792aee597052"
+      "report_payload_sha256_canonical": "1be7ae0b9eb86fc93358dc09247a34d749ad2ad4dbb6fcb15a5b792aee597052",
+      "catalog_criteria": [
+        "Cấu hình hoặc quy tắc che giấu dữ liệu PII",
+        "Dữ liệu nhạy cảm bị ẩn trên môi trường không phải Production"
+      ]
     },
     {
       "control_id": "A.8.12",
@@ -957,7 +1091,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "a077f7d92bba9c131c60af3a399996480e92ace63e7f3f9fc6ad33be744bd8d9"
+      "report_payload_sha256_canonical": "a077f7d92bba9c131c60af3a399996480e92ace63e7f3f9fc6ad33be744bd8d9",
+      "catalog_criteria": [
+        "Cấu hình kiểm soát sao chép USB",
+        "Rule chặn gửi email chứa dữ liệu nhạy cảm ra ngoài"
+      ]
     },
     {
       "control_id": "A.8.13",
@@ -985,7 +1123,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "f1ed14dfd54a9c94f37282f6c7937b8b034933c5a908fd05eef127aeff6ed268"
+      "report_payload_sha256_canonical": "f1ed14dfd54a9c94f37282f6c7937b8b034933c5a908fd05eef127aeff6ed268",
+      "catalog_criteria": [
+        "Log hệ thống ghi nhận sao lưu thành công gần nhất",
+        "Biên bản test khôi phục dữ liệu (restore test)"
+      ]
     },
     {
       "control_id": "A.8.14",
@@ -1013,7 +1155,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "cffdbfce6a29c62a0bdd90da7801724feb0e9bfd7c7eec58ab3f507ae8adc138"
+      "report_payload_sha256_canonical": "cffdbfce6a29c62a0bdd90da7801724feb0e9bfd7c7eec58ab3f507ae8adc138",
+      "catalog_criteria": [
+        "Cấu hình High Availability (HA) hoặc Load Balancing",
+        "Tài liệu kiến trúc hệ thống dự phòng"
+      ]
     },
     {
       "control_id": "A.8.15",
@@ -1041,7 +1187,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "16817a371ad014d56a8c9ac43bd1f6d0c9555ad9ca80aac23f36d6fe87a65e61"
+      "report_payload_sha256_canonical": "16817a371ad014d56a8c9ac43bd1f6d0c9555ad9ca80aac23f36d6fe87a65e61",
+      "catalog_criteria": [
+        "Dịch vụ rsyslog/auditd đang hoạt động",
+        "Log được đẩy về máy chủ tập trung (Log Server)"
+      ]
     },
     {
       "control_id": "A.8.16",
@@ -1069,7 +1219,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "17ebe545fad3aea17e596e53e10617411c1f48ea53fc9ba5d57d64933b3432a5"
+      "report_payload_sha256_canonical": "17ebe545fad3aea17e596e53e10617411c1f48ea53fc9ba5d57d64933b3432a5",
+      "catalog_criteria": [
+        "Cấu hình rule cảnh báo (Alert) trên SIEM/Monitoring",
+        "Nhật ký xử lý cảnh báo bảo mật"
+      ]
     },
     {
       "control_id": "A.8.17",
@@ -1097,7 +1251,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "2c01948310c5165cd6030071ed9a574f838c6ebca52ee274347d694047239b1f"
+      "report_payload_sha256_canonical": "2c01948310c5165cd6030071ed9a574f838c6ebca52ee274347d694047239b1f",
+      "catalog_criteria": [
+        "Dịch vụ NTP/chronyd hoạt động",
+        "Trạng thái Clock Synchronized: Yes"
+      ]
     },
     {
       "control_id": "A.8.18",
@@ -1125,7 +1283,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "12eab46dfc91f46ee21d21a46447891e9c764b408c3b791cbdedea9924f4cd23"
+      "report_payload_sha256_canonical": "12eab46dfc91f46ee21d21a46447891e9c764b408c3b791cbdedea9924f4cd23",
+      "catalog_criteria": [
+        "Giới hạn quyền thực thi các file SUID/SGID",
+        "Danh sách công cụ quản trị được cấp quyền hợp lý"
+      ]
     },
     {
       "control_id": "A.8.19",
@@ -1153,7 +1315,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "94f5ee97040deb8b8e22ced05e57b4a77330df2709e8f39a588496a4a7b2e192"
+      "report_payload_sha256_canonical": "94f5ee97040deb8b8e22ced05e57b4a77330df2709e8f39a588496a4a7b2e192",
+      "catalog_criteria": [
+        "Người dùng thông thường không có quyền cài đặt phần mềm",
+        "Danh sách phần mềm trùng khớp với Whitelist"
+      ]
     },
     {
       "control_id": "A.8.20",
@@ -1181,7 +1347,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "e20e05c386f20509f55188a1ab587a5082bcdf6714cd08c0517cd187ac3af61b"
+      "report_payload_sha256_canonical": "e20e05c386f20509f55188a1ab587a5082bcdf6714cd08c0517cd187ac3af61b",
+      "catalog_criteria": [
+        "Dịch vụ Firewall hoạt động (ufw/iptables/Windows Firewall)",
+        "Chỉ mở các cổng (port) dịch vụ cần thiết"
+      ]
     },
     {
       "control_id": "A.8.21",
@@ -1209,7 +1379,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "b176b3f8a2a2891af577c91e7b63cb8f0575bb5a279559ea1977cd5305173916"
+      "report_payload_sha256_canonical": "b176b3f8a2a2891af577c91e7b63cb8f0575bb5a279559ea1977cd5305173916",
+      "catalog_criteria": [
+        "Tài liệu yêu cầu SLA bảo mật với nhà cung cấp mạng",
+        "Cấu hình bảo mật dịch vụ mạng (DNS, VPN)"
+      ]
     },
     {
       "control_id": "A.8.22",
@@ -1237,7 +1411,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "d068cefc95167c1a3f665ba9210113dff3127961294a9c820d740c1020e9c779"
+      "report_payload_sha256_canonical": "d068cefc95167c1a3f665ba9210113dff3127961294a9c820d740c1020e9c779",
+      "catalog_criteria": [
+        "Cấu hình VLAN/Subnet rõ ràng",
+        "Rule Firewall cấm truy cập chéo không cần thiết"
+      ]
     },
     {
       "control_id": "A.8.23",
@@ -1265,7 +1443,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "cf9de93d6071d3dbdeada3df874de8fe721132382fef4b41ccfe1af104073538"
+      "report_payload_sha256_canonical": "cf9de93d6071d3dbdeada3df874de8fe721132382fef4b41ccfe1af104073538",
+      "catalog_criteria": [
+        "Cấu hình Proxy/DNS lọc web",
+        "Danh sách blacklist tên miền/IP bị cấm"
+      ]
     },
     {
       "control_id": "A.8.24",
@@ -1293,7 +1475,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "6c11cf1def3c784eb871f0eb0b587852d4a5bf1828c17a0c31b00f4b549d3c31"
+      "report_payload_sha256_canonical": "6c11cf1def3c784eb871f0eb0b587852d4a5bf1828c17a0c31b00f4b549d3c31",
+      "catalog_criteria": [
+        "Chứng chỉ SSL/TLS còn hạn",
+        "Chỉ hỗ trợ TLS 1.2 hoặc TLS 1.3, vô hiệu hóa cipher yếu"
+      ]
     },
     {
       "control_id": "A.8.25",
@@ -1321,7 +1507,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "96b12d32e6501089f085bdd2f8cc9ae4375d05aa99a05c53f613b3ff3688f0f6"
+      "report_payload_sha256_canonical": "96b12d32e6501089f085bdd2f8cc9ae4375d05aa99a05c53f613b3ff3688f0f6",
+      "catalog_criteria": [
+        "Tài liệu quy trình SDLC",
+        "Có pipeline CI/CD tích hợp quét bảo mật mã nguồn"
+      ]
     },
     {
       "control_id": "A.8.26",
@@ -1348,7 +1538,10 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "33c71c6affff784eb95002b1526a363a7e2765458126e8db1b9383c5dd7fd7d8"
+      "report_payload_sha256_canonical": "33c71c6affff784eb95002b1526a363a7e2765458126e8db1b9383c5dd7fd7d8",
+      "catalog_criteria": [
+        "Tài liệu đặc tả yêu cầu bảo mật phần mềm (VD: theo OWASP ASVS)"
+      ]
     },
     {
       "control_id": "A.8.27",
@@ -1376,7 +1569,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "91839941aea5410a124d493aab973c946dcb6395592c3e9fb0b768311951ce34"
+      "report_payload_sha256_canonical": "91839941aea5410a124d493aab973c946dcb6395592c3e9fb0b768311951ce34",
+      "catalog_criteria": [
+        "Tài liệu thiết kế kiến trúc bảo mật",
+        "Bằng chứng triển khai theo kiến trúc đã duyệt"
+      ]
     },
     {
       "control_id": "A.8.28",
@@ -1404,7 +1601,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "8d45611052fe99cfa948592c97545dfa5b62606a6a1ef0bdbaaca9a85c0717c4"
+      "report_payload_sha256_canonical": "8d45611052fe99cfa948592c97545dfa5b62606a6a1ef0bdbaaca9a85c0717c4",
+      "catalog_criteria": [
+        "Quy chuẩn lập trình an toàn (Secure Coding Guidelines)",
+        "Kết quả quét mã tĩnh (SAST report) không có lỗi nghiêm trọng"
+      ]
     },
     {
       "control_id": "A.8.29",
@@ -1432,7 +1633,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "00ee5d19f17d566519b87f421a751098337bbfd1a7c9b7deb39174a854275f11"
+      "report_payload_sha256_canonical": "00ee5d19f17d566519b87f421a751098337bbfd1a7c9b7deb39174a854275f11",
+      "catalog_criteria": [
+        "Báo cáo kiểm thử động (DAST) hoặc Pentest report",
+        "Biên bản nghiệm thu bảo mật"
+      ]
     },
     {
       "control_id": "A.8.30",
@@ -1460,7 +1665,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "c152e5b1c79c8db5efae4f55a503f8ce20ca6b6d03b46a01e2d1e6021297f559"
+      "report_payload_sha256_canonical": "c152e5b1c79c8db5efae4f55a503f8ce20ca6b6d03b46a01e2d1e6021297f559",
+      "catalog_criteria": [
+        "Hợp đồng thuê ngoài có điều khoản bảo mật",
+        "Biên bản rà soát mã nguồn do bên gia công bàn giao"
+      ]
     },
     {
       "control_id": "A.8.31",
@@ -1488,7 +1697,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "dbf15c9e5d709f1a424cc525f7b9dcb7de594ee3373ea0f43c4686ca99ac36f2"
+      "report_payload_sha256_canonical": "dbf15c9e5d709f1a424cc525f7b9dcb7de594ee3373ea0f43c4686ca99ac36f2",
+      "catalog_criteria": [
+        "Danh sách máy chủ/mạng phân định rõ các môi trường",
+        "Tài khoản dev không thể truy cập DB Production"
+      ]
     },
     {
       "control_id": "A.8.32",
@@ -1516,7 +1729,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "fc472656e45f0f562efe4e8df591de8b2031f0845df86773b4c621c9468a2d24"
+      "report_payload_sha256_canonical": "fc472656e45f0f562efe4e8df591de8b2031f0845df86773b4c621c9468a2d24",
+      "catalog_criteria": [
+        "Quy trình quản lý thay đổi",
+        "Nhật ký phê duyệt Change Request / Pull Request"
+      ]
     },
     {
       "control_id": "A.8.33",
@@ -1544,7 +1761,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "7278b8d60b3b7b643fc8f01c857a118c1bba677a41e794acb7b56045ff0f5ad2"
+      "report_payload_sha256_canonical": "7278b8d60b3b7b643fc8f01c857a118c1bba677a41e794acb7b56045ff0f5ad2",
+      "catalog_criteria": [
+        "Quy định làm ẩn danh dữ liệu test",
+        "Bằng chứng dữ liệu trên môi trường test là dữ liệu giả lập (synthetic)"
+      ]
     },
     {
       "control_id": "A.8.34",
@@ -1572,7 +1793,11 @@
       ],
       "model": "qwen2.5:7b",
       "full_control_acceptance": false,
-      "report_payload_sha256_canonical": "caf36607e8645a4d4d2df7d5f12697a8ea9e569eaecd65cfc384c73307b02a97"
+      "report_payload_sha256_canonical": "caf36607e8645a4d4d2df7d5f12697a8ea9e569eaecd65cfc384c73307b02a97",
+      "catalog_criteria": [
+        "Tài khoản audit chỉ được cấp quyền Read-Only",
+        "Kế hoạch kiểm toán được phê duyệt trước khi chạy scan"
+      ]
     }
   ],
   "totals": {

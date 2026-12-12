@@ -41,7 +41,7 @@ Các URL loopback cần DB thử còn lưu; hướng dẫn mở lại ở biên 
 | Mã | Tên | Tệp nguồn | Tiêu chí / đối tượng ở lượt minh chứng | Mapper / test | Báo cáo thực chạy |
 | --- | --- | --- | --- | --- | --- |
 | A.6.1 | Screening | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [6ffeb4f1](http://127.0.0.1:57395/#view=scope56&assessment=49b67e14-1e7a-45d6-84f8-2288c6d7f328&control=A.6.1&job=6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c) |
-| A.6.2 | Terms and conditions of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [f7cd72fa](http://127.0.0.1:57395/#view=scope56&assessment=ffe4fef7-c04c-4d38-9525-7891082bcdf7&control=A.6.2&job=f7cd72fa-a18e-472c-b1d4-d5db34774cb6) |
+| A.6.2 | Terms and conditions of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [2519f738](http://127.0.0.1:57870/#view=scope56&assessment=077f826a-5ce7-408b-8d6e-dd1cdd57d26b&control=A.6.2&job=2519f738-5b64-4f50-b5d7-7bde6d23f841) |
 | A.6.3 | Information security awareness, education and training | XLSX/CSV/DOCX/JSON | 2 / 50 | [`mã`](../agent_core/training_awareness.py) · [`test`](../tests/test_training_awareness.py) | [58a2ffe6](http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=58a2ffe6-c795-4d78-96a0-f74cda9d8fb8) |
 | A.6.4 | Disciplinary process | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [840005d7](http://127.0.0.1:57395/#view=scope56&assessment=289cfd52-da46-4639-8843-651fd196b653&control=A.6.4&job=840005d7-07e2-490b-831d-47252848813b) |
 | A.6.5 | Responsibilities after termination or change of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [65bda625](http://127.0.0.1:57395/#view=scope56&assessment=a898847c-0b35-427e-850e-cefecb5ae5e4&control=A.6.5&job=65bda625-02b6-499f-ba9d-3ceacc67b5bc) |
@@ -115,6 +115,12 @@ Không có thêm thao tác OS/AD/GPO hoặc xác nhận người thật đã đ�
 
 ### Kiểm cuối và cách mở
 
+Sau hậu kiểm tên tiêu chí nhân sự và roster sai kỳ: **1298 Python đạt**, tám
+PostgreSQL skip mặc định; bảy bài mới giữ unknown cho người ngoài kỳ. Lượt mới
+A.6.2 ba bộ/9 HTTP200 đã mở trên Edge, phân biệt điều khoản với ký xác nhận.
+56 dòng JSON giữ `criteria` của lượt gốc và `catalog_criteria` để đối chiếu tên.
+Mốc1291 bên dưới là trước phần hậu kiểm này, không phải số mới nhất.
+
 1291 Python đạt/tám PostgreSQL skip ở lệnh mặc định; chạy DB mới riêng8/8 ở
 `work/native-final-postgres-1212/`. JavaScript28/28, lint/build/Ruff/mypy đạt.
 Sáu trang bảo vệ cũ và payload giữ đúng hash. Edge đã bấm từ trang này vào
@@ -144,6 +150,7 @@ DB đang giữ, không phải lệnh tái tạo từ máy khác.
 | [626b095](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/626b095) | 33 mã công nghệ và báo cáo từng tiêu chí | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48938088205) |
 | [936bfd6](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/936bfd6) | Đoạn DOCX và lý do đối chiếu | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48938503999) |
 | [4ac620d](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/4ac620d) | Bộ đề/bài làm A.6.3 đến SoA | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48939561413) |
+| [835c876](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/835c876) | Bản đồ nguồn56 và báo cáo thực chạy | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48940146989) |
 
 Commit chốt bản đồ/biên bản này được báo riêng trong bàn giao; không tự nhận
 CI của commit tài liệu trước khi workflow của chính SHA đó kết thúc.

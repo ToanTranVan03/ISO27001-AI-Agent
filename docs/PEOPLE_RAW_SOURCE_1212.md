@@ -1,5 +1,24 @@
 # Nguồn nhân sự cho A.6 · 12/12/2026
 
+## Bổ sung hậu kiểm tên tiêu chí và kỳ nhân sự
+
+Tên tiêu chí mới lấy nguyên văn từ catalog thay vì tên vai trò tệp. Đặc biệt
+A.6.2 tách đúng “Hợp đồng lao động có điều khoản an toàn thông tin” và “Nhân viên
+đã ký xác nhận”; tên `template` không còn dùng làm nhãn cho trạng thái ký.
+React/PDF/Excel có trạng thái từng tiêu chí của từng người. Người sai hệ thống/kỳ
+giữ Chưa đủ bằng chứng ở cả dòng chi tiết, không chỉ ở kết luận toàn hồ sơ.
+
+38 bài nguồn nhân sự đạt, gồm bảy ca roster sai kỳ; phát lại21 bộ nguồn đã lưu
+không đổi kết luận (không gọi model). Lượt mới A.6.2 qua Edge/Qwen:3/3 đi qua
+mapper/khớp thiết kế,9 HTTP200. Biên nhận ở
+`work/people-criteria-labels-1212/final.json`, giữ nền835c876 và hash diff thực chạy.
+Các trace cũ vẫn giữ nhãn nguyên bản, không sửa dữ liệu lịch sử. Kết quả chuyên gia
+vẫn0/27 AC06 và0/2 A.8.8; đây không phải chứng minh chữ ký người thật.
+[Mở ca có điều khoản nhưng chưa ký](http://127.0.0.1:57870/#view=scope56&assessment=92baed95-3f65-4a91-a179-ae9c13707f9b&control=A.6.2&job=7ded00ba-04fe-423b-b4e8-3d39ee370715):
+tiêu chí điều khoản Đạt, tiêu chí ký Không đạt. Đã mở đúng tên tiêu chí trên Edge
+và refresh; PDF/Excel ba bộ giữ cùng các trạng thái. Full suite sau sửa1298 đạt,
+tám PostgreSQL skip mặc định; không gọi skip thành PASS.
+
 Tám control A.6 có đường đọc nguồn theo đối tượng trong phạm vi tiêu chí nghiên
 cứu: A.6.3 [50 nhân viên và bổ sung ba chứng từ](A63_RAW_SOURCE_ACCEPTANCE_1212.md),
 bảy control còn lại dùng `agent_core/people_sources.py`. Không phải xác thực chữ

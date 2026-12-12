@@ -14,6 +14,7 @@ def test_native_coverage_has_a_source_backed_run_for_each_catalog_control():
     assert not summary['independent_expert_labels'] and summary['checklist_pass']==11
     for row in rows:
         assert row['criterion_count']==len(catalog[row['control_id']]['pass_criteria'])
+        assert row['catalog_criteria']==catalog[row['control_id']]['pass_criteria']
         assert not row['full_control_acceptance'] and row['evidence_ids'] and row['subject_count']>0
         assert row['protocol']!='control-record-rules-v1'
         assert (root/row['mapper']).is_file() and (root/row['test']).is_file()
