@@ -1,5 +1,13 @@
 # Trạng thái triển khai
 
+## A.6.3 · bài kiểm tra gốc và khắc phục · 12/12/2026
+
+PASS cho hai tiêu chí hồ sơ nghiên cứu: danh sách50 người, bộ đề DOCX và bài làm
+CSV150 dòng. Ba ca + bổ sung chứng từ qua Qwen/React/PG: bốn job/12 HTTP200;
+47→50 hồ sơ hợp lệ, vai trò thử xác minh CLOSED và dòng SoA truy được thẩm định
+cùng quyết định áp dụng riêng. Không thay kiểm ngữ nghĩa AC06 hoặc chuyên gia.
+Sửa lỗi giới hạn envelope reader và tách bảng DOCX. [Biên nhận, giới hạn, lệnh](A63_AWARENESS_SOURCE_1212.md).
+
 ## Nguồn công nghệ A.8 · 12/12/2026
 
 PASS cho kiểm đơn vị 33 adapter nguồn ngoài A.8.13: 114 bài nguồn + ba bài

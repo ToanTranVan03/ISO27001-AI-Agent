@@ -2,6 +2,8 @@ from io import BytesIO
 from openpyxl import load_workbook
 from pypdf import PdfReader
 from backend.assessment_export import xlsx,pdf
+import json
+import pytest
 
 
 def report():
@@ -30,3 +32,13 @@ def test_per_criterion_source_fields_are_exported_without_losing_unknowns():
     assert list(book['Từng tiêu chí'].values)[1][3]=='Insufficient Evidence'
     text=''.join(p.extract_text() for p in PdfReader(BytesIO(pdf(data))).pages)
     assert '/records/0/status' in text and 'source-1' in text
+
+
+def test_export_checker_detects_mismatched_per_criterion_pointer(tmp_path):
+    from scripts.check_training_exports import check
+    data=report();subject=data['control_record_report']['subjects'][0];subject['subject_id']='subject-1'
+    subject['criterion_results']=[dict(criterion_index=0,conclusion='Insufficient Evidence',source_fields=[dict(evidence_id='source-1',json_pointer='/records/0/status',value_preview='"pending"',value_sha256='a'*64,value_characters=9,reader_location={'paragraph':2})])]
+    path=tmp_path/'report.json';path.write_text(json.dumps(data),encoding='utf-8');path.with_suffix('.xlsx').write_bytes(xlsx(data));path.with_suffix('.pdf').write_bytes(pdf(data))
+    assert check(path)['passed']
+    book=load_workbook(path.with_suffix('.xlsx'));book['Trường viện dẫn']['D2']='/wrong';book.save(path.with_suffix('.xlsx'))
+    with pytest.raises(AssertionError):check(path)

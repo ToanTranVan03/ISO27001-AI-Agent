@@ -40,6 +40,12 @@ def test_record_protocol_keeps_synthetic_declaration():
     assert prepare()['is_synthetic'] is False
 
 
+@pytest.mark.parametrize('schema',['training-policy-v2','technical-source-policy-v1','people-source-policy-v1','physical-inspection-policy-v1','awareness-test-register-v1'])
+def test_new_source_contracts_cannot_drop_explicit_synthetic_marker(schema):
+    raw=json.dumps({'evidence_schema':schema,'is_synthetic':True,'description':'Synthetic source supplied for a local test only'}).encode()
+    assert prepare(filename='record.json',raw=raw)['is_synthetic'] is True
+
+
 @pytest.mark.parametrize('change',[
     {'filename':'../x.log'},{'filename':'folder\\x.log'},{'filename':'_REQUIRED.md'},
     {'filename':'x.exe'},{'raw':b'x'},{'raw':b'f'*200},{'raw':b'\x00'+TEXT},

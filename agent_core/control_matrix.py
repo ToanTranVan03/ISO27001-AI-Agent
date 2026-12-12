@@ -48,11 +48,23 @@ def compare(rule: dict[str,Any], facts: dict[str,Any], policy: dict[str,Any], no
 
 def unpack(source: dict[str,Any]) -> dict[str,Any] | None:
     raw=source.get('content','')
-    for _ in range(3):
+    for depth in range(3):
         if isinstance(raw,str):
-            if len(raw)>100000:raise ValueError('Nguồn quá lớn')
+            size=len(raw)
+            if size>(512000 if depth==0 else 100000):raise ValueError('Nguồn quá lớn')
             try:raw=json.loads(raw)
-            except ValueError:return None
+            except ValueError:
+                if size>100000:raise ValueError('Nguồn quá lớn')
+                return None
+            if size>100000:
+                locations=raw.get('source_locations',{}) if isinstance(raw,dict) else {}
+                if (not isinstance(raw,dict) or raw.get('source_kind')!='USER_PROVIDED_WEB_SOURCE'
+                        or not isinstance(locations,dict) or locations.get('reader_version')!='located-reader-v1'
+                        or not isinstance(locations.get('entries'),list) or len(locations['entries'])>20000
+                        or len(json.dumps(locations.get('entries',[]),ensure_ascii=False))>400000
+                        or not isinstance(raw.get('content'),str) or len(raw['content'])>100000
+                        or raw.get('protocol')=='control-record-evidence-v1'):
+                    raise ValueError('Nguồn quá lớn')
         if not isinstance(raw,dict):return None
         if raw.get('protocol')=='control-record-evidence-v1':return raw
         raw=raw.get('content')

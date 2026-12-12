@@ -11,7 +11,8 @@ def table(wrapper: dict) -> list:
     for entry in wrapper.get('source_locations',{}).get('entries',[]):
         loc=entry['location'];row=loc.get('row',loc.get('line_end'));col=loc.get('column')
         if row is not None and col is not None:
-            groups.setdefault(loc.get('sheet','CSV'),{}).setdefault(row,{})[col]=entry
+            group=('sheet',loc['sheet']) if 'sheet' in loc else ('table',loc['table']) if 'table' in loc else ('csv',None)
+            groups.setdefault(group,{}).setdefault(row,{})[col]=entry
     result=[]
     for rows in groups.values():
         ordered=sorted(rows)
@@ -38,6 +39,13 @@ def instant(value) -> datetime:
 
 def evaluate(sources: list[dict],assessment_id: str) -> dict | None:
     policies=[];roster=[];training=[];summaries=[];issues=[];ids=[]
+    from agent_core.training_awareness import recognizes,augment
+    version2=False
+    for source in sources:
+        try:
+            wrapper=json.loads(source['content']);document=json.loads(wrapper.get('content',''))
+            if isinstance(document,dict) and document.get('evidence_schema')=='training-policy-v2':version2=True
+        except (ValueError,TypeError,KeyError,AttributeError):pass
     for source in sources:
         try:
             wrapper=json.loads(source['content'])
@@ -45,8 +53,9 @@ def evaluate(sources: list[dict],assessment_id: str) -> dict | None:
             content=wrapper.get('content')
             doc=json.loads(content) if isinstance(content,str) and content.lstrip().startswith('{') else None
             eid=source['evidence_id']
-            if isinstance(doc,dict) and doc.get('evidence_schema')=='training-policy-v1':
+            if isinstance(doc,dict) and doc.get('evidence_schema') in ('training-policy-v1','training-policy-v2'):
                 policies.append((doc,eid));ids.append(eid);continue
+            if version2 and recognizes(wrapper,doc):ids.append(eid);continue
             recognized=False
             for row,locations in table(wrapper):
                 cite=dict(evidence_id=eid,file=wrapper.get('file'),original_sha256=wrapper.get('original_sha256'),locations=locations,
@@ -112,7 +121,7 @@ def evaluate(sources: list[dict],assessment_id: str) -> dict | None:
             if int(row['total'])!=len(subjects) or int(row['completed'])!=completed:raise ValueError('Báo cáo tổng hợp khác hồ sơ chi tiết')
         except (ValueError,TypeError) as exc:issues.append(str(exc))
     conclusion='Insufficient Evidence' if issues or counts.get('Insufficient Evidence') else 'Compliant' if completed==len(subjects) else 'Non-Compliant' if not completed else 'Partially Compliant'
-    return dict(protocol='training-source-join-v1',control_id='A.6.3',conclusion=conclusion,
+    result=dict(protocol='training-source-join-v1',control_id='A.6.3',conclusion=conclusion,
         scope='Đối chiếu hồ sơ đào tạo theo người/kỳ/hệ thống; chưa xác thực nguồn hoặc hành vi ngoài thực tế.',
         synthetic=policy.get('is_synthetic') is True,certification_claim=False,professional_confirmation=False,
         evidence_ids=sorted(set(ids)),policy_reference=dict(evidence_id=policy_id,
@@ -122,3 +131,4 @@ def evaluate(sources: list[dict],assessment_id: str) -> dict | None:
         criteria=[dict(criterion_id='training_records',description='Hồ sơ đào tạo đúng người/kỳ và điểm theo chính sách',
             conclusion=conclusion,rationale='Đối chiếu danh sách nhân sự với từng hồ sơ; thiếu không tự thành không hoàn thành.',
             missing_evidence=issues,remediation='Rà từng đối tượng và nguồn được viện dẫn.',observations=[])])
+    return augment(result,sources,policy,assessment_id) if policy.get('evidence_schema')=='training-policy-v2' else result

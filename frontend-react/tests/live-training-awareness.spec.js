@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+import {readdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {repairTraining} from './training-source-repair.js';
+test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
+
+test('awareness originals remain separate from course summary and expert grading',async({page,request})=>{
+ test.setTimeout(600000);expect(process.env.ISO_ISOLATED_TEST).toBe('1');
+ const out=process.env.ISO_ARTIFACT_DIRECTORY,results=[],cases=[['complete','Compliant'],['bad','Insufficient Evidence'],['missing','Insufficient Evidence']];
+ await writeFile(join(out,'awareness-locked-expected.json'),JSON.stringify({cases,scope:'Synthetic record design labels, not model context or expert labels'}));
+ await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.INITIAL_ADMIN_PASSWORD);await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
+ const token=await page.evaluate(()=>sessionStorage.getItem('iso_team_token')),headers={Authorization:'Bearer '+token};
+ const get=async path=>{const response=await request.get(path,{headers});expect(response.ok(),await response.text()).toBe(true);return response.json();};
+ for(const [index,[name,expected]] of cases.entries()){
+  const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · A63 bài kiểm tra '+index,sector:'Lab',contact:'Synthetic role',data_classification:'synthetic_development',campaign:{name:'Awareness records '+index,isms_scope:'Synthetic question paper and submitted answers, no expert labels'}}});expect(created.status()).toBe(201);
+  const client=await created.json(),aid=client.campaign.assessment_id,folder=join(out,'awareness-'+name);
+  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.training_awareness_fixtures','--assessment',aid,'--output',folder,'--case',name,'--seed',String(1701+index)],{cwd:'..'});
+  await page.goto(`/?awareness=${aid}#view=scope56&assessment=${aid}&control=A.6.3`);
+  for(const file of await readdir(folder)){
+   await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill('DỮ LIỆU THỬ · raw roster/training/question paper/submissions, not expert grading');await page.getByLabel('Chọn bản gốc bằng chứng').setInputFiles(join(folder,file));await page.getByRole('button',{name:'Lưu nguồn và bản gốc',exact:true}).click();await expect(page.getByText('Đã lưu nguồn mới',{exact:true})).toBeVisible();
+  }
+  const pending=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().includes('/controls/A.6.3/run'));await page.getByRole('button',{name:'Agent đánh giá hồ sơ đã thu (không dùng preset)',exact:true}).click();const job=await(await pending).json();
+  await expect.poll(async()=>(await get('/api/jobs/'+job.job_id)).status,{timeout:180000}).toBe('SUCCEEDED');const report=await get('/api/jobs/'+job.job_id+'/report'),reportPath=join(out,name+'-report.json');await writeFile(reportPath,JSON.stringify(report,null,2));
+  await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();
+  const mapped=report.control_record_report?.protocol==='training-awareness-source-join-v2';
+  if(mapped){
+   await expect(page.getByText('Đối chiếu từng nhân viên · 50',{exact:true})).toBeVisible();
+   for(const [ext,label] of [['pdf','PDF'],['xlsx','Excel']]){const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Tải báo cáo '+label,exact:true}).click();await(await pending).saveAs(reportPath.replace('.json','.'+ext));}
+   execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.check_training_exports',reportPath],{cwd:'..'});
+  }
+  await page.reload();await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();await expect(page.getByRole('button',{name:'Tải báo cáo lượt JSON',exact:true})).toBeVisible();
+  const repair=name==='missing'?await repairTraining({page,request,headers,aid,clientId:client.client_id,before:report,out,seed:1701+index}):undefined;
+  results.push({control_id:'A.6.3',assessment_id:aid,job_id:job.job_id,evaluation_id:report.evaluation_id,evidence_ids:report.evidence_ids,case:name,expected,actual:report.conclusion,mapped,matched:mapped&&expected===report.conclusion,repair,execution_mode:report.execution_mode,route:`/#view=scope56&assessment=${aid}&control=A.6.3&job=${job.job_id}`});
+  await writeFile(join(out,'awareness-source-proof.json'),JSON.stringify({synthetic:true,results},null,2));
+ }
+ await writeFile(join(out,'record-matrix-56.json'),JSON.stringify({assessment_id:results[0].assessment_id,exercised_controls:1,results,synthetic:true},null,2));
+});

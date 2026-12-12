@@ -461,7 +461,7 @@ def evaluate_a88_model(state, rubric_version, rows):
 
 def node_verify(state: AgentState):
     report=state.get('control_record_report',{})
-    if report.get('protocol') in ('training-source-join-v1','physical-entry-source-join-v1','backup-restore-source-join-v1','people-source-join-v1','physical-inspection-source-join-v1','technical-source-join-v1'):
+    if report.get('protocol') in ('training-source-join-v1','training-awareness-source-join-v2','physical-entry-source-join-v1','backup-restore-source-join-v1','people-source-join-v1','physical-inspection-source-join-v1','technical-source-join-v1'):
         from collections import Counter
         subjects=report.get('subjects',[])
         actual=dict(Counter(s['conclusion'] for s in subjects))
