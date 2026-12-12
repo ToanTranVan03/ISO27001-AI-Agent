@@ -75,6 +75,13 @@ Bộ lịch sử có **214/216 lượt khớp đáp án thiết kế** trên 108
 
 ## Cài từ bản clone mới
 
+**OCR tùy chọn:** ảnh PNG/JPEG và PDF scan đọc cục bộ bằng Tesseract tiếng Việt/Anh.
+Sau khi Docker chạy, build `docker build -f docker/ocr.Dockerfile -t
+iso-evidence-ocr:1 .`; kiểm bằng `python scripts/check_ocr.py --output work/ocr-moi`.
+Trong bước nộp nguồn, mở **Kiểm tra trước** và đối chiếu văn bản với bản gốc;
+trang không rõ không tự được dùng để kết luận. Không cần OCR để mở tài liệu có
+chữ. [Cách cài, bằng chứng và giới hạn](docs/OCR_LOCAL_1212.md).
+
 Chuẩn bị Python 3.11 trở lên, Node.js 24, Microsoft Edge và Docker Desktop ở chế độ Linux containers. Mở Docker Desktop và kiểm tra daemon bằng `docker info --format '{{.OSType}}'`. Kết quả cần là `linux`. Lần đầu cần tải phụ thuộc Python, npm và ảnh `pgvector/pgvector:pg16` nếu máy chưa có. Chạy các lệnh từ thư mục gốc repo trong PowerShell.
 
 ```powershell

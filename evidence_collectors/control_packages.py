@@ -10,7 +10,7 @@ from evidence_collectors.source_quality import text_quality
 
 ROOT=Path(__file__).resolve().parents[1]/'data'/'evidence-packages'
 MAX_BYTES=15*1024*1024
-ALLOWED={'.pdf','.docx','.xlsx','.txt','.md','.csv','.tsv','.json','.conf','.log'}
+ALLOWED={'.pdf','.docx','.xlsx','.txt','.md','.csv','.tsv','.json','.conf','.log','.png','.jpg','.jpeg'}
 
 
 def controls():return json.loads(CATALOG.read_text(encoding='utf-8'))
@@ -69,7 +69,12 @@ def inspect(assessment_id,control_id):
             raw_hash=hashlib.sha256(raw).hexdigest()
             if 'sha256' in source and source['sha256']!=raw_hash:
                 raise ValueError(f'{name}: SHA-256 khác bản đã kiểm trong manifest.')
-            text=extract_document_text(name,raw) if target.suffix.lower() in ('.pdf','.docx','.xlsx') else raw.decode('utf-8-sig')
+            visual=None
+            if target.suffix.lower() in ('.pdf','.png','.jpg','.jpeg'):
+                from evidence_collectors.visual_reader import read_visual
+                visual=read_visual(name,raw)
+                text=visual.pop('text')
+            else:text=extract_document_text(name,raw) if target.suffix.lower() in ('.docx','.xlsx') else raw.decode('utf-8-sig')
             if '\x00' in text or len(text)>100000 or not text_quality(text)['usable']:
                 raise ValueError('Nguồn không phải văn bản dùng được, quá ít/lặp ký tự hoặc quá 100000 ký tự; kiểm tra nội dung/OCR.')
             if target.suffix.lower()=='.json':
@@ -82,6 +87,8 @@ def inspect(assessment_id,control_id):
             payload={'source_kind':'USER_PROVIDED_PACKAGE','control_id':control_id,'file':name,
                 'observed_at':observed,'origin':str(source.get('origin','unspecified'))[:200],
                 'note':str(source.get('note',''))[:1000],'content':text,'provenance_verified':False}
+            if visual is not None:
+                payload.update(source_locations=visual,extraction=visual['extraction'])
             content=json.dumps(payload,ensure_ascii=False,sort_keys=True)
             identity=f'{assessment_id}:{control_id}:{kind}:{raw_hash}:{content}'
             items.append({'evidence_id':'PKG-'+hashlib.sha256(identity.encode()).hexdigest()[:32],

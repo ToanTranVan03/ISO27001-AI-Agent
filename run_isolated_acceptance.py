@@ -623,6 +623,11 @@ def main():
             report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [ROOT/'scripts/new_company_source_fixtures.py',ROOT/'frontend-react/tests/live-new-company-sources.spec.js']})
         if os.getenv('ISO_NEW_DOMAIN_TRIAL')=='1':
             report['code_state']['sha256']['scripts/new_domain_source_fixtures.py']=sha256((ROOT/'scripts/new_domain_source_fixtures.py').read_bytes()).hexdigest()
+        if os.getenv('ISO_OCR_SOURCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'evidence_collectors/visual_reader.py',ROOT/'evidence_collectors/source_quality.py',
+                ROOT/'backend/enterprise_api.py',ROOT/'frontend-react/src/SourceIntake.jsx',
+                ROOT/'scripts/ocr_source_fixtures.py',ROOT/'frontend-react/tests/live-ocr-source.spec.js',ROOT/'docker/ocr.Dockerfile']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -709,6 +714,7 @@ def main():
                 if args.record_matrix and env.get('ISO_TECHNICAL_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_AWARENESS_TRIAL')=='1':specs=['tests/live-training-awareness.spec.js']
                 if args.record_matrix and env.get('ISO_NEW_COMPANY_TRIAL')=='1':specs=['tests/live-new-company-sources.spec.js']
+                if args.record_matrix and env.get('ISO_OCR_SOURCE_TRIAL')=='1':specs=['tests/live-ocr-source.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
@@ -767,7 +773,8 @@ def main():
                         from scripts.run_control_batch import validate_persisted_citations
                         validate_persisted_citations(con,proof)
                     report['record_matrix']={'controls':proof['exercised_controls'],'postgres_citations_match':True,
-                                             'classification':'deterministic supplied-record rules; not model grading'}
+                        'classification':('OCR reading gate plus generic model/rubric assessment; inspect actual trace' if
+                            env.get('ISO_OCR_SOURCE_TRIAL')=='1' else 'deterministic supplied-record rules; not model grading')}
                     if env.get('ISO_CLEAN_DEMO_MODEL'):
                         events=[json.loads(line) for line in (directory/'record-matrix-ollama.jsonl').read_text(encoding='utf-8').splitlines()]
                         if not {r['control_id'] for r in proof['results']}<={e['control_id'] for e in events if e['status_code']==200}:

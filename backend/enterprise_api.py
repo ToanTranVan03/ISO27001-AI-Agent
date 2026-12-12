@@ -464,10 +464,14 @@ async def validate_control_source(assessment_id: UUID,control_id: str,
     require_campaign(assessment_id,user)
     raw=await file.read(control_packages.MAX_BYTES+1)
     if len(raw)>control_packages.MAX_BYTES:raise HTTPException(413,'Tệp quá 15MB.')
-    try:item=source_intake.prepare(str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note)
+    from starlette.concurrency import run_in_threadpool
+    try:item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note)
     except (ValueError,UnicodeError) as exc:raise HTTPException(422,str(exc)) from exc
     return dict(preflight_only=True,original_preserved=False,evidence_saved=False,
         original_sha256=item['sha256_hash'],quality=text_quality(json.loads(item['extracted_text'])['content']),
+        extraction=json.loads(item['extracted_text']).get('extraction'),
+        preview_text=(json.loads(item['extracted_text'])['content'] if
+            (json.loads(item['extracted_text']).get('extraction') or {}).get('ocr_pages') else None),
         warnings=['Chưa lưu nguồn; kiểm tra kỹ thuật không xác nhận nguồn thật hoặc đủ tiêu chí.']+
                  ([] if observed_at else ['Chưa có thời điểm quan sát nguồn.']))
 
@@ -475,13 +479,15 @@ async def validate_control_source(assessment_id: UUID,control_id: str,
 @router.post('/scope56/controls/{control_id}/sources/upload',status_code=201)
 async def upload_control_source(assessment_id: UUID,control_id: str,
         evidence_type: str=Form(...),origin: str=Form(...),observed_at: str | None=Form(None),
-        note: str=Form(''),file: UploadFile=File(...),user: dict=Depends(require_user)):
+        note: str=Form(''),reading_confirmed: bool=Form(False),file: UploadFile=File(...),user: dict=Depends(require_user)):
     from evidence_collectors import source_intake,control_packages
     require_campaign(assessment_id,user)
     raw=await file.read(control_packages.MAX_BYTES+1)
     if len(raw)>control_packages.MAX_BYTES:raise HTTPException(413,'Tệp quá 15MB.')
+    from starlette.concurrency import run_in_threadpool
     try:
-        item=source_intake.prepare(str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note)
+        item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note,
+            reading_confirmation=user['user_id'] if reading_confirmed else None)
         source_intake.preserve(str(assessment_id),raw)
         result=control_packages.store(str(assessment_id),control_id,user['user_id'],{'items':[item],'issues':[]})
     except (ValueError,UnicodeError) as exc:raise HTTPException(422,str(exc)) from exc
@@ -497,6 +503,14 @@ def download_control_source(assessment_id: UUID,control_id: str,evidence_id: str
     try:path,name=retrieve(str(assessment_id),control_id,evidence_id)
     except (ValueError,OSError) as exc:raise HTTPException(404,'Không có bản gốc hợp lệ trong phạm vi truy cập.') from exc
     return FileResponse(path,filename=name,media_type='application/octet-stream',headers={'X-Content-Type-Options':'nosniff'})
+
+
+@router.get('/scope56/controls/{control_id}/sources/{evidence_id}/reading')
+def read_control_source(assessment_id: UUID,control_id: str,evidence_id: str,user: dict=Depends(require_user)):
+    from evidence_collectors.source_intake import reading
+    require_campaign(assessment_id,user)
+    try:return reading(str(assessment_id),control_id,evidence_id)
+    except (ValueError,OSError) as exc:raise HTTPException(404,'Không có bản đọc hợp lệ trong phạm vi hồ sơ.') from exc
 
 
 @router.post('/scope56/packages/collect')

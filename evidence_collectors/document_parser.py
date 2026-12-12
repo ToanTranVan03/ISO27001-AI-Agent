@@ -85,6 +85,13 @@ def extract_document_text(filename: str, content: bytes) -> str:
     try:
         if extension == ".pdf":
             text = _extract_pdf(content)
+            from evidence_collectors.source_quality import text_quality
+            if not text_quality(text)['usable']:
+                from evidence_collectors.visual_reader import read_visual
+                text = read_visual(filename,content)['text']
+        elif extension in ('.png','.jpg','.jpeg'):
+            from evidence_collectors.visual_reader import read_visual
+            text = read_visual(filename,content)['text']
         elif extension == ".docx":
             text = _extract_docx(content)
         elif extension == '.xlsx':

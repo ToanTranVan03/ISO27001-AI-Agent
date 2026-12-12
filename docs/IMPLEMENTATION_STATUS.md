@@ -1,5 +1,18 @@
 # Trạng thái triển khai
 
+## Hoàn thiện sản phẩm · OCR · 12/12/2026
+
+PASS trong phạm vi [OCR cục bộ](OCR_LOCAL_1212.md): PNG/JPEG/PDF scan, tọa độ từng
+từ/trang, xoay ảnh, confidence, bản gốc/hash, gate cách đọc và xem lại sau reload.
+Không xác nhận nguồn thật, đủ trang hoặc tuân thủ. OCR vẫn có thể sai dấu Việt;
+trang mờ giữ cần rà. Tesseract5.3.0 trong container riêng không mạng; không cài
+thêm vào container lab gốc. Engine thiếu trả lỗi cụ thể, PDF có chữ vẫn hoạt động.
+Edge/Qwen thật tại `work/ocr-edge-1212-r6/final.json`:1 job,4 HTTP200, nguồn/PG và
+JSON tải khớp, kết luận Chưa đủ bằng chứng; số bảng chính không đổi. Python1352
+đạt/8 PostgreSQL skip mặc định;39 bài nguồn/OCR, preflightAPI, lint/build,
+Ruff/mypy theo CI đạt. Chưa đổi11/15 AC hoặc nhãn chuyên gia. Các nhóm dữ liệu
+ngoài mẫu, UI/Dashboard và bàn giao sạch được kiểm tiếp, không gán PASS trước.
+
 ## Kiểm định dữ liệu mới và website · 12/12/2026
 
 IN_PROGRESS toàn đợt. Đã sửa header/ngày nguồn mới,32 bài nguồn mới cùng sáu

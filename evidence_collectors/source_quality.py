@@ -8,6 +8,12 @@ def evidence_quality(text):
     try:
         payload=json.loads(text)
         if isinstance(payload,dict) and payload.get('source_kind') in {'USER_PROVIDED_PACKAGE','USER_PROVIDED_WEB_SOURCE'}:
+            extraction=payload.get('extraction') or {}
+            if extraction.get('review_required') and (not extraction.get('reading_confirmed') or extraction.get('unclear_pages')):
+                quality=text_quality(payload.get('content',''))
+                quality['usable']=False
+                quality['issues'].append('ocr_reading_requires_confirmation')
+                return quality
             text=payload.get('content','')
     except (ValueError,TypeError):pass
     return text_quality(text if isinstance(text,str) else '')

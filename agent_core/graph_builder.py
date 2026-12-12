@@ -515,6 +515,16 @@ def node_verify(state: AgentState):
         state['confidence']=0.0
         state['rationale']='Chỉ có phép thử lab đại diện; chưa đủ nguồn để xác nhận đáp ứng đầy đủ control trong hồ sơ toàn phạm vi.'
         state['audit_trail'].append('VERIFY REPRESENTATIVE LAB SCOPE; FULL CONTROL NOT ESTABLISHED')
+    from evidence_collectors.source_quality import evidence_quality
+    pending=[e['evidence_id'] for e in sources if 'ocr_reading_requires_confirmation' in
+             evidence_quality(e.get('content','')).get('issues',[])]
+    if pending:
+        state.update(compliance_status='Insufficient Evidence',confidence=0.0,
+            rationale='Nguồn OCR chưa được đối chiếu bản gốc hoặc có trang mờ; cần rà văn bản trước khi đánh giá.')
+        if state.get('control_record_report'):
+            state['control_record_report']['conclusion']='Insufficient Evidence'
+            state['control_record_report'].setdefault('issues',[]).append('OCR cần xác nhận cách đọc: '+', '.join(pending))
+        state['audit_trail'].append('VERIFY OCR READING REVIEW REQUIRED '+json.dumps(pending))
     state['audit_trail'].append('VERIFY')
     return state
 
