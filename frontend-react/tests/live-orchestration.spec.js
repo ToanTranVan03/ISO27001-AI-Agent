@@ -55,9 +55,22 @@ test('real isolated orchestration: Ollama batch stop/resume and sealed candidate
   expect(completed.results.every(r=>r.status==='SUCCEEDED')).toBe(true);
   expect(await findBatch(batch.batch_id)).toMatchObject({status:'STOPPED',results:stopped.results});
   const after=await json('GET',base+'/enterprise/scope56');
+  writeFileSync(resolve(process.env.ISO_ARTIFACT_DIRECTORY,'batch-history-before-assert.json'),JSON.stringify(after,null,2));
   for(const cid of new Set([...stopped.results,...completed.results].map(r=>r.control_id))){
    const c=after.controls.find(c=>c.control_id===cid);
-   expect(c.history.some(h=>h.audit_trail.some(v=>v.startsWith('MODEL_INPUT_BYTES'))&&h.audit_trail.includes('EVALUATE'))).toBe(true);
+   const excluded=c.history.find(h=>h.status==='Not Applicable');
+   if(excluded){
+    expect(cid).toBe('A.6.2');
+    const event=excluded.audit_trail.find(v=>v.startsWith('CONTROL CRITERIA REPORT '));expect(event).toBeTruthy();
+    const record=JSON.parse(event.slice('CONTROL CRITERIA REPORT '.length));
+    expect(record.applicability_decision.applicable).toBe(false);
+    expect(record.applicability_decision.recorded_by).toBeTruthy();
+    expect(record.applicability_decision.reason).toBe('Synthetic integration test exclusion; never a real scope decision.');
+    expect(record.applicability_decision.based_on_fingerprint).toBeTruthy();
+    expect(excluded.audit_trail.includes('EVALUATE')).toBe(false);
+   }else{
+    expect(c.history.some(h=>h.audit_trail.some(v=>v.startsWith('MODEL_INPUT_BYTES'))&&h.audit_trail.includes('EVALUATE'))).toBe(true);
+   }
   }
   expect(after.soa.approval).toBe('DRAFT_NOT_APPROVED');
   const plan=JSON.parse(readFileSync(process.env.ISO_ISOLATED_CANDIDATE_PATH,'utf8'));
@@ -102,17 +115,22 @@ test('real isolated orchestration: Ollama batch stop/resume and sealed candidate
   }
   expect(raters[0].report_sha256).toBe(raters[1].report_sha256);expect(raters.every(r=>r.submitted===0)).toBe(true);
   // Corrupt only an original in the disposable store, never the main campaign.
-  const protectedControl=after.controls.find(c=>c.control_id==='A.6.2');
-  const originalEvidence=protectedControl.evidence.find(e=>e.source?.endsWith('synthetic-orchestration-A.6.2.txt'));
+  const protectedControl=after.controls.find(c=>c.control_id==='A.6.1');
+  const used=new Set(protectedControl.history.find(h=>h.evaluation_id===protectedControl.latest_evaluation_id).evidence_ids);
+  const originalEvidence=protectedControl.evidence.find(e=>used.has(e.evidence_id)&&e.source?.startsWith('upload-source://'));
+  expect(originalEvidence).toBeTruthy();
   expect(originalEvidence.source_quality.integrity.state).toBe('verified');expect(originalEvidence.sha256_hash).toMatch(/^[a-f0-9]{64}$/);
   const directory=resolve(process.env.ISO_ISOLATED_DIRECTORY),originalPath=resolve(directory,'evidence-originals',aid,originalEvidence.sha256_hash+'.bin');
   expect(relative(directory,originalPath).startsWith('..')).toBe(false);
-  writeFileSync(originalPath,'SYNTHETIC TAMPER TEST ONLY: original no longer matches stored checksum.','utf8');
-  const tamperedScope=await json('GET',base+'/enterprise/scope56'),tampered= tamperedScope.controls.find(c=>c.control_id==='A.6.2');
+  for(const source of protectedControl.evidence.filter(e=>e.source?.startsWith('upload-source://'))){
+   const path=resolve(directory,'evidence-originals',aid,source.sha256_hash+'.bin');expect(relative(directory,path).startsWith('..')).toBe(false);
+   writeFileSync(path,'SYNTHETIC TAMPER TEST ONLY: original no longer matches stored checksum.','utf8');
+  }
+  const tamperedScope=await json('GET',base+'/enterprise/scope56'),tampered= tamperedScope.controls.find(c=>c.control_id==='A.6.1');
   expect(tampered.evidence.find(e=>e.evidence_id===originalEvidence.evidence_id).source_quality.integrity.state).toBe('failed');
   expect(tampered.assessment_state).toBe('stale');expect(tampered.latest_evaluation_id).toBe(protectedControl.latest_evaluation_id);
   expect(tampered.usable_source_count).toBe(0);
-  const rejectedStart=await page.request.post(base+'/enterprise/shared-work/start',{headers,data:{control_id:'A.6.2',force:true}});
+  const rejectedStart=await page.request.post(base+'/enterprise/shared-work/start',{headers,data:{control_id:'A.6.1',force:true}});
   expect(rejectedStart.status()).toBe(409);
   writeFileSync(process.env.ISO_ISOLATED_ORCHESTRATION_RECEIPT,JSON.stringify({
    test_data_only:true,human_assessment:false,independent_validation:false,
@@ -122,7 +140,7 @@ test('real isolated orchestration: Ollama batch stop/resume and sealed candidate
     report_sha256:result.report.sha256,model:result.report.model,
     results:result.report.records.map(r=>({control_id:r.control_id,status:r.status,error:r.error,execution_source:r.execution_source,attempts:r.attempts,repaired:r.repaired}))},
    synthetic_raters:raters,
-   integrity_tamper:{control_id:'A.6.2',evidence_id:originalEvidence.evidence_id,original_integrity:'failed',assessment_state:tampered.assessment_state,prior_evaluation_preserved:true,start_rejected_status:rejectedStart.status()}
+   integrity_tamper:{control_id:'A.6.1',evidence_id:originalEvidence.evidence_id,original_integrity:'failed',assessment_state:tampered.assessment_state,prior_evaluation_preserved:true,start_rejected_status:rejectedStart.status()}
   },null,2),'utf8');
  }finally{await page.request.post('/api/auth/logout',{headers});}
 });

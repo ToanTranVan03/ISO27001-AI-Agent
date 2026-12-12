@@ -34,4 +34,3 @@ def dataset(size,case,assessment_id=AID,output=None):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--size',type=int,required=True);p.add_argument('--case',required=True);p.add_argument('--assessment',required=True);p.add_argument('--output',required=True);a=p.parse_args();dataset(a.size,a.case,a.assessment,a.output)
-

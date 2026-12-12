@@ -11,7 +11,7 @@ test('new company source records through the real application',async({page,reque
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.INITIAL_ADMIN_PASSWORD);await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
  const token=await page.evaluate(()=>sessionStorage.getItem('iso_team_token')),headers={Authorization:'Bearer '+token};
  const get=async path=>{const response=await request.get(path,{headers});expect(response.ok(),await response.text()).toBe(true);return response.json();};
- for(const [index,[size,name,expected]] of cases.entries()){
+ for(const [size,name,expected] of cases){
   const created=await request.post('/api/clients',{headers,data:{name:'SYNTHETIC ORION '+size+' '+name,sector:'Lab',contact:'Synthetic role',data_classification:'synthetic_development',campaign:{name:'ORION '+size+' / '+name,isms_scope:'Synthetic question paper and submitted answers, no expert labels'}}});expect(created.status()).toBe(201);
   const client=await created.json(),aid=client.campaign.assessment_id,folder=join(out,'orion-'+size+'-'+name);
   execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.new_company_source_fixtures','--assessment',aid,'--output',folder,'--case',name,'--size',String(size)],{cwd:'..'});

@@ -654,6 +654,13 @@ dùng kết quả cùng phần mã không đổi; CI kiểm lại đúng SHA c�
 
 ## Chiều sâu nguồn · 12/12/2026 · IN_PROGRESS
 
+Kiểm định tiếp: [biên bản theo nhóm](SYSTEM_VALIDATION_1212.md),
+[đủ56 lượt và biên nhận model](qwen-coverage-audit-1212.json). Bộ doanh nghiệp mới
+đã giúp sửa alias header/ngày year-first;30/30 ca phát triển đi qua reader và khớp
+luật hồ sơ. Nhóm role đầu đạt5/6, batch sửa hai giả định test về Không áp dụng và
+nguồn được viện dẫn, chạy lại base+batch2/2. PostgreSQL mới8/8 không skip. Không
+suy các kết quả này thành nhãn chuyên gia hoặc hoàn tất mọi phép kiểm ISO.
+
 [Reader có tọa độ và đối tượng thiếu](SOURCE_DEPTH_1212.md): nối vào source_intake,
 giữ sheet/ô/trang/dòng/JSON Pointer và SHA, chặn JSON trùng/CSV lỗi, không chạy
 công thức. A.6.3 tổng hợp50/chi tiết47 chỉ đúng ba mã thiếu; React hiển thị mã lỗi.

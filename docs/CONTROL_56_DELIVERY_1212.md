@@ -101,7 +101,8 @@ Các URL loopback cần DB thử còn lưu; hướng dẫn mở lại ở biên 
 
 A.6.3 có bảy ca đào tạo cũ và ba ca có bài kiểm tra gốc, kèm bổ sung chứng từ;
 A.6 còn lại: lượt đầu18/21 đi qua mapper (19/21 chỉ so nhãn), A.6.8 kiểm lại3/3.
-A.7 ngoàiA.7.2:39/39 khớp nhãn thiết kế, một lượt lỗi model/fallback.
+A.7 ngoàiA.7.2:39/39 khớp nhãn thiết kế; A.7.14 bad có invalid_payload rồi retry
+chọn công cụ thành công, vẫn degraded, không phải tự thay bằng công cụ fallback.
 A.8 ngoàiA.8.13:99/99 khớp thiết kế,295 HTTP200,98 trace thường/một degraded;
 thời gian từ job đầu tới job cuối1004,97 giây, gồm khoảng giữa các thao tác.
 Mã đầu làabc7598 cộng manifest diff; không gán SHA commit mới cho trace cũ.

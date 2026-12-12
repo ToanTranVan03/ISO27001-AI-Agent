@@ -1,0 +1,1647 @@
+{
+  "scope": "Existing selected runs, not population accuracy or complete website acceptance",
+  "controls": [
+    {
+      "control_id": "A.6.1",
+      "job_id": "6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c",
+      "assessment_id": "49b67e14-1e7a-45d6-84f8-2288c6d7f328",
+      "url": "http://127.0.0.1:57395/#view=scope56&assessment=49b67e14-1e7a-45d6-84f8-2288c6d7f328&control=A.6.1&job=6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c",
+      "report": "work\\iso_acceptance_e8284c10fec1\\A.6.1-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 8.228861,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0e08f569612e234235599d628ea2f2c4",
+        "WEB-67690fa629e828baf008f91e35ad242b",
+        "WEB-6cc235bff0595ffe8c3872cc260bc7c3",
+        "WEB-7d8e5b6abfc451988c79d9661635d747"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.2",
+      "job_id": "2519f738-5b64-4f50-b5d7-7bde6d23f841",
+      "assessment_id": "077f826a-5ce7-408b-8d6e-dd1cdd57d26b",
+      "url": "http://127.0.0.1:57870/#view=scope56&assessment=077f826a-5ce7-408b-8d6e-dd1cdd57d26b&control=A.6.2&job=2519f738-5b64-4f50-b5d7-7bde6d23f841",
+      "report": "work\\iso_acceptance_c392adb3e08c\\A.6.2-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 7.745355,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-454666107ea40df3df2d8de77a7869aa",
+        "WEB-a60c57cd4d841a6a71590e2b23c8aaab",
+        "WEB-b9a8b0969bc29fcb0aacdcb66b9ff67c",
+        "WEB-d1f6a078738c294f33f9d92a991f12e0"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.3",
+      "job_id": "58a2ffe6-c795-4d78-96a0-f74cda9d8fb8",
+      "assessment_id": "7254d150-882e-4566-b75d-dab6fcc4523c",
+      "url": "http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=58a2ffe6-c795-4d78-96a0-f74cda9d8fb8",
+      "report": "work\\training-awareness-closure-1212\\training-after-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.70402,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-2fd3e6b7fe0f66f80cc7c5e963091e02",
+        "WEB-35e9db2950d629dfe9de7443a422c4a6",
+        "WEB-66ac66ed0d06937e24958f348c879f68",
+        "WEB-728d9a0e649a3828c3cdca9dcbd3d8ac",
+        "WEB-a1c8f6e162254845973e0f7ee84af3f8",
+        "WEB-d338a3526d4577b2b670b441cbe932a7",
+        "WEB-ed3dad99e59b326d13b98bb301edf4ca"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.4",
+      "job_id": "840005d7-07e2-490b-831d-47252848813b",
+      "assessment_id": "289cfd52-da46-4639-8843-651fd196b653",
+      "url": "http://127.0.0.1:57395/#view=scope56&assessment=289cfd52-da46-4639-8843-651fd196b653&control=A.6.4&job=840005d7-07e2-490b-831d-47252848813b",
+      "report": "work\\iso_acceptance_e8284c10fec1\\A.6.4-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.493129,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-831534733cf481b8141321d3a35b35c0",
+        "WEB-91d819ee8d5432e3fd239f080ed1d26b",
+        "WEB-e532b782c617660e71af3e963c803f2f",
+        "WEB-ef1c1742c27ae7e6ab9bf5135d0c486e"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.5",
+      "job_id": "65bda625-02b6-499f-ba9d-3ceacc67b5bc",
+      "assessment_id": "a898847c-0b35-427e-850e-cefecb5ae5e4",
+      "url": "http://127.0.0.1:57395/#view=scope56&assessment=a898847c-0b35-427e-850e-cefecb5ae5e4&control=A.6.5&job=65bda625-02b6-499f-ba9d-3ceacc67b5bc",
+      "report": "work\\iso_acceptance_e8284c10fec1\\A.6.5-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.33058,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-1c96740a5c513d9467713b324fd24afe",
+        "WEB-538a83528aeef870bd4a32f647436010",
+        "WEB-9059f3cc731ad7d8dede9ceffce56539",
+        "WEB-c12e3d65dd4225c5fe8f8613f8939653"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.6",
+      "job_id": "fbc3ce4f-2b61-4ec3-a3aa-94a2db2ae213",
+      "assessment_id": "b74d7c6c-b2b6-4203-92f4-c4e477ea6b02",
+      "url": "http://127.0.0.1:57395/#view=scope56&assessment=b74d7c6c-b2b6-4203-92f4-c4e477ea6b02&control=A.6.6&job=fbc3ce4f-2b61-4ec3-a3aa-94a2db2ae213",
+      "report": "work\\iso_acceptance_e8284c10fec1\\A.6.6-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.531516,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-13e046f280154e92d3c64c5b72093259",
+        "WEB-926f5910ef80bf0a96efac489f8f9745",
+        "WEB-95d253ed30ac6a81ce91dc19f8b98ef5",
+        "WEB-d3781a3a9a95a74ba19bf3c4851baedf"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.7",
+      "job_id": "b747535d-2d47-4fb6-be14-def173f45df2",
+      "assessment_id": "4d99f5a7-a186-4ed4-89db-13d3b60ece02",
+      "url": "http://127.0.0.1:57395/#view=scope56&assessment=4d99f5a7-a186-4ed4-89db-13d3b60ece02&control=A.6.7&job=b747535d-2d47-4fb6-be14-def173f45df2",
+      "report": "work\\iso_acceptance_e8284c10fec1\\A.6.7-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.489723,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-191001368ccabfade7a6fec049a90fdc",
+        "WEB-31dac03d770a647a7717209998556210",
+        "WEB-934a88ae0f389c55c83a3401f38c19c1",
+        "WEB-c57dc03fd07791e20d9380c574473a06"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.6.8",
+      "job_id": "72bcceae-aabd-4c22-8e9f-0e43085a60a3",
+      "assessment_id": "89720933-0a63-454d-82a0-a3c47e62121a",
+      "url": "http://127.0.0.1:63993/#view=scope56&assessment=89720933-0a63-454d-82a0-a3c47e62121a&control=A.6.8&job=72bcceae-aabd-4c22-8e9f-0e43085a60a3",
+      "report": "work\\iso_acceptance_3fb921214376\\A.6.8-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.569267,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-a2efe0621227e9c6aaf509a7944879ff",
+        "WEB-b4cdd403c20d17b12a5ed392a0ffbb1b",
+        "WEB-bb026dd090ecf8deb45e8bd57b941942",
+        "WEB-f845ea81b4704383ff54cc15d879dba8"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.1",
+      "job_id": "37d868a1-c95c-4d33-b141-f218175f2ae6",
+      "assessment_id": "dc0243ba-9eeb-4625-bb68-063b4ad8ac7f",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=dc0243ba-9eeb-4625-bb68-063b4ad8ac7f&control=A.7.1&job=37d868a1-c95c-4d33-b141-f218175f2ae6",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.1-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 8.114535,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0b7605430159110b5cc4f0ebd45425eb",
+        "WEB-45c2f25cc6e3f1eddea655f16328bd26",
+        "WEB-59679f17dfb3af92068fb7580355f5c7",
+        "WEB-877619de129237eceeaccbab03d599a7"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.2",
+      "job_id": "3bb9f162-bb95-47a2-8af2-d79c61e0d40a",
+      "assessment_id": "63c61ee6-1c95-4d59-bdf0-b5501cdbd3f7",
+      "url": "http://127.0.0.1:51659/#view=scope56&assessment=63c61ee6-1c95-4d59-bdf0-b5501cdbd3f7&control=A.7.2&job=3bb9f162-bb95-47a2-8af2-d79c61e0d40a",
+      "report": "work\\iso_acceptance_cca9d7cbf26a\\A.7.2-after-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 4.046339,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-005b65e2ef05895588500be2490eeabe",
+        "WEB-739f1705aaeb93e524bfd5d481ec47f7",
+        "WEB-9e265cf9d50bc25f6ead4edd86174ca1",
+        "WEB-e4cb5a333bab3a3ca7f12f949f8f9fc1"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.3",
+      "job_id": "9a0d48ce-3209-4f3f-89e5-08ad95958174",
+      "assessment_id": "a5578b18-adf4-493a-9071-fcb6f8951c74",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=a5578b18-adf4-493a-9071-fcb6f8951c74&control=A.7.3&job=9a0d48ce-3209-4f3f-89e5-08ad95958174",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.3-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.539854,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-15776a81e09c97a01808d73533fb19c9",
+        "WEB-45767d30af07ebe719584dfdc9936a85",
+        "WEB-a92d1bd89997ab6dd97bc9e287c910e2",
+        "WEB-c5ec047e01229f2abcd6de7f21623fb9"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.4",
+      "job_id": "18962598-debb-467a-9162-e0fa7b204392",
+      "assessment_id": "5a802749-7c13-4bc4-bf50-4760f09c16aa",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=5a802749-7c13-4bc4-bf50-4760f09c16aa&control=A.7.4&job=18962598-debb-467a-9162-e0fa7b204392",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.4-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.330104,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0a153f8500c637c374f58979279f14d1",
+        "WEB-607f92d222bb6c9afd6d6ea9643e2239",
+        "WEB-b39f6c2d87d34d03a8634680160f0ab8",
+        "WEB-ce9a0a53ecf8c95483232648db804ec0"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.5",
+      "job_id": "01cd24a9-6678-4755-bc83-514ebbfcad6d",
+      "assessment_id": "a2d237ea-e20b-4a92-85c5-dc4f20798404",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=a2d237ea-e20b-4a92-85c5-dc4f20798404&control=A.7.5&job=01cd24a9-6678-4755-bc83-514ebbfcad6d",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.5-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.488633,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-570fedfd3b7dfcf2d85aaed9b06b700a",
+        "WEB-6570c8d024b1c91545369bddceed70d3",
+        "WEB-94da8f8bb82a7e271ac53ddd7a98db96",
+        "WEB-c8d67cd96de8296bb7dfca5e6e87401a"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.6",
+      "job_id": "3ecddd3b-799b-49b1-bb67-0180aba0df71",
+      "assessment_id": "9304a510-d390-4a9a-88bf-7c437359cd16",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=9304a510-d390-4a9a-88bf-7c437359cd16&control=A.7.6&job=3ecddd3b-799b-49b1-bb67-0180aba0df71",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.6-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.545376,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-8145799f9b9f282ef61d759ce79c8cc6",
+        "WEB-8a4bcce1cc5052e785179dd3959cd512",
+        "WEB-9959be36e9dd2d9dfaf17068f5685ae0",
+        "WEB-a3ecc5a7729459400f66b7750c71f92a"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.7",
+      "job_id": "6a2ab297-3e72-4dfe-a567-7ef401abddc5",
+      "assessment_id": "2cc29523-0519-4017-8321-cdb52da56254",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=2cc29523-0519-4017-8321-cdb52da56254&control=A.7.7&job=6a2ab297-3e72-4dfe-a567-7ef401abddc5",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.7-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.467616,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-9133a1ee697ece41491fbc9e5582fdd4",
+        "WEB-a1361147acf90f4ba7e651c023df1b8b",
+        "WEB-dd790e4e8e5c742394e99f4d55918690",
+        "WEB-fed28d457b42c5ef3ce06312741ceb7d"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.8",
+      "job_id": "69617708-1eac-4e0e-85a1-2d4c4d5f48cf",
+      "assessment_id": "2a7a508c-a1b5-42e5-907c-a37f5a931dcc",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=2a7a508c-a1b5-42e5-907c-a37f5a931dcc&control=A.7.8&job=69617708-1eac-4e0e-85a1-2d4c4d5f48cf",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.8-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.589671,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-1cd08d1310b671d8e459df960425d64b",
+        "WEB-5a893d9c24ce6f8da8a2becedbb1c721",
+        "WEB-7234a68555924f7f3135fb1a5e5fc8ba",
+        "WEB-d8bae4d63136671da316909d4bce9576"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.9",
+      "job_id": "77a7571f-c503-4364-a7cc-b577708ca4d4",
+      "assessment_id": "ae8a5ad6-1063-40c4-b773-659a3bf54a66",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=ae8a5ad6-1063-40c4-b773-659a3bf54a66&control=A.7.9&job=77a7571f-c503-4364-a7cc-b577708ca4d4",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.9-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.33372,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3dbef1fe91d48120c37817c832b45866",
+        "WEB-4ce11ab0637feb85b4ba15b6c5cb6bfc",
+        "WEB-9b85f9b541362151739e798c5762fe01",
+        "WEB-e54d64f96f432f585c67049dbf94ee18"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.10",
+      "job_id": "3b8c9022-3382-43af-883c-e88a98c8c628",
+      "assessment_id": "71611627-a6d4-46d1-99ec-534afbaff430",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=71611627-a6d4-46d1-99ec-534afbaff430&control=A.7.10&job=3b8c9022-3382-43af-883c-e88a98c8c628",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.10-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.410392,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-23e2571122f54915fe3b97f9e7fa8574",
+        "WEB-5506f9974fa074cd408db921743e95f0",
+        "WEB-b87a30df849d5c74e22f19a98ab1fd8b",
+        "WEB-b937f578ef93a7741bea336b7fbb2244"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.11",
+      "job_id": "feba70ea-db2b-4e59-a1b9-50d9416f66b2",
+      "assessment_id": "85b455a0-ce4a-435d-85f6-867aca27921e",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=85b455a0-ce4a-435d-85f6-867aca27921e&control=A.7.11&job=feba70ea-db2b-4e59-a1b9-50d9416f66b2",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.11-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.427076,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0a795cff4e17116f42517e60e5190016",
+        "WEB-2a93ba5a00fccaec93910c3e8c34a2d2",
+        "WEB-61c854d010bc8ecf11371a37dc01d62c",
+        "WEB-f2cbe7d58e69f2cb37d0a7dedb511885"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.12",
+      "job_id": "1574ec5e-4e47-4b18-bf2f-8cc5918352ba",
+      "assessment_id": "cae84c6f-0892-4a8a-8214-8fdf326f2b8d",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=cae84c6f-0892-4a8a-8214-8fdf326f2b8d&control=A.7.12&job=1574ec5e-4e47-4b18-bf2f-8cc5918352ba",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.12-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.313607,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-2d6d40a34914d53c85389d44c822b36f",
+        "WEB-671a5ecb2251f0de3c64f2574b612e15",
+        "WEB-b289dc4d6ee8aa7af36191505df21192",
+        "WEB-d44a450f4352faf091d3254e2ab6ec8a"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.13",
+      "job_id": "2692224a-1868-492c-a790-0c1e3ea2d7d8",
+      "assessment_id": "7473afd3-4b37-4d22-8e4a-f69cddf8293d",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=7473afd3-4b37-4d22-8e4a-f69cddf8293d&control=A.7.13&job=2692224a-1868-492c-a790-0c1e3ea2d7d8",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.13-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.382545,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-2c83234b80dddda9f9ded43a5fa39884",
+        "WEB-7041fc9ae67c2e11e6beb8a6269eceae",
+        "WEB-81f8319fa98f0db43f04ad0eaa00bed6",
+        "WEB-f0cd4b9f79dce20710e87f39245afb67"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.7.14",
+      "job_id": "4b54dcef-9991-4d76-ad1d-f718b9bda138",
+      "assessment_id": "359e65ac-9ae9-4d36-9a52-860736cf3f5d",
+      "url": "http://127.0.0.1:50689/#view=scope56&assessment=359e65ac-9ae9-4d36-9a52-860736cf3f5d&control=A.7.14&job=4b54dcef-9991-4d76-ad1d-f718b9bda138",
+      "report": "work\\iso_acceptance_ee9a4e049023\\A.7.14-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 4.558103,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0be4b7621b2f13d6f4b9d3894890e8a0",
+        "WEB-9c0cd8715549983aa43714466c8a500e",
+        "WEB-c76790b73b6aab8302749a7bbaa26642",
+        "WEB-db2625c9121aafc323d5b9222343cb42"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.1",
+      "job_id": "3df6c444-6db2-4c5d-9ae0-22edaa58f9ce",
+      "assessment_id": "f63d6947-d44c-4866-960d-83ebc98937b8",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=f63d6947-d44c-4866-960d-83ebc98937b8&control=A.8.1&job=3df6c444-6db2-4c5d-9ae0-22edaa58f9ce",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.1-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 7.672966,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-566717a8c3df1acac229a530d92c3484",
+        "WEB-6fc3a32c2a6b1c73123c692b6e531db4",
+        "WEB-9f8e41730e232ba629df804089f9417d",
+        "WEB-a41dc6bc93b49d8576f6f9ca0223e040"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.2",
+      "job_id": "b5b74665-b92e-4606-94f4-f3e2596767f3",
+      "assessment_id": "ca7c4334-dd1b-45cc-9b42-69c5ee5f6d20",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=ca7c4334-dd1b-45cc-9b42-69c5ee5f6d20&control=A.8.2&job=b5b74665-b92e-4606-94f4-f3e2596767f3",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.2-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.548442,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-7465ccd2c871200fc3bd2a111abb5e27",
+        "WEB-7a8a555b7170d2112d7cb46a3d3fd2cd",
+        "WEB-b084eb5680cc66557362e8d944fe1a85",
+        "WEB-c1cbba129230c48bb9800dee255e2f44"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.3",
+      "job_id": "deae873e-1768-4ebb-9ca3-52bc3ebd1c5f",
+      "assessment_id": "84085138-2905-44d9-82e9-8c98de3c1166",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=84085138-2905-44d9-82e9-8c98de3c1166&control=A.8.3&job=deae873e-1768-4ebb-9ca3-52bc3ebd1c5f",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.3-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.623573,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-94b9b2bfcb6af8fcfe8839aac211fc18",
+        "WEB-bc080738b25463c86fe1b1d15520499a",
+        "WEB-c00c06a9773fbadec5ece53004d47175",
+        "WEB-c04ad8d5ad1845dcdce8c14e5af9b853"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.4",
+      "job_id": "1d04a0f0-91e6-4ec8-873b-4dad0acdafc4",
+      "assessment_id": "b4b97771-70a2-4fe1-bfc1-bb79b863bd2c",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=b4b97771-70a2-4fe1-bfc1-bb79b863bd2c&control=A.8.4&job=1d04a0f0-91e6-4ec8-873b-4dad0acdafc4",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.4-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.521914,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-8787d8f7481b79541b89c65837ce7d3b",
+        "WEB-b71f6d57c7c92eb2bfae47fff67a284a",
+        "WEB-ce6f6e11671a3546dd691746707306d4",
+        "WEB-e3dbd0dece82c3dbb4666b3569e0af3b"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.5",
+      "job_id": "abec1954-1bb1-47ac-ba39-1ae85738e5af",
+      "assessment_id": "3507dccd-8610-4ead-a1ad-2af3771104c3",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=3507dccd-8610-4ead-a1ad-2af3771104c3&control=A.8.5&job=abec1954-1bb1-47ac-ba39-1ae85738e5af",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.5-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.390056,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-1e1b093a7b507229ba57f1328d5359fa",
+        "WEB-9cd49d6c10feee982f8e074836bd66e8",
+        "WEB-a8249fde24a520aee6c177b383994a7a",
+        "WEB-b227c9b42a7bb83777bda201559644eb"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.6",
+      "job_id": "7ea8b6c8-3eb1-47cf-9823-e33851d4dffa",
+      "assessment_id": "26289c43-4052-41cd-ad4e-40cdc3c2f4ca",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=26289c43-4052-41cd-ad4e-40cdc3c2f4ca&control=A.8.6&job=7ea8b6c8-3eb1-47cf-9823-e33851d4dffa",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.6-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.223152,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-74aaf97f44ddf7f9c3d4a5ec090c24b4",
+        "WEB-7b70742dded01bdcbe119b82ac3ba08b",
+        "WEB-81532cdde71309519c97520f1b96dbb5",
+        "WEB-93cde5017263a438b5d964b2a958014c"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.7",
+      "job_id": "bd05b930-d33c-4870-9700-9813650085ff",
+      "assessment_id": "8e099a59-3e03-4829-b837-60b0cbbe42fa",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=8e099a59-3e03-4829-b837-60b0cbbe42fa&control=A.8.7&job=bd05b930-d33c-4870-9700-9813650085ff",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.7-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.482106,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3ba0760d855692fe56170705a1f1757a",
+        "WEB-3fdcfff2c3a6a7904423057076c7700f",
+        "WEB-54e7248a057900779f324e73bfbbebd7",
+        "WEB-61c54618f84cc6dbe0c6c176ad7d611c"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.8",
+      "job_id": "931c0475-e37b-4b95-8b23-213931ac2278",
+      "assessment_id": "5843e274-6dbd-4a7c-9db9-56cda20371da",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=5843e274-6dbd-4a7c-9db9-56cda20371da&control=A.8.8&job=931c0475-e37b-4b95-8b23-213931ac2278",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.8-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.607029,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3b1248437a417daf8acd676a48a12578",
+        "WEB-de719f1d9baaffc1d545d062e96614c6",
+        "WEB-f237fd4433321cf2565e1874bbdbb649",
+        "WEB-fd0ea0c3ad7c319650fdd72e94d7b6a2"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.9",
+      "job_id": "1bbc61f2-5a74-42fa-9702-36c579b36385",
+      "assessment_id": "b43cf9c9-eddf-47a2-ada8-e34b9aa98827",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=b43cf9c9-eddf-47a2-ada8-e34b9aa98827&control=A.8.9&job=1bbc61f2-5a74-42fa-9702-36c579b36385",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.9-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.466054,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-08d66c39f1711642e90810d209e8af0e",
+        "WEB-15b4f3918aef080e67ef0c1c7d9613d5",
+        "WEB-32858219df83838b8c4718addaea52d6",
+        "WEB-c40b84cf30fd5717cdb278b70db63cb3"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.10",
+      "job_id": "35441b5a-e487-42f6-9522-c28f19819b20",
+      "assessment_id": "1d719880-e0aa-4e73-8107-23eb07a57353",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=1d719880-e0aa-4e73-8107-23eb07a57353&control=A.8.10&job=35441b5a-e487-42f6-9522-c28f19819b20",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.10-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.362755,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-37fd1448de0603bdaa6febf8b7bd349b",
+        "WEB-4ac2baaf51a87441a0c0d1858adf6ee0",
+        "WEB-c146c5ddef425e7af90a8ca3171bcaae",
+        "WEB-d6247e0cf62280c626f93c6fc604fbac"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.11",
+      "job_id": "fdb8871d-7389-48b9-9753-6eb0e7965e75",
+      "assessment_id": "f10b37d5-96d9-4f32-a065-7a6d4c41c7d8",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=f10b37d5-96d9-4f32-a065-7a6d4c41c7d8&control=A.8.11&job=fdb8871d-7389-48b9-9753-6eb0e7965e75",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.11-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.556557,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-298b1f4686af53c929df9f58f2d6c344",
+        "WEB-ae06173eaf6d57d5a9e2780d3eaae14e",
+        "WEB-cad22f62778063df6de31fb43433ddcb",
+        "WEB-e9428542fc5e414c805a0417eced7464"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.12",
+      "job_id": "80106830-6ea4-44b6-a540-e2d96b1c0ebc",
+      "assessment_id": "3e4585dc-b4ce-4f6d-8b8e-3dedf3ba9351",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=3e4585dc-b4ce-4f6d-8b8e-3dedf3ba9351&control=A.8.12&job=80106830-6ea4-44b6-a540-e2d96b1c0ebc",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.12-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.333363,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-25d50f065a583ebae145a54d4566d01a",
+        "WEB-27b09ab9d7e8b18df6609d02a76110c9",
+        "WEB-6e62415fa1dbb3b93621f791380038ac",
+        "WEB-f0f7b4625138e6ae46714037867e398c"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.13",
+      "job_id": "c4b88b8b-957d-4ee9-8050-6c55deb68f55",
+      "assessment_id": "b0f3c106-787c-4a6f-850c-7e69f7c240c9",
+      "url": "http://127.0.0.1:51659/#view=scope56&assessment=b0f3c106-787c-4a6f-850c-7e69f7c240c9&control=A.8.13&job=c4b88b8b-957d-4ee9-8050-6c55deb68f55",
+      "report": "work\\iso_acceptance_cca9d7cbf26a\\A.8.13-after-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.369328,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-b122cb4114176bc2067eb14ff608e0c8",
+        "WEB-dbd846d5d41e2b3d424d8506a850fbff",
+        "WEB-ee0e8fdc80ae25cfd36eaeb4d179c69d",
+        "WEB-f0281c7b0d5342becbe32d4b19b252c0"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.14",
+      "job_id": "25507b87-a697-4a0b-bcc4-c87591e9c92f",
+      "assessment_id": "cb48ac07-e143-4c31-aa38-68291d7ad284",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=cb48ac07-e143-4c31-aa38-68291d7ad284&control=A.8.14&job=25507b87-a697-4a0b-bcc4-c87591e9c92f",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.14-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.258154,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-6ffafa018360f6d1033ac28d15c432c2",
+        "WEB-85c68e90f17b9c360a51f6efe2f2143f",
+        "WEB-c0eec5e38ea44b89d84c96843319f390",
+        "WEB-f350195bf597e0038a373c9d8bf93cae"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.15",
+      "job_id": "2de79a05-dd56-435f-a6e8-e3ca3e9db1d0",
+      "assessment_id": "440f1ada-c04d-4c0b-bec1-c55aa4771e10",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=440f1ada-c04d-4c0b-bec1-c55aa4771e10&control=A.8.15&job=2de79a05-dd56-435f-a6e8-e3ca3e9db1d0",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.15-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 1.749271,
+      "model_calls": 2,
+      "http200": 2,
+      "tools": [
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3c78d8a659c15a89965aa64aae4ae8c3",
+        "WEB-aff5cbbb539a20e34795a75fb3351066",
+        "WEB-b94a754f2e1560e9b4348af959e2321b",
+        "WEB-fe0da03c60bdede4831d3746bc7f09ea"
+      ],
+      "verify_resume_events": [
+        "REACT RESUME {\"event\": \"started\", \"reason\": \"verify_insufficient\", \"at\": \"2026-12-12T05:45:13.200050+00:00\", \"feedback\": \"Chưa đủ bằng chứng hợp lệ được viện dẫn để xác nhận kết luận.\", \"allowed_tools\": [\"read_probe_receipts\", \"read_inventory\", \"read_configuration\"]}",
+        "REACT RESUME {\"event\": \"reevaluate\", \"reason\": \"new_relevant_sources\", \"at\": \"2026-12-12T05:45:14.008737+00:00\", \"evidence_ids\": [\"WEB-fe0da03c60bdede4831d3746bc7f09ea\", \"WEB-b94a754f2e1560e9b4348af959e2321b\", \"WEB-3c78d8a659c15a89965aa64aae4ae8c3\", \"WEB-aff5cbbb539a20e34795a75fb3351066\"]}"
+      ],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.16",
+      "job_id": "cf8fe75f-1904-4b12-8c16-6d445220cc5a",
+      "assessment_id": "585f8836-f6d1-47b8-b93f-7c0bf030799a",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=585f8836-f6d1-47b8-b93f-7c0bf030799a&control=A.8.16&job=cf8fe75f-1904-4b12-8c16-6d445220cc5a",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.16-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.571781,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-36e52eab4c27c9a88eef3432c92dd9a8",
+        "WEB-39eb338cc7dbd1266ce97bbba5aaabbc",
+        "WEB-63d6722738ff74779a01c9d96a279b7f",
+        "WEB-a770b519f810e8eda96f3a0d5dae4e2c"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.17",
+      "job_id": "5ba3ccb6-798e-4140-95ae-62167ac47535",
+      "assessment_id": "0026faca-6fee-4762-bbcb-37bb7f4cb729",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=0026faca-6fee-4762-bbcb-37bb7f4cb729&control=A.8.17&job=5ba3ccb6-798e-4140-95ae-62167ac47535",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.17-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.464951,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-257e8bc5dba8999194438bef89aa53b6",
+        "WEB-40eae18112053be5f00739795d7fbfb2",
+        "WEB-7093e3f7264dfb9ebc926b4fff91767b",
+        "WEB-903d8a8fc1cf9a0f3e762e56e0597fb8"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.18",
+      "job_id": "772b6d0e-48f9-4868-96ec-f51ffb21f2c8",
+      "assessment_id": "e06039c2-a5d2-4c5b-b6eb-5d15067c9833",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=e06039c2-a5d2-4c5b-b6eb-5d15067c9833&control=A.8.18&job=772b6d0e-48f9-4868-96ec-f51ffb21f2c8",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.18-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.466331,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3174a6f52c6f6ef38125ac4121372265",
+        "WEB-7f1741f2075f0b1c414cf4710ac808b1",
+        "WEB-98594f029cefdfda29c2852d7f0433f8",
+        "WEB-b9fb6a7ee315028b432c017699edbefa"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.19",
+      "job_id": "6dd9fc5f-d47f-4849-93d4-acf0363c909d",
+      "assessment_id": "9aae1baa-fc60-4a3f-b688-047f5007bbf1",
+      "url": "http://127.0.0.1:54615/#view=scope56&assessment=9aae1baa-fc60-4a3f-b688-047f5007bbf1&control=A.8.19&job=6dd9fc5f-d47f-4849-93d4-acf0363c909d",
+      "report": "work\\iso_acceptance_5443a22d4efd\\A.8.19-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.806037,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-07da49975f2eeb69b8b2211549f70adc",
+        "WEB-64ad5b77ede8fa402689eab51100f8d0",
+        "WEB-ab2981051948f222f286f2a04f921799",
+        "WEB-fd5a6ee95f9c0b97ec8f9fbee7815c80"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.20",
+      "job_id": "4c65f2c1-9445-4f76-9af4-547b9cde0e57",
+      "assessment_id": "26faa303-005a-44c9-b3ad-95c097a4430d",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=26faa303-005a-44c9-b3ad-95c097a4430d&control=A.8.20&job=4c65f2c1-9445-4f76-9af4-547b9cde0e57",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.20-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.462756,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-8b1e48c3fffb4159cba4ff634e69bcc5",
+        "WEB-917f7455aa76abdf3374658722ef7107",
+        "WEB-bedf89c18163c2065e25b6d2d2a79b7b",
+        "WEB-c01b6a311c8ec12a5cc323f5f5f04434"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.21",
+      "job_id": "5e01c214-f620-40f5-a4fd-f0dd4d4b3a32",
+      "assessment_id": "494bd11a-fecf-46ee-a100-3364936d0f54",
+      "url": "http://127.0.0.1:54615/#view=scope56&assessment=494bd11a-fecf-46ee-a100-3364936d0f54&control=A.8.21&job=5e01c214-f620-40f5-a4fd-f0dd4d4b3a32",
+      "report": "work\\iso_acceptance_5443a22d4efd\\A.8.21-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 5.174366,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-22b4bf5b1127f3646937cb4959513d3a",
+        "WEB-4498b7c264ff4d878fa69474fb3489a1",
+        "WEB-d41cee4eb8bc87d79871e4512ef772b6",
+        "WEB-f0ffe44846715350acc7e044527f84f5"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.22",
+      "job_id": "1434b9e7-61e1-4ddd-a12a-aaea2503ed95",
+      "assessment_id": "1ccd2217-fec1-4966-abe4-73eb726f3b21",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=1ccd2217-fec1-4966-abe4-73eb726f3b21&control=A.8.22&job=1434b9e7-61e1-4ddd-a12a-aaea2503ed95",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.22-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_DEGRADED_MODEL_ERROR",
+      "elapsed_seconds": 8.158124,
+      "model_calls": 4,
+      "http200": 4,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [
+        {
+          "step": 3,
+          "attempt": 1,
+          "allowed_tools": [
+            "read_probe_receipts"
+          ],
+          "outcome": "invalid_payload",
+          "reason": "planner_error: ValidationError"
+        }
+      ],
+      "recovered_steps": [
+        3
+      ],
+      "source_ids": [
+        "WEB-19addaf281a56a0d990081b38a28f628",
+        "WEB-233635f2da79d56e132d478358ee8f08",
+        "WEB-57df2fdbea25a86ce9d35073335c69c5",
+        "WEB-8ff95da7e57e90266ecfabe1bc480ea6"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.23",
+      "job_id": "9d54c6e8-e10f-4c73-ab60-90b15c41ba15",
+      "assessment_id": "71e71bc7-6472-466a-8cd7-e0442212ce14",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=71e71bc7-6472-466a-8cd7-e0442212ce14&control=A.8.23&job=9d54c6e8-e10f-4c73-ab60-90b15c41ba15",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.23-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.529003,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-85de8c9dba24b33692579bfff2abdb5f",
+        "WEB-8c46a9203785b7486fa210563df4ecc3",
+        "WEB-ad15d4e6db4c553e790b386237d8aa45",
+        "WEB-d43979d1a77307338434602be9bafda5"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.24",
+      "job_id": "024ed3d9-c916-4b4e-aa9b-8113250029d1",
+      "assessment_id": "373ce186-bb95-4e52-9265-756b53eff604",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=373ce186-bb95-4e52-9265-756b53eff604&control=A.8.24&job=024ed3d9-c916-4b4e-aa9b-8113250029d1",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.24-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.302291,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3148a00fa2cad9089d632542fe9e4c24",
+        "WEB-3efbd338d5157f7370ce5282be89816a",
+        "WEB-ae09b2bdecacd8d37ae77a30b74c5813",
+        "WEB-fa534242b09c105c48d056c1994081b0"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.25",
+      "job_id": "00ab07d7-e13e-46b4-904c-78bec57ac02e",
+      "assessment_id": "eb9b61e7-f81b-456e-8ec5-1c0d0e0f0b6e",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=eb9b61e7-f81b-456e-8ec5-1c0d0e0f0b6e&control=A.8.25&job=00ab07d7-e13e-46b4-904c-78bec57ac02e",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.25-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.739075,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-07192427b8a7a0b6a66e6f593ae78a67",
+        "WEB-2d0d4dc31f52eb3d544103c9bbe60d11",
+        "WEB-6ac5c86b9aa57a55f5da931dddacb89b",
+        "WEB-c8c55f55f92402f9e638dcd5407c226d"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.26",
+      "job_id": "2b0ec2f3-9fbc-4e10-9e34-d3cc7121c506",
+      "assessment_id": "41b877d6-4479-4f76-98df-aa0dc4848761",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=41b877d6-4479-4f76-98df-aa0dc4848761&control=A.8.26&job=2b0ec2f3-9fbc-4e10-9e34-d3cc7121c506",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.26-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.47247,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-278728e2f753f52a67bb7413edd72a1b",
+        "WEB-32961e2cacbd59667b7b815146c9b8c0",
+        "WEB-7533467a5f8130f8d2a9f53b907d913a",
+        "WEB-d008499d45ef02f267432d31366b1ab1"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.27",
+      "job_id": "f24770d4-177f-45d0-ad23-b9ed1bf3bef0",
+      "assessment_id": "ac1ec128-02ed-4d60-bff8-a17df198f4de",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=ac1ec128-02ed-4d60-bff8-a17df198f4de&control=A.8.27&job=f24770d4-177f-45d0-ad23-b9ed1bf3bef0",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.27-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.521156,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-3d8a5a5951c46c5e0722fc7bd69d8bcb",
+        "WEB-4894f39022e30c92390cc2d370254451",
+        "WEB-50565f4d8ee78487fab04892004cb939",
+        "WEB-562fbd720c179634103950a752bd4832"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.28",
+      "job_id": "67c78439-92bd-400f-9603-904ea134ec4c",
+      "assessment_id": "eebf2b55-d843-49f3-84e1-a55ab740d6ff",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=eebf2b55-d843-49f3-84e1-a55ab740d6ff&control=A.8.28&job=67c78439-92bd-400f-9603-904ea134ec4c",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.28-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.563621,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-35c0e4aaa551a3983e265d60c02f4727",
+        "WEB-bd3928dca7069f2255e7c92408bb0f76",
+        "WEB-d4ec67445828138712c32b48377886f6",
+        "WEB-ec0533d1754120c2e9069fe833ea25ae"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.29",
+      "job_id": "db118bc0-dfd1-4c04-af5d-163561c3faf8",
+      "assessment_id": "d21a734d-3e2d-41bc-89c3-f01bfff430f9",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=d21a734d-3e2d-41bc-89c3-f01bfff430f9&control=A.8.29&job=db118bc0-dfd1-4c04-af5d-163561c3faf8",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.29-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.506589,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-1064713d99b2c09e209f0cc0fd3efba6",
+        "WEB-427ec01580c5d3b82c784b938f806905",
+        "WEB-42c7fba89aa655c360b1d6c50467527b",
+        "WEB-e0e1cdb2b9de6b34840951ad09b977c3"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.30",
+      "job_id": "ccbe59b3-511d-4832-ba45-edc7f09e3bb6",
+      "assessment_id": "74a77701-409a-49f9-86f8-5b7f6d927e71",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=74a77701-409a-49f9-86f8-5b7f6d927e71&control=A.8.30&job=ccbe59b3-511d-4832-ba45-edc7f09e3bb6",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.30-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.562106,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-4837273174d932f10e57ef7af5d753e6",
+        "WEB-97f5ce44507c285e2a8bd80f9db88045",
+        "WEB-a5ffe928c5dcc1eeba856bf6f0df39e2",
+        "WEB-f4d24f80d4ba2167c96615f7e322216d"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.31",
+      "job_id": "04ff33b1-c132-4171-962d-3aa4c38a832b",
+      "assessment_id": "52e5c814-39a6-4182-86a6-0b22f04bbb88",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=52e5c814-39a6-4182-86a6-0b22f04bbb88&control=A.8.31&job=04ff33b1-c132-4171-962d-3aa4c38a832b",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.31-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.546943,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-8aaf658e9424f949baff1f73c29e07c1",
+        "WEB-d6726cae804af74754dea26af6d9ef3a",
+        "WEB-e12eff35875a4cbda86573278f2af793",
+        "WEB-fbb9aa86cd1d4cad907e46ebd36d8fb0"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.32",
+      "job_id": "0ea8caf4-8758-45c1-9513-75de8ef47c72",
+      "assessment_id": "b46504be-77fd-4715-8518-22d1693f4252",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=b46504be-77fd-4715-8518-22d1693f4252&control=A.8.32&job=0ea8caf4-8758-45c1-9513-75de8ef47c72",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.32-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.617765,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_configuration",
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-095ba7e3fba1dad7fc868e4788f90919",
+        "WEB-2fe7bad768ba734d5876206689160932",
+        "WEB-529d57ec5867e44a633fa3fac7c82a4e",
+        "WEB-c612b1e18a977c3c5ce46d65c755da0e"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.33",
+      "job_id": "fb4fe459-b7ab-4903-9e51-52eddb6b8181",
+      "assessment_id": "a7326b79-b215-4694-b513-c02e429873e2",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=a7326b79-b215-4694-b513-c02e429873e2&control=A.8.33&job=fb4fe459-b7ab-4903-9e51-52eddb6b8181",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.33-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.56963,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_probe_receipts",
+        "read_configuration",
+        "read_inventory"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-0652e0dbb348cf782e90273f89017f34",
+        "WEB-8d211dbe4170038129aab22d1f74ccd6",
+        "WEB-c935430b8ead51d88a7aeffeaf55914d",
+        "WEB-cfafce6f2e5efb5a87d4a64383346e64"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    },
+    {
+      "control_id": "A.8.34",
+      "job_id": "bccb95f3-8022-4c8a-9c84-e5fcbc8a653f",
+      "assessment_id": "ca2b5d5c-9b03-4097-9ab6-770dbb843bbb",
+      "url": "http://127.0.0.1:64984/#view=scope56&assessment=ca2b5d5c-9b03-4097-9ab6-770dbb843bbb&control=A.8.34&job=bccb95f3-8022-4c8a-9c84-e5fcbc8a653f",
+      "report": "work\\iso_acceptance_2c414366e98b\\A.8.34-complete-report.json",
+      "report_hash_match": true,
+      "execution_mode": "REACT_TRACE",
+      "elapsed_seconds": 3.365636,
+      "model_calls": 3,
+      "http200": 3,
+      "tools": [
+        "read_inventory",
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "model_errors": [],
+      "recovered_steps": [],
+      "source_ids": [
+        "WEB-387775cf151db05cf4f92f2ab109f286",
+        "WEB-82ec9edad99105d9a60cf7b133b376b5",
+        "WEB-b5fce446d5b9d0fa247c98961269b04b",
+        "WEB-d7dfbcf9b629cf256c6f3e487e1bee7b"
+      ],
+      "verify_resume_events": [],
+      "conclusion": "Compliant",
+      "status": "PROVEN_MODEL_CALLS",
+      "limitation": "Model selects tools; native rules always grade fields, not an LLM failure fallback. Retries remain degraded. No expert labels or HTTP200 accuracy inference"
+    }
+  ],
+  "proven": 56,
+  "missing": 0
+}
