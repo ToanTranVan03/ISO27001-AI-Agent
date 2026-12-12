@@ -122,6 +122,8 @@ npm.cmd --prefix frontend-react run build
 
 Build frontend trước pytest vì bộ kiểm tra có ca mở trang React do FastAPI phục vụ. Lượt pytest mặc định bỏ qua các bài PostgreSQL chuyên biệt khi thiếu DSN. Lệnh `postgres` tạo DB riêng và yêu cầu đúng tám bài đạt, với 0 bỏ qua. [Bảng nghiệm thu AC01–AC15](docs/ACCEPTANCE.md)
 
+[Phỏng vấn AC06 đủ 10 nhóm tình huống: lệnh chạy và báo cáo Qwen](docs/AC06_10_NHOM_TINH_HUONG.md). Bộ nhãn chuyên gia và trạng thái PASS được theo dõi riêng.
+
 ## Tài liệu
 
 - [Hướng dẫn sử dụng](HUONG_DAN.md) · [Tư vấn và khắc phục](docs/TU_VAN_VA_KHAC_PHUC_ISO.md)

@@ -153,6 +153,16 @@ Trạng thái theo [bảng nghiệm thu authoritative](ACCEPTANCE.md), đối ch
 
 Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; đã có lượt chấm mù bằng model thứ hai `gpt-6.2-astra` qua phiên Codex cô lập, nhưng chưa có căn cứ thực nghiệm gọi model này là cao cấp hơn hẳn Qwen. [Giao thức, phiếu đã khóa và mẫu số](DOI_CHIEU_MODEL_CHAM_MU_1211.md) tách riêng kết quả này với nhãn chuyên gia thật. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
 
+
+### Mở rộng AC06 đủ 10 nhóm §9.2 · 12/12/2026
+
+[Bảng từng nhóm, lệnh và giới hạn](AC06_10_NHOM_TINH_HUONG.md) · [30 câu và nguồn gốc](defense/ac06-ten-topics-basic-1212.html) · [21 câu sai/mâu thuẫn](defense/ac06-ten-topics-adversarial-1212.html).
+React/FastAPI/PostgreSQL và Qwen thật đã kiểm đủ ngân hàng 10 nhóm; có 10 lượt trả lời bổ sung và 10 lượt đào tạo/kiểm tra lại bằng vai trò thử.
+Từ khóa trên bộ cơ bản 79/90 → 89/90 khi phát lại sau sửa phủ định. Qwen thô khớp 37/51 ý có trích nguyên văn, so được; 33 ý chưa viện dẫn, 6 trích sai; 30/30 HUMAN_REVIEW.
+Bộ bổ sung: 21/21 HUMAN_REVIEW, từ khóa 43/43 ý nhị phân so được, Qwen thô 10/15 ý có viện dẫn hợp lệ, so được; 20 ý mâu thuẫn unclear giữ ngoài mẫu số nhị phân.
+Kiểm nghĩa hỗ trợ 33/33 và 9/9 ý khớp nhãn thiết kế ở hai bộ, không phải độ đúng toàn bộ. Nhãn chuyên gia 0/27 của ZIP v2 cũ giữ riêng, AC06 vẫn IN_PROGRESS.
+Mã chức năng chốt `5cdeaf4`, sửa tương thích hash `e90e5a1`; lượt đo chạy trên nền `54debbf` cộng diff, xem manifest từng trang. Không thay các trace/benchmark lịch sử hoặc thời lượng Toàn.
+
 ## 6. Kiểm thử, đối chiếu báo cáo nhánh và tái lập
 
 Lượt rà bốn AC sau bản báo cáo ban đầu đã chạy **833 Python đạt**, 8 PostgreSQL skip ở lệnh mặc định; **72/72** nhóm liên quan đạt. Đây là kiểm diff hai công cụ audit và nguồn điều kiện mới; không phải lượt benchmark/model mới hoặc nhãn chuyên gia. [Biên bản và lệnh kiểm](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) ghi riêng kết quả này với mốc 812 của bản dưới đây. Edge mở bốn biên bản và nguồn gốc từ báo cáo, tải lại được khi chặn mạng; tổng checklist không tăng.

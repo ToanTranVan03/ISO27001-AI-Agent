@@ -1,5 +1,6 @@
 """Export only synthetic topic trials; keep raw proposals and denominators distinct."""
 import argparse
+import base64
 from hashlib import sha256
 from html import escape
 import json
@@ -66,6 +67,7 @@ def summarize(path: Path):
                 if literal and expected is not None:
                     group['qwen_cited_compared']+=1;group['qwen_cited_match']+=expected is True
     return dict(protocol='awareness-topics-observation-v1',source_sha256=sha256(raw).hexdigest(),
+        source_base64=base64.b64encode(raw).decode('ascii'),
         fixture_sha256=data['fixture_sha256'],fixture_rows=len(expected_rows),completed_rows=len(ids),
         fixture_hash_scope='Recorded original SHA retained; exact known LF or CRLF fixture bytes verified',
         heuristic_replay_source_sha256=sha256((ROOT/'backend/interview_scenarios.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
@@ -83,7 +85,9 @@ def page(data):
         f'<p>Câu hỏi: {escape(r["question"])}</p><blockquote>{escape(r["answer"])}</blockquote>'
         '<details><summary>Mở nguồn, đề xuất Qwen, kiểm nghĩa và lịch sử vai trò</summary><pre>'
         +escape(json.dumps(r,ensure_ascii=False,indent=2))+'</pre></details></section>' for r in data['rows'])
-    return '<!doctype html><html lang="vi"><meta charset="utf-8"><title>AC06 · 10 nhóm tình huống</title><style>body{font:17px system-ui;max-width:1200px;margin:30px auto;padding:15px}td,th{border:1px solid #999;padding:8px}table{border-collapse:collapse}pre{white-space:pre-wrap}section{margin:30px 0}blockquote{background:#eee;padding:15px}</style><h1>AC06 · Mô phỏng 10 nhóm tình huống §9.2</h1><p>Đáp án thiết kế, không phải nhãn chuyên gia. Không viện dẫn ≠ thiếu ý. Nhận xét vẫn cần người thẩm định. Từ khóa chỉ gợi ý.</p><p>SHA-256 nguồn: '+data['source_sha256']+'</p><table><tr><th>Nhóm</th><th>Câu</th><th>Từ khóa lúc chạy</th><th>Phát lại sau sửa phủ định</th><th>Qwen thô khớp / có trích nguyên văn, so được</th><th>Ý chưa trích</th><th>HUMAN_REVIEW</th><th>Lỗi model</th></tr>'+overview+'</table>'+details+'</html>'
+    provenance='<details><summary>Phiên bản, model và phạm vi phép đo</summary><pre>'+escape(json.dumps(data.get('measurement',{}),ensure_ascii=False,indent=2))+'</pre></details>'
+    source_link='<p><a download="ac06-trial-original.json" href="data:application/json;base64,'+data['source_base64']+'">Tải JSON gốc đúng SHA-256</a></p>'
+    return '<!doctype html><html lang="vi"><meta charset="utf-8"><title>AC06 · 10 nhóm tình huống</title><style>body{font:17px system-ui;max-width:1200px;margin:30px auto;padding:15px}td,th{border:1px solid #999;padding:8px}table{border-collapse:collapse}pre{white-space:pre-wrap}section{margin:30px 0}blockquote{background:#eee;padding:15px}</style><h1>AC06 · Mô phỏng 10 nhóm tình huống §9.2</h1><p>Đáp án thiết kế, không phải nhãn chuyên gia. Không viện dẫn ≠ thiếu ý. Nhận xét vẫn cần người thẩm định. Từ khóa chỉ gợi ý.</p><p>SHA-256 nguồn: '+data['source_sha256']+'</p>'+source_link+provenance+'<table><tr><th>Nhóm</th><th>Câu</th><th>Từ khóa lúc chạy</th><th>Phát lại sau sửa phủ định</th><th>Qwen thô khớp / có trích nguyên văn, so được</th><th>Ý chưa trích</th><th>HUMAN_REVIEW</th><th>Lỗi model</th></tr>'+overview+'</table>'+details+'</html>'
 
 
 def main():

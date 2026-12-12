@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC06 · 10 nhóm tình huống trên React · 12/12/2026
+
+Đã chốt mã `5cdeaf4` và sửa hash `e90e5a1`. Hai lượt Edge/Qwen đạt, nguồn/trace/actor theo từng hồ sơ. [Kết quả, mẫu số và lệnh tái lập](AC06_10_NHOM_TINH_HUONG.md). Python 885 đạt, 8 skip mặc định; PostgreSQL riêng 8/8, JavaScript 28/28, lint/build/Ruff/mypy đạt. Không có phiếu chuyên gia mới, giữ 11/15 PASS. Nhật ký cá nhân không thay đổi.
+
 ## Rà điều kiện còn mở · 12/12/2026
 
 Nền `1327733`, kiểm lại artifact có sẵn, không chạy lại benchmark hoặc chấm chuyên gia.
