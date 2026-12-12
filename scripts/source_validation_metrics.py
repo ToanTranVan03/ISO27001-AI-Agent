@@ -21,10 +21,13 @@ def metrics(rows):
         tp = sum(r["expected"] == r["actual"] == state for r in rows)
         fp = sum(r["actual"] == state != r["expected"] for r in rows)
         fn = sum(r["expected"] == state != r["actual"] for r in rows)
+        tn = sum(r["expected"] != state and r["actual"] != state for r in rows)
         result[state] = dict(
             tp=tp,
             fp=fp,
             fn=fn,
+            tn=tn,
+            false_positive_rate=fp / (fp + tn) if fp + tn else None,
             precision=tp / (tp + fp) if tp + fp else None,
             recall=tp / (tp + fn) if tp + fn else None,
             f1=2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else None,

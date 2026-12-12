@@ -661,6 +661,14 @@ luật hồ sơ. Nhóm role đầu đạt5/6, batch sửa hai giả định test
 nguồn được viện dẫn, chạy lại base+batch2/2. PostgreSQL mới8/8 không skip. Không
 suy các kết quả này thành nhãn chuyên gia hoặc hoàn tất mọi phép kiểm ISO.
 
+Chốt tiếp dữ liệu mới23/41/57 người + COSMOS:36/36 nhãn hồ sơ trên ba mã đại diện,
+108 gọi Qwen, không degraded; [mã lượt/manifest/chỉ số](new-company-validation-1212.json).
+Chạy lại chung sáu nhóm vai trò6/6, nguồn–thẩm định–SoA/tenant/nhân viên/khắc phục/
+quản trị/batch; DB thử đã dọn và dữ liệu chính không đổi. Python1343/8 skip mặc
+định, PostgreSQL riêng8/8, JavaScript28/28 và lint/build/Ruff/mypy theo CI đạt.
+Giữ riêng lỗi lịch sử, bộ phát triển và kết quả mới; thiếu chuyên gia/quyền nguồn/
+VM vẫn giữ các cổng mở. Không lấy HTTP200 hoặc36/36 nhãn luật làm độ đúng toàn ISO.
+
 [Reader có tọa độ và đối tượng thiếu](SOURCE_DEPTH_1212.md): nối vào source_intake,
 giữ sheet/ô/trang/dòng/JSON Pointer và SHA, chặn JSON trùng/CSV lỗi, không chạy
 công thức. A.6.3 tổng hợp50/chi tiết47 chỉ đúng ba mã thiếu; React hiển thị mã lỗi.

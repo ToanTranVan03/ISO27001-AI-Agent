@@ -2,6 +2,24 @@
 
 ## Bản hiện tại · nguồn gốc theo đối tượng
 
+**Kiểm định bổ sung:** [biên bản và lệnh chạy](SYSTEM_VALIDATION_1212.md) ·
+[56 lượt có biên nhận Qwen](qwen-coverage-audit-1212.json) ·
+[36 ca doanh nghiệp mới, nguồn và thời gian](new-company-validation-1212.json).
+Ba control đại diện trên dữ liệu mới khớp36/36 nhãn thiết kế; không suy thành độ
+đúng toàn bộ56 control, nhãn chuyên gia hoặc tỷ lệ tuân thủ doanh nghiệp.
+
+| Nhóm kiểm mới | Kết quả có nguồn | Mở trên ứng dụng lab |
+| --- | --- | --- |
+| A.6.3, doanh nghiệp23/41/57 người | 30/30 ca khớp luật hồ sơ;90 gọi Qwen | [23 người, mã lượt035fe4ab](http://127.0.0.1:59186/#view=scope56&assessment=17ccc493-ac43-47c9-ab1f-658519908189&control=A.6.3&job=035fe4ab-a9c2-4ba8-9077-3fa7fb0c66fa) |
+| A.7.4, COSMOS | 3/3;9 gọi Qwen | [Ca có vi phạm95914ff0](http://127.0.0.1:55713/#view=scope56&assessment=0058fe97-4b98-4f07-b80f-ac83b7dcc275&control=A.7.4&job=95914ff0-8294-420c-bb21-440c48aef015) |
+| A.8.19, COSMOS | 3/3;9 gọi Qwen | [Ca có vi phạmce66999a](http://127.0.0.1:56732/#view=scope56&assessment=375fdfc5-0d0f-4eb5-89be-dd3ec075c0fc&control=A.8.19&job=ce66999a-d308-4ba6-b1f0-03e0c9888eb0) |
+| Website theo sáu nhóm vai trò | 6/6 ca đầu cuối; DB thử đã dọn, đợt chính không đổi | Biên nhận `work/system-role-final-1212/final.json`; không phải mọi nút đã được nghiệm thu |
+
+Kiểm chốt bổ sung:1.343 Python đạt/8 skip mặc định, PostgreSQL riêng8/8,
+JavaScript28/28, lint/build và Ruff/mypy theo CI đạt. Số1298 ở biên bản cũ phía
+dưới là mốc lịch sử.36 ca mới chỉ phủ ba mã và cấu trúc hồ sơ đã định nghĩa;
+các nguồn chưa nhận dạng vẫn cần người thẩm định. Chuyên gia0/27 và0/2, checklist11/15.
+
 **56/56 mã có adapter nguồn theo nghiệp vụ trong phạm vi trường được hỗ trợ**,
 phủ113 tiêu chí của catalog nghiên cứu hiện tại. Không yêu cầu người nộp nhập
 `facts`/`record_rows` khi nguồn gốc được nhận dạng. Không phải xác nhận đầy đủ

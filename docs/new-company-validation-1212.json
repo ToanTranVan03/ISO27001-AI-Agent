@@ -1,0 +1,1531 @@
+{
+  "scope": "Frozen synthetic record labels on selected controls; not experts or full ISO",
+  "latency_limit": "Observed elapsed time only; not a controlled performance comparison",
+  "overall": {
+    "total": 36,
+    "matched": 36,
+    "agreement": 1.0,
+    "per_state": {
+      "Compliant": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Insufficient Evidence": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "tn": 13,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Non-Compliant": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "false_positive_rate": 0.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "Not Applicable": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "false_positive_rate": 0.0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "Partially Compliant": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "false_compliant": 0,
+    "false_noncompliant": 0,
+    "mapping_coverage": 36,
+    "disagreements": []
+  },
+  "groups": {
+    "A.6": {
+      "total": 30,
+      "matched": 30,
+      "agreement": 1.0,
+      "per_state": {
+        "Compliant": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 27,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Insufficient Evidence": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "tn": 9,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Non-Compliant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 30,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Not Applicable": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 30,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Partially Compliant": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 24,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "false_compliant": 0,
+      "false_noncompliant": 0,
+      "mapping_coverage": 30,
+      "disagreements": [],
+      "controls": [
+        "A.6.3"
+      ],
+      "elapsed_seconds_sum": 116.079875,
+      "model_calls": 90,
+      "tool_selections": 90,
+      "verify_resume_started": 0,
+      "degraded": 0,
+      "automatic_tool_fallback": 0
+    },
+    "A.7": {
+      "total": 3,
+      "matched": 3,
+      "agreement": 1.0,
+      "per_state": {
+        "Compliant": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Insufficient Evidence": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Non-Compliant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Not Applicable": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Partially Compliant": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "false_compliant": 0,
+      "false_noncompliant": 0,
+      "mapping_coverage": 3,
+      "disagreements": [],
+      "controls": [
+        "A.7.4"
+      ],
+      "elapsed_seconds_sum": 11.006404,
+      "model_calls": 9,
+      "tool_selections": 9,
+      "verify_resume_started": 0,
+      "degraded": 0,
+      "automatic_tool_fallback": 0
+    },
+    "A.8": {
+      "total": 3,
+      "matched": 3,
+      "agreement": 1.0,
+      "per_state": {
+        "Compliant": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Insufficient Evidence": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Non-Compliant": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Not Applicable": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "Partially Compliant": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "false_compliant": 0,
+      "false_noncompliant": 0,
+      "mapping_coverage": 3,
+      "disagreements": [],
+      "controls": [
+        "A.8.19"
+      ],
+      "elapsed_seconds_sum": 11.74566,
+      "model_calls": 9,
+      "tool_selections": 9,
+      "verify_resume_started": 0,
+      "degraded": 0,
+      "automatic_tool_fallback": 0
+    }
+  },
+  "runs": [
+    {
+      "receipt": "work\\new-company-heldout-1212\\final.json",
+      "sha256": "2099b06655ded47c4ea54d4affe243502a8c0ac92517faa48693d844855f5889",
+      "code_state": {
+        "head": "24ec51b777b5debae7dca998b7ce0d59e7630f04",
+        "sha256": {
+          "agent_core\\control_matrix.py": "21847d4d5bd7ed0dd2c1e6a1d30168757e5ddfaabf439e28cf61e0de0c98f8e6",
+          "agent_core\\graph_builder.py": "4ec6755da12030c6e67f14819271ec740d2be943492434480475ca915d46874e",
+          "backend\\database.py": "40c7f58e358cf5ffc0727cfd3f3585e35855ce88d0c62959f17934b23a976725",
+          "backend\\scope56.py": "a10a5cdc6c6c78b2c66a37856bb5bb6ac5b007d2bab1c8af2c0aeaef36b04559",
+          "backend\\team_api.py": "e9f2fa8ee38b717bb317ca162fb6e444f3dc61849c1c694a012e74288d635c76",
+          "evidence_collectors\\control_packages.py": "74b9eaa0c8a9844daa667c50120378c544a84a4ba7ea0fee491efb1fc045dcc4",
+          "evidence_collectors\\source_intake.py": "3197f4785f9796c2ef03a575de2f50d55483e95e7ff65d846f03ce07b5e9aa87",
+          "configs\\control_record_rules.json": "07d1b2901e8c65210b4ad1ec2aa38358d4714168d3ea9707aaedcc89a69387a1",
+          "frontend-react\\tests\\live-control-matrix.spec.js": "a3bc80ed8a9007bdd2b5c7a14ede92532ba377a0a36c7938c9c2f98e98607a88",
+          "run_isolated_acceptance.py": "07ce46a3d138d68193cbfa09946ce28ec56cdb8c501eaa003542f0255b58ed55",
+          "agent_core\\training_sources.py": "1ae5373168fb870bdaccbb53949e88d7507e4246b82c3ebf85c86e0c3162f04b",
+          "backend\\assessment_export.py": "fc73d10bd445056fd04d47e15aa68b8147d1ebdc1d942a699e46738617344546",
+          "scripts\\training_source_fixtures.py": "f305cc363c559acffd5714f6962d6da6e097b54899341a0538d1c51f9d206204",
+          "scripts\\check_training_exports.py": "defce209fea965ae0086831bd92379891666a8d5c5ff3c4644941c5bc854e650",
+          "frontend-react\\src\\AssessmentRunReport.jsx": "44e110defbfc9a5facff693ddd324e313605d5132ae1d5aa3ec4c9f6eccb9d2a",
+          "frontend-react\\tests\\live-training-sources.spec.js": "016a809dcad4d274a347240c7ee0f487fd6513f94c43e651fa29b765f06b5645",
+          "frontend-react\\tests\\training-source-repair.js": "2e31acea080b0101bc9a7031022df428498337ef845392d55e6eb2c48051fdd1",
+          "backend\\remediation.py": "3a97ef9229e5fa081959ea3bde43444985cb4cfa38f573103daf9b44d33d80a6",
+          "backend\\remediation_api.py": "87aa040e58f9706583a8dfaf5448fc737a52d38cb3600ff06df3f5f9b302f737",
+          "scripts\\new_company_source_fixtures.py": "19bd8b9af623858a01b55a3be98caa673a5d0bf23e6876c60cf36d1b2e8c013c",
+          "frontend-react\\tests\\live-new-company-sources.spec.js": "b6f74915f995d1f91cdfa5ce45950851998e4e10860cfbe51c4f399c6840f8cb"
+        }
+      }
+    },
+    {
+      "receipt": "work\\cosmos-physical-heldout-1212\\final.json",
+      "sha256": "9ef19cfa0f15248b8eb06dd557c24fb96962285ef97ad0830cb67990f01bdf75",
+      "code_state": {
+        "head": "fa45d3be7bfe23f6d81215d8d67117cdff854299",
+        "sha256": {
+          "agent_core\\control_matrix.py": "21847d4d5bd7ed0dd2c1e6a1d30168757e5ddfaabf439e28cf61e0de0c98f8e6",
+          "agent_core\\graph_builder.py": "4ec6755da12030c6e67f14819271ec740d2be943492434480475ca915d46874e",
+          "backend\\database.py": "40c7f58e358cf5ffc0727cfd3f3585e35855ce88d0c62959f17934b23a976725",
+          "backend\\scope56.py": "a10a5cdc6c6c78b2c66a37856bb5bb6ac5b007d2bab1c8af2c0aeaef36b04559",
+          "backend\\team_api.py": "e9f2fa8ee38b717bb317ca162fb6e444f3dc61849c1c694a012e74288d635c76",
+          "evidence_collectors\\control_packages.py": "74b9eaa0c8a9844daa667c50120378c544a84a4ba7ea0fee491efb1fc045dcc4",
+          "evidence_collectors\\source_intake.py": "3197f4785f9796c2ef03a575de2f50d55483e95e7ff65d846f03ce07b5e9aa87",
+          "configs\\control_record_rules.json": "07d1b2901e8c65210b4ad1ec2aa38358d4714168d3ea9707aaedcc89a69387a1",
+          "frontend-react\\tests\\live-control-matrix.spec.js": "a3bc80ed8a9007bdd2b5c7a14ede92532ba377a0a36c7938c9c2f98e98607a88",
+          "run_isolated_acceptance.py": "07ce46a3d138d68193cbfa09946ce28ec56cdb8c501eaa003542f0255b58ed55",
+          "agent_core\\training_sources.py": "1ae5373168fb870bdaccbb53949e88d7507e4246b82c3ebf85c86e0c3162f04b",
+          "backend\\assessment_export.py": "fc73d10bd445056fd04d47e15aa68b8147d1ebdc1d942a699e46738617344546",
+          "scripts\\training_source_fixtures.py": "f305cc363c559acffd5714f6962d6da6e097b54899341a0538d1c51f9d206204",
+          "scripts\\check_training_exports.py": "defce209fea965ae0086831bd92379891666a8d5c5ff3c4644941c5bc854e650",
+          "frontend-react\\src\\AssessmentRunReport.jsx": "44e110defbfc9a5facff693ddd324e313605d5132ae1d5aa3ec4c9f6eccb9d2a",
+          "frontend-react\\tests\\live-training-sources.spec.js": "016a809dcad4d274a347240c7ee0f487fd6513f94c43e651fa29b765f06b5645",
+          "frontend-react\\tests\\training-source-repair.js": "2e31acea080b0101bc9a7031022df428498337ef845392d55e6eb2c48051fdd1",
+          "backend\\remediation.py": "3a97ef9229e5fa081959ea3bde43444985cb4cfa38f573103daf9b44d33d80a6",
+          "backend\\remediation_api.py": "87aa040e58f9706583a8dfaf5448fc737a52d38cb3600ff06df3f5f9b302f737",
+          "agent_core\\physical_sources.py": "91afd7ab56908d0cf37c6fb396ef225b0866969c99789bb665fed51489089743",
+          "scripts\\physical_source_fixtures.py": "3e71a461684e60e9df2ae13ee0df3135368dbc1af1e9e30d1b040d6b71d91b66",
+          "frontend-react\\tests\\live-people-sources.spec.js": "7b0a2e401d0917782da286f6f8566468528de92aa23e3b947846ee2431ed4769",
+          "scripts/new_domain_source_fixtures.py": "f6f8e0fce22a1fa1c6843f2f51e2672449831f4e204a29efdcf8652d9987d30a"
+        }
+      }
+    },
+    {
+      "receipt": "work\\cosmos-technical-heldout-1212\\final.json",
+      "sha256": "0f8c7f6f7d1bc61ab5b55ca0f60271fcd69c067966c6837ac7bdc54c86959548",
+      "code_state": {
+        "head": "fa45d3be7bfe23f6d81215d8d67117cdff854299",
+        "sha256": {
+          "agent_core\\control_matrix.py": "21847d4d5bd7ed0dd2c1e6a1d30168757e5ddfaabf439e28cf61e0de0c98f8e6",
+          "agent_core\\graph_builder.py": "4ec6755da12030c6e67f14819271ec740d2be943492434480475ca915d46874e",
+          "backend\\database.py": "40c7f58e358cf5ffc0727cfd3f3585e35855ce88d0c62959f17934b23a976725",
+          "backend\\scope56.py": "a10a5cdc6c6c78b2c66a37856bb5bb6ac5b007d2bab1c8af2c0aeaef36b04559",
+          "backend\\team_api.py": "e9f2fa8ee38b717bb317ca162fb6e444f3dc61849c1c694a012e74288d635c76",
+          "evidence_collectors\\control_packages.py": "74b9eaa0c8a9844daa667c50120378c544a84a4ba7ea0fee491efb1fc045dcc4",
+          "evidence_collectors\\source_intake.py": "3197f4785f9796c2ef03a575de2f50d55483e95e7ff65d846f03ce07b5e9aa87",
+          "configs\\control_record_rules.json": "07d1b2901e8c65210b4ad1ec2aa38358d4714168d3ea9707aaedcc89a69387a1",
+          "frontend-react\\tests\\live-control-matrix.spec.js": "a3bc80ed8a9007bdd2b5c7a14ede92532ba377a0a36c7938c9c2f98e98607a88",
+          "run_isolated_acceptance.py": "07ce46a3d138d68193cbfa09946ce28ec56cdb8c501eaa003542f0255b58ed55",
+          "agent_core\\training_sources.py": "1ae5373168fb870bdaccbb53949e88d7507e4246b82c3ebf85c86e0c3162f04b",
+          "backend\\assessment_export.py": "fc73d10bd445056fd04d47e15aa68b8147d1ebdc1d942a699e46738617344546",
+          "scripts\\training_source_fixtures.py": "f305cc363c559acffd5714f6962d6da6e097b54899341a0538d1c51f9d206204",
+          "scripts\\check_training_exports.py": "defce209fea965ae0086831bd92379891666a8d5c5ff3c4644941c5bc854e650",
+          "frontend-react\\src\\AssessmentRunReport.jsx": "44e110defbfc9a5facff693ddd324e313605d5132ae1d5aa3ec4c9f6eccb9d2a",
+          "frontend-react\\tests\\live-training-sources.spec.js": "016a809dcad4d274a347240c7ee0f487fd6513f94c43e651fa29b765f06b5645",
+          "frontend-react\\tests\\training-source-repair.js": "2e31acea080b0101bc9a7031022df428498337ef845392d55e6eb2c48051fdd1",
+          "backend\\remediation.py": "3a97ef9229e5fa081959ea3bde43444985cb4cfa38f573103daf9b44d33d80a6",
+          "backend\\remediation_api.py": "87aa040e58f9706583a8dfaf5448fc737a52d38cb3600ff06df3f5f9b302f737",
+          "agent_core\\technical_sources.py": "1ce9fb79dbeea6a91e504a934db456e5a4da71071616be514ca7e0a045a70db0",
+          "scripts\\technical_source_fixtures.py": "2a1bd1012b2de29d4210e10ed426bd499003639d1a5786ec873d8a6db6cc77fc",
+          "evidence_collectors\\synthetic_test_records.py": "56b277d26b0b9fa85eacd2261bdd158201f7194fa2214505c363e9b82856c6be",
+          "frontend-react\\tests\\live-people-sources.spec.js": "7b0a2e401d0917782da286f6f8566468528de92aa23e3b947846ee2431ed4769",
+          "scripts/new_domain_source_fixtures.py": "f6f8e0fce22a1fa1c6843f2f51e2672449831f4e204a29efdcf8652d9987d30a"
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "17ccc493-ac43-47c9-ab1f-658519908189",
+      "job_id": "035fe4ab-a9c2-4ba8-9077-3fa7fb0c66fa",
+      "evaluation_id": 1,
+      "evidence_ids": [
+        "WEB-6fe4e49ab946656d9505a8b8c8bd4262",
+        "WEB-a05f37fa3b55fceea5e1d475cdfd167a",
+        "WEB-c15ac765de1c3232b3329289e8140f63"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=17ccc493-ac43-47c9-ab1f-658519908189&control=A.6.3&job=035fe4ab-a9c2-4ba8-9077-3fa7fb0c66fa",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=17ccc493-ac43-47c9-ab1f-658519908189&control=A.6.3&job=035fe4ab-a9c2-4ba8-9077-3fa7fb0c66fa",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-complete-report.json",
+      "report_sha256": "a3ba0805c6e2b602bf2aa60354f107d2531898d1402b9512ff228abd688000b2",
+      "elapsed_seconds": 3.618774,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "80731611-519e-4624-8920-e8cd0b6846e8",
+      "job_id": "71a0508d-4485-4102-96b1-c6cb2c22b6c8",
+      "evaluation_id": 2,
+      "evidence_ids": [
+        "WEB-33ab552aa688402daaf2929fb0d58146",
+        "WEB-70012da96962af30eba54b5f5c6d1db9",
+        "WEB-85152cee23c3c3853c5cf238ae811582"
+      ],
+      "case": "violation",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=80731611-519e-4624-8920-e8cd0b6846e8&control=A.6.3&job=71a0508d-4485-4102-96b1-c6cb2c22b6c8",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=80731611-519e-4624-8920-e8cd0b6846e8&control=A.6.3&job=71a0508d-4485-4102-96b1-c6cb2c22b6c8",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-violation-report.json",
+      "report_sha256": "0a91f92a06684c9a9d7778c1efb572f30d24ff7142d23a0d034d88e051ca2fbe",
+      "elapsed_seconds": 3.734228,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "14ffdae4-8117-4d2e-933c-a63756c4052b",
+      "job_id": "3add862a-3a83-4c4f-9487-9337d68045bc",
+      "evaluation_id": 3,
+      "evidence_ids": [
+        "WEB-0477c764c3a14075f32460f973fa1282",
+        "WEB-28b8fc37e1ea4d36182d9b811961816c",
+        "WEB-2bb400abf692642ab56e82b1c23e3ccb"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=14ffdae4-8117-4d2e-933c-a63756c4052b&control=A.6.3&job=3add862a-3a83-4c4f-9487-9337d68045bc",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=14ffdae4-8117-4d2e-933c-a63756c4052b&control=A.6.3&job=3add862a-3a83-4c4f-9487-9337d68045bc",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-missing-report.json",
+      "report_sha256": "518e115b170335d30cd7ed57a9d0128fa3008c69c24f3e54648c82d2d6812932",
+      "elapsed_seconds": 3.622537,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "b637d5ae-f305-4dc7-866a-12beee17d8e1",
+      "job_id": "bb082bef-1af9-4b41-b837-15dbb259d719",
+      "evaluation_id": 4,
+      "evidence_ids": [
+        "WEB-833aac987f047d9516cb9b479dc74d80",
+        "WEB-88dce82e97bbb5987b519875eb16f056",
+        "WEB-d3f98fccaae11d60e9bad94b1de51ebe"
+      ],
+      "case": "duplicate",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b637d5ae-f305-4dc7-866a-12beee17d8e1&control=A.6.3&job=bb082bef-1af9-4b41-b837-15dbb259d719",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=b637d5ae-f305-4dc7-866a-12beee17d8e1&control=A.6.3&job=bb082bef-1af9-4b41-b837-15dbb259d719",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-duplicate-report.json",
+      "report_sha256": "37f9ac4447c674b9d34b74abdff37d19a739ff9ea828411b2a6b564a57886361",
+      "elapsed_seconds": 3.834606,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "3fc2c51d-93a7-4bce-ab24-f39c301edd95",
+      "job_id": "51632a19-5e61-4a48-a701-2032d80c6b4b",
+      "evaluation_id": 5,
+      "evidence_ids": [
+        "WEB-8a4f058f3dd376fdc937d70b7bf91ab4",
+        "WEB-e1d8f6cbef513180ebe8634ac0e605d7",
+        "WEB-e2eb0f5cf14ad1838d6d24589e84d61b"
+      ],
+      "case": "expired",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3fc2c51d-93a7-4bce-ab24-f39c301edd95&control=A.6.3&job=51632a19-5e61-4a48-a701-2032d80c6b4b",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=3fc2c51d-93a7-4bce-ab24-f39c301edd95&control=A.6.3&job=51632a19-5e61-4a48-a701-2032d80c6b4b",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-expired-report.json",
+      "report_sha256": "8ed9da1bee9d51c6ec7675902355887a8929e2beb23f8b8d38ff718d2c8117a5",
+      "elapsed_seconds": 3.67373,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "c6276df8-0c61-4351-86fe-6d74af07571c",
+      "job_id": "bb58d86b-2486-4e5c-a6d1-1aee04528d7a",
+      "evaluation_id": 6,
+      "evidence_ids": [
+        "WEB-13c438ca0783ae05094873aa74d33faf",
+        "WEB-2b1a442fbd7d4a69467e957ac13dfc1d",
+        "WEB-358d5f7cc760ac64eeb16fae5d19eb1f"
+      ],
+      "case": "wrong_person",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c6276df8-0c61-4351-86fe-6d74af07571c&control=A.6.3&job=bb58d86b-2486-4e5c-a6d1-1aee04528d7a",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=c6276df8-0c61-4351-86fe-6d74af07571c&control=A.6.3&job=bb58d86b-2486-4e5c-a6d1-1aee04528d7a",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-wrong_person-report.json",
+      "report_sha256": "1963403b9f9ab303329c35816beba199903d600af23bb81303ee9bca0ea41a47",
+      "elapsed_seconds": 3.648122,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "3ac8d29c-d68b-431a-b3cb-0ebcb9f57ca9",
+      "job_id": "795f2b62-5692-4d7f-ac9e-0f29589d4e03",
+      "evaluation_id": 7,
+      "evidence_ids": [
+        "WEB-2937e2636ca25c182627b61f60ab2ca1",
+        "WEB-598622731506556f95c2aa3805ae3eeb",
+        "WEB-68413dc2b481a6c4af6fb19e1ef4f33f"
+      ],
+      "case": "wrong_period",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3ac8d29c-d68b-431a-b3cb-0ebcb9f57ca9&control=A.6.3&job=795f2b62-5692-4d7f-ac9e-0f29589d4e03",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=3ac8d29c-d68b-431a-b3cb-0ebcb9f57ca9&control=A.6.3&job=795f2b62-5692-4d7f-ac9e-0f29589d4e03",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-wrong_period-report.json",
+      "report_sha256": "2c9a8507210931080f52fe637cd51998c03bd9b22dd823df228cca7f5f9fabb8",
+      "elapsed_seconds": 3.597961,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "d235a419-89dd-41e6-bc30-b1fbc8ecc84d",
+      "job_id": "cf017d10-251a-444f-ad16-0c314b4cdba7",
+      "evaluation_id": 8,
+      "evidence_ids": [
+        "WEB-542697549cafcf6658696f94b05ecc6f",
+        "WEB-6769180f67ba0f1561c6a8b170d9c05a",
+        "WEB-7ab763511756a34c7cad822c74926e52",
+        "WEB-d9c6ebf0f684c6478f4e788c2ba4db36"
+      ],
+      "case": "overclaim",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d235a419-89dd-41e6-bc30-b1fbc8ecc84d&control=A.6.3&job=cf017d10-251a-444f-ad16-0c314b4cdba7",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=d235a419-89dd-41e6-bc30-b1fbc8ecc84d&control=A.6.3&job=cf017d10-251a-444f-ad16-0c314b4cdba7",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-overclaim-report.json",
+      "report_sha256": "acecacb1fcc9e773d4ea8bea572d1b8a03dcf20805a1227c9c7683dcbc3703d4",
+      "elapsed_seconds": 3.876891,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "79750369-3129-4345-b49c-5f6ab7eb5a98",
+      "job_id": "93ee1cc7-602e-49b5-bc06-0547c25f84d6",
+      "evaluation_id": 9,
+      "evidence_ids": [
+        "WEB-89563b5f5202937a9ffe372d51b30183",
+        "WEB-cd0207f11305b88ec016284225af19f4",
+        "WEB-e6478b8edaae7956a07eacca95adc2e2"
+      ],
+      "case": "conflicting",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=79750369-3129-4345-b49c-5f6ab7eb5a98&control=A.6.3&job=93ee1cc7-602e-49b5-bc06-0547c25f84d6",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=79750369-3129-4345-b49c-5f6ab7eb5a98&control=A.6.3&job=93ee1cc7-602e-49b5-bc06-0547c25f84d6",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-conflicting-report.json",
+      "report_sha256": "0780c4364cc22fb0d523284ec6d596834c6f1c5a94e31bd3a461e31e795bffed",
+      "elapsed_seconds": 3.7077,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "7b011108-86e8-49d1-9a09-7fbf4a34d848",
+      "job_id": "2245c937-d96e-4887-970d-73432e578cec",
+      "evaluation_id": 10,
+      "evidence_ids": [
+        "WEB-467c200ea84bfe0ea08cbab26f298c13",
+        "WEB-8d4746d6de0109660c887213ea89d0be",
+        "WEB-e6a5194cf019a4c0337134a4ab977bdd"
+      ],
+      "case": "repair_still_failed",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 23,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=7b011108-86e8-49d1-9a09-7fbf4a34d848&control=A.6.3&job=2245c937-d96e-4887-970d-73432e578cec",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=7b011108-86e8-49d1-9a09-7fbf4a34d848&control=A.6.3&job=2245c937-d96e-4887-970d-73432e578cec",
+      "report": "work\\iso_acceptance_892cdf8268ce\\23-repair_still_failed-report.json",
+      "report_sha256": "378e315233a90bf2a29b0a58bce34ef2a262131499b593d26cddd1350099f729",
+      "elapsed_seconds": 3.702548,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "af3ba9b2-dbe6-4bc7-84ae-f1184353845c",
+      "job_id": "a041aed6-8ab1-4c12-ae09-fddf7b3aea86",
+      "evaluation_id": 11,
+      "evidence_ids": [
+        "WEB-7d96b0282eb7e938311d71d3887f7869",
+        "WEB-ed8ce036f2d53882c541fc273e818088",
+        "WEB-f97cf30cb2132bea93cdc96d0c348fde"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=af3ba9b2-dbe6-4bc7-84ae-f1184353845c&control=A.6.3&job=a041aed6-8ab1-4c12-ae09-fddf7b3aea86",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=af3ba9b2-dbe6-4bc7-84ae-f1184353845c&control=A.6.3&job=a041aed6-8ab1-4c12-ae09-fddf7b3aea86",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-complete-report.json",
+      "report_sha256": "a6624c516148034950e117d219f856ddcb3e6a76f9495ae1c8127d83afd63142",
+      "elapsed_seconds": 3.810977,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "7f3fbb3b-6c7a-4df8-98e3-3f8aa2218bfe",
+      "job_id": "a4b65261-dadb-46d9-87ee-dc057a8b9cf7",
+      "evaluation_id": 12,
+      "evidence_ids": [
+        "WEB-1cf04cba8c2d8b8a67a8272c4f7e0197",
+        "WEB-51bb1b076f0afd1c1ac7cb8778e6693a",
+        "WEB-d0c6270658f85b95b2a210149d8205fe"
+      ],
+      "case": "violation",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=7f3fbb3b-6c7a-4df8-98e3-3f8aa2218bfe&control=A.6.3&job=a4b65261-dadb-46d9-87ee-dc057a8b9cf7",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=7f3fbb3b-6c7a-4df8-98e3-3f8aa2218bfe&control=A.6.3&job=a4b65261-dadb-46d9-87ee-dc057a8b9cf7",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-violation-report.json",
+      "report_sha256": "3bda51f81050cc2b004919de93fa042daba1a126c4395cadbc8499023e3652b8",
+      "elapsed_seconds": 3.638611,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "240c29e3-c8dd-4bae-8f80-b69ed6a0e6c4",
+      "job_id": "8bb1d52e-911f-429c-9d63-1d083fae3bc6",
+      "evaluation_id": 13,
+      "evidence_ids": [
+        "WEB-2ff180c7324e1c38026ba7e6def1a012",
+        "WEB-4da588ad6fc60e7473cba4054a58b470",
+        "WEB-e44ed06ea255e32152d64da2121331ff"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=240c29e3-c8dd-4bae-8f80-b69ed6a0e6c4&control=A.6.3&job=8bb1d52e-911f-429c-9d63-1d083fae3bc6",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=240c29e3-c8dd-4bae-8f80-b69ed6a0e6c4&control=A.6.3&job=8bb1d52e-911f-429c-9d63-1d083fae3bc6",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-missing-report.json",
+      "report_sha256": "c335bf55f13a2c86e4cd7357d48ffb8147d644ca559a386c585024b6c7186585",
+      "elapsed_seconds": 3.744951,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "56368d7d-de47-426d-bc8e-9b2e77bca037",
+      "job_id": "fd0c2f24-d0d8-4f3d-a50d-cf2f7d840b3d",
+      "evaluation_id": 14,
+      "evidence_ids": [
+        "WEB-30fa08987285ab4c858599e09f432c6b",
+        "WEB-465a0accd8ce91c0de59d8e9b90687d3",
+        "WEB-7a5d5feb5f9980ea42f1fa6be158e748"
+      ],
+      "case": "duplicate",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=56368d7d-de47-426d-bc8e-9b2e77bca037&control=A.6.3&job=fd0c2f24-d0d8-4f3d-a50d-cf2f7d840b3d",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=56368d7d-de47-426d-bc8e-9b2e77bca037&control=A.6.3&job=fd0c2f24-d0d8-4f3d-a50d-cf2f7d840b3d",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-duplicate-report.json",
+      "report_sha256": "15d02cb5440f54ddbc3ba4251d14b4a2fda42130d8260d9fb49d55607dcf4e7f",
+      "elapsed_seconds": 3.642622,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "b9bd9046-88b1-4ded-b0a8-6aaa182dca45",
+      "job_id": "4d07d32c-b02a-4b51-933a-7276da2238de",
+      "evaluation_id": 15,
+      "evidence_ids": [
+        "WEB-3198ac99adbeb86204363eb04fea59a6",
+        "WEB-8378d895cea666988ea87bdd27911337",
+        "WEB-ae2447ac6bfe5e7c3f8d8a88c9892fb3"
+      ],
+      "case": "expired",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b9bd9046-88b1-4ded-b0a8-6aaa182dca45&control=A.6.3&job=4d07d32c-b02a-4b51-933a-7276da2238de",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=b9bd9046-88b1-4ded-b0a8-6aaa182dca45&control=A.6.3&job=4d07d32c-b02a-4b51-933a-7276da2238de",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-expired-report.json",
+      "report_sha256": "0ab4cca1a48b4b906c6c8ca326047829e9853372848c0934cb7956bbc54237cd",
+      "elapsed_seconds": 3.769729,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "ce571c17-6d16-49a1-a3af-84250ae6d9b6",
+      "job_id": "b26a93b9-2a01-4613-bd36-17287488440f",
+      "evaluation_id": 16,
+      "evidence_ids": [
+        "WEB-07c2f1445051cd40ab49aa165f8ecbc6",
+        "WEB-3ce61e6af48435ddd44fb428e22f222a",
+        "WEB-bb3c0c4073055aefeb100760cdff9f57"
+      ],
+      "case": "wrong_person",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ce571c17-6d16-49a1-a3af-84250ae6d9b6&control=A.6.3&job=b26a93b9-2a01-4613-bd36-17287488440f",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=ce571c17-6d16-49a1-a3af-84250ae6d9b6&control=A.6.3&job=b26a93b9-2a01-4613-bd36-17287488440f",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-wrong_person-report.json",
+      "report_sha256": "31fa86299a599278c8902a5829e5a2a213327c3772594dcff8ac51d1d9d379a8",
+      "elapsed_seconds": 3.607414,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "a406dbb1-ff3a-479a-86ad-e0a70e32308c",
+      "job_id": "8b23e2fa-88d9-4085-986c-5f9c664a9bb8",
+      "evaluation_id": 17,
+      "evidence_ids": [
+        "WEB-0d381ddf018e2edbe0799ec605466c6a",
+        "WEB-dd41c4639d8085542766ef6834f55245",
+        "WEB-dddd7f64ee0fcef9a89d30f77201fafa"
+      ],
+      "case": "wrong_period",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a406dbb1-ff3a-479a-86ad-e0a70e32308c&control=A.6.3&job=8b23e2fa-88d9-4085-986c-5f9c664a9bb8",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=a406dbb1-ff3a-479a-86ad-e0a70e32308c&control=A.6.3&job=8b23e2fa-88d9-4085-986c-5f9c664a9bb8",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-wrong_period-report.json",
+      "report_sha256": "5c499d456d2760d853c692ebff28161d1850c6b88684181d62ea322779f7c3b2",
+      "elapsed_seconds": 3.988155,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "cc7e8301-1724-4cc8-b80d-0ca828e1f3d4",
+      "job_id": "16beee0f-6c1c-4f79-af7d-a95efea3ce22",
+      "evaluation_id": 18,
+      "evidence_ids": [
+        "WEB-182919bff4f7a119575f0b6cc1bc2ce5",
+        "WEB-502b65c144a1ab346638298a55edd018",
+        "WEB-663d1abe361c8458ee5c9033f521f408",
+        "WEB-f938c3c197794eeb5ec9efd5fedfe4a5"
+      ],
+      "case": "overclaim",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=cc7e8301-1724-4cc8-b80d-0ca828e1f3d4&control=A.6.3&job=16beee0f-6c1c-4f79-af7d-a95efea3ce22",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=cc7e8301-1724-4cc8-b80d-0ca828e1f3d4&control=A.6.3&job=16beee0f-6c1c-4f79-af7d-a95efea3ce22",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-overclaim-report.json",
+      "report_sha256": "f9ff16571e8a225e9c273eb8b8def4653a961a645c998f03c4e542ccf5743564",
+      "elapsed_seconds": 4.845196,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "d98abfdd-7e5e-4d32-adde-e1fe275801ec",
+      "job_id": "0c916c52-51fa-40cc-b4ea-2ec7d4cbbf91",
+      "evaluation_id": 19,
+      "evidence_ids": [
+        "WEB-3b4e96d717e5f7f49a58f16c85f5d748",
+        "WEB-49b1417cf615edcf51a76d6034f316b8",
+        "WEB-7c00265735c2b3d95b5ccb8a3cad3438"
+      ],
+      "case": "conflicting",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d98abfdd-7e5e-4d32-adde-e1fe275801ec&control=A.6.3&job=0c916c52-51fa-40cc-b4ea-2ec7d4cbbf91",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=d98abfdd-7e5e-4d32-adde-e1fe275801ec&control=A.6.3&job=0c916c52-51fa-40cc-b4ea-2ec7d4cbbf91",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-conflicting-report.json",
+      "report_sha256": "276b8f2f9807662513c0d86c5dde90a8506e9b4a13ed54b9d2a555ceee9693fb",
+      "elapsed_seconds": 4.147239,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "83e922d9-9136-479f-8939-4ca2727fee53",
+      "job_id": "01b02313-6544-4ebf-9568-7fe5778578ea",
+      "evaluation_id": 20,
+      "evidence_ids": [
+        "WEB-0bf31174600bd26ef90f7e846d8e24e2",
+        "WEB-0dce93b56a7b7b4c1c7caf36fab2771b",
+        "WEB-c911ef14a12b234987174db742800446"
+      ],
+      "case": "repair_still_failed",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 41,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=83e922d9-9136-479f-8939-4ca2727fee53&control=A.6.3&job=01b02313-6544-4ebf-9568-7fe5778578ea",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=83e922d9-9136-479f-8939-4ca2727fee53&control=A.6.3&job=01b02313-6544-4ebf-9568-7fe5778578ea",
+      "report": "work\\iso_acceptance_892cdf8268ce\\41-repair_still_failed-report.json",
+      "report_sha256": "f19bbce903185b2f12280b6ad738a57fb608c717bdcc95a6a7106c13d99334c3",
+      "elapsed_seconds": 3.498336,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "10313b87-f681-41a7-88de-7c1d180194fd",
+      "job_id": "7fecf841-9c51-416a-b1e8-39bb4f957b7c",
+      "evaluation_id": 21,
+      "evidence_ids": [
+        "WEB-0fc5f4fec0780550f1e5cd662afb1a50",
+        "WEB-2fc66e4b93f690e4ac8efe6ece2f9e38",
+        "WEB-6d1117652aadc504288f89f8ae69abe7"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=10313b87-f681-41a7-88de-7c1d180194fd&control=A.6.3&job=7fecf841-9c51-416a-b1e8-39bb4f957b7c",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=10313b87-f681-41a7-88de-7c1d180194fd&control=A.6.3&job=7fecf841-9c51-416a-b1e8-39bb4f957b7c",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-complete-report.json",
+      "report_sha256": "46c131a4e8641b8ce68609db05ee7353747831e75006a809763c8831e5378db2",
+      "elapsed_seconds": 3.851643,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "0b1455e0-e612-40f0-816b-1e30524b99b7",
+      "job_id": "70a70d47-9f9b-4e72-8824-e7da1b97d3b8",
+      "evaluation_id": 22,
+      "evidence_ids": [
+        "WEB-40009a325d6356f1058b7b88e67377af",
+        "WEB-ee7604484e3ef6be58192c4e2c48b279",
+        "WEB-f2b2f2e6bc48f239b3f917e792ea6e86"
+      ],
+      "case": "violation",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0b1455e0-e612-40f0-816b-1e30524b99b7&control=A.6.3&job=70a70d47-9f9b-4e72-8824-e7da1b97d3b8",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=0b1455e0-e612-40f0-816b-1e30524b99b7&control=A.6.3&job=70a70d47-9f9b-4e72-8824-e7da1b97d3b8",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-violation-report.json",
+      "report_sha256": "69406ba1fa926d0baaea0a58f374f5a70354feb83766af71a7d225cfca3b89e0",
+      "elapsed_seconds": 4.172207,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "c9227c2d-4dc6-4c9e-9c3f-e5132b138496",
+      "job_id": "9c7b38cd-080a-4d80-921a-add5c7cf3cec",
+      "evaluation_id": 23,
+      "evidence_ids": [
+        "WEB-78b737c10af2800c2317c94668a5f391",
+        "WEB-96dcaced3d8df1551af17e8609158648",
+        "WEB-f890a5005f877f148c9fe6786794d087"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c9227c2d-4dc6-4c9e-9c3f-e5132b138496&control=A.6.3&job=9c7b38cd-080a-4d80-921a-add5c7cf3cec",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=c9227c2d-4dc6-4c9e-9c3f-e5132b138496&control=A.6.3&job=9c7b38cd-080a-4d80-921a-add5c7cf3cec",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-missing-report.json",
+      "report_sha256": "27e70223f02bd827e5edf5448367b0dffc576ae2628a3ac53d5059a00b141019",
+      "elapsed_seconds": 5.165717,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "1daaa575-b1d0-47b2-b759-11f3cdda45d9",
+      "job_id": "2bf4f5ee-7d9d-42e8-935e-77b0f4240a66",
+      "evaluation_id": 24,
+      "evidence_ids": [
+        "WEB-08de14b13667aba4b1170f5d682d2299",
+        "WEB-4779a881985df57224c6d6111764b1ce",
+        "WEB-4ba1ae261d90e9b37a11d5a8ed3c0ee3"
+      ],
+      "case": "duplicate",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1daaa575-b1d0-47b2-b759-11f3cdda45d9&control=A.6.3&job=2bf4f5ee-7d9d-42e8-935e-77b0f4240a66",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=1daaa575-b1d0-47b2-b759-11f3cdda45d9&control=A.6.3&job=2bf4f5ee-7d9d-42e8-935e-77b0f4240a66",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-duplicate-report.json",
+      "report_sha256": "5a7ef50eb1934028318620c4bb44e12aada606209b199df358920f3717c0f6aa",
+      "elapsed_seconds": 4.722519,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "f4a3aefe-8011-44aa-95cd-f22df6c7c6d6",
+      "job_id": "3953299a-16cd-442f-bb6d-700ccfb3ecfe",
+      "evaluation_id": 25,
+      "evidence_ids": [
+        "WEB-0aa4cd582dc3f80c892d51b41435db5b",
+        "WEB-3e3bd709bfca0a7bd388ce69638db026",
+        "WEB-540b765e99587994fa56d61230e09d40"
+      ],
+      "case": "expired",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f4a3aefe-8011-44aa-95cd-f22df6c7c6d6&control=A.6.3&job=3953299a-16cd-442f-bb6d-700ccfb3ecfe",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=f4a3aefe-8011-44aa-95cd-f22df6c7c6d6&control=A.6.3&job=3953299a-16cd-442f-bb6d-700ccfb3ecfe",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-expired-report.json",
+      "report_sha256": "1143215f4d526b003a66f59ef938a6a1120a767e5a27e735526a802b5e2859da",
+      "elapsed_seconds": 4.558314,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "8032ffa1-eccd-424f-9c43-fd3f3f66f9bd",
+      "job_id": "66b1ba1d-b66f-4fda-a270-021a89802eb2",
+      "evaluation_id": 26,
+      "evidence_ids": [
+        "WEB-5cf6e774d1aa84dd29811ad8413a51bd",
+        "WEB-91937b4317168ab9176700fe0657b528",
+        "WEB-cbab8ae045b9549c98487197d2733b62"
+      ],
+      "case": "wrong_person",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=8032ffa1-eccd-424f-9c43-fd3f3f66f9bd&control=A.6.3&job=66b1ba1d-b66f-4fda-a270-021a89802eb2",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=8032ffa1-eccd-424f-9c43-fd3f3f66f9bd&control=A.6.3&job=66b1ba1d-b66f-4fda-a270-021a89802eb2",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-wrong_person-report.json",
+      "report_sha256": "dfa4adfe1e4618ad3b34b98279d53bba1c3b5262d1b1ad1f664b3cce6f82e0aa",
+      "elapsed_seconds": 3.411447,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "9536aa16-4281-4a12-b327-9bd2b41e718c",
+      "job_id": "2706527a-fb39-45c9-bba6-0270989fd99c",
+      "evaluation_id": 27,
+      "evidence_ids": [
+        "WEB-35615680b7fb0a8601cf0133056ce44c",
+        "WEB-5d5c776a3d203b3835668f2cba3e1696",
+        "WEB-b741a3eeec87da78861f8aaacce629fb"
+      ],
+      "case": "wrong_period",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=9536aa16-4281-4a12-b327-9bd2b41e718c&control=A.6.3&job=2706527a-fb39-45c9-bba6-0270989fd99c",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=9536aa16-4281-4a12-b327-9bd2b41e718c&control=A.6.3&job=2706527a-fb39-45c9-bba6-0270989fd99c",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-wrong_period-report.json",
+      "report_sha256": "2d0c126642ded120bfb6ceb62974878dcc37d2989391c079341e110c20495469",
+      "elapsed_seconds": 3.315251,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "6862b7b0-5453-4198-9384-f7cc5c809881",
+      "job_id": "6acf6e08-b0d7-4ebf-ad1f-702c3c3083fa",
+      "evaluation_id": 28,
+      "evidence_ids": [
+        "WEB-33d97d1d19eaf6c7d92f3503acc2925c",
+        "WEB-3794caff8f0a10ec1f85aa7d7b093b5d",
+        "WEB-82cd2ac47fa2a6859e4edd3c8b5b9644",
+        "WEB-e69c298250e8763d19ffb0b7eb214acc"
+      ],
+      "case": "overclaim",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=6862b7b0-5453-4198-9384-f7cc5c809881&control=A.6.3&job=6acf6e08-b0d7-4ebf-ad1f-702c3c3083fa",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=6862b7b0-5453-4198-9384-f7cc5c809881&control=A.6.3&job=6acf6e08-b0d7-4ebf-ad1f-702c3c3083fa",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-overclaim-report.json",
+      "report_sha256": "75934525557a67b01940d5168e426edb5e1f01340a7d42add4ee77b44f8c34a0",
+      "elapsed_seconds": 3.607275,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "e0351390-7d13-463b-834b-837235dee083",
+      "job_id": "2a576f9d-10cc-45a7-9bd7-cc44e9dca6d3",
+      "evaluation_id": 29,
+      "evidence_ids": [
+        "WEB-15fa6e422ac0bd417f0d379f080beaea",
+        "WEB-1a52453d091c04c56a8a7e552e07a701",
+        "WEB-a44ff49b31a577b3ad56ebaf3f36c177"
+      ],
+      "case": "conflicting",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=e0351390-7d13-463b-834b-837235dee083&control=A.6.3&job=2a576f9d-10cc-45a7-9bd7-cc44e9dca6d3",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=e0351390-7d13-463b-834b-837235dee083&control=A.6.3&job=2a576f9d-10cc-45a7-9bd7-cc44e9dca6d3",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-conflicting-report.json",
+      "report_sha256": "4b6af8388256db4edae6e90fbd267d25593843bcf17a11070775bebd61023b78",
+      "elapsed_seconds": 3.690453,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.6.3",
+      "assessment_id": "9a6f6fd8-7c34-438d-b8c7-f5aa6d9f0d43",
+      "job_id": "ec915f67-235e-485a-a729-4b6e32b570d7",
+      "evaluation_id": 30,
+      "evidence_ids": [
+        "WEB-0d013754b257146479481fa8e4722731",
+        "WEB-58450ce126b17e65ee6cb069f411be43",
+        "WEB-959fe55991895de3a42476a29a6ac6ed"
+      ],
+      "case": "repair_still_failed",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "company_size": 57,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=9a6f6fd8-7c34-438d-b8c7-f5aa6d9f0d43&control=A.6.3&job=ec915f67-235e-485a-a729-4b6e32b570d7",
+      "url": "http://127.0.0.1:59186/#view=scope56&assessment=9a6f6fd8-7c34-438d-b8c7-f5aa6d9f0d43&control=A.6.3&job=ec915f67-235e-485a-a729-4b6e32b570d7",
+      "report": "work\\iso_acceptance_892cdf8268ce\\57-repair_still_failed-report.json",
+      "report_sha256": "e81e1996db084da2214ccf70e7993b5efde1027c8ab25137ec7b9b9663dcc270",
+      "elapsed_seconds": 3.874722,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.7.4",
+      "assessment_id": "4e97f65c-575a-491c-9141-2875be0ca94c",
+      "job_id": "a6260710-1ab6-49d8-9c6e-12504a7c6617",
+      "evaluation_id": 1,
+      "evidence_ids": [
+        "WEB-540e676d18b6975a5494f4ec50b0a8af",
+        "WEB-65d07f930293652746ad004560b79974",
+        "WEB-6d107230bf6a7a75d2337eb1cc548cac",
+        "WEB-9df9ce0eca1aa4184b9d14049c144fb4"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=4e97f65c-575a-491c-9141-2875be0ca94c&control=A.7.4&job=a6260710-1ab6-49d8-9c6e-12504a7c6617",
+      "url": "http://127.0.0.1:55713/#view=scope56&assessment=4e97f65c-575a-491c-9141-2875be0ca94c&control=A.7.4&job=a6260710-1ab6-49d8-9c6e-12504a7c6617",
+      "report": "work\\iso_acceptance_86b987dffb25\\A.7.4-complete-report.json",
+      "report_sha256": "870b42fa5cc7ce73cee2a918d1e04423cd528d57f29e306d21480f4432f333d9",
+      "elapsed_seconds": 3.935451,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.7.4",
+      "assessment_id": "0058fe97-4b98-4f07-b80f-ac83b7dcc275",
+      "job_id": "95914ff0-8294-420c-bb21-440c48aef015",
+      "evaluation_id": 2,
+      "evidence_ids": [
+        "WEB-10dc4f2bf1131f2824f34ea37950d0b6",
+        "WEB-42a367ca1fde890ff627427020cfe846",
+        "WEB-4fe1c51601d1a71c202114ef096cad47",
+        "WEB-e4edd74f57867ec55006b929dee76fa0"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0058fe97-4b98-4f07-b80f-ac83b7dcc275&control=A.7.4&job=95914ff0-8294-420c-bb21-440c48aef015",
+      "url": "http://127.0.0.1:55713/#view=scope56&assessment=0058fe97-4b98-4f07-b80f-ac83b7dcc275&control=A.7.4&job=95914ff0-8294-420c-bb21-440c48aef015",
+      "report": "work\\iso_acceptance_86b987dffb25\\A.7.4-bad-report.json",
+      "report_sha256": "52942c2266ebecab28b3680d1db98a367d0d55e5c259feba5798899d18e3e1d1",
+      "elapsed_seconds": 3.633061,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.7.4",
+      "assessment_id": "ec01bef5-42fe-4b5b-a83d-f7f7ff1a9ba1",
+      "job_id": "1b66a030-26dc-4543-b07f-dd5e49651801",
+      "evaluation_id": 3,
+      "evidence_ids": [
+        "WEB-18b33d40c1cf7f73a8d7165207ea9b7d",
+        "WEB-3675137fac51b35a211b78b945b5b86e",
+        "WEB-5da0b83e4f746532215039d13dc57e22",
+        "WEB-658a8f4287d8073306b517a412e76771"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ec01bef5-42fe-4b5b-a83d-f7f7ff1a9ba1&control=A.7.4&job=1b66a030-26dc-4543-b07f-dd5e49651801",
+      "url": "http://127.0.0.1:55713/#view=scope56&assessment=ec01bef5-42fe-4b5b-a83d-f7f7ff1a9ba1&control=A.7.4&job=1b66a030-26dc-4543-b07f-dd5e49651801",
+      "report": "work\\iso_acceptance_86b987dffb25\\A.7.4-missing-report.json",
+      "report_sha256": "555b001647fad4c1748dfe4b9ab4a879b09c8cef2974f4b6a17c095338715278",
+      "elapsed_seconds": 3.437892,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "43efdc74-7bcd-439d-a833-4069bab50fe1",
+      "job_id": "1069aca6-4aed-4c19-afa3-8fa67dc97ac9",
+      "evaluation_id": 1,
+      "evidence_ids": [
+        "WEB-367324155bc3c1535c23254d6f869428",
+        "WEB-9f5be10f5043ecdeae8790c160be4ac9",
+        "WEB-e9dc56ffc1bd10410d4291a00be052f7",
+        "WEB-ec8a1931fc1540128e583211bbab6d7a"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=43efdc74-7bcd-439d-a833-4069bab50fe1&control=A.8.19&job=1069aca6-4aed-4c19-afa3-8fa67dc97ac9",
+      "url": "http://127.0.0.1:56732/#view=scope56&assessment=43efdc74-7bcd-439d-a833-4069bab50fe1&control=A.8.19&job=1069aca6-4aed-4c19-afa3-8fa67dc97ac9",
+      "report": "work\\iso_acceptance_dddf92cfccaa\\A.8.19-complete-report.json",
+      "report_sha256": "19b8742fa0a0b4c02409b3918f56873515d7e5dd5779d329a19c6a2363b4988c",
+      "elapsed_seconds": 3.931948,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "375fdfc5-0d0f-4eb5-89be-dd3ec075c0fc",
+      "job_id": "ce66999a-d308-4ba6-b1f0-03e0c9888eb0",
+      "evaluation_id": 2,
+      "evidence_ids": [
+        "WEB-0131a9f6a4126da1b2d8ba202a75a441",
+        "WEB-1d8e096e4a7d3eb38394c84482ed06e9",
+        "WEB-48f74e400ac4629dd17beb5557550571",
+        "WEB-59a28bc0db381948628357bc10260a40"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=375fdfc5-0d0f-4eb5-89be-dd3ec075c0fc&control=A.8.19&job=ce66999a-d308-4ba6-b1f0-03e0c9888eb0",
+      "url": "http://127.0.0.1:56732/#view=scope56&assessment=375fdfc5-0d0f-4eb5-89be-dd3ec075c0fc&control=A.8.19&job=ce66999a-d308-4ba6-b1f0-03e0c9888eb0",
+      "report": "work\\iso_acceptance_dddf92cfccaa\\A.8.19-bad-report.json",
+      "report_sha256": "dbefdeb60c66c00c0e4a77877b90202e4c2ce29cc565f455d6efaadf25ac7775",
+      "elapsed_seconds": 3.914241,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "6fb2736e-b64b-4f05-959c-af8a4d1e5287",
+      "job_id": "d886d891-ab5f-4297-9980-1f1d382de811",
+      "evaluation_id": 3,
+      "evidence_ids": [
+        "WEB-c5ae2cef4a4762865617d287c92970e4",
+        "WEB-ddac3364dd9833be7826e295ec11399d",
+        "WEB-eba688579c9e03e314ff7f55dda62e28",
+        "WEB-f270a5f6fecefb157c6bda50255f5b47"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=6fb2736e-b64b-4f05-959c-af8a4d1e5287&control=A.8.19&job=d886d891-ab5f-4297-9980-1f1d382de811",
+      "url": "http://127.0.0.1:56732/#view=scope56&assessment=6fb2736e-b64b-4f05-959c-af8a4d1e5287&control=A.8.19&job=d886d891-ab5f-4297-9980-1f1d382de811",
+      "report": "work\\iso_acceptance_dddf92cfccaa\\A.8.19-missing-report.json",
+      "report_sha256": "1ecc36f61849f0b22df5c1d466a718272e24caef6e59d56dd7b0ba41cf08d5ee",
+      "elapsed_seconds": 3.899471,
+      "model_calls": 3,
+      "http200": 3,
+      "returned_models": [
+        "qwen2.5:7b"
+      ],
+      "tool_selections": 3,
+      "tool_observations": 3,
+      "selection_errors": 0,
+      "verify_resume_started": 0
+    }
+  ]
+}
