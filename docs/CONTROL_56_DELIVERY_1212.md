@@ -58,13 +58,13 @@ Các URL loopback cần DB thử còn lưu; hướng dẫn mở lại ở biên 
 
 | Mã | Tên | Tệp nguồn | Tiêu chí / đối tượng ở lượt minh chứng | Mapper / test | Báo cáo thực chạy |
 | --- | --- | --- | --- | --- | --- |
-| A.6.1 | Screening | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [6ffeb4f1](http://127.0.0.1:57395/#view=scope56&assessment=49b67e14-1e7a-45d6-84f8-2288c6d7f328&control=A.6.1&job=6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c) |
+| A.6.1 | Screening | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [6ffeb4f1](http://127.0.0.1:63104/#view=scope56&assessment=49b67e14-1e7a-45d6-84f8-2288c6d7f328&control=A.6.1&job=6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c) |
 | A.6.2 | Terms and conditions of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [2519f738](http://127.0.0.1:57870/#view=scope56&assessment=077f826a-5ce7-408b-8d6e-dd1cdd57d26b&control=A.6.2&job=2519f738-5b64-4f50-b5d7-7bde6d23f841) |
 | A.6.3 | Information security awareness, education and training | XLSX/CSV/DOCX/JSON | 2 / 50 | [`mã`](../agent_core/training_awareness.py) · [`test`](../tests/test_training_awareness.py) | [58a2ffe6](http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=58a2ffe6-c795-4d78-96a0-f74cda9d8fb8) |
-| A.6.4 | Disciplinary process | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [840005d7](http://127.0.0.1:57395/#view=scope56&assessment=289cfd52-da46-4639-8843-651fd196b653&control=A.6.4&job=840005d7-07e2-490b-831d-47252848813b) |
-| A.6.5 | Responsibilities after termination or change of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [65bda625](http://127.0.0.1:57395/#view=scope56&assessment=a898847c-0b35-427e-850e-cefecb5ae5e4&control=A.6.5&job=65bda625-02b6-499f-ba9d-3ceacc67b5bc) |
-| A.6.6 | Confidentiality or non-disclosure agreements | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [fbc3ce4f](http://127.0.0.1:57395/#view=scope56&assessment=b74d7c6c-b2b6-4203-92f4-c4e477ea6b02&control=A.6.6&job=fbc3ce4f-2b61-4ec3-a3aa-94a2db2ae213) |
-| A.6.7 | Remote working | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [b747535d](http://127.0.0.1:57395/#view=scope56&assessment=4d99f5a7-a186-4ed4-89db-13d3b60ece02&control=A.6.7&job=b747535d-2d47-4fb6-be14-def173f45df2) |
+| A.6.4 | Disciplinary process | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [840005d7](http://127.0.0.1:63104/#view=scope56&assessment=289cfd52-da46-4639-8843-651fd196b653&control=A.6.4&job=840005d7-07e2-490b-831d-47252848813b) |
+| A.6.5 | Responsibilities after termination or change of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [65bda625](http://127.0.0.1:63104/#view=scope56&assessment=a898847c-0b35-427e-850e-cefecb5ae5e4&control=A.6.5&job=65bda625-02b6-499f-ba9d-3ceacc67b5bc) |
+| A.6.6 | Confidentiality or non-disclosure agreements | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [fbc3ce4f](http://127.0.0.1:63104/#view=scope56&assessment=b74d7c6c-b2b6-4203-92f4-c4e477ea6b02&control=A.6.6&job=fbc3ce4f-2b61-4ec3-a3aa-94a2db2ae213) |
+| A.6.7 | Remote working | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [b747535d](http://127.0.0.1:63104/#view=scope56&assessment=4d99f5a7-a186-4ed4-89db-13d3b60ece02&control=A.6.7&job=b747535d-2d47-4fb6-be14-def173f45df2) |
 | A.6.8 | Information security event reporting | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [72bcceae](http://127.0.0.1:63993/#view=scope56&assessment=89720933-0a63-454d-82a0-a3c47e62121a&control=A.6.8&job=72bcceae-aabd-4c22-8e9f-0e43085a60a3) |
 | A.7.1 | Physical security perimeters | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [37d868a1](http://127.0.0.1:50689/#view=scope56&assessment=dc0243ba-9eeb-4625-bb68-063b4ad8ac7f&control=A.7.1&job=37d868a1-c95c-4d33-b141-f218175f2ae6) |
 | A.7.2 | Physical entry | CSV/JSON | 2 / 2 | [`mã`](../agent_core/operational_sources.py) · [`test`](../tests/test_operational_sources.py) | [3bb9f162](http://127.0.0.1:51659/#view=scope56&assessment=63c61ee6-1c95-4d59-bdf0-b5501cdbd3f7&control=A.7.2&job=3bb9f162-bb95-47a2-8af2-d79c61e0d40a) |
@@ -156,6 +156,14 @@ và không bật cùng `ISO_REAL_CONTROL_BATCH`. Cần Docker/Ollama/Edge như R
 Các API còn lưu dùng tài khoản thử được giữ mã hóa trong thư mục DB thử; không
 đặt mật khẩu trong tài liệu công khai. CLI `--resume-record-matrix` chỉ phục vụ
 DB đang giữ, không phải lệnh tái tạo từ máy khác.
+
+Khi mở lại ngày12/12, Windows từ chối bind cổng cũ57395 của nhóm nhân sự. Đã giữ
+nguyên biên nhận đo gốc và phục vụ cùng DB/mã lượt ở63104; các link trong bảng này
+đã đổi cổng phục vụ. `native-source-summary`/audit giữ URL lịch sử ở thời điểm đo.
+Biên nhận phục vụ riêng `work/people-source-live-1212.json`, không phải phép đo mới:
+`python run_isolated_acceptance.py --resume-record-matrix work/people-source-live-1212.json`.
+Tám nhóm API lab và ba nhóm dữ liệu mới đều đã kiểm health; không đổi cấu hình
+Windows, đầu việc gốc ở8000 hoặc kết quả đánh giá đã lưu.
 
 ### Các nhóm đã push và CI
 
