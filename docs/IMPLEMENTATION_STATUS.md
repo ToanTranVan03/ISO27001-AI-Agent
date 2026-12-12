@@ -1,5 +1,18 @@
 # Trạng thái triển khai
 
+## Cải thiện độ tin cậy thu nguồn · nền a26bee9 · 12/12/2026
+
+R07 dừng trước thu, sau đó đọc bucket rỗng; R09 chỉ đọc nguồn bất lợi sau VERIFY.
+Harnessv2 thiếu source-index mà API đã cấp. Planner nay xét metadata số nguồn
+được cấp quyền, bỏ bucket biết chắc rỗng, yêu cầu Qwen xem lại finish tối đa một
+lần trong mỗi quyết định. Không tự chọn công cụ thay Qwen. VERIFY giữ Unknown
+khi còn nguồn cùng control được index mà chưa đọc; không đọc nội dung ẩn, không
+dựa mã ca. Không ép quét mọi bucket khi metadata không có hoặc nguồn đã đủ.
+Retry provider tối đa hai attempt trong deadline; phân loại timeout/connection/
+provider, ghi HTTP status khi có;4 lỗi lịch sử chỉ có tên ResponseError nên
+không tự suy nguyên nhân. Luật/rubric/đáp ánv2 giữ nguyên;43 test liên quan đạt.
+Phép đo hồi quy và bộ mới đang được giữ riêng, chưa nâng bất kỳ AC nào.
+
 ## Đóng băng chức năng · đối chứng workflow · 12/12/2026
 
 Nền a8a179c; [báo cáo thống nhất](EXPERIMENT.md) và runner

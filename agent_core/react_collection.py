@@ -111,13 +111,24 @@ def remaining_tools(state):
             for row in report["criteria"]
         ):
             return []
-    return [tool for tool in tools if all(row["tool"] != tool for row in observed)]
+    counts = state.get('stored_source_counts', {})
+    return [tool for tool in tools if all(row["tool"] != tool for row in observed)
+            and not (tool in TOOLS and type(counts.get(tool)) is int and counts[tool] == 0)]
 
 
 def resume_trace(state, event, reason, **details):
     state["audit_trail"].append(RESUME_TRACE + json.dumps({
         "event": event, "reason": reason, "at": datetime.now(UTC).isoformat(), **details,
     }, ensure_ascii=False))
+
+
+def unread_indexed_tools(state):
+    """Use authorized per-control metadata only; never inspect uncollected content."""
+    counts = state.get('stored_source_counts', {})
+    return [tool for tool in remaining_tools(state)
+            if type(counts.get(tool)) is int and counts[tool] > len({
+                s['evidence_id'] for s in state.get('collected_evidences', [])
+                if source_tool(s) == tool})]
 
 
 def reconsider_evidence(state):
@@ -180,11 +191,18 @@ def react_decide(state):
                     reason = decision.reason
                     record["outcome"] = "selected"
                 elif decision.tool == "finish":
-                    state["react_finished"] = True
+                    useful = unread_indexed_tools(state)
+                    if useful and attempt == 1:
+                        record['outcome'] = 'finish_reconsidered'
+                        record['unread_indexed_tools'] = useful
+                        reason = 'indexed_sources_remain'
+                        retryable = True
+                    else:
+                        state["react_finished"] = True
+                        record['outcome'] = 'finish'
                     prefix = ("model_finished" if state["collected_evidences"]
                               else "missing_evidence")
                     reason = prefix + ": " + decision.reason
-                    record["outcome"] = "finish"
                 else:
                     reason = "unregistered_or_repeated_tool: " + repr(decision.tool[:80])
                     record["outcome"] = "rejected"
@@ -196,6 +214,13 @@ def react_decide(state):
             except (ollama.ResponseError, httpx.HTTPError, ConnectionError, TimeoutError) as exc:
                 reason = "planner_error: " + type(exc).__name__
                 record["outcome"] = "provider_error"
+                status = getattr(exc, 'status_code', None)
+                record['error_class'] = type(exc).__name__
+                record['http_status'] = status
+                record['error_kind'] = ('timeout' if isinstance(exc, (TimeoutError, httpx.TimeoutException))
+                                        else 'provider' if isinstance(exc, ollama.ResponseError) else 'connection')
+                retryable = (not isinstance(exc, ollama.ResponseError)
+                             or status == 429 or isinstance(status, int) and status >= 500)
             if record["outcome"] not in ("selected", "finish"):
                 record["reason"] = reason
             stop_code = record["outcome"]
