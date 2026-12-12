@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--cases-per-company", type=int, default=6, help="Case cap for each synthetic company")
     parser.add_argument("--methods", default="M1,M2,M3,M4", help="Comma-separated methods for benchmark")
     args = parser.parse_args()
+    if args.check not in ('postgres', 'benchmark'):
+        subprocess.run([sys.executable, str(ROOT / 'scripts/check_frontend_build.py')],
+                       cwd=ROOT, check=True)
     if args.check == "benchmark" and not (1 <= args.companies <= 30 and 1 <= args.cases_per_company <= 12):
         parser.error("Disposable benchmark supports 1–30 companies and 1–12 cases per company")
     output = args.output.resolve()

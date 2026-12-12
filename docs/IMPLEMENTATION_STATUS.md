@@ -1,5 +1,17 @@
 # Trạng thái triển khai
 
+## Hoàn thiện sản phẩm · bàn giao sạch · 12/12/2026
+
+[Bản bàn giao và giới hạn](BAN_GIAO_SAN_PHAM_1212.md): source Git cộng diff công
+khai, .venv Python3.13.14/npm mới, không .env/DB/biên nhận cũ. Edge Qwen thật
+A.6.1 job6a32acb7 đã tải JSON,3lần chọn/17,713779giây/Không đạt trên hồ sơ thử.
+Khôi phục API thử từ source sạch giữ lịch sử, hai yêu cầu cùng một job và chỉ
+một evaluation. Build có manifest source; launcher Windows đọc DB/model và
+không chiếm cổng.1363 Python/8skip mặc định; PostgreSQL riêng8/8; JS36/36,
+Ruff/mypy/lint/build đạt,6spec quyền đạt. Không đổi AC11/15, không gửi hồ sơ,
+không diễn tập hay ghi thời gian Toàn. Nguồn gốc và từng mẫu số dẫn riêng trong
+bản bàn giao; dữ liệu/log riêng giữ ngoài Git.
+
 ## Hoàn thiện sản phẩm · giao diện và quyền · 12/12/2026
 
 [Biên bản website](WEBSITE_NGHIEM_THU_1212.md): PASS ba độ rộng390/768/1366,

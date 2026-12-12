@@ -75,6 +75,14 @@ Bộ lịch sử có **214/216 lượt khớp đáp án thiết kế** trên 108
 
 ## Cài từ bản clone mới
 
+**Hoàn thiện sản phẩm 12/12:** [OCR, ánh xạ bảng, UI và bàn giao sạch](docs/BAN_GIAO_SAN_PHAM_1212.md).
+Giữ riêng danh mục nghiên cứu26 mã với độ phủ bộ luật hồ sơ56 mã; chưa thay
+11/15 PASS bằng số lượng test hoặc số control có nguồn mô phỏng.
+
+Mỗi lần build tạo `frontend-react/dist/source-manifest.json`. Runner demo kiểm
+hash source trước khi chạy; nếu source đổi, build lại để tránh mở bundle cũ.
+Build giữ asset hash cũ để tab đang mở không mất tệp trên Windows.
+
 **OCR tùy chọn:** ảnh PNG/JPEG và PDF scan đọc cục bộ bằng Tesseract tiếng Việt/Anh.
 Sau khi Docker chạy, build `docker build -f docker/ocr.Dockerfile -t
 iso-evidence-ocr:1 .`; kiểm bằng `python scripts/check_ocr.py --output work/ocr-moi`.
@@ -146,6 +154,18 @@ Sau các bước cài Python ở trên, chạy từ gốc repo:
 Mở `work/intake-portable/index.html`: chọn dòng C06 của AC06 hoặc dòng bất đồng vá OS của A.8.8, mở căn cứ rồi tải lại trang. Lệnh tự tạo phiếu thử, nguồn, rubric, snapshot mô phỏng và bảng JSON/HTML; không cần DB, Docker, Ollama, `.env` hay dữ liệu `work/` cũ. AC06 nhận 27 dòng, nhập lại thêm 0; A.8.8 nhận 2 dòng, cố ý đồng ý 1/2. Tất cả mang nhãn **MOCK_TEST_ONLY**, chuyên gia luôn 0. Đây là thử luồng phần mềm; không thay kết quả Qwen, phiếu Codex hoặc hai ZIP chấm mù đã khóa. Chọn thư mục đầu ra mới cho mỗi lượt. [Phạm vi và nghiệm thu từ bản sạch](docs/NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md).
 
 ### Mở ứng dụng để tự thao tác
+
+Sau khi cấu hình DB bên dưới, có thể dùng launcher Windows thay lệnh Uvicorn:
+
+```powershell
+powershell -NoProfile -File scripts/Start-Local.ps1 -CheckOnly
+powershell -NoProfile -File scripts/Start-Local.ps1
+```
+
+Launcher kiểm bundle/source, DB và model cục bộ; cần thì build lại giao diện.
+Không tự tạo `.env`, tải model hoặc tắt process đang chiếm cổng. Cổng8000 đã
+chạy thì dùng ứng dụng hiện có; chỉ chọn `-Port` khác khi muốn một API riêng.
+Ctrl+C dừng API do lệnh này mở. Demo DB dùng một lần dùng lệnh ở mục phía trên.
 
 Sao chép `.env.example` thành `.env` nếu chưa có. Đặt mật khẩu PostgreSQL và mật khẩu quản trị riêng, chỉnh `DATABASE_URL` khớp với `POSTGRES_PORT` và giữ Ollama trên máy cục bộ. Cài mô hình theo `OLLAMA_MODEL` trước khi chạy đánh giá thật. [Cấu hình và cách khởi động](CHAY_LOCAL.md)
 

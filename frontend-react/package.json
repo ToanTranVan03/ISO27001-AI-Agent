@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --emptyOutDir=false && node build-manifest.mjs",
     "lint": "oxlint",
     "test:unit": "node --test ../tests/*.test.mjs",
     "test:ui": "playwright test tests/release.spec.js tests/isolated-workflow.spec.js tests/navigation.spec.js tests/week6-gaps.spec.js tests/acceptance-closure.spec.js --workers=1 --reporter=list",

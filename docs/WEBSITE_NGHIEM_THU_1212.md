@@ -14,7 +14,7 @@ Lệnh từ gốc, Docker và bộ phụ thuộc dev đã cài:
 ```powershell
 $env:ISO_PLAYWRIGHT_CHANNEL='msedge'
 $env:ISO_WEBSITE_SURFACE_TRIAL='1'
-.\.venv\Scripts\python.exe run_isolated_acceptance.py --execute --clean-demo --headed --artifact-dir work/ui-moi --output work/ui-moi/final.json
+.\.venv\Scripts\python.exe scripts/check_disposable.py demo --headed --output work/ui-moi
 Remove-Item Env:ISO_WEBSITE_SURFACE_TRIAL
 .\.venv\Scripts\python.exe scripts/audit_website_surface.py --output work/ui-inventory.json
 ```
