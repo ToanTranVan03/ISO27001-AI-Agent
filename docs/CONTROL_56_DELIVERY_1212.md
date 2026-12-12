@@ -1,5 +1,9 @@
 # Bàn giao luật hồ sơ 56 control · 12/12/2026
 
+**Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](PHYSICAL_RAW_SOURCE_1212.md),
+39/39 ca thử đi qua mapper, gồm một lượt degraded. Bảng nền dưới đây giữ lịch sử
+phạm vi luật hợp đồng; không dùng nhãn đó thay cho phạm vi adapter mới.
+
 **Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](PEOPLE_RAW_SOURCE_1212.md)
 đã có dữ liệu CSV/DOCX gốc và lượt Qwen thực; cùng A.6.3 thành8/8 mã con người có
 mapper nguồn theo đối tượng trong phạm vi hồ sơ đã định nghĩa. Tính cả A.7.2 và

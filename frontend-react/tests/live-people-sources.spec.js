@@ -4,11 +4,13 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
 
-test('seven human controls read raw source files through the real application',async({page,request})=>{
+test('domain controls read raw source files through the real application',async({page,request})=>{
  test.setTimeout(1600000);expect(process.env.ISO_ISOLATED_TEST).toBe('1');
  const out=process.env.ISO_ARTIFACT_DIRECTORY,results=[];
- const selected=process.env.ISO_PEOPLE_CONTROLS?.split(',');
- const controls=['A.6.1','A.6.2','A.6.4','A.6.5','A.6.6','A.6.7','A.6.8'].filter(c=>!selected||selected.includes(c));
+ const physical=process.env.ISO_PHYSICAL_SOURCE_TRIAL==='1';
+ const selected=(physical?process.env.ISO_PHYSICAL_CONTROLS:process.env.ISO_PEOPLE_CONTROLS)?.split(',');
+ const controls=(physical?Array.from({length:14},(_,i)=>'A.7.'+(i+1)).filter(c=>c!=='A.7.2'):['A.6.1','A.6.2','A.6.4','A.6.5','A.6.6','A.6.7','A.6.8']).filter(c=>!selected||selected.includes(c));
+ const protocol=physical?'physical-inspection-source-join-v1':'people-source-join-v1',fixture=physical?'scripts.physical_source_fixtures':'scripts.people_source_fixtures',proofFile=physical?'physical-source-proof.json':'people-source-proof.json';
  const cases=[['complete','Compliant'],['bad','Partially Compliant'],['missing','Insufficient Evidence']];
  await writeFile(join(out,'people-locked-expected.json'),JSON.stringify({controls,cases,synthetic:true,scope:'Design expectations, not supplied to model'}));
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);
@@ -19,10 +21,10 @@ test('seven human controls read raw source files through the real application',a
  for(const [ci,cid] of controls.entries())for(const [index,[name,expected]] of cases.entries()){
   const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · HR '+ci+' '+index,sector:'Lab',contact:'Synthetic test role',data_classification:'synthetic_development',campaign:{name:'HR source '+ci+' '+index,isms_scope:'Synthetic personnel document scope, no real employee data'}}});expect(created.status()).toBe(201);
   const aid=(await created.json()).campaign.assessment_id,folder=join(out,cid+'-'+name);
-  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.people_source_fixtures','--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
+  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
   await page.goto(`/?people=${aid}#view=scope56&assessment=${aid}&control=${cid}`);
   for(const file of await readdir(folder)){
-   await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill('DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');
+   await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill(physical?'DỮ LIỆU THỬ · inspection XLSX/CSV/DOCX, not an on-site physical inspection':'DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');
    await page.getByLabel('Chọn bản gốc bằng chứng').setInputFiles(join(folder,file));await page.getByRole('button',{name:'Lưu nguồn và bản gốc',exact:true}).click();
    await expect(page.getByText('Đã lưu nguồn mới',{exact:true})).toBeVisible();
   }
@@ -31,16 +33,16 @@ test('seven human controls read raw source files through the real application',a
   await expect.poll(async()=> (await get('/api/jobs/'+job.job_id)).status,{timeout:180000}).toBe('SUCCEEDED');
   const report=await get('/api/jobs/'+job.job_id+'/report'),reportPath=join(out,cid+'-'+name+'-report.json');await writeFile(reportPath,JSON.stringify(report,null,2));
   await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();await expect(page.getByRole('button',{name:'Tải báo cáo lượt JSON',exact:true})).toBeVisible();
-  if(report.control_record_report?.protocol==='people-source-join-v1'){
+  if(report.control_record_report?.protocol===protocol){
    await expect(page.getByText('Đối chiếu từng đối tượng · 3',{exact:true})).toBeVisible();
    for(const [ext,label] of [['pdf','PDF'],['xlsx','Excel']]){const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Tải báo cáo '+label,exact:true}).click();await(await pending).saveAs(reportPath.replace('.json','.'+ext));}
    execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.check_training_exports',reportPath],{cwd:'..'});
   }
   await page.reload();await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();await expect(page.getByRole('button',{name:'Tải báo cáo lượt JSON',exact:true})).toBeVisible();
-  const mapped=report.control_record_report?.protocol==='people-source-join-v1';
+  const mapped=report.control_record_report?.protocol===protocol;
   results.push({control_id:cid,assessment_id:aid,job_id:job.job_id,evaluation_id:report.evaluation_id,evidence_ids:report.evidence_ids,
    case:name,expected,actual:report.conclusion,mapped,matched:mapped&&report.conclusion===expected,execution_mode:report.execution_mode,route:`/#view=scope56&assessment=${aid}&control=${cid}&job=${job.job_id}`});
-  await writeFile(join(out,'people-source-proof.json'),JSON.stringify({synthetic:true,results},null,2));
+  await writeFile(join(out,proofFile),JSON.stringify({synthetic:true,results},null,2));
  }
  await writeFile(join(out,'record-matrix-56.json'),JSON.stringify({assessment_id:results[0].assessment_id,exercised_controls:controls.length,results,synthetic:true},null,2));
 });

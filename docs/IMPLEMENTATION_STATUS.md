@@ -1,5 +1,13 @@
 # Trạng thái triển khai
 
+## Nguồn vật lý A.7 · 12/12/2026
+
+PASS cho đối chiếu hồ sơ thử của 13 control còn lại: 39 job/39 khớp thiết kế,
+nguồn XLSX/CSV/DOCX/JSON, PDF/Excel và PostgreSQL đối chiếu được từng tài sản.
+Một lượt có lỗi model và dùng fallback, giữ nguyên dấu vết. A.7.2 đã có luồng
+khắc phục riêng. [Nguồn, mẫu số và lệnh](PHYSICAL_RAW_SOURCE_1212.md).
+Không nhận đã kiểm tra vật lý ngoài hiện trường hoặc hoàn thành toàn văn ISO.
+
 ## Nguồn nhân sự còn lại và chỉ mục chọn công cụ · 12/12/2026
 
 PASS cho adapter nguồn của bảy mã A.6 còn lại trong phạm vi hồ sơ nghiên cứu,
