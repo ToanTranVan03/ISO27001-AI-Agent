@@ -378,6 +378,33 @@ def resume_training_handoff(path):
     return 0
 
 
+def resume_record_handoff(path):
+    """Serve retained source reports without recreating data or running a model."""
+    from urllib.parse import parse_qs,urlsplit
+    from uuid import UUID
+    path=Path(path).resolve();root=(ROOT/'work').resolve()
+    if not path.is_relative_to(root):raise ValueError('Retained receipts must be stored in work/')
+    receipt=json.loads(path.read_text(encoding='utf-8'));retained=receipt.get('retained_record_matrix') or {}
+    if not (receipt.get('passed') is True and receipt.get('test_data_only') is True and receipt.get('database_dropped') is False and retained):
+        raise ValueError('Successful retained synthetic source receipt required')
+    source=conninfo_to_dict(os.environ['DATABASE_URL'])
+    if source.get('host') not in ('localhost','127.0.0.1','::1'):raise ValueError('Local PostgreSQL only')
+    name=receipt['database'];validate_database(name,source['dbname']);directory=root/name
+    port=retained['port'];url=urlsplit(retained['url'])
+    if type(port) is not int or not 1024<=port<=65535 or url.scheme!='http' or url.hostname!='127.0.0.1' or url.port!=port or not directory.is_dir():raise ValueError('Invalid retained port/storage')
+    query=parse_qs(url.fragment);aid=str(UUID(query['assessment'][0]));jid=str(UUID(query['job'][0]));cid=query['control'][0]
+    database_url=make_conninfo(**{**source,'dbname':name})
+    with psycopg.connect(database_url,options='-c default_transaction_read_only=on') as con:
+        row=con.execute('SELECT 1 FROM agent_jobs WHERE job_id=%s AND assessment_id=%s AND control_id=%s AND status=%s',(jid,aid,cid,'SUCCEEDED')).fetchone()
+        if not row:raise ValueError('Retained report identity mismatch')
+        if con.execute("SELECT COUNT(*) FROM agent_jobs WHERE status='RUNNING'").fetchone()[0]:raise ValueError('Do not restart while a retained lab job is running')
+    os.environ.update(DATABASE_URL=database_url,ISO_SOURCE_DBNAME=source['dbname'],ISO_ISOLATED_DIRECTORY=str(directory),
+        ISO_ISOLATED_PORT=str(port),ISO_ISOLATED_TEST='1',ISO_CLEAN_DEMO='0',ISO_A88_REACT_LIVE_READS='0',
+        ISO_A819_REACT_LIVE_READS='0',ISO_MFA_DEMO_ENABLED='0',OLLAMA_MODEL='qwen2.5:7b',OLLAMA_HOST='http://127.0.0.1:11434',
+        INITIAL_ADMIN_USERNAME='release_admin',INITIAL_ADMIN_PASSWORD=secrets.token_urlsafe(24))
+    serve();return 0
+
+
 def resume_a88_handoff(path):
     path = Path(path).resolve()
     root = (ROOT/'work').resolve()
@@ -450,6 +477,7 @@ def main():
     parser.add_argument('--verify-job-retry', action='store_true')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
     parser.add_argument('--resume-training',help='Reopen a retained synthetic interview without recreating data')
+    parser.add_argument('--resume-record-matrix',help='Reopen retained source reports without reseeding or model calls')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
@@ -484,6 +512,8 @@ def main():
         parser.error('Retained record-matrix artifacts must stay under work/')
     if args.resume_training:
         return resume_training_handoff(args.resume_training)
+    if args.resume_record_matrix:
+        return resume_record_handoff(args.resume_record_matrix)
     if args.resume_a88_draft:
         return resume_a88_handoff(args.resume_a88_draft)
     if not args.output:
@@ -577,6 +607,9 @@ def main():
             report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
                 ROOT/'agent_core/operational_sources.py',ROOT/'scripts/a813_source_lab.py',ROOT/'scripts/physical_entry_fixtures.py',
                 ROOT/'backend/remediation.py',ROOT/'backend/remediation_api.py',ROOT/'frontend-react/tests/live-operational-sources.spec.js']})
+        if os.getenv('ISO_PEOPLE_SOURCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'agent_core/people_sources.py',ROOT/'scripts/people_source_fixtures.py',ROOT/'frontend-react/tests/live-people-sources.spec.js']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -658,6 +691,7 @@ def main():
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']
                 if args.record_matrix and env.get('ISO_OPERATIONAL_SOURCE_TRIAL')=='1':specs=['tests/live-operational-sources.spec.js']
+                if args.record_matrix and env.get('ISO_PEOPLE_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']

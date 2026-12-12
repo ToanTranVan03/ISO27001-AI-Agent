@@ -252,6 +252,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
     {job?.status==='SUCCEEDED'&&<button type="button" onClick={open}>Mở báo cáo lượt này</button>}
     {report&&<>
       <ExecutionModeBanner report={report}/>
+      {report.stored_source_counts&&<details><summary>Nguồn đã nộp theo công cụ · chưa đọc nội dung</summary><ul>{Object.entries(report.stored_source_counts).map(([tool,count])=><li key={tool}>{TOOL_LABELS[tool]||tool} · {count} nguồn</li>)}</ul></details>}
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
       {['pdf','xlsx'].map(format=><button key={format} type="button" disabled={busy} onClick={()=>documentReport(format)}>Tải báo cáo {format==='pdf'?'PDF':'Excel'}</button>)}
@@ -262,7 +263,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
         {(report.control_record_report.issues||[]).map((issue,i)=><p key={i}>Cần rà nguồn · {issue}</p>)}
         {report.control_record_report.subjects&&<details open><summary>Đối chiếu từng {controlId==='A.6.3'?'nhân viên':'đối tượng'} · {report.control_record_report.total_subjects}</summary>
           <p>{JSON.stringify(report.control_record_report.counts)}</p>
-          <select aria-label="Lọc kết quả từng nhân viên" value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="all">Tất cả</option>{['Compliant','Non-Compliant','Insufficient Evidence'].map(v=><option key={v} value={v}>{VERDICT_LABELS[v]}</option>)}</select>
+          <select aria-label="Lọc kết quả từng nhân viên" value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="all">Tất cả</option>{['Compliant','Non-Compliant','Partially Compliant','Insufficient Evidence'].map(v=><option key={v} value={v}>{VERDICT_LABELS[v]}</option>)}</select>
           {report.control_record_report.subjects.filter(s=>subjectFilter==='all'||s.conclusion===subjectFilter).map(s=><article key={s.subject_id} className="rounded border p-2"><strong>{s.subject_id} · {VERDICT_LABELS[s.conclusion]}</strong><p>{s.reasons.join(' · ')}</p><p>{s.remediation}</p><details><summary>Nguồn và vị trí dữ liệu</summary><pre>{JSON.stringify(s.evidence,null,2)}</pre>{[...new Set(s.evidence.map(e=>e.evidence_id))].map(id=><button key={id} type="button" disabled={busy} onClick={()=>recordOriginal(id)}>Mở nguồn viện dẫn {id}</button>)}</details></article>)}
         </details>}
         {report.control_record_report.criteria.map(row=><article key={row.criterion_id} className="rounded border border-slate-600 p-2">

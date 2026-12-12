@@ -31,9 +31,11 @@ def test_truncated_json_stays_a_failed_job_and_never_saves_a_conclusion(monkeypa
     from unittest.mock import MagicMock
     class Graph:
         def invoke(self,state):
+            assert state['stored_source_counts']=={'read_configuration':1}
             return graph_builder.ControlEvaluationOutput.model_validate_json('{')
     monkeypatch.setattr(graph_builder,'build_iso_agent_graph',lambda:Graph())
     monkeypatch.setattr(team_api.database,'get_control',lambda cid:{'control_id':cid,'name':'Test','objective':'Test criterion'})
+    monkeypatch.setattr(team_api.database,'evidence_source_index',lambda *a:{'read_configuration':1})
     finish=MagicMock();monkeypatch.setattr(team_api.teamwork,'finish_job',finish)
     team_api.execute_agent_job('job','assessment','A.8.7',True)
     assert finish.call_args.args[1] is None

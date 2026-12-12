@@ -16,7 +16,7 @@ TOOLS = ("read_probe_receipts", "read_inventory", "read_configuration")
 TOOL_DESCRIPTIONS = {
     "read_probe_receipts": "Đọc biên nhận kiểm tra đã lưu.",
     "read_inventory": "Đọc hồ sơ kiểm kê đã lưu.",
-    "read_configuration": "Đọc hồ sơ cấu hình và tài liệu đã lưu.",
+    "read_configuration": "Đọc hồ sơ cấu hình, nhân sự, chính sách, biểu mẫu và tài liệu đã lưu.",
     "live_package_versions": "Đo trực tiếp phiên bản gói Debian.",
     "live_os_configuration": "Đọc trực tiếp thông tin nhận diện hệ điều hành của container.",
     a819_live_reads.TOOL: "Đo trực tiếp phiên bản gói base-files.",
@@ -51,6 +51,9 @@ def select_tool(state, remaining, timeout, *, retry=False):
             "tools": remaining,
             "tool_descriptions": {tool: TOOL_DESCRIPTIONS[tool] for tool in remaining},
             "observations": state.get("react_observations", []),
+            **({"stored_source_counts":state['stored_source_counts'],
+                "source_index_note":"Số nguồn đã nộp có thể đọc theo công cụ; chỉ metadata, chưa đọc nội dung."}
+               if 'stored_source_counts' in state else {}),
             **({"verification_feedback": state["react_feedback"]}
                if state.get("react_feedback") else {}),
             "response_example": {"tool": remaining[0], "reason": "Cần đối chiếu nguồn tiếp theo."},

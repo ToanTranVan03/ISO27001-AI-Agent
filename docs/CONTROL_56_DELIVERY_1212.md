@@ -1,5 +1,11 @@
 # Bàn giao luật hồ sơ 56 control · 12/12/2026
 
+**Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](PEOPLE_RAW_SOURCE_1212.md)
+đã có dữ liệu CSV/DOCX gốc và lượt Qwen thực; cùng A.6.3 thành8/8 mã con người có
+mapper nguồn theo đối tượng trong phạm vi hồ sơ đã định nghĩa. Tính cả A.7.2 và
+A.8.13, có10 mã được bổ sung adapter nguồn riêng sau `9f12b9f`; không tính đây
+là đã hoàn tất adapter mới cho46 mã còn lại hoặc xác thực toàn bộ nội dung ISO.
+
 **Bổ sung sau reader `9f12b9f`:** A.6.3 đã đọc XLSX/CSV gốc cho 50 nhân viên;
 A.7.2 đọc/ghép quyền và nhật ký theo vùng/thời điểm; A.8.13 đối chiếu bytes bản
 sao–khôi phục. Ba chu trình khắc phục có vai trò thử, nguồn mới, đánh giá lại và

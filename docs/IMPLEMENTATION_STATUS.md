@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Nguồn nhân sự còn lại và chỉ mục chọn công cụ · 12/12/2026
+
+PASS cho adapter nguồn của bảy mã A.6 còn lại trong phạm vi hồ sơ nghiên cứu,
+cộng A.6.3 đã có: CSV/DOCX/JSON ghép đúng đối tượng, mốc và hash. Lượt đầu 21 job:
+18 đi qua mapper/khớp, ba A.6.8 chưa đọc nguồn (nhãn cuối khớp19/21); giữ kết quả.
+Thêm metadata số nguồn theo công cụ, không đưa nội dung/đáp án hoặc ép lựa chọn;
+lượt mới A.6.8 khớp3/3 qua mapper, chín HTTP200. Edge tải DOCX đúng hash, reload;
+resume đợt thử không reseed/gọi model. [Mẫu số, giới hạn và lệnh](PEOPLE_RAW_SOURCE_1212.md).
+Nguồn nhân sự chưa được xác thực chuyên môn; nhãn chuyên gia/checklist không đổi.
+
 ## Nguồn A.7.2/A.8.13 và khắc phục · 12/12/2026
 
 PASS trong phạm vi hai phép thử nguồn: quyền/nhật ký CSV mô phỏng và bytes

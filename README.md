@@ -31,6 +31,8 @@ không phải 56 probe thiết bị hoặc xác nhận hoàn thành toàn bộ n
 
 ## Chức năng chính
 
+- **Đối chiếu nguồn gốc theo đối tượng.** [Hồ sơ tám control con người](docs/PEOPLE_RAW_SOURCE_1212.md), [đào tạo 50 nhân viên](docs/A63_RAW_SOURCE_ACCEPTANCE_1212.md), [quyền ra vào và khôi phục dữ liệu](docs/OPERATIONAL_SOURCE_LOOPS_1212.md). Các ca thử giữ rõ phạm vi hồ sơ tổng hợp/lab, không xác nhận chữ ký hoặc hành vi ngoài thực tế.
+
 - **Quản lý hồ sơ theo đợt đánh giá.** Theo dõi doanh nghiệp, tiêu chí và tài sản theo phạm vi từng đợt. Lưu nguồn gốc, phiên bản và SHA-256 của bằng chứng để truy lại khi thẩm định.
 - **Thu và đánh giá bằng chứng bằng ReAct.** Trong LangGraph, Agent chọn công cụ đọc được backend cho phép. Với A.8.8, Agent có thể đọc thêm một lần sau VERIFY nếu kết quả vẫn thiếu bằng chứng, còn ngân sách và có công cụ phù hợp. Báo cáo hiển thị công cụ, thời điểm, mã nguồn và căn cứ kết luận.
 - **Khắc phục có phê duyệt và đo lại.** Chuyên viên duyệt đầu việc, người thực hiện hoặc công cụ lab làm theo kế hoạch. Người xác minh khác người thực hiện sẽ đối chiếu bằng chứng sau thay đổi. Báo cáo trước–sau truy được về cùng hồ sơ.

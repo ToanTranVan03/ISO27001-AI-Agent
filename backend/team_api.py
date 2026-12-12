@@ -382,6 +382,9 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
             'rationale':'','audit_trail':[], 'validated_evidence_ids':[]
         }
         import time
+        if evidence_only:
+            initial['stored_source_counts']=database.evidence_source_index(control_id,assessment_id)
+            initial['audit_trail'].append('PLAN SOURCE INDEX '+json.dumps(initial['stored_source_counts'],sort_keys=True))
         started = time.monotonic()
         result_state = build_iso_agent_graph().invoke(initial)
         if application_rubric_hash:
@@ -460,6 +463,13 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
             except (ValueError,TypeError):pass
             break
     trace_info = summarize_execution_trace(evaluation.get('audit_trail'))
+    source_index=None
+    for event in evaluation.get('audit_trail') or []:
+        if isinstance(event,str) and event.startswith('PLAN SOURCE INDEX '):
+            try:
+                candidate=json.loads(event[len('PLAN SOURCE INDEX '):])
+                if isinstance(candidate,dict) and set(candidate)<={'read_probe_receipts','read_inventory','read_configuration'} and all(type(v) is int and v>=0 for v in candidate.values()):source_index=candidate
+            except (ValueError,TypeError):pass
     return {
         **data,
         **evaluation,
@@ -468,6 +478,7 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         'execution_degraded': trace_info['degraded'],
         'execution_degraded_reason': trace_info['degraded_reason'],
         'react_steps': trace_info['react_steps'],
+        'stored_source_counts':source_index,
         'report_scope': 'ISO/IEC 27001:2022 assessment evidence',
     }
 

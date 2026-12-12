@@ -177,6 +177,16 @@ def list_controls() -> list[dict[str, Any]]:
     ]
 
 
+def evidence_source_index(control_id: str, assessment_id: str) -> dict[str,int]:
+    """Planning metadata only: no evidence content or benchmark labels."""
+    from collections import Counter
+    from agent_core.react_collection import source_tool
+    with get_connection() as connection,connection.cursor() as cursor:
+        cursor.execute('''SELECT evidence_type,source FROM evidence
+            WHERE assessment_id=%s::uuid AND control_id=%s AND is_sample=FALSE''',(assessment_id,control_id))
+        return dict(Counter(source_tool(dict(evidence_type=row[0],source=row[1])) for row in cursor.fetchall()))
+
+
 def collect_evidence(control_id: str, assessment_id: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     with get_connection() as connection:
         with connection.cursor() as cursor:
