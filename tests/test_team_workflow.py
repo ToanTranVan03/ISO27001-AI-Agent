@@ -31,6 +31,18 @@ def test_unauthenticated_progress_rejected():
     assert response.status_code==401
 
 
+@pytest.mark.parametrize('extension',['pdf','xlsx'])
+def test_job_document_export_preserves_campaign_authorization(monkeypatch,extension):
+    from fastapi import HTTPException
+    actor={'user_id':'00000000-0000-0000-0000-000000000002','role':'assessor'}
+    main.app.dependency_overrides[team_api.require_user]=lambda:actor
+    def denied(*args):raise HTTPException(403,'Outside campaign')
+    monkeypatch.setattr(team_api,'job',denied)
+    with TestClient(main.app) as client:
+        response=client.get('/api/jobs/00000000-0000-0000-0000-000000000003/report/'+extension)
+    assert response.status_code==403
+
+
 def test_verify_unknown_id_becomes_insufficient():
     state={
         'control_id':'A.6.1','collected_evidences':[{'evidence_id':'good-1'}],

@@ -216,6 +216,7 @@ def collect_evidence(control_id: str, assessment_id: str | None = None) -> tuple
             "source": row[2],
             "content": row[3],
             "sha256_hash": row[4],
+            "stored_at": row[6].isoformat(),
         }
         for row in rows
         if not real_evidence_exists or not row[5]

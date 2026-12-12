@@ -115,6 +115,15 @@ def node_collect(state: AgentState):
 def node_evaluate(state: AgentState, rubric_override=None):
     from evidence_collectors import a819_live_reads, a88_live_reads
     from agent_core.control_matrix import evaluate as evaluate_records,TRACE as RECORD_TRACE
+    if state.get('control_id')=='A.6.3' and state.get('assessment_id') and rubric_override is None:
+        from agent_core.training_sources import evaluate as evaluate_training
+        training=evaluate_training(state.get('collected_evidences',[]),state['assessment_id'])
+        if training is not None:
+            state.update(control_record_report=training,compliance_status=training['conclusion'],confidence=0.0,
+                         rationale=training['scope'],proposed_evidence_ids=training['evidence_ids'])
+            state['audit_trail'].append(RECORD_TRACE+json.dumps(training,ensure_ascii=False))
+            state['audit_trail'].append('EVALUATE TRAINING SOURCE JOIN; NO LLM CLASSIFICATION')
+            return state
     if state.get('assessment_id') and rubric_override is None:
         from uuid import UUID
         from backend import a8_api
@@ -405,6 +414,19 @@ def evaluate_a88_model(state, rubric_version, rows):
 
 
 def node_verify(state: AgentState):
+    report=state.get('control_record_report',{})
+    if report.get('protocol')=='training-source-join-v1':
+        from collections import Counter
+        subjects=report.get('subjects',[])
+        actual=dict(Counter(s['conclusion'] for s in subjects))
+        if (len({s['subject_id'] for s in subjects})!=len(subjects) or report.get('total_subjects')!=len(subjects)
+                or report.get('counts')!=actual or (state['compliance_status']=='Compliant' and
+                    (report.get('issues') or actual.get('Compliant',0)!=len(subjects) or not subjects))):
+            state['compliance_status']='Insufficient Evidence'
+            report['conclusion']='Insufficient Evidence'
+            report['issues'].append('VERIFY phát hiện tổng hợp không khớp chi tiết đối tượng.')
+            state['audit_trail'].append('VERIFY TRAINING SOURCE TOTALS BLOCKED')
+            state['audit_trail'].append('CONTROL CRITERIA REPORT '+json.dumps(report,ensure_ascii=False))
     if state.get('control_record_report',{}).get('applicability_decision'):
         state['validated_evidence_ids']=[]
         state['audit_trail'].append('VERIFY SCOPE EXCLUSION FROM AUTHORIZED RUNTIME RECORD')

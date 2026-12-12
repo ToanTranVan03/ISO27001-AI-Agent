@@ -555,7 +555,7 @@ def main():
         INITIAL_ADMIN_USERNAME='release_admin',INITIAL_ADMIN_PASSWORD=secrets.token_urlsafe(24),
         ISO_ASSESSOR_PASSWORD=secrets.token_urlsafe(24),ISO_SOURCE_DBNAME=source['dbname'],
         ISO_ISOLATED_DIRECTORY=str(directory),ISO_ISOLATED_PORT=str(port),ISO_ISOLATED_TEST='1',
-        ISO_ISOLATED_DBNAME=name,UI_BASE_URL=f'http://127.0.0.1:{port}')
+        ISO_ISOLATED_DBNAME=name,UI_BASE_URL=f'http://127.0.0.1:{port}',ISO_PYTHON_EXE=sys.executable)
     report=dict(protocol='isolated-real-write-acceptance-v1',checked_at=datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(),
         database=name,test_data_only=True,human_assessment=False,professional_approval=False,
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
@@ -565,7 +565,11 @@ def main():
                 ROOT/'agent_core/control_matrix.py',ROOT/'agent_core/graph_builder.py',ROOT/'backend/database.py',
                 ROOT/'backend/scope56.py',ROOT/'backend/team_api.py',ROOT/'evidence_collectors/control_packages.py',
                 ROOT/'evidence_collectors/source_intake.py',ROOT/'configs/control_record_rules.json',
-                ROOT/'frontend-react/tests/live-control-matrix.spec.js',ROOT/'run_isolated_acceptance.py']}}
+                ROOT/'frontend-react/tests/live-control-matrix.spec.js',ROOT/'run_isolated_acceptance.py',
+                ROOT/'agent_core/training_sources.py',ROOT/'backend/assessment_export.py',
+                ROOT/'scripts/training_source_fixtures.py',ROOT/'scripts/check_training_exports.py',
+                ROOT/'frontend-react/src/AssessmentRunReport.jsx',ROOT/'frontend-react/tests/live-training-sources.spec.js',
+                ROOT/'frontend-react/tests/training-source-repair.js']}}
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -644,6 +648,7 @@ def main():
                 if args.training:specs=['tests/live-training.spec.js']
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
+                if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
@@ -701,7 +706,7 @@ def main():
                     with psycopg.connect(env['DATABASE_URL']) as con:
                         for item in proof['results']:
                             saved=con.execute('SELECT evidence_ids FROM evaluations WHERE evaluation_id=%s AND assessment_id=%s',
-                                              (item['evaluation_id'],proof['assessment_id'])).fetchone()
+                                              (item['evaluation_id'],item.get('assessment_id',proof['assessment_id']))).fetchone()
                             if not saved or item['evidence_id'] not in saved[0]:
                                 raise ValueError('Record report does not match PostgreSQL evidence_ids')
                     report['record_matrix']={'controls':proof['exercised_controls'],'postgres_citations_match':True,
@@ -832,7 +837,7 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
-                         'record-matrix-56.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
+                         'record-matrix-56.json','training-source-proof.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
                          'collection-steps.png','collection-steps.txt',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',

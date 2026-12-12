@@ -169,6 +169,7 @@ function PackageCatalogReport({report}) {
 }
 
 export default function AssessmentRunReport({jobId,assessmentId,controlId,request,onOpenFinding,onOpenJob}) {
+  const [subjectFilter,setSubjectFilter]=useState('all');
   const [job,setJob]=useState(null),[report,setReport]=useState(null),[error,setError]=useState('');
   const [link,setLink]=useState(null),[busy,setBusy]=useState(false);
   const remediationPath=`/api/assessments/${assessmentId}/remediation/react-runs/${jobId}`;
@@ -214,12 +215,19 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  async function documentReport(format){
+    setBusy(true);setError('');
+    try{const data=await request(`/api/jobs/${jobId}/report/${format}`,{responseType:'blob'});
+      const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=`assessment-${jobId}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch(e){setError(e.message);}finally{setBusy(false);}
+  }
   async function recordOriginal(evidenceId){
     setBusy(true);setError('');
     try{
       const blob=await request(`/api/assessments/${assessmentId}/enterprise/scope56/controls/${controlId}/sources/${encodeURIComponent(evidenceId)}/original`,{responseType:'blob'});
       const url=URL.createObjectURL(blob),a=document.createElement('a');
-      a.href=url;a.download=evidenceId+'-original.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const reference=report?.control_record_report?.subjects?.flatMap(s=>s.evidence||[]).find(e=>e.evidence_id===evidenceId);
+      a.href=url;a.download=reference?.file?.replace(/[^\p{L}\p{N}_.-]/gu,'_')||evidenceId+'-original.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     }catch(e){setError(e.message);}finally{setBusy(false);}
   }
   async function retry(){
@@ -246,9 +254,17 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
       <ExecutionModeBanner report={report}/>
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
+      {['pdf','xlsx'].map(format=><button key={format} type="button" disabled={busy} onClick={()=>documentReport(format)}>Tải báo cáo {format==='pdf'?'PDF':'Excel'}</button>)}
       {report.control_record_report&&<section aria-label="Kết quả đối chiếu hồ sơ có cấu trúc" className="space-y-2">
         <h4>Đối chiếu hồ sơ · {report.control_record_report.protocol}</h4>
         <p>{report.control_record_report.scope} · {report.control_record_report.synthetic?'Dữ liệu mô phỏng':'Hồ sơ được nộp, chưa xác thực nguồn gốc chuyên gia'}</p>
+        {report.control_record_report.policy_reference&&<details><summary>Chính sách và ngưỡng đối chiếu</summary><pre>{JSON.stringify(report.control_record_report.policy_reference,null,2)}</pre></details>}
+        {(report.control_record_report.issues||[]).map((issue,i)=><p key={i}>Cần rà nguồn · {issue}</p>)}
+        {report.control_record_report.subjects&&<details open><summary>Đối chiếu từng nhân viên · {report.control_record_report.total_subjects}</summary>
+          <p>{JSON.stringify(report.control_record_report.counts)}</p>
+          <select aria-label="Lọc kết quả từng nhân viên" value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="all">Tất cả</option>{['Compliant','Non-Compliant','Insufficient Evidence'].map(v=><option key={v} value={v}>{VERDICT_LABELS[v]}</option>)}</select>
+          {report.control_record_report.subjects.filter(s=>subjectFilter==='all'||s.conclusion===subjectFilter).map(s=><article key={s.subject_id} className="rounded border p-2"><strong>{s.subject_id} · {VERDICT_LABELS[s.conclusion]}</strong><p>{s.reasons.join(' · ')}</p><p>{s.remediation}</p><details><summary>Nguồn và vị trí dữ liệu</summary><pre>{JSON.stringify(s.evidence,null,2)}</pre>{[...new Set(s.evidence.map(e=>e.evidence_id))].map(id=><button key={id} type="button" disabled={busy} onClick={()=>recordOriginal(id)}>Mở nguồn viện dẫn {id}</button>)}</details></article>)}
+        </details>}
         {report.control_record_report.criteria.map(row=><article key={row.criterion_id} className="rounded border border-slate-600 p-2">
           <h5>{row.description} · {VERDICT_LABELS[row.conclusion]}</h5>
           <p>{row.rationale}</p><p>Còn thiếu: {row.missing_evidence.join(' · ')||'Không thiếu trường theo hợp đồng hồ sơ'}</p>

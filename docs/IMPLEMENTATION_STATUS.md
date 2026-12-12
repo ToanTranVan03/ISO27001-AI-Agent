@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## A.6.3 · nguồn gốc và bổ sung chứng từ · 12/12/2026
+
+PASS trong phạm vi đối chiếu hồ sơ thử: XLSX 50 nhân viên + CSV + chính sách JSON,
+bảy tình huống trên React/Qwen thật khớp 7/7; bổ sung ba chứng từ trên cùng đợt
+đưa 47 lên 50 hồ sơ hợp lệ. Tám lượt/24 HTTP 200, PDF/Excel khớp 50 mã, SoA truy
+được vai trò thẩm định/quyết định. Toàn control vẫn chưa đủ minh chứng bài kiểm tra;
+không nâng AC06 hoặc tính nhãn chuyên gia. [Biên bản và lệnh](A63_RAW_SOURCE_ACCEPTANCE_1212.md).
+Giai đoạn reader/agent/report IN_PROGRESS cho phạm vi 56: mapper nguồn đào tạo
+đã chạy; không gọi đây là hoàn tất ánh xạ nghiệp vụ nguồn gốc cho cả 56 control.
+
 ## Ma trận 56 · nền đối chiếu hồ sơ
 
 IN_PROGRESS — đã đăng ký 56 profile luật nghiệp vụ trên hồ sơ có cấu trúc, chưa thay probe endpoint. Đồng bộ A.7.5 và nhãn tự động hóa; giữ khai báo cũ và lịch sử DB. Nhóm nền 77 test đạt; xem [hợp đồng và giới hạn](CONTROL_RECORD_RULES_56.md). Chưa đổi AC, chuyên gia, zlib1g hoặc SoA đợt chính.

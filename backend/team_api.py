@@ -16,6 +16,7 @@ from psycopg.types.json import Jsonb
 from backend import database, teamwork
 from evidence_collectors.document_parser import extract_document_text
 
+
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix='/api')
 executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='iso-agent')
@@ -469,6 +470,17 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         'react_steps': trace_info['react_steps'],
         'report_scope': 'ISO/IEC 27001:2022 assessment evidence',
     }
+
+
+@router.get('/jobs/{job_id}/report/{format}')
+def download_job_report(job_id:UUID,format:Literal['pdf','xlsx'],user:dict=Depends(require_user)):
+    from fastapi.responses import Response
+    from backend import assessment_export
+    report=job_report(job_id,user)
+    try:raw=getattr(assessment_export,format)(report)
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+    return Response(raw,media_type='application/pdf' if format=='pdf' else 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    headers={'Content-Disposition':f'attachment; filename="assessment-{job_id}.{format}"'})
 
 
 @router.post('/jobs/{job_id}/retry', status_code=202)

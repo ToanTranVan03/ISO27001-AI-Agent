@@ -37,7 +37,7 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
     declared_synthetic=False
     if extension=='.json':
         document=json.loads(text)
-        declared_synthetic=isinstance(document,dict) and document.get('protocol')=='control-record-evidence-v1' and document.get('is_synthetic') is True
+        declared_synthetic=isinstance(document,dict) and (document.get('protocol')=='control-record-evidence-v1' or document.get('evidence_schema')=='training-policy-v1') and document.get('is_synthetic') is True
     raw_hash=hashlib.sha256(raw).hexdigest()
     from evidence_collectors.located_reader import read_locations
     locations=read_locations(filename,raw)
