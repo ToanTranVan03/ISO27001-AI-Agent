@@ -21,7 +21,7 @@ test('domain controls read raw source files through the real application',async(
  for(const [ci,cid] of controls.entries())for(const [index,[name,expected]] of cases.entries()){
   const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · '+cid+' '+index,sector:'Lab',contact:'Synthetic test role',data_classification:'synthetic_development',campaign:{name:'Domain sources '+ci+' '+index,isms_scope:'Synthetic source records; not production or real physical/VM execution'}}});expect(created.status()).toBe(201);
   const aid=(await created.json()).campaign.assessment_id,folder=join(out,cid+'-'+name);
-  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
+  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',process.env.ISO_NEW_DOMAIN_TRIAL==='1'?'scripts.new_domain_source_fixtures':fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
   await page.goto(`/?people=${aid}#view=scope56&assessment=${aid}&control=${cid}`);
   for(const file of await readdir(folder)){
    await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill(technical?'DỮ LIỆU THỬ · configuration export JSON/XLSX/DOCX, not an actual VM or technical probe':physical?'DỮ LIỆU THỬ · inspection XLSX/CSV/DOCX, not an on-site physical inspection':'DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');

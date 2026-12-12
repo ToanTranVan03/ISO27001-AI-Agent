@@ -19,7 +19,9 @@ def table(wrapper: dict) -> list:
         if not ordered:continue
         header=rows[ordered[0]]
         aliases={'ma_nhan_vien':'employee_id','he_thong':'system_id','ky_danh_gia':'period','trang_thai':'status',
-                 'diem':'score','hoan_thanh_luc':'completed_at','het_han_luc':'expires_at','tong_so':'total','so_hoan_thanh':'completed'}
+                 'diem':'score','hoan_thanh_luc':'completed_at','het_han_luc':'expires_at','tong_so':'total','so_hoan_thanh':'completed',
+                 'staff_id':'employee_id','employee_code':'employee_id','system':'system_id','assessment_period':'period',
+                 'course_status':'status','training_score':'score','completion_time':'completed_at','expiry_time':'expires_at'}
         def name(value):
             key=''.join(c for c in unicodedata.normalize('NFD',str(value).strip().lower()) if not unicodedata.combining(c)).replace('đ','d').replace(' ','_')
             return aliases.get(key,key)
@@ -32,7 +34,11 @@ def table(wrapper: dict) -> list:
 
 
 def instant(value) -> datetime:
-    t=datetime.fromisoformat(str(value))
+    import re
+    raw=str(value)
+    # Only year-first slash dates are unambiguous. Never guess a locale or timezone.
+    if re.match(r'^\d{4}/\d{2}/\d{2}[ T]',raw):raw=raw[:10].replace('/','-')+raw[10:]
+    t=datetime.fromisoformat(raw)
     if t.tzinfo is None:raise ValueError('Thời gian phải có múi giờ')
     return t
 

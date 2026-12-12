@@ -1,5 +1,12 @@
 # Trạng thái triển khai
 
+## Kiểm định dữ liệu mới và website · 12/12/2026
+
+IN_PROGRESS toàn đợt. Đã sửa header/ngày nguồn mới,32 bài nguồn mới cùng sáu
+ca COSMOS qua graph đạt;30 job Qwen/Edge/PG bộ phát triển khớp30/30 nhưng không
+coi là held-out. Bộ website sáu nhóm đạt năm, đang truy batch trước khi chốt.
+[Phạm vi, lỗi và lệnh](SYSTEM_VALIDATION_1212.md). Không thay checklist/chuyên gia.
+
 ## Hậu kiểm tiêu chí nhân sự · 12/12/2026
 
 Sửa tên nguồn bị dùng làm tên tiêu chí và trường hợp roster sai kỳ còn hiện
