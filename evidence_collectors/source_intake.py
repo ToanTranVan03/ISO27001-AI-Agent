@@ -34,6 +34,10 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
     if extension=='.json':
         try:json.loads(text)
         except ValueError as exc:raise ValueError('Tệp JSON sai cú pháp.') from exc
+    declared_synthetic=False
+    if extension=='.json':
+        document=json.loads(text)
+        declared_synthetic=isinstance(document,dict) and document.get('protocol')=='control-record-evidence-v1' and document.get('is_synthetic') is True
     raw_hash=hashlib.sha256(raw).hexdigest()
     payload=dict(source_kind='USER_PROVIDED_WEB_SOURCE',control_id=control_id,file=filename,
         origin=origin,observed_at=observed_at,note=note,content=text,provenance_verified=False,
@@ -42,7 +46,7 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
     identity=f'{aid}:{control_id}:{evidence_type}:{raw_hash}:{content}'
     return dict(evidence_id='WEB-'+hashlib.sha256(identity.encode()).hexdigest()[:32],
         evidence_type=evidence_type,source=f'upload-source://{control_id}/{filename}',
-        extracted_text=content,sha256_hash=raw_hash,observed_at=observed_at)
+        extracted_text=content,sha256_hash=raw_hash,observed_at=observed_at,is_synthetic=declared_synthetic)
 
 
 def original_path(assessment_id,digest):

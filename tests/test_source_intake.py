@@ -33,6 +33,13 @@ def test_identity_changes_with_bytes_metadata_and_campaign_but_retries_reuse_ide
         assert prepare(**change)['evidence_id']!=first['evidence_id']
 
 
+def test_record_protocol_keeps_synthetic_declaration():
+    raw=json.dumps({'protocol':'control-record-evidence-v1','is_synthetic':True,
+                    'origin_reference':'Synthetic engineering fixture; not an operational record'}).encode()
+    assert prepare(filename='record.json',raw=raw)['is_synthetic'] is True
+    assert prepare()['is_synthetic'] is False
+
+
 @pytest.mark.parametrize('change',[
     {'filename':'../x.log'},{'filename':'folder\\x.log'},{'filename':'_REQUIRED.md'},
     {'filename':'x.exe'},{'raw':b'x'},{'raw':b'f'*200},{'raw':b'\x00'+TEXT},

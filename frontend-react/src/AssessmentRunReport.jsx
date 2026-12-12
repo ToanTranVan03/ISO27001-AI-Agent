@@ -9,6 +9,8 @@ const VERDICT_LABELS={
   Compliant:'Đạt',
   'Non-Compliant':'Không đạt',
   'Insufficient Evidence':'Chưa đủ bằng chứng',
+  'Partially Compliant':'Tuân thủ một phần',
+  'Not Applicable':'Không áp dụng',
 };
 const BLOCK_REASONS={
   criterion_citation_mismatch:'Viện dẫn không khớp với nguồn của tiêu chí.',
@@ -212,6 +214,14 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  async function recordOriginal(evidenceId){
+    setBusy(true);setError('');
+    try{
+      const blob=await request(`/api/assessments/${assessmentId}/enterprise/scope56/controls/${controlId}/sources/${encodeURIComponent(evidenceId)}/original`,{responseType:'blob'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=evidenceId+'-original.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch(e){setError(e.message);}finally{setBusy(false);}
+  }
   async function retry(){
     setBusy(true);
     setError('');
@@ -236,6 +246,17 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
       <ExecutionModeBanner report={report}/>
       <p>{report.conclusion==='Insufficient Evidence'?'Chưa đủ bằng chứng':report.conclusion} · {report.rationale}</p>
       <button type="button" onClick={download}>Tải báo cáo lượt JSON</button>
+      {report.control_record_report&&<section aria-label="Kết quả đối chiếu hồ sơ có cấu trúc" className="space-y-2">
+        <h4>Đối chiếu hồ sơ · {report.control_record_report.protocol}</h4>
+        <p>{report.control_record_report.scope} · {report.control_record_report.synthetic?'Dữ liệu mô phỏng':'Hồ sơ được nộp, chưa xác thực nguồn gốc chuyên gia'}</p>
+        {report.control_record_report.criteria.map(row=><article key={row.criterion_id} className="rounded border border-slate-600 p-2">
+          <h5>{row.description} · {VERDICT_LABELS[row.conclusion]}</h5>
+          <p>{row.rationale}</p><p>Còn thiếu: {row.missing_evidence.join(' · ')||'Không thiếu trường theo hợp đồng hồ sơ'}</p>
+          <p>Khắc phục: {row.remediation}</p>
+          <details><summary>Mở trường dữ liệu và mã nguồn đối chiếu</summary><pre className="overflow-auto whitespace-pre-wrap">{JSON.stringify(row.observations,null,2)}</pre></details>
+          {[...new Set(row.observations.map(o=>o.evidence_id))].map(id=><button key={id} type="button" disabled={busy} onClick={()=>recordOriginal(id)} className="rounded border p-2">Mở nguồn viện dẫn {id}</button>)}
+        </article>)}
+      </section>}
       {report.criterion_report&&<CriterionReport report={report.criterion_report}/>}
       {report.package_catalog_report&&<PackageCatalogReport report={report.package_catalog_report}/>}
       {controlId==='A.8.8'&&!report.criterion_report&&<p>Lượt này lưu kết luận cấp control.</p>}

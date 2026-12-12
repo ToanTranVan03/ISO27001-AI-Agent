@@ -63,6 +63,7 @@ class AgentState(TypedDict):
     react_recheck: NotRequired[bool]
     criterion_report: NotRequired[dict[str, Any]]
     evaluation_criterion: NotRequired[str]
+    control_record_report: NotRequired[dict[str, Any]]
 
 # ==========================================
 # 2. ĐỊNH NGHĨA CÁC NODE
@@ -113,6 +114,23 @@ def node_collect(state: AgentState):
 
 def node_evaluate(state: AgentState, rubric_override=None):
     from evidence_collectors import a819_live_reads, a88_live_reads
+    from agent_core.control_matrix import evaluate as evaluate_records,TRACE as RECORD_TRACE
+    if state.get('assessment_id') and rubric_override is None:
+        from uuid import UUID
+        from backend import a8_api
+        decision=None
+        try:
+            path=a8_api.STORE/str(UUID(str(state['assessment_id'])))/'settings'/'scope56-decisions.json'
+            if path.exists():
+                decision=next((r for r in reversed(json.loads(path.read_text(encoding='utf-8'))) if r.get('control_id')==state['control_id']),None)
+        except (ValueError,TypeError,OSError):pass
+        report=evaluate_records(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'],decision=decision)
+        if report is not None:
+            state.update(control_record_report=report,compliance_status=report['conclusion'],confidence=0.0,
+                         rationale=report['scope'],proposed_evidence_ids=report['evidence_ids'])
+            state['audit_trail'].append(RECORD_TRACE+json.dumps(report,ensure_ascii=False))
+            state['audit_trail'].append('EVALUATE REGISTERED RECORD RULES; NO LLM CLASSIFICATION')
+            return state
 
     if (state.get("source_mode") == "user_evidence_only" and state.get("react_enabled")
             and state.get("assessment_id") == a88_live_reads.ASSESSMENT
@@ -145,7 +163,6 @@ def node_evaluate(state: AgentState, rubric_override=None):
         state['audit_trail'].append('EVALUATE (SHARED COMPANY RULES; NO LLM CLASSIFICATION)')
         return state
     import re
-    import json
     import os
     logging.getLogger(__name__).info("Evaluating evidence and rubric with configured model")
 
@@ -388,6 +405,10 @@ def evaluate_a88_model(state, rubric_version, rows):
 
 
 def node_verify(state: AgentState):
+    if state.get('control_record_report',{}).get('applicability_decision'):
+        state['validated_evidence_ids']=[]
+        state['audit_trail'].append('VERIFY SCOPE EXCLUSION FROM AUTHORIZED RUNTIME RECORD')
+        return state
     # Only keep citations present in the evidence collected for this evaluation.
     available = {ev['evidence_id'] for ev in state['collected_evidences']}
     proposed = state.get('proposed_evidence_ids', [])

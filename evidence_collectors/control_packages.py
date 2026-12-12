@@ -107,11 +107,14 @@ def store(assessment_id,control_id,user_id,packet,*,origin="USER_PROVIDED_PACKAG
         row=cur.fetchone()
         if not row or row[0]=='RUNNING':raise ValueError('Control không tồn tại hoặc đang đánh giá.')
         for item in packet['items']:
+            from agent_core.control_matrix import unpack
+            record=unpack({'content':item['extracted_text']})
+            synthetic=item.get('is_synthetic') is True or bool(record and record.get('is_synthetic') is True)
             cur.execute('''INSERT INTO evidence(evidence_id,control_id,evidence_type,source,extracted_text,sha256_hash,
                 assessment_id,uploaded_by,is_sample,is_synthetic,evidence_origin)
-                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,FALSE,FALSE,%s)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,FALSE,%s,%s)
                 ON CONFLICT(evidence_id) DO NOTHING RETURNING evidence_id''',
-                (item['evidence_id'],control_id,item['evidence_type'],item['source'],item['extracted_text'],item['sha256_hash'],assessment_id,user_id,origin))
+                (item['evidence_id'],control_id,item['evidence_type'],item['source'],item['extracted_text'],item['sha256_hash'],assessment_id,user_id,synthetic,'CONTROL_RECORD_SYNTHETIC' if synthetic else origin))
             if cur.fetchone():
                 inserted.append(item['evidence_id']);log_event(cur,assessment_id,control_id,user_id,'PACKAGE_EVIDENCE_COLLECTED',{'evidence_id':item['evidence_id']})
             else:reused.append(item['evidence_id'])

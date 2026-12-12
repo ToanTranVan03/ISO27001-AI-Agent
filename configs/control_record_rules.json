@@ -312,7 +312,7 @@
         "remediation": "Rà nguồn identified_hazard_ids, căn cứ mitigated_hazard_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "environment_test_at",
         "right": "inspection_due_at",
         "policy": false,
@@ -462,7 +462,7 @@
         "remediation": "Rà nguồn tested_autonomy_minutes, căn cứ required_autonomy_minutes, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "utility_maintenance_at",
         "right": "utility_due_at",
         "policy": false,
@@ -512,7 +512,7 @@
         "remediation": "Rà nguồn due_maintenance_asset_ids, căn cứ maintained_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "maintenance_completed_at",
         "right": "maintenance_due_at",
         "policy": false,
@@ -587,7 +587,7 @@
         "remediation": "Rà nguồn observed_privileged_grants, căn cứ approved_privileged_grants, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "privilege_review_at",
         "right": "privilege_review_due_at",
         "policy": false,
@@ -612,7 +612,7 @@
         "remediation": "Rà nguồn observed_access_pairs, căn cứ authorized_access_pairs, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "access_review_at",
         "right": "access_review_due_at",
         "policy": false,
@@ -712,7 +712,7 @@
         "remediation": "Rà nguồn in_scope_endpoint_ids, căn cứ active_protection_endpoint_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "signature_updated_at",
         "right": "signature_expiry_at",
         "policy": false,
@@ -1137,7 +1137,7 @@
         "remediation": "Rà nguồn observed_crypto_suites, căn cứ approved_crypto_suites, xử lý chênh lệch và nộp phép đo mới đúng đích."
       },
       {
-        "op": "before",
+        "op": "fresh",
         "left": "key_rotated_at",
         "right": "key_rotation_due_at",
         "policy": false,

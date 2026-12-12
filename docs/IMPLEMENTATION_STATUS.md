@@ -513,3 +513,21 @@ Hạn thời gian vòng thu là **35 giây**. Trace lưu mốc sự kiện và t
 Lượt mặc định chạy đúng một lần qua luồng người dùng trên Edge và giữ nguyên prompt, hạn mức và rubric. Hai DB thử đã dọn và số bản ghi DB gốc được giữ nguyên. Bản đối chiếu mở cục bộ tại `work/post-verify-20261205/doi-chieu-edge.html`, kèm `a88-default-confirmation-report.json`, `a88-after-verify-report.json` và hai ảnh Edge gốc. Lượt có hướng dẫn chỉ dùng để minh họa nhánh quay lại. [Kịch bản và đường bấm](CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
 
 **Cách ly kho:** kiểm gói và chế độ thử/thật trước khi lưu bản sao CSV vào kho đã có. Lệnh dùng sai chế độ bị chặn, không thêm tệp hoặc đổi ledger trong kho. Có kiểm thử so sánh toàn bộ tệp trước–sau cho tình huống này.
+# Tích hợp luật hồ sơ 56 control · 12/12/2026
+
+Nền `2c7cd98` sau nền rà `de89f34`. **IN_PROGRESS** cho phần đánh giá toàn control;
+đã nối registry vào LangGraph chính, tiếp nhận và lưu nguồn có nhãn mô phỏng,
+JSON/React từng tiêu chí, tải bản gốc, mẫu trống và độ phủ ba nhóm. Kiểm đúng đợt,
+đích, hiệu lực chính sách tại thời điểm đo, SHA-256, trường thiếu và mâu thuẫn;
+Không áp dụng chỉ đến từ quyết định runtime. Giữ evaluator A.5 và các ca chuyên sâu cũ.
+
+Kiểm mới: full working tree **1014 Python đạt/8 PostgreSQL skip** trước khi bổ sung
+test ghi transport; PostgreSQL chạy riêng **8/8** (`work/pg-control-record-final`),
+JavaScript **28/28**, lint/build, Ruff và mypy 38 tệp đạt. Runner HTTP/graph/PG kiểm
+**56/56** bộ hồ sơ; Edge ba nhóm có thẩm định thử riêng, quyết định và SoA dự thảo.
+Qwen thật ba nhóm có **9 HTTP 200**, chỉ chọn công cụ; kết luận hồ sơ do luật thực
+thi, không gán nhãn mô hình. Biên nhận, hash, log và mật khẩu lab ở work, ngoài Git.
+
+Đây là 56 profile đối chiếu hồ sơ, không phải 56 probe, kiểm vật lý hoặc nghiệm thu
+ISO hoàn chỉnh. Probe Docker đại diện vẫn18; AC giữ11/15, chuyên gia AC06 0/27,
+A.8.8 0/2; không đóng zlib1g hoặc duyệt SoA chính. Xem [hợp đồng và giới hạn](CONTROL_RECORD_RULES_56.md).

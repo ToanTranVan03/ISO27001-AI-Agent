@@ -452,6 +452,12 @@ def job_report(job_id: UUID, user: dict = Depends(require_user)):
         if package_report:
             evaluation = {**evaluation, 'package_catalog_report': package_report}
     from agent_core.react_trace import summarize_execution_trace
+    from agent_core.control_matrix import TRACE as RECORD_TRACE
+    for event in reversed(evaluation.get('audit_trail') or []):
+        if isinstance(event,str) and event.startswith(RECORD_TRACE):
+            try:evaluation={**evaluation,'control_record_report':json.loads(event[len(RECORD_TRACE):])}
+            except (ValueError,TypeError):pass
+            break
     trace_info = summarize_execution_trace(evaluation.get('audit_trail'))
     return {
         **data,

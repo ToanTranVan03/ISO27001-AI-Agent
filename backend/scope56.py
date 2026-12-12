@@ -1,6 +1,7 @@
 """Full 56-control project scope, keeping experiment evidence separate from formal conclusions."""
 from collections import Counter
 import json
+import os
 from pathlib import Path
 from agent_core.a8_assessment import catalog as a8_catalog, digest
 from backend.review_criteria import current as criteria_review_current
@@ -16,6 +17,8 @@ def scope_rubric_hash(controls):
 
 
 def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,approvals=None,rubric_approvals=None):
+    from agent_core.control_matrix import profiles
+    record_profiles=profiles()
     controls=json.loads(CATALOG.read_text(encoding='utf-8'))
     rubric_hash=scope_rubric_hash(controls)
     rubric_approval=next((r for r in reversed(rubric_approvals or []) if r['rubric_sha256']==rubric_hash),None)
@@ -38,8 +41,15 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
             latest_evaluation_id=current.get('latest_evaluation_id'),
             experiment_results=(studies or {}).get(cid,[]),applicability=decision)
         row['evidence_package_supported']=True
+        row['record_evaluation_profile']=record_profiles[cid]
+        if os.getenv('ISO_ISOLATED_TEST')=='1':
+            # Explicit laboratory uploads remain synthetic; production intake counts do not change.
+            lab_records=[e for e in row['evidence'] if e.get('evidence_origin')=='CONTROL_RECORD_SYNTHETIC']
+        else:lab_records=[]
         row['explicit_source_count']=sum(e.get('is_synthetic') is False or e.get('source','').startswith('a8-capture://') for e in row['evidence'])
-        explicit=[e for e in row['evidence'] if e.get('is_synthetic') is False or e.get('source','').startswith('a8-capture://')]
+        explicit=[e for e in row['evidence'] if e.get('is_synthetic') is False or e.get('source','').startswith('a8-capture://')]+lab_records
+        row['record_lab_source_count']=len(lab_records)
+        row['explicit_source_count']+=len(lab_records)
         row['source_quality_issues']=[dict(evidence_id=e['evidence_id'],**e['source_quality']) for e in explicit if e.get('source_quality',{}).get('usable') is False]
         row['usable_source_count']=sum(e.get('source_quality',{}).get('usable') is not False for e in explicit)
         row['review_token']=digest({'control_id':cid,'latest_evaluation_id':row['latest_evaluation_id'],
@@ -101,6 +111,16 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
     result=dict(assessment_id=str(assessment_id),scope_total=len(records),priority_count=len(priority),rubric_sha256=rubric_hash,rubric_approval=rubric_approval,
         pillars=dict(Counter(r['pillar'] for r in records)),support_summary=dict(Counter(r['support_stage'] for r in records)),
         conclusion_summary=dict(Counter(r['conclusion'] for r in records)),controls=records,soa=soa)
+    result['software_coverage']={
+        'meaning':'Độ phủ chức năng đối chiếu hồ sơ; không phải tỷ lệ tuân thủ hoặc xác nhận toàn control.',
+        'groups':[{ 'group':group,'total':len(items),'record_rule_profiles':len(items),
+            'representative_lab_probes':sum(r['priority_a8'] for r in items),
+            'controls_with_synthetic_sources':sum(any(e.get('is_synthetic') is True for e in r['evidence']) for r in items),
+            'controls_with_operational_submissions':sum(any(e.get('is_synthetic') is False for e in r['evidence']) for r in items),
+            'current_human_reviews':sum(r['human_review_current'] for r in items)}
+            for group in ('A.6','A.7','A.8')
+            for items in [[r for r in records if r['control_id'].startswith(group+'.')]]],
+    }
     result['acceptance']=dict(
         total_controls=len(records),rubric_approved=bool(rubric_approval),
         applicability_recorded=sum(r['applicability'] is not None for r in records),

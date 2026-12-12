@@ -9,6 +9,10 @@ def test_scope_and_soa_cover_56_without_fake_conclusions():
     assert all(r['conclusion']=='Chưa đánh giá' for r in report['controls'])
     assert all(e['applicable'] is None for e in report['soa']['entries'])
     assert report['soa']['approval']=='DRAFT_NOT_APPROVED'
+    coverage=report['software_coverage']['groups']
+    assert [(g['group'],g['record_rule_profiles'],g['representative_lab_probes']) for g in coverage]==[
+        ('A.6',8,0),('A.7',14,0),('A.8',34,18)]
+    assert all(g['controls_with_operational_submissions']==0 for g in coverage)
 
 
 def test_experiment_pass_is_not_promoted_to_formal_conclusion():
