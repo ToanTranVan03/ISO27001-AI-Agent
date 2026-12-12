@@ -16,8 +16,11 @@ FIXTURES=[ROOT/'frontend-react/tests'/name for name in
 def summarize(path: Path):
     from backend.interview_scenarios import feedback, scenario
     raw=path.read_bytes();data=json.loads(raw);groups={};ids=set()
+    def known_hashes(p):
+        canonical=p.read_bytes().replace(b'\r\n',b'\n')
+        return {sha256(canonical).hexdigest(),sha256(canonical.replace(b'\n',b'\r\n')).hexdigest()}
     fixtures=[json.loads(p.read_bytes()) for p in FIXTURES
-              if sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==data['fixture_sha256']]
+              if data['fixture_sha256'] in known_hashes(p)]
     if len(fixtures)!=1:raise ValueError('Unknown locked synthetic fixture hash')
     expected_rows={r['id']:r for r in fixtures[0]['cases']}
     for row in data['rows']:
@@ -64,7 +67,7 @@ def summarize(path: Path):
                     group['qwen_cited_compared']+=1;group['qwen_cited_match']+=expected is True
     return dict(protocol='awareness-topics-observation-v1',source_sha256=sha256(raw).hexdigest(),
         fixture_sha256=data['fixture_sha256'],fixture_rows=len(expected_rows),completed_rows=len(ids),
-        fixture_hash_scope='UTF-8 bytes with CRLF normalized to LF',
+        fixture_hash_scope='Recorded original SHA retained; exact known LF or CRLF fixture bytes verified',
         heuristic_replay_source_sha256=sha256((ROOT/'backend/interview_scenarios.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
         synthetic=True,expert_labels=0,groups=groups,
         interpretation='Qwen cited comparisons only measure proposed present labels with literal quotes. '

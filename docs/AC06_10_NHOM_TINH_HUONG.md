@@ -46,6 +46,10 @@ Hai bộ câu trả lời/nhãn thiết kế nằm trong `frontend-react/tests/t
 runner chỉ gửi câu hỏi, câu trả lời và rubric công bố cho Qwen, không gửi nhãn thiết kế.
 Dùng thư mục đầu ra mới mỗi lần.
 
+Hash phiếu thử lịch sử giữ nguyên byte gốc. Bộ đối chiếu kiểm đúng một trong hai dạng
+LF/CRLF của cùng fixture đã lưu để bản clone Linux đọc được biên nhận Windows; không
+chấp nhận thay câu trả lời, mã dòng, nhãn thiết kế hoặc question dưới danh nghĩa đổi xuống dòng.
+
 ```powershell
 $env:ISO_PLAYWRIGHT_CHANNEL='msedge'
 $env:ISO_CLEAN_DEMO_MODEL='qwen2.5:7b'

@@ -23,5 +23,9 @@ def test_missing_quote_is_not_absent_and_false_quote_not_compared(tmp_path,monke
     assert data['expert_labels']==0 and 'neutral' in page(data)
     fixture.write_bytes(fixture.read_bytes().replace(b'\n',b'\r\n'))
     assert summarize(p)['fixture_sha256']==digest
+    historical_digest=sha256(fixture.read_bytes()).hexdigest()
+    fixture.write_bytes(fixture.read_bytes().replace(b'\r\n',b'\n'))
+    p.write_text(json.dumps(dict(fixture_sha256=historical_digest,rows=[row])),encoding='utf-8')
+    assert summarize(p)['fixture_sha256']==historical_digest
     p.write_text(json.dumps(dict(fixture_sha256=digest,rows=[row,row])),encoding='utf-8')
     with pytest.raises(ValueError,match='Duplicate'):summarize(p)
