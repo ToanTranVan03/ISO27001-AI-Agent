@@ -9,7 +9,7 @@ const outcomes=[
  {id:'Insufficient Evidence',label:'Chưa đủ bằng chứng',icon:FileQuestion,tone:'border-sky-400/40 bg-sky-400/10 text-sky-200'},
 ];
 const pending={label:'Chưa có kết luận hiện hành',icon:FileQuestion,tone:'border-slate-600 bg-slate-800 text-slate-300'};
-function outcome(status){if(status==='RUNNING')return {...pending,label:'Agent đang kiểm tra'};if(status==='ERROR')return {...pending,label:'Lỗi thực thi · chưa kết luận'};return outcomes.find(x=>x.id===status)||pending;}
+function outcome(status){if(status==='RUNNING')return {...pending,label:'Agent đang kiểm tra'};if(status==='STALE')return {...pending,label:'Nguồn đã đổi · cần đánh giá lại'};if(status==='ERROR')return {...pending,label:'Lỗi thực thi · chưa kết luận'};return outcomes.find(x=>x.id===status)||pending;}
 
 export default function ResultExplorer({records,title,description,onOpen,onRun,busy=false,selectedControlId='',onSelect}) {
  const [localSelected,setSelected]=useState(records[0]?.control_id||'');

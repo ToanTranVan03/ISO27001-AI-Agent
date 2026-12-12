@@ -65,3 +65,9 @@ phiên ghi này chỉ dùng DB dùng một lần, không cấp quyết định c
 Các UI trả lỗi401/403/409/422 và thiếu nguồn/nguồn đổi vẫn do backend quyết định;
 đổi màu/nút không thay quyền hoặc kết luận rubric. AC vẫn11/15 theo hồ sơ chuyên
 gia/nguồn ISO/VM, không nâng bằng độ phủ nút hay số control trong danh mục.
+
+Kiểm bổ sung `work/website-surface-1212-r6/final.json` đạt50,3giây: đã bấm đủ
+56/56 ô control và đối chiếu mã trong hash điều hướng, ngoài bộ lọc/ba kích thước.
+Danh sách kết quả chi tiết cũng dùng cùng quy tắc hiện hành với dashboard:
+nguồn đổi hiển thị **Nguồn đã đổi · cần đánh giá lại**, không để nhãn Đạt cũ như
+kết luận hiện hành. Lịch sử và viện dẫn trước đó vẫn giữ; không chạy56đánh giá mới.

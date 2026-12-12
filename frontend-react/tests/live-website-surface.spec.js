@@ -3,7 +3,7 @@ import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
 test('navigation, current status counts and responsive header use real campaign data',async({page,request})=>{
- test.setTimeout(90000);expect(process.env.ISO_ISOLATED_TEST).toBe('1');
+ test.setTimeout(180000);expect(process.env.ISO_ISOLATED_TEST).toBe('1');
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.INITIAL_ADMIN_PASSWORD);await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
  await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
  const token=await page.evaluate(()=>sessionStorage.getItem('iso_team_token')),aid=await page.evaluate(()=>sessionStorage.getItem('iso_team_assessment'));
@@ -18,10 +18,15 @@ test('navigation, current status counts and responsive header use real campaign 
   await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,`overflow-${width}.json`),JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,30).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,90),right:e.getBoundingClientRect().right})))));
   await page.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,`overview-${width}.png`)});expect(dimensions.scroll).toBeLessThanOrEqual(width+1);viewports.push({width,...dimensions});
  }
- const inventory=[];await page.setViewportSize({width:1366,height:900});
+ const opened=[];await page.setViewportSize({width:1366,height:900});
+ for(const control of scope.controls){
+  await page.locator('.control-tile').filter({hasText:new RegExp('^'+control.control_id.replaceAll('.','\\.')+'$')}).click();
+  await expect.poll(()=>new URLSearchParams(page.url().split('#')[1]).get('control')).toBe(control.control_id);opened.push(control.control_id);
+ }
+ const inventory=[];
  for(const view of ['scope56','a8','company','dossier']){
   await page.goto('/#view='+view+'&assessment='+aid);await page.waitForTimeout(400);await expect(page.locator('[data-app-header]')).toBeVisible();
   inventory.push({view,buttons:await page.getByRole('button').allTextContents(),headings:await page.getByRole('heading').allTextContents()});
  }
- await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'website-surface.json'),JSON.stringify({assessment_id:aid,counts,viewports,inventory,scope:'Read-only navigation inventory; not proof every button was executed'}));
+ await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'website-surface.json'),JSON.stringify({assessment_id:aid,counts,viewports,opened,inventory,scope:'56 control links exercised; other buttons inventoried, not proof every button was executed'}));
 });
