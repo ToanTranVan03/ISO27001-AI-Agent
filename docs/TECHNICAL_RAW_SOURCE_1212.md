@@ -30,6 +30,25 @@ không thay VM ở tiêu chí vá OS; `success` không thay giá trị sau hành
 
 ## Kiểm thử và trạng thái nghiệm thu
 
+**Đã chốt lượt thật:**33 control × ba bộ =99 job,99/99 đi qua mapper và khớp
+nhãn thiết kế;295 HTTP200,98 trace thường và một degraded(A.8.22 ca đủ).
+1004,97 giây từ job đầu bắt đầu tới job cuối kết thúc, gồm khoảng thao tác.
+Đây là kiểm hợp đồng nguồn tổng hợp, không phải độ chính xác ISO hoặc nhãn chuyên gia.
+[Mã lượt, hash báo cáo và kết quả99 bộ](technical-source-summary-1212.json).
+
+Hậu kiểm PostgreSQL khớp viện dẫn; PDF/Excel của99 bộ đọc lại và so cả trường
+tiêu chí. Phát lại nguồn bằng mã cập nhật cho cùng99 kết luận/nhãn tiêu chí,
+kiểm hash tệp gốc; không gọi Qwen và không ghi DB. Giữ nguyên kết quả model đầu.
+Lượt mới riêng A.8.19/A.8.21 trên mã hiện tại:6/6 bộ,18 HTTP200, không degraded.
+Edge mở tiêu chí hiệu lực/đoạn DOCX, tải policyJSON/DOCX đúng hash và reload.
+
+- [A.8.19 phiên bản ngoài danh mục](http://127.0.0.1:54615/#view=scope56&assessment=599fd629-5910-46a7-a237-4f19e90a3768&control=A.8.19&job=8169077c-2e01-4b86-b7e7-4301db2ed390).
+- Mã A.8.21 và đường mở chính xác nằm trong mục `current_recheck` của JSON tổng hợp.
+
+Biên nhận `work/technical-source-real-1212/final.json` giữ nềnabc7598 và hash diff
+đã chạy. `work/technical-source-current-1212/final.json` giữ nền936bfd6 và diff
+chung lúc chạy. Không gán một SHA commit sau cho nguồn/trace cũ.
+
 Bổ sung sau bản adapter: viện dẫn điều khoản giữ đúng paragraph/table của reader,
 React giữ lý do đáp ứng/không đáp ứng theo tên tiêu chí; Excel có cột Vị trí reader.
 `value_sha256` là hash chuỗi JSON của giá trị được sắp khóa, không phải hash tệp.
@@ -42,10 +61,9 @@ không áp dụng, tool success nhưng đo sai, hash nghiệm thu sai và lỗi 
 Ba bài PDF/Excel kiểm Unicode, chống công thức Excel và trường viện dẫn.
 Bản xuất có sheet Từng tiêu chí và Trường viện dẫn; React mở riêng từng tiêu chí.
 
-Lượt Qwen thật 99 bộ đang được ghi riêng tại
-`work/technical-source-real-1212/final.json`; chỉ chốt kết quả thực nghiệm khi
-có biên nhận cuối và hậu kiểm. Mã khởi chạy là `abc7598` cộng manifest diff.
-Không lấy số unit test làm số lượt model hoặc nhận rằng 99 bộ đã chạy xong.
+Lượt Qwen thật99 bộ được ghi riêng tại
+`work/technical-source-real-1212/final.json`, đã có biên nhận cuối và hậu kiểm.
+Mã khởi chạy là `abc7598` cộng manifest diff; số unit test tách khỏi số lượt model.
 Các thay đổi kiểm thời điểm đo/trạng thái thu được kiểm riêng; manifest từng
 lượt giữ hash thực chạy, không gán SHA commit sau này cho trace lịch sử.
 

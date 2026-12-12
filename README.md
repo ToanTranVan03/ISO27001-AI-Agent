@@ -26,6 +26,13 @@ Hệ thống hỗ trợ người đánh giá thu thập bằng chứng, kiểm t
 tiêu chí và truy nguồn trong LangGraph/React. Đây là rubric nghiên cứu bán tự động,
 không phải 56 probe thiết bị hoặc xác nhận hoàn thành toàn bộ nội dung ISO.
 [Hợp đồng dữ liệu, cách dùng và giới hạn](docs/CONTROL_RECORD_RULES_56.md).
+
+**Nguồn gốc theo đối tượng:**56 adapter đọc/ghép hồ sơ trong phạm vi113 tiêu chí
+catalog nghiên cứu, không cần nhập sẵn `facts`/`record_rows`. Đã thử Qwen thật
+theo nhóm, tải PDF/Excel và ba chu trình khắc phục trên đợt cô lập.
+[Mở bản đồ56 mã, kết quả và đường demo](docs/defense/control-records-56.html).
+Qwen chọn công cụ; các nhãn hồ sơ mới do bộ luật và VERIFY kiểm, không phải
+đã kiểm định đầy đủ mọi kết luận ISO. Checklist vẫn11/15 PASS.
 [Bảng trước–sau đủ 56 mã và các phần còn thiếu](docs/CONTROL_56_DELIVERY_1212.md).
 [Mở bản trình bày trên Edge](docs/defense/control-records-56.html).
 

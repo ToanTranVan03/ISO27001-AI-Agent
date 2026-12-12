@@ -1,4 +1,157 @@
-# Bàn giao luật hồ sơ 56 control · 12/12/2026
+# Bàn giao nguồn và luật hồ sơ 56 control · 12/12/2026
+
+## Bản hiện tại · nguồn gốc theo đối tượng
+
+**56/56 mã có adapter nguồn theo nghiệp vụ trong phạm vi trường được hỗ trợ**,
+phủ113 tiêu chí của catalog nghiên cứu hiện tại. Không yêu cầu người nộp nhập
+`facts`/`record_rows` khi nguồn gốc được nhận dạng. Không phải xác nhận đầy đủ
+56 control ISO, xác thực tài liệu hoặc tỷ lệ tuân thủ doanh nghiệp.
+
+Qwen chọn công cụ; reader trích tệp/vị trí; adapter/luật ghép nhiều nguồn theo
+người/tài sản/thời điểm và chấm trường; VERIFY kiểm viện dẫn/tổng số. Nội dung
+không đúng cấu trúc hoặc chưa ánh xạ giữ Chưa đủ bằng chứng và cần thẩm định.
+PDF quét chưa có OCR; diễn đạt tài liệu tự do chưa được coi là điều khoản đã xác thực.
+
+| Thước đo | Nền9f12b9f | Bản nguồn mới |
+| --- | --- | --- |
+| Reader định dạng và tọa độ | Đã có | Giữ; sửa giới hạn metadata và tách bảng DOCX |
+| Adapter mới đọc hồ sơ gốc, ghép nguồn, đánh giá từng đối tượng | Chưa có các module nguồn mới | 56/56 trong hợp đồng nguồn đã ghi |
+| Tiêu chí catalog trong adapter nguồn mới | Chưa nghiệm thu | 113/113 có logic và dữ liệu thử; không dùng112 phép so hợp đồng cũ thay113 tiêu chí này |
+| Qwen trên56 profile tuần tự | Chưa có lượt56 của đợt mới | Đã chạy56; giữ55/56 khớp smoke và lỗi model |
+| Qwen với nguồn nghiệp vụ mới | Chưa có đợt mới | Đã có ít nhất một lượt đi qua mapper cho cả56 mã; không phải Qwen tự chấm ngữ nghĩa mọi control |
+| Phép đo Docker đại diện | 18/56 đã có | Giữ18/56, không cộng export mô phỏng thành probe thật; thêm kiểm bytes A.8.13 trong phạm vi đã có |
+| Khắc phục mới dùng nguồn trước/sau | Chưa có ba chu trình mới | 3: A.6.3, A.7.2, A.8.13; vai trò thử, CLOSED và SoA dự thảo |
+| PDF/Excel từng đối tượng | Chưa có đường mới | Có cho56 mã, kiểm tải thực tế theo từng nhóm; A.8 thêm từng tiêu chí/trường nguồn |
+
+Nền đã có31 mã chuyên biệt một phần,56 profile trường và18 probe đại diện;
+không hiểu “chưa có module mới” là hệ thống trước đó không có chức năng.
+
+[Tóm tắt56 mã và hash payload](native-source-summary-1212.json).
+[A.6 nhân sự](PEOPLE_RAW_SOURCE_1212.md) · [A.6.3 bộ đề/khắc phục](A63_AWARENESS_SOURCE_1212.md) ·
+[A.7 vật lý](PHYSICAL_RAW_SOURCE_1212.md) · [A.8 công nghệ](TECHNICAL_RAW_SOURCE_1212.md) ·
+[A.7.2/A.8.13 khắc phục](OPERATIONAL_SOURCE_LOOPS_1212.md).
+
+### Từng control: đường nguồn, mã và lượt có thể mở
+
+Mỗi dòng dưới có nguồn thực được nộp qua ứng dụng trong đợt tổng hợp riêng.
+“Đối tượng” là người/tài sản trong lượt chọn để mở, không phải số lượng chung
+của control. Các ca nguồn mô phỏng không chứng minh quan sát vật lý hay VM thật.
+Các URL loopback cần DB thử còn lưu; hướng dẫn mở lại ở biên bản từng nhóm.
+
+| Mã | Tên | Tệp nguồn | Tiêu chí / đối tượng ở lượt minh chứng | Mapper / test | Báo cáo thực chạy |
+| --- | --- | --- | --- | --- | --- |
+| A.6.1 | Screening | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [6ffeb4f1](http://127.0.0.1:57395/#view=scope56&assessment=49b67e14-1e7a-45d6-84f8-2288c6d7f328&control=A.6.1&job=6ffeb4f1-0a57-4a95-b6ba-0d31ae58746c) |
+| A.6.2 | Terms and conditions of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [f7cd72fa](http://127.0.0.1:57395/#view=scope56&assessment=ffe4fef7-c04c-4d38-9525-7891082bcdf7&control=A.6.2&job=f7cd72fa-a18e-472c-b1d4-d5db34774cb6) |
+| A.6.3 | Information security awareness, education and training | XLSX/CSV/DOCX/JSON | 2 / 50 | [`mã`](../agent_core/training_awareness.py) · [`test`](../tests/test_training_awareness.py) | [58a2ffe6](http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=58a2ffe6-c795-4d78-96a0-f74cda9d8fb8) |
+| A.6.4 | Disciplinary process | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [840005d7](http://127.0.0.1:57395/#view=scope56&assessment=289cfd52-da46-4639-8843-651fd196b653&control=A.6.4&job=840005d7-07e2-490b-831d-47252848813b) |
+| A.6.5 | Responsibilities after termination or change of employment | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [65bda625](http://127.0.0.1:57395/#view=scope56&assessment=a898847c-0b35-427e-850e-cefecb5ae5e4&control=A.6.5&job=65bda625-02b6-499f-ba9d-3ceacc67b5bc) |
+| A.6.6 | Confidentiality or non-disclosure agreements | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [fbc3ce4f](http://127.0.0.1:57395/#view=scope56&assessment=b74d7c6c-b2b6-4203-92f4-c4e477ea6b02&control=A.6.6&job=fbc3ce4f-2b61-4ec3-a3aa-94a2db2ae213) |
+| A.6.7 | Remote working | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [b747535d](http://127.0.0.1:57395/#view=scope56&assessment=4d99f5a7-a186-4ed4-89db-13d3b60ece02&control=A.6.7&job=b747535d-2d47-4fb6-be14-def173f45df2) |
+| A.6.8 | Information security event reporting | CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/people_sources.py) · [`test`](../tests/test_people_sources.py) | [72bcceae](http://127.0.0.1:63993/#view=scope56&assessment=89720933-0a63-454d-82a0-a3c47e62121a&control=A.6.8&job=72bcceae-aabd-4c22-8e9f-0e43085a60a3) |
+| A.7.1 | Physical security perimeters | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [37d868a1](http://127.0.0.1:50689/#view=scope56&assessment=dc0243ba-9eeb-4625-bb68-063b4ad8ac7f&control=A.7.1&job=37d868a1-c95c-4d33-b141-f218175f2ae6) |
+| A.7.2 | Physical entry | CSV/JSON | 2 / 2 | [`mã`](../agent_core/operational_sources.py) · [`test`](../tests/test_operational_sources.py) | [3bb9f162](http://127.0.0.1:51659/#view=scope56&assessment=63c61ee6-1c95-4d59-bdf0-b5501cdbd3f7&control=A.7.2&job=3bb9f162-bb95-47a2-8af2-d79c61e0d40a) |
+| A.7.3 | Securing offices, rooms and facilities | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [9a0d48ce](http://127.0.0.1:50689/#view=scope56&assessment=a5578b18-adf4-493a-9071-fcb6f8951c74&control=A.7.3&job=9a0d48ce-3209-4f3f-89e5-08ad95958174) |
+| A.7.4 | Physical security monitoring | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [18962598](http://127.0.0.1:50689/#view=scope56&assessment=5a802749-7c13-4bc4-bf50-4760f09c16aa&control=A.7.4&job=18962598-debb-467a-9162-e0fa7b204392) |
+| A.7.5 | Protecting against physical and environmental threats | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [01cd24a9](http://127.0.0.1:50689/#view=scope56&assessment=a2d237ea-e20b-4a92-85c5-dc4f20798404&control=A.7.5&job=01cd24a9-6678-4755-bc83-514ebbfcad6d) |
+| A.7.6 | Working in secure areas | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [3ecddd3b](http://127.0.0.1:50689/#view=scope56&assessment=9304a510-d390-4a9a-88bf-7c437359cd16&control=A.7.6&job=3ecddd3b-799b-49b1-bb67-0180aba0df71) |
+| A.7.7 | Clear desk and clear screen | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [6a2ab297](http://127.0.0.1:50689/#view=scope56&assessment=2cc29523-0519-4017-8321-cdb52da56254&control=A.7.7&job=6a2ab297-3e72-4dfe-a567-7ef401abddc5) |
+| A.7.8 | Equipment siting and protection | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [69617708](http://127.0.0.1:50689/#view=scope56&assessment=2a7a508c-a1b5-42e5-907c-a37f5a931dcc&control=A.7.8&job=69617708-1eac-4e0e-85a1-2d4c4d5f48cf) |
+| A.7.9 | Security of assets off-premises | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [77a7571f](http://127.0.0.1:50689/#view=scope56&assessment=ae8a5ad6-1063-40c4-b773-659a3bf54a66&control=A.7.9&job=77a7571f-c503-4364-a7cc-b577708ca4d4) |
+| A.7.10 | Storage media | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [3b8c9022](http://127.0.0.1:50689/#view=scope56&assessment=71611627-a6d4-46d1-99ec-534afbaff430&control=A.7.10&job=3b8c9022-3382-43af-883c-e88a98c8c628) |
+| A.7.11 | Supporting utilities | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [feba70ea](http://127.0.0.1:50689/#view=scope56&assessment=85b455a0-ce4a-435d-85f6-867aca27921e&control=A.7.11&job=feba70ea-db2b-4e59-a1b9-50d9416f66b2) |
+| A.7.12 | Cabling security | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [1574ec5e](http://127.0.0.1:50689/#view=scope56&assessment=cae84c6f-0892-4a8a-8214-8fdf326f2b8d&control=A.7.12&job=1574ec5e-4e47-4b18-bf2f-8cc5918352ba) |
+| A.7.13 | Equipment maintenance | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [2692224a](http://127.0.0.1:50689/#view=scope56&assessment=7473afd3-4b37-4d22-8e4a-f69cddf8293d&control=A.7.13&job=2692224a-1868-492c-a790-0c1e3ea2d7d8) |
+| A.7.14 | Secure disposal or re-use of equipment | XLSX/CSV/DOCX/JSON | 2 / 3 | [`mã`](../agent_core/physical_sources.py) · [`test`](../tests/test_physical_sources.py) | [4b54dcef](http://127.0.0.1:50689/#view=scope56&assessment=359e65ac-9ae9-4d36-9a52-860736cf3f5d&control=A.7.14&job=4b54dcef-9991-4d76-ad1d-f718b9bda138) |
+| A.8.1 | User endpoint devices | XLSX/JSON/DOCX | 3 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [3df6c444](http://127.0.0.1:64984/#view=scope56&assessment=f63d6947-d44c-4866-960d-83ebc98937b8&control=A.8.1&job=3df6c444-6db2-4c5d-9ae0-22edaa58f9ce) |
+| A.8.2 | Privileged access rights | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [b5b74665](http://127.0.0.1:64984/#view=scope56&assessment=ca7c4334-dd1b-45cc-9b42-69c5ee5f6d20&control=A.8.2&job=b5b74665-b92e-4606-94f4-f3e2596767f3) |
+| A.8.3 | Information access restriction | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [deae873e](http://127.0.0.1:64984/#view=scope56&assessment=84085138-2905-44d9-82e9-8c98de3c1166&control=A.8.3&job=deae873e-1768-4ebb-9ca3-52bc3ebd1c5f) |
+| A.8.4 | Access to source code | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [1d04a0f0](http://127.0.0.1:64984/#view=scope56&assessment=b4b97771-70a2-4fe1-bfc1-bb79b863bd2c&control=A.8.4&job=1d04a0f0-91e6-4ec8-873b-4dad0acdafc4) |
+| A.8.5 | Secure authentication | XLSX/JSON/DOCX | 3 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [abec1954](http://127.0.0.1:64984/#view=scope56&assessment=3507dccd-8610-4ead-a1ad-2af3771104c3&control=A.8.5&job=abec1954-1bb1-47ac-ba39-1ae85738e5af) |
+| A.8.6 | Capacity management | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [7ea8b6c8](http://127.0.0.1:64984/#view=scope56&assessment=26289c43-4052-41cd-ad4e-40cdc3c2f4ca&control=A.8.6&job=7ea8b6c8-3eb1-47cf-9823-e33851d4dffa) |
+| A.8.7 | Protection against malware | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [bd05b930](http://127.0.0.1:64984/#view=scope56&assessment=8e099a59-3e03-4829-b837-60b0cbbe42fa&control=A.8.7&job=bd05b930-d33c-4870-9700-9813650085ff) |
+| A.8.8 | Management of technical vulnerabilities | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [931c0475](http://127.0.0.1:64984/#view=scope56&assessment=5843e274-6dbd-4a7c-9db9-56cda20371da&control=A.8.8&job=931c0475-e37b-4b95-8b23-213931ac2278) |
+| A.8.9 | Configuration management | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [1bbc61f2](http://127.0.0.1:64984/#view=scope56&assessment=b43cf9c9-eddf-47a2-ada8-e34b9aa98827&control=A.8.9&job=1bbc61f2-5a74-42fa-9702-36c579b36385) |
+| A.8.10 | Information deletion | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [35441b5a](http://127.0.0.1:64984/#view=scope56&assessment=1d719880-e0aa-4e73-8107-23eb07a57353&control=A.8.10&job=35441b5a-e487-42f6-9522-c28f19819b20) |
+| A.8.11 | Data masking | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [fdb8871d](http://127.0.0.1:64984/#view=scope56&assessment=f10b37d5-96d9-4f32-a065-7a6d4c41c7d8&control=A.8.11&job=fdb8871d-7389-48b9-9753-6eb0e7965e75) |
+| A.8.12 | Data leakage prevention | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [80106830](http://127.0.0.1:64984/#view=scope56&assessment=3e4585dc-b4ce-4f6d-8b8e-3dedf3ba9351&control=A.8.12&job=80106830-6ea4-44b6-a540-e2d96b1c0ebc) |
+| A.8.13 | Information backup | TXT/JSON | 2 / 1 | [`mã`](../agent_core/operational_sources.py) · [`test`](../tests/test_operational_sources.py) | [c4b88b8b](http://127.0.0.1:51659/#view=scope56&assessment=b0f3c106-787c-4a6f-850c-7e69f7c240c9&control=A.8.13&job=c4b88b8b-957d-4ee9-8050-6c55deb68f55) |
+| A.8.14 | Redundancy of information processing facilities | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [25507b87](http://127.0.0.1:64984/#view=scope56&assessment=cb48ac07-e143-4c31-aa38-68291d7ad284&control=A.8.14&job=25507b87-a697-4a0b-bcc4-c87591e9c92f) |
+| A.8.15 | Logging | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [2de79a05](http://127.0.0.1:64984/#view=scope56&assessment=440f1ada-c04d-4c0b-bec1-c55aa4771e10&control=A.8.15&job=2de79a05-dd56-435f-a6e8-e3ca3e9db1d0) |
+| A.8.16 | Monitoring activities | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [cf8fe75f](http://127.0.0.1:64984/#view=scope56&assessment=585f8836-f6d1-47b8-b93f-7c0bf030799a&control=A.8.16&job=cf8fe75f-1904-4b12-8c16-6d445220cc5a) |
+| A.8.17 | Clock synchronization | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [5ba3ccb6](http://127.0.0.1:64984/#view=scope56&assessment=0026faca-6fee-4762-bbcb-37bb7f4cb729&control=A.8.17&job=5ba3ccb6-798e-4140-95ae-62167ac47535) |
+| A.8.18 | Use of privileged utility programs | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [772b6d0e](http://127.0.0.1:64984/#view=scope56&assessment=e06039c2-a5d2-4c5b-b6eb-5d15067c9833&control=A.8.18&job=772b6d0e-48f9-4868-96ec-f51ffb21f2c8) |
+| A.8.19 | Installation of software on operational systems | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [6dd9fc5f](http://127.0.0.1:54615/#view=scope56&assessment=9aae1baa-fc60-4a3f-b688-047f5007bbf1&control=A.8.19&job=6dd9fc5f-d47f-4849-93d4-acf0363c909d) |
+| A.8.20 | Networks security | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [4c65f2c1](http://127.0.0.1:64984/#view=scope56&assessment=26faa303-005a-44c9-b3ad-95c097a4430d&control=A.8.20&job=4c65f2c1-9445-4f76-9af4-547b9cde0e57) |
+| A.8.21 | Security of network services | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [5e01c214](http://127.0.0.1:54615/#view=scope56&assessment=494bd11a-fecf-46ee-a100-3364936d0f54&control=A.8.21&job=5e01c214-f620-40f5-a4fd-f0dd4d4b3a32) |
+| A.8.22 | Segregation of networks | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [1434b9e7](http://127.0.0.1:64984/#view=scope56&assessment=1ccd2217-fec1-4966-abe4-73eb726f3b21&control=A.8.22&job=1434b9e7-61e1-4ddd-a12a-aaea2503ed95) |
+| A.8.23 | Web filtering | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [9d54c6e8](http://127.0.0.1:64984/#view=scope56&assessment=71e71bc7-6472-466a-8cd7-e0442212ce14&control=A.8.23&job=9d54c6e8-e10f-4c73-ab60-90b15c41ba15) |
+| A.8.24 | Use of cryptography | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [024ed3d9](http://127.0.0.1:64984/#view=scope56&assessment=373ce186-bb95-4e52-9265-756b53eff604&control=A.8.24&job=024ed3d9-c916-4b4e-aa9b-8113250029d1) |
+| A.8.25 | Secure development life cycle | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [00ab07d7](http://127.0.0.1:64984/#view=scope56&assessment=eb9b61e7-f81b-456e-8ec5-1c0d0e0f0b6e&control=A.8.25&job=00ab07d7-e13e-46b4-904c-78bec57ac02e) |
+| A.8.26 | Application security requirements | XLSX/JSON/DOCX | 1 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [2b0ec2f3](http://127.0.0.1:64984/#view=scope56&assessment=41b877d6-4479-4f76-98df-aa0dc4848761&control=A.8.26&job=2b0ec2f3-9fbc-4e10-9e34-d3cc7121c506) |
+| A.8.27 | Secure system architecture and engineering principles | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [f24770d4](http://127.0.0.1:64984/#view=scope56&assessment=ac1ec128-02ed-4d60-bff8-a17df198f4de&control=A.8.27&job=f24770d4-177f-45d0-ad23-b9ed1bf3bef0) |
+| A.8.28 | Secure coding | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [67c78439](http://127.0.0.1:64984/#view=scope56&assessment=eebf2b55-d843-49f3-84e1-a55ab740d6ff&control=A.8.28&job=67c78439-92bd-400f-9603-904ea134ec4c) |
+| A.8.29 | Security testing in development and acceptance | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [db118bc0](http://127.0.0.1:64984/#view=scope56&assessment=d21a734d-3e2d-41bc-89c3-f01bfff430f9&control=A.8.29&job=db118bc0-dfd1-4c04-af5d-163561c3faf8) |
+| A.8.30 | Outsourced development | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [ccbe59b3](http://127.0.0.1:64984/#view=scope56&assessment=74a77701-409a-49f9-86f8-5b7f6d927e71&control=A.8.30&job=ccbe59b3-511d-4832-ba45-edc7f09e3bb6) |
+| A.8.31 | Separation of development, test and production environments | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [04ff33b1](http://127.0.0.1:64984/#view=scope56&assessment=52e5c814-39a6-4182-86a6-0b22f04bbb88&control=A.8.31&job=04ff33b1-c132-4171-962d-3aa4c38a832b) |
+| A.8.32 | Change management | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [0ea8caf4](http://127.0.0.1:64984/#view=scope56&assessment=b46504be-77fd-4715-8518-22d1693f4252&control=A.8.32&job=0ea8caf4-8758-45c1-9513-75de8ef47c72) |
+| A.8.33 | Test information | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [fb4fe459](http://127.0.0.1:64984/#view=scope56&assessment=a7326b79-b215-4694-b513-c02e429873e2&control=A.8.33&job=fb4fe459-b7ab-4903-9e51-52eddb6b8181) |
+| A.8.34 | Protection of information systems during audit testing | XLSX/JSON/DOCX | 2 / 3 | [`mã`](../agent_core/technical_sources.py) · [`test`](../tests/test_technical_sources.py) | [bccb95f3](http://127.0.0.1:64984/#view=scope56&assessment=ca2b5d5c-9b03-4097-9ab6-770dbb843bbb&control=A.8.34&job=bccb95f3-8022-4c8a-9c84-e5fcbc8a653f) |
+
+### Kết quả và giới hạn
+
+A.6.3 có bảy ca đào tạo cũ và ba ca có bài kiểm tra gốc, kèm bổ sung chứng từ;
+A.6 còn lại: lượt đầu18/21 đi qua mapper (19/21 chỉ so nhãn), A.6.8 kiểm lại3/3.
+A.7 ngoàiA.7.2:39/39 khớp nhãn thiết kế, một lượt lỗi model/fallback.
+A.8 ngoàiA.8.13:99/99 khớp thiết kế,295 HTTP200,98 trace thường/một degraded;
+thời gian từ job đầu tới job cuối1004,97 giây, gồm khoảng giữa các thao tác.
+Mã đầu làabc7598 cộng manifest diff; không gán SHA commit mới cho trace cũ.
+Phát lại nguồn bằng mã cập nhật:99/99 không đổi nhãn tiêu chí/kết luận, không gọi model.
+Kiểm mới hai mãA.8.19/A.8.21:6/6,18 HTTP200, trường hiệu lực và đoạn DOCX mở được trên Edge.
+
+Các mẫu số trên là ca tổng hợp kiểm hợp đồng nguồn, chưa phải benchmark độc lập
+để ước lượng độ đúng ISO hay nhãn chuyên gia. Không đổi11/15 PASS, AC06 0/27,
+A.8.8 0/2, quyền ISO/VM, trạng thái zlib1g hoặc SoA đợt chính.
+Không có thêm thao tác OS/AD/GPO hoặc xác nhận người thật đã đào tạo/bàn giao.
+
+### Kiểm cuối và cách mở
+
+1291 Python đạt/tám PostgreSQL skip ở lệnh mặc định; chạy DB mới riêng8/8 ở
+`work/native-final-postgres-1212/`. JavaScript28/28, lint/build/Ruff/mypy đạt.
+Sáu trang bảo vệ cũ và payload giữ đúng hash. Edge đã bấm từ trang này vào
+A.6.3 vàA.8.19 đúng mã lượt, mở đoạn nguồn/hash và refresh; thẩm định/SoA thử
+được kiểm riêng theo ba chu trình. Không ghi thời lượng Toàn diễn tập.
+
+```powershell
+Start-Process msedge.exe (Resolve-Path 'docs/defense/control-records-56.html').Path
+```
+
+Muốn tạo dữ liệu/lượt mới, dùng runner ở biên bản từng nhóm. Mở PowerShell mới
+khi đổi nhóm hoặc xóa cờ `ISO_*_SOURCE_TRIAL` của nhóm trước; chỉ bật một nhóm
+và không bật cùng `ISO_REAL_CONTROL_BATCH`. Cần Docker/Ollama/Edge như README.
+Các API còn lưu dùng tài khoản thử được giữ mã hóa trong thư mục DB thử; không
+đặt mật khẩu trong tài liệu công khai. CLI `--resume-record-matrix` chỉ phục vụ
+DB đang giữ, không phải lệnh tái tạo từ máy khác.
+
+### Các nhóm đã push và CI
+
+| Commit | Nhóm việc | CI |
+| --- | --- | --- |
+| [f8e7852](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/f8e7852) | A.6.3 nguồn đào tạo/khắc phục | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48931235076) |
+| [9690099](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/9690099) | Runner tuần tự/checkpoint và viện dẫn rỗng | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48932449437) |
+| [2a3ff14](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/2a3ff14) | A.7.2/A.8.13 nguồn và khắc phục | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48933440090) |
+| [c60f138](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/c60f138) | Bảy mã nhân sự và metadata chọn công cụ | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48935456608) |
+| [abc7598](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/abc7598) | 13 mã vật lý theo biên bản | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48937065223) |
+| [626b095](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/626b095) | 33 mã công nghệ và báo cáo từng tiêu chí | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48938088205) |
+| [936bfd6](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/936bfd6) | Đoạn DOCX và lý do đối chiếu | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48938503999) |
+| [4ac620d](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/4ac620d) | Bộ đề/bài làm A.6.3 đến SoA | [Đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48939561413) |
+
+Commit chốt bản đồ/biên bản này được báo riêng trong bàn giao; không tự nhận
+CI của commit tài liệu trước khi workflow của chính SHA đó kết thúc.
+
+## Lịch sử nền hợp đồng trường dữ liệu
+
+Các mốc dưới đây được giữ để truy lịch sử; số mã còn thiếu adapter và112 phép
+so là trạng thái ở từng mốc đó, đã được cập nhật bằng phần nguồn mới phía trên.
 
 **Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](PHYSICAL_RAW_SOURCE_1212.md),
 39/39 ca thử đi qua mapper, gồm một lượt degraded. Bảng nền dưới đây giữ lịch sử

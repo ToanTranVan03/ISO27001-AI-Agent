@@ -1,5 +1,19 @@
 # Trạng thái triển khai
 
+## Chốt nguồn nghiệp vụ56 · 12/12/2026
+
+PASS cho phạm vi hợp đồng nguồn được hỗ trợ của56 mã/113 tiêu chí nghiên cứu:
+reader, ghép nhiều nguồn, từng đối tượng, Qwen chọn công cụ, luật và VERIFY,
+PDF/Excel. A.8 có99 bộ/295 HTTP200,99 khớp thiết kế, một degraded; phát lại
+nguồn bằng mã hiện tại không đổi nhãn, sáu bộ A.8.19/A.8.21 kiểm mới đạt.
+Ba chu trình A.6.3/A.7.2/A.8.13 đã có vai trò thử và SoA; A.6.3 v2 thêm đề/bài làm.
+[Bản đồ56 mã và giới hạn](CONTROL_56_DELIVERY_1212.md). Không gọi đây là toàn văn
+ISO,56 probe hoặc benchmark chuyên gia. AC03/AC11 vẫn BLOCKED; AC06/AC13
+IN_PROGRESS; tổng11/15, chuyên gia0/27 và0/2. SoA đợt chính và zlib1g không đổi.
+Kiểm cuối1291 Python/tám skip mặc định, PostgreSQL DB mới8/8, JavaScript28/28,
+lint/build/Ruff/mypy và liên kết Edge đạt. Các mốc nguồn bên dưới giữ trạng thái
+lúc nghiệm thu; phần nói còn thiếu adapter là lịch sử, đã cập nhật ở mục chốt này.
+
 ## A.6.3 · bài kiểm tra gốc và khắc phục · 12/12/2026
 
 PASS cho hai tiêu chí hồ sơ nghiên cứu: danh sách50 người, bộ đề DOCX và bài làm

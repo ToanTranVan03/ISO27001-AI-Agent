@@ -1,0 +1,2108 @@
+{
+  "synthetic": true,
+  "results": [
+    {
+      "control_id": "A.8.1",
+      "assessment_id": "f63d6947-d44c-4866-960d-83ebc98937b8",
+      "job_id": "3df6c444-6db2-4c5d-9ae0-22edaa58f9ce",
+      "evaluation_id": 1,
+      "evidence_ids": [
+        "WEB-566717a8c3df1acac229a530d92c3484",
+        "WEB-6fc3a32c2a6b1c73123c692b6e531db4",
+        "WEB-9f8e41730e232ba629df804089f9417d",
+        "WEB-a41dc6bc93b49d8576f6f9ca0223e040"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f63d6947-d44c-4866-960d-83ebc98937b8&control=A.8.1&job=3df6c444-6db2-4c5d-9ae0-22edaa58f9ce",
+      "report_file_sha256": "db0b5d838889fa3e6809bf4dc76e5c148d9cf0eac1f448df4c2ef0a2040cafcf"
+    },
+    {
+      "control_id": "A.8.1",
+      "assessment_id": "c4f96616-a32d-42fe-bff4-1333eaa3de84",
+      "job_id": "41cd798b-92dd-4800-99d5-57dc9e05161a",
+      "evaluation_id": 2,
+      "evidence_ids": [
+        "WEB-061bf830294d252679bbd223bda23d3d",
+        "WEB-3171c236c0fc1922ade9de4196b4025f",
+        "WEB-347d09898372439e627ab0db80b9265e",
+        "WEB-f4c45761d77c56f28582b53489293145"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c4f96616-a32d-42fe-bff4-1333eaa3de84&control=A.8.1&job=41cd798b-92dd-4800-99d5-57dc9e05161a",
+      "report_file_sha256": "52e7f202bdadcf909aa3775ec37821cc7cbe127126c4eb2a530a4f31854e05d7"
+    },
+    {
+      "control_id": "A.8.1",
+      "assessment_id": "3cfa8e67-a99c-43ff-ad7b-d998ce57ead9",
+      "job_id": "b3577925-5534-4daf-a74a-e58e5f1e14b0",
+      "evaluation_id": 3,
+      "evidence_ids": [
+        "WEB-182f8e4bbae72e39487838dcb494678b",
+        "WEB-49cb52db8e3fd595191ee19d263b8b0f",
+        "WEB-d62934622dce0be9d23aa343a0ee3c45",
+        "WEB-fd7e8c6c324f2bd6aeca179dee3165de"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3cfa8e67-a99c-43ff-ad7b-d998ce57ead9&control=A.8.1&job=b3577925-5534-4daf-a74a-e58e5f1e14b0",
+      "report_file_sha256": "02406d17d94ed4dcdc5dd1bb042b7fee7b939880fa87a4adedb42d4a4b321a58"
+    },
+    {
+      "control_id": "A.8.2",
+      "assessment_id": "ca7c4334-dd1b-45cc-9b42-69c5ee5f6d20",
+      "job_id": "b5b74665-b92e-4606-94f4-f3e2596767f3",
+      "evaluation_id": 4,
+      "evidence_ids": [
+        "WEB-7465ccd2c871200fc3bd2a111abb5e27",
+        "WEB-7a8a555b7170d2112d7cb46a3d3fd2cd",
+        "WEB-b084eb5680cc66557362e8d944fe1a85",
+        "WEB-c1cbba129230c48bb9800dee255e2f44"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ca7c4334-dd1b-45cc-9b42-69c5ee5f6d20&control=A.8.2&job=b5b74665-b92e-4606-94f4-f3e2596767f3",
+      "report_file_sha256": "2310e87bef20fa08bbd20e21c1d847890b021fe69e774fa689b4cf2758dbe131"
+    },
+    {
+      "control_id": "A.8.2",
+      "assessment_id": "0b72b32e-f35b-4d15-99ec-e0f346126ceb",
+      "job_id": "40c07d22-f75a-450c-a648-3d2058656b26",
+      "evaluation_id": 5,
+      "evidence_ids": [
+        "WEB-45e447d2b6e561e1ddd3134265f9b21b",
+        "WEB-67542ac316ded4c54d336a79841c02bc",
+        "WEB-a1e6ac43a68c891c3ddb3838d4c8ae5f",
+        "WEB-e9d93ad3521ae71f996cdcf38305ed64"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0b72b32e-f35b-4d15-99ec-e0f346126ceb&control=A.8.2&job=40c07d22-f75a-450c-a648-3d2058656b26",
+      "report_file_sha256": "3f88c28c0691d4d9aeb6cc84dccceec891e501d81105ef97d99e010723fcdb71"
+    },
+    {
+      "control_id": "A.8.2",
+      "assessment_id": "05333c14-889f-4f8c-8326-74112b4011a4",
+      "job_id": "5374a8f5-e1d0-4a87-b061-8cb7de04821c",
+      "evaluation_id": 6,
+      "evidence_ids": [
+        "WEB-387d2c276ffcb42d29ceb760fe57a54a",
+        "WEB-b18444c04474a59fdb6d587a0a863b0b",
+        "WEB-c68e9b4d69b18c44aa1b51c364faabf9",
+        "WEB-e0dbf93455420fc8a9f08d08904ca5f4"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=05333c14-889f-4f8c-8326-74112b4011a4&control=A.8.2&job=5374a8f5-e1d0-4a87-b061-8cb7de04821c",
+      "report_file_sha256": "ae9214a1440bfa937ae9987cbf29910e9f89b2691bfec84cfa19129bb42a6e79"
+    },
+    {
+      "control_id": "A.8.3",
+      "assessment_id": "84085138-2905-44d9-82e9-8c98de3c1166",
+      "job_id": "deae873e-1768-4ebb-9ca3-52bc3ebd1c5f",
+      "evaluation_id": 7,
+      "evidence_ids": [
+        "WEB-94b9b2bfcb6af8fcfe8839aac211fc18",
+        "WEB-bc080738b25463c86fe1b1d15520499a",
+        "WEB-c00c06a9773fbadec5ece53004d47175",
+        "WEB-c04ad8d5ad1845dcdce8c14e5af9b853"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=84085138-2905-44d9-82e9-8c98de3c1166&control=A.8.3&job=deae873e-1768-4ebb-9ca3-52bc3ebd1c5f",
+      "report_file_sha256": "46af323b7718c8316000d1af1d8c92b41975796f718112b8017b619ade13d2a5"
+    },
+    {
+      "control_id": "A.8.3",
+      "assessment_id": "5c7eeaf5-4d7e-43b9-aeaa-c69f6b6e1331",
+      "job_id": "e384cfc7-934a-417c-a8a8-0fed142f15bb",
+      "evaluation_id": 8,
+      "evidence_ids": [
+        "WEB-10c3f783e63a8265c5a25b836e70b11d",
+        "WEB-9c1058950c043ea003c046457f9e05bb",
+        "WEB-9f864a807fe012c8b367dbae2c47b353",
+        "WEB-c52502404249e99115ed8794d880b171"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=5c7eeaf5-4d7e-43b9-aeaa-c69f6b6e1331&control=A.8.3&job=e384cfc7-934a-417c-a8a8-0fed142f15bb",
+      "report_file_sha256": "3bbcc7fe603f28eabdcc51bb936d1503cfe8c346cc71336767314eef2ce22c1f"
+    },
+    {
+      "control_id": "A.8.3",
+      "assessment_id": "5c857464-e6ec-4b5c-aed9-f6ce96d7cd4a",
+      "job_id": "cf526581-be2d-47a0-a2ac-d7416ded1c06",
+      "evaluation_id": 9,
+      "evidence_ids": [
+        "WEB-0fce107c91dd4f2babbb1bf6582d62a4",
+        "WEB-7b3cdf563f8ecbad9c4786b23786a278",
+        "WEB-a506aa385fb690ce6fa5669af44ecb4f",
+        "WEB-e0dea947748b7eb56f6dfc455d16437c"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=5c857464-e6ec-4b5c-aed9-f6ce96d7cd4a&control=A.8.3&job=cf526581-be2d-47a0-a2ac-d7416ded1c06",
+      "report_file_sha256": "8368be4036d2360a1c0e27622710c35777c9ea845da5c6505a75aa1af36123db"
+    },
+    {
+      "control_id": "A.8.4",
+      "assessment_id": "b4b97771-70a2-4fe1-bfc1-bb79b863bd2c",
+      "job_id": "1d04a0f0-91e6-4ec8-873b-4dad0acdafc4",
+      "evaluation_id": 10,
+      "evidence_ids": [
+        "WEB-8787d8f7481b79541b89c65837ce7d3b",
+        "WEB-b71f6d57c7c92eb2bfae47fff67a284a",
+        "WEB-ce6f6e11671a3546dd691746707306d4",
+        "WEB-e3dbd0dece82c3dbb4666b3569e0af3b"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b4b97771-70a2-4fe1-bfc1-bb79b863bd2c&control=A.8.4&job=1d04a0f0-91e6-4ec8-873b-4dad0acdafc4",
+      "report_file_sha256": "b5248afe7e39a89ea24be2b994c0f9fe1372387ec14a5f728d801d524619a33d"
+    },
+    {
+      "control_id": "A.8.4",
+      "assessment_id": "978df6cb-49b0-412b-95a9-72128c94a77a",
+      "job_id": "29348185-3468-418e-b06a-9ab5417ddd93",
+      "evaluation_id": 11,
+      "evidence_ids": [
+        "WEB-0a48bf699aea32590776929749a5c45f",
+        "WEB-a812b1a7878231eab18b6ffd607c21f4",
+        "WEB-df6056e9262274bccd46f2df58c6945d",
+        "WEB-fada3c684edf94fd506dbb33f7694e8b"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=978df6cb-49b0-412b-95a9-72128c94a77a&control=A.8.4&job=29348185-3468-418e-b06a-9ab5417ddd93",
+      "report_file_sha256": "734f93efbbc232011200cab989f3a9ee777f4a66d04a69b11b21a905d2384200"
+    },
+    {
+      "control_id": "A.8.4",
+      "assessment_id": "50cf99b1-50f7-4f2b-8e57-2a6f72f2c755",
+      "job_id": "7d8026c1-69cd-4e0e-afc9-3f613d4b13af",
+      "evaluation_id": 12,
+      "evidence_ids": [
+        "WEB-3b71a41e7a247b1b33f33c533e9b4cd7",
+        "WEB-49061bb3ca10ace63074d96e905e3307",
+        "WEB-dcc957e15efba4f51fcd08751153985b",
+        "WEB-e48866c2119860270d7fa201355a6f35"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=50cf99b1-50f7-4f2b-8e57-2a6f72f2c755&control=A.8.4&job=7d8026c1-69cd-4e0e-afc9-3f613d4b13af",
+      "report_file_sha256": "8d2cd3e3ca62d095aec4db84c954e303a8f7eea0dc8ea2f69fb00496e69b1135"
+    },
+    {
+      "control_id": "A.8.5",
+      "assessment_id": "3507dccd-8610-4ead-a1ad-2af3771104c3",
+      "job_id": "abec1954-1bb1-47ac-ba39-1ae85738e5af",
+      "evaluation_id": 13,
+      "evidence_ids": [
+        "WEB-1e1b093a7b507229ba57f1328d5359fa",
+        "WEB-9cd49d6c10feee982f8e074836bd66e8",
+        "WEB-a8249fde24a520aee6c177b383994a7a",
+        "WEB-b227c9b42a7bb83777bda201559644eb"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3507dccd-8610-4ead-a1ad-2af3771104c3&control=A.8.5&job=abec1954-1bb1-47ac-ba39-1ae85738e5af",
+      "report_file_sha256": "a22930016699760c1c47b2dd0f90539f63f3248413c3d504c2f83eac97e9096f"
+    },
+    {
+      "control_id": "A.8.5",
+      "assessment_id": "fe727ebc-d39d-4c85-8601-fbc4a8145f31",
+      "job_id": "2be08b97-27e6-4fa2-80a7-119be88c7672",
+      "evaluation_id": 14,
+      "evidence_ids": [
+        "WEB-5c68ff693144a91a82ad265b6d396de4",
+        "WEB-64edde63fdb5fbe233816150c2e0d6de",
+        "WEB-7a8b996f148a28e445c61757bb12157d",
+        "WEB-9319a8d171f9a2355c521f43afe46ccd"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=fe727ebc-d39d-4c85-8601-fbc4a8145f31&control=A.8.5&job=2be08b97-27e6-4fa2-80a7-119be88c7672",
+      "report_file_sha256": "569b64a78500487d1f0d36c23daf66e6968742f100380ceea67f8decec91d337"
+    },
+    {
+      "control_id": "A.8.5",
+      "assessment_id": "0c6c73f9-0f41-4330-a3a6-c73bc9cc439e",
+      "job_id": "c879adcf-6ce6-4c3f-bdc6-90bc19082d1a",
+      "evaluation_id": 15,
+      "evidence_ids": [
+        "WEB-007767636cb0ac0e0b88cab71960e721",
+        "WEB-44f3c16e9fbdc34f3184d8ddcceabc4b",
+        "WEB-99d03c6c65721c0796b7d6487951300b",
+        "WEB-e319c967c72c7aaf43383407a74322db"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0c6c73f9-0f41-4330-a3a6-c73bc9cc439e&control=A.8.5&job=c879adcf-6ce6-4c3f-bdc6-90bc19082d1a",
+      "report_file_sha256": "9e0259da3b0c9e4caa241c2c13d9bd4eba302dbfa5d7e090c32df8460d6204a9"
+    },
+    {
+      "control_id": "A.8.6",
+      "assessment_id": "26289c43-4052-41cd-ad4e-40cdc3c2f4ca",
+      "job_id": "7ea8b6c8-3eb1-47cf-9823-e33851d4dffa",
+      "evaluation_id": 16,
+      "evidence_ids": [
+        "WEB-74aaf97f44ddf7f9c3d4a5ec090c24b4",
+        "WEB-7b70742dded01bdcbe119b82ac3ba08b",
+        "WEB-81532cdde71309519c97520f1b96dbb5",
+        "WEB-93cde5017263a438b5d964b2a958014c"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=26289c43-4052-41cd-ad4e-40cdc3c2f4ca&control=A.8.6&job=7ea8b6c8-3eb1-47cf-9823-e33851d4dffa",
+      "report_file_sha256": "091ce4734aec32fc1fd4a6977201ca17080a5b1903df8489bc5877e97fc0c1ab"
+    },
+    {
+      "control_id": "A.8.6",
+      "assessment_id": "e4bfae85-facd-4488-9cb7-a4823eb003fb",
+      "job_id": "3f1b0b78-5655-4cd5-98c7-8e5f8d326d1a",
+      "evaluation_id": 17,
+      "evidence_ids": [
+        "WEB-0a1ee56d5d3603dd6132ea128b8164d2",
+        "WEB-1a17523f2ffc3976895c778ae2cb3578",
+        "WEB-43210d7e9628dff1d45dcb31ccb87837",
+        "WEB-a92d2ec0bb9d43991709834cd8556457"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=e4bfae85-facd-4488-9cb7-a4823eb003fb&control=A.8.6&job=3f1b0b78-5655-4cd5-98c7-8e5f8d326d1a",
+      "report_file_sha256": "dbd6254180d66209e04489bb58e593e803cceacf20a5ecb3c27eec7aacc64388"
+    },
+    {
+      "control_id": "A.8.6",
+      "assessment_id": "7f13c564-a715-4f61-91e3-03ff7ddcbe14",
+      "job_id": "696bb744-6f52-4957-b48e-3e07b48f79eb",
+      "evaluation_id": 18,
+      "evidence_ids": [
+        "WEB-659d3f704d8eb281b4adff5cbac86c21",
+        "WEB-679d2db11dd4eaa44546a2dc8f5dfb86",
+        "WEB-9de504d0185052a18177006285ad0de7",
+        "WEB-d5e72bfeeeccee0be95a666e1fed0bfb"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=7f13c564-a715-4f61-91e3-03ff7ddcbe14&control=A.8.6&job=696bb744-6f52-4957-b48e-3e07b48f79eb",
+      "report_file_sha256": "0fee81db4bc27969b508e8cfb2f8b4780f81797dd1df4a049c6a63a5b6a95b7e"
+    },
+    {
+      "control_id": "A.8.7",
+      "assessment_id": "8e099a59-3e03-4829-b837-60b0cbbe42fa",
+      "job_id": "bd05b930-d33c-4870-9700-9813650085ff",
+      "evaluation_id": 19,
+      "evidence_ids": [
+        "WEB-3ba0760d855692fe56170705a1f1757a",
+        "WEB-3fdcfff2c3a6a7904423057076c7700f",
+        "WEB-54e7248a057900779f324e73bfbbebd7",
+        "WEB-61c54618f84cc6dbe0c6c176ad7d611c"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=8e099a59-3e03-4829-b837-60b0cbbe42fa&control=A.8.7&job=bd05b930-d33c-4870-9700-9813650085ff",
+      "report_file_sha256": "7eaa5960cb2c5be73c5db84f46243816e5b9848b45bbaeedc9ce6a6420ab8ed7"
+    },
+    {
+      "control_id": "A.8.7",
+      "assessment_id": "60c66c21-e9da-447c-a88d-5f3bc7ffb167",
+      "job_id": "60e612d2-0871-47f8-9f78-5258d8ad855d",
+      "evaluation_id": 20,
+      "evidence_ids": [
+        "WEB-04d8a34cab6c37d7f14ecfae24c60fad",
+        "WEB-3c8b0e48f59de8e39586a9a453603398",
+        "WEB-6d1a426502db4440c16fe19e5ae2cfd1",
+        "WEB-77d4cc3a2423767580365f16ab2573d8"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=60c66c21-e9da-447c-a88d-5f3bc7ffb167&control=A.8.7&job=60e612d2-0871-47f8-9f78-5258d8ad855d",
+      "report_file_sha256": "a67a2949bfc55983a7ecbccbf375535cb980dc2d7042ee7715c9bb20c90a661e"
+    },
+    {
+      "control_id": "A.8.7",
+      "assessment_id": "d80a5304-e2d0-4fb6-aff6-d699b1034637",
+      "job_id": "aba9df50-1ef8-47be-b6d0-45857e7930a2",
+      "evaluation_id": 21,
+      "evidence_ids": [
+        "WEB-3d337242e992f1212ea312ecdba01206",
+        "WEB-7a7ce6cc4b1e00172ca7c993a0536868",
+        "WEB-c0962660101ef47ae93ebe7662004068",
+        "WEB-d6073f2a16c308b42fee5b4daf7340ba"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d80a5304-e2d0-4fb6-aff6-d699b1034637&control=A.8.7&job=aba9df50-1ef8-47be-b6d0-45857e7930a2",
+      "report_file_sha256": "5bf07129fde5107fe21c919360c58d557f73ec64dc82db8058402ac7147c59b2"
+    },
+    {
+      "control_id": "A.8.8",
+      "assessment_id": "5843e274-6dbd-4a7c-9db9-56cda20371da",
+      "job_id": "931c0475-e37b-4b95-8b23-213931ac2278",
+      "evaluation_id": 22,
+      "evidence_ids": [
+        "WEB-3b1248437a417daf8acd676a48a12578",
+        "WEB-de719f1d9baaffc1d545d062e96614c6",
+        "WEB-f237fd4433321cf2565e1874bbdbb649",
+        "WEB-fd0ea0c3ad7c319650fdd72e94d7b6a2"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=5843e274-6dbd-4a7c-9db9-56cda20371da&control=A.8.8&job=931c0475-e37b-4b95-8b23-213931ac2278",
+      "report_file_sha256": "92cfb354407838a4d0bb82d4e08143170a983e3dc6597e5c2f186de56f247eb2"
+    },
+    {
+      "control_id": "A.8.8",
+      "assessment_id": "c363e116-5f49-4221-9d61-37458669f6f5",
+      "job_id": "e0839308-82aa-4f1a-a43a-91fe8bcbd4ea",
+      "evaluation_id": 23,
+      "evidence_ids": [
+        "WEB-01bb459f2618a64cdf8f735865d8dc05",
+        "WEB-15c6b3dcb043fb9fec3728af8f8cad77",
+        "WEB-7f29588e2f844d1c7b8b5d6099d35c45",
+        "WEB-b7389edd04434f1661d3b73ea5fbcb1b"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c363e116-5f49-4221-9d61-37458669f6f5&control=A.8.8&job=e0839308-82aa-4f1a-a43a-91fe8bcbd4ea",
+      "report_file_sha256": "3929377109d5c852f43b1cd7fd60bc6edf76be3e1bf2266388be44d3026501f7"
+    },
+    {
+      "control_id": "A.8.8",
+      "assessment_id": "2c922562-f9b4-49bb-be3f-f2bc19b4a8db",
+      "job_id": "8035f0f7-536f-4bc4-85ba-6f35a186e95b",
+      "evaluation_id": 24,
+      "evidence_ids": [
+        "WEB-4452ee5eaa10a654a48d8ea5bbbdcf90",
+        "WEB-72ddc571157808cc7acc7a265eaae82b",
+        "WEB-9d44e9dbc0f2e1239173311878e3a1da",
+        "WEB-e0bfbf821d637ca1dc4bfa6e66b02d6d"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=2c922562-f9b4-49bb-be3f-f2bc19b4a8db&control=A.8.8&job=8035f0f7-536f-4bc4-85ba-6f35a186e95b",
+      "report_file_sha256": "0cb778b81f35ba2ec2ced5979a076c1add34fc615f278ff915e531741d0bf481"
+    },
+    {
+      "control_id": "A.8.9",
+      "assessment_id": "b43cf9c9-eddf-47a2-ada8-e34b9aa98827",
+      "job_id": "1bbc61f2-5a74-42fa-9702-36c579b36385",
+      "evaluation_id": 25,
+      "evidence_ids": [
+        "WEB-08d66c39f1711642e90810d209e8af0e",
+        "WEB-15b4f3918aef080e67ef0c1c7d9613d5",
+        "WEB-32858219df83838b8c4718addaea52d6",
+        "WEB-c40b84cf30fd5717cdb278b70db63cb3"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b43cf9c9-eddf-47a2-ada8-e34b9aa98827&control=A.8.9&job=1bbc61f2-5a74-42fa-9702-36c579b36385",
+      "report_file_sha256": "fa4768d4dd89c8aa579a0986c398a78e66a04e82ec7e3ce3f20a692259ba0387"
+    },
+    {
+      "control_id": "A.8.9",
+      "assessment_id": "d893345f-8225-4749-af47-454946ca60b7",
+      "job_id": "4f9bd015-1def-40ce-9775-e1289cb1ba3c",
+      "evaluation_id": 26,
+      "evidence_ids": [
+        "WEB-16d1b36602b9bd4a6dbec704bd1c2df4",
+        "WEB-1bf1b0abe044fe5fe7b8d9fb927acf5a",
+        "WEB-2bf0e70f2d4c4af4ee39beda4848d356",
+        "WEB-2fb37f505915c2309fb240d8ff058b2e"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d893345f-8225-4749-af47-454946ca60b7&control=A.8.9&job=4f9bd015-1def-40ce-9775-e1289cb1ba3c",
+      "report_file_sha256": "72339ab238e7595d6fb4f65eecb2de2bcdf113dea54211e10dedfb8049d20421"
+    },
+    {
+      "control_id": "A.8.9",
+      "assessment_id": "d4a6cec4-7b8c-42c7-a9ce-aafd1b7d1d94",
+      "job_id": "daf26263-91aa-4f0c-a7b3-9fb93c5f600f",
+      "evaluation_id": 27,
+      "evidence_ids": [
+        "WEB-0d5e05f05125d6984076e6113f8d7a5f",
+        "WEB-33d2a23913b4a1d64fd11871d715722c",
+        "WEB-55aa336d96498d125a0912e53214a071",
+        "WEB-b47d44c52f939d615ce2f915e46f8df5"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d4a6cec4-7b8c-42c7-a9ce-aafd1b7d1d94&control=A.8.9&job=daf26263-91aa-4f0c-a7b3-9fb93c5f600f",
+      "report_file_sha256": "887f6840bda34ef59b3fa4a3fd78d1f192d35f5571bcb88e49967eac567ee313"
+    },
+    {
+      "control_id": "A.8.10",
+      "assessment_id": "1d719880-e0aa-4e73-8107-23eb07a57353",
+      "job_id": "35441b5a-e487-42f6-9522-c28f19819b20",
+      "evaluation_id": 28,
+      "evidence_ids": [
+        "WEB-37fd1448de0603bdaa6febf8b7bd349b",
+        "WEB-4ac2baaf51a87441a0c0d1858adf6ee0",
+        "WEB-c146c5ddef425e7af90a8ca3171bcaae",
+        "WEB-d6247e0cf62280c626f93c6fc604fbac"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1d719880-e0aa-4e73-8107-23eb07a57353&control=A.8.10&job=35441b5a-e487-42f6-9522-c28f19819b20",
+      "report_file_sha256": "e2130eea3fa998e0801d8fe401bcf1261193e0e9f8fd385be69e612d437e1e22"
+    },
+    {
+      "control_id": "A.8.10",
+      "assessment_id": "75bc6e32-d737-4ebf-97aa-9bcc3e244e89",
+      "job_id": "dfae313e-977b-4760-bc4b-81c1a2b7eadd",
+      "evaluation_id": 29,
+      "evidence_ids": [
+        "WEB-0ebddd049f83573c37d2086bfbb7fbbf",
+        "WEB-41a8e262ddc5789a8d1390d8aae292a1",
+        "WEB-6f46d16180ba9543af14f56c653e28e3",
+        "WEB-aba1ff247c3d182b6406be25207849ec"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=75bc6e32-d737-4ebf-97aa-9bcc3e244e89&control=A.8.10&job=dfae313e-977b-4760-bc4b-81c1a2b7eadd",
+      "report_file_sha256": "9d8756ab1c554fa94339846d45ac86654c9865a9cd9e93575a1f1b9907fd4f25"
+    },
+    {
+      "control_id": "A.8.10",
+      "assessment_id": "b84f6beb-f48c-4972-b6e1-a2b1a0ace6bf",
+      "job_id": "c552f7a1-87d8-4116-acc6-3fbdd7018079",
+      "evaluation_id": 30,
+      "evidence_ids": [
+        "WEB-1f8aee904a1c1367870810b8364de19d",
+        "WEB-49de8174b19c3bfeaceec6fd3a14cd13",
+        "WEB-8b9d9e870b78f0763df94893cd11d416",
+        "WEB-eebc034fc7e61c3d55b03bdc95bc0b95"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b84f6beb-f48c-4972-b6e1-a2b1a0ace6bf&control=A.8.10&job=c552f7a1-87d8-4116-acc6-3fbdd7018079",
+      "report_file_sha256": "bea9ca73dddc3138e326487353ff649a3d27213ddf7e3be0988f67ef425160ba"
+    },
+    {
+      "control_id": "A.8.11",
+      "assessment_id": "f10b37d5-96d9-4f32-a065-7a6d4c41c7d8",
+      "job_id": "fdb8871d-7389-48b9-9753-6eb0e7965e75",
+      "evaluation_id": 31,
+      "evidence_ids": [
+        "WEB-298b1f4686af53c929df9f58f2d6c344",
+        "WEB-ae06173eaf6d57d5a9e2780d3eaae14e",
+        "WEB-cad22f62778063df6de31fb43433ddcb",
+        "WEB-e9428542fc5e414c805a0417eced7464"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f10b37d5-96d9-4f32-a065-7a6d4c41c7d8&control=A.8.11&job=fdb8871d-7389-48b9-9753-6eb0e7965e75",
+      "report_file_sha256": "c17824bf86b46c5893a0d2c968ba01d35ad03d41ff3addd2b0f1fcded19e0d1f"
+    },
+    {
+      "control_id": "A.8.11",
+      "assessment_id": "86f89efd-2fdb-41db-9d5a-402f9636411d",
+      "job_id": "2d68affd-dac6-4bcd-9b4f-6804bdf7a33e",
+      "evaluation_id": 32,
+      "evidence_ids": [
+        "WEB-1c277a40f2fd5ad9177f12b79a8ea371",
+        "WEB-ac4f58738b51a085ecd84866301bd50e",
+        "WEB-acb174122fa68790f66c3b2942088040",
+        "WEB-d3afe07e9af126ad5e547c7d3565c4d6"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=86f89efd-2fdb-41db-9d5a-402f9636411d&control=A.8.11&job=2d68affd-dac6-4bcd-9b4f-6804bdf7a33e",
+      "report_file_sha256": "369c0d81964f40606af5f2f4f8eea25dd2ec641c50ec21ecc56c46e195f7982b"
+    },
+    {
+      "control_id": "A.8.11",
+      "assessment_id": "b543d370-69a0-4238-a283-356d432d6e7a",
+      "job_id": "3105c6df-61b7-40d4-b906-4429dc719126",
+      "evaluation_id": 33,
+      "evidence_ids": [
+        "WEB-0224bd23b4ea30fea4087ef5608a1b6d",
+        "WEB-294f32053b2d29038e3ff00ec21e9348",
+        "WEB-bc5f798b6d6024fb6c9b535b3096f61d",
+        "WEB-c595affde2d590a2a01fae584dfa27fb"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b543d370-69a0-4238-a283-356d432d6e7a&control=A.8.11&job=3105c6df-61b7-40d4-b906-4429dc719126",
+      "report_file_sha256": "37200ea0317e51b575af44ff9792d4156231282179488a4fdc1be62b8de610a9"
+    },
+    {
+      "control_id": "A.8.12",
+      "assessment_id": "3e4585dc-b4ce-4f6d-8b8e-3dedf3ba9351",
+      "job_id": "80106830-6ea4-44b6-a540-e2d96b1c0ebc",
+      "evaluation_id": 34,
+      "evidence_ids": [
+        "WEB-25d50f065a583ebae145a54d4566d01a",
+        "WEB-27b09ab9d7e8b18df6609d02a76110c9",
+        "WEB-6e62415fa1dbb3b93621f791380038ac",
+        "WEB-f0f7b4625138e6ae46714037867e398c"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3e4585dc-b4ce-4f6d-8b8e-3dedf3ba9351&control=A.8.12&job=80106830-6ea4-44b6-a540-e2d96b1c0ebc",
+      "report_file_sha256": "a97dcfae1044ddb92d3f378576e35a59aa0af746d7c958e80500277574a1cbff"
+    },
+    {
+      "control_id": "A.8.12",
+      "assessment_id": "33fcb57f-1ac9-468b-a347-ea5fcab38dbd",
+      "job_id": "0f213632-222b-494b-ab56-edd9634f4323",
+      "evaluation_id": 35,
+      "evidence_ids": [
+        "WEB-3925e328e56d5679f73a6f0e592583e1",
+        "WEB-927dbd99d58e37e8bb6c520c68bf1606",
+        "WEB-e6efcbb3a764f335766fa1a50cf72cde",
+        "WEB-fea87a8c19c85f6166088e5bc656b24b"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=33fcb57f-1ac9-468b-a347-ea5fcab38dbd&control=A.8.12&job=0f213632-222b-494b-ab56-edd9634f4323",
+      "report_file_sha256": "26c6886d0211870a18f2ab7957185a63940628033a0110904fa0fa8b519fe329"
+    },
+    {
+      "control_id": "A.8.12",
+      "assessment_id": "830fe552-adf9-4e62-95d1-b1a5a3457684",
+      "job_id": "7b33724f-464b-460b-bba7-6eda497dd359",
+      "evaluation_id": 36,
+      "evidence_ids": [
+        "WEB-542003899c442d07ae39ac6ff2f73a60",
+        "WEB-7d5d32948ebe4934cda0d73bf8f1e3ad",
+        "WEB-91dfc5bb4c07ae4e1540a68a3ad087ca",
+        "WEB-ac8d48cffea9be2638e282c7a4db8652"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=830fe552-adf9-4e62-95d1-b1a5a3457684&control=A.8.12&job=7b33724f-464b-460b-bba7-6eda497dd359",
+      "report_file_sha256": "8c80202325e564a4c294d8b2823037353b59beeb288374b6dc0132990a9dabf0"
+    },
+    {
+      "control_id": "A.8.14",
+      "assessment_id": "cb48ac07-e143-4c31-aa38-68291d7ad284",
+      "job_id": "25507b87-a697-4a0b-bcc4-c87591e9c92f",
+      "evaluation_id": 37,
+      "evidence_ids": [
+        "WEB-6ffafa018360f6d1033ac28d15c432c2",
+        "WEB-85c68e90f17b9c360a51f6efe2f2143f",
+        "WEB-c0eec5e38ea44b89d84c96843319f390",
+        "WEB-f350195bf597e0038a373c9d8bf93cae"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=cb48ac07-e143-4c31-aa38-68291d7ad284&control=A.8.14&job=25507b87-a697-4a0b-bcc4-c87591e9c92f",
+      "report_file_sha256": "b25b2591ce990a09517f387ad487e1ee10a605928b4d45fcdb6b4f428eb80ff7"
+    },
+    {
+      "control_id": "A.8.14",
+      "assessment_id": "f1e0dbc3-2770-48ed-bcfc-883daf17aaa4",
+      "job_id": "f20eb0a9-1751-4e28-a594-a90083a5c4fe",
+      "evaluation_id": 38,
+      "evidence_ids": [
+        "WEB-5df0cebd5612a8db24037667319d8005",
+        "WEB-6a4f735f275a778699f32ab8c41e2877",
+        "WEB-bd994034fdd6d525b8a61caa6ba1e845",
+        "WEB-fa9c6e8ea0d201897f7d8903ca68e633"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f1e0dbc3-2770-48ed-bcfc-883daf17aaa4&control=A.8.14&job=f20eb0a9-1751-4e28-a594-a90083a5c4fe",
+      "report_file_sha256": "570e6fa41cb3f117ddc0228f094d89291e6c5a27a0befd9ad10b516ebb612a14"
+    },
+    {
+      "control_id": "A.8.14",
+      "assessment_id": "14bf9b5c-986a-471c-81ae-1555d16c6e19",
+      "job_id": "759c4af6-212f-4230-98c2-40663842ae95",
+      "evaluation_id": 39,
+      "evidence_ids": [
+        "WEB-54da01c5e3d793824217545d41c75687",
+        "WEB-8d4122196e6997f94c3c51ac09e144a3",
+        "WEB-a513729b88dbc529a842da398c481057",
+        "WEB-e882c001d7ea8474c03bb22befb16719"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=14bf9b5c-986a-471c-81ae-1555d16c6e19&control=A.8.14&job=759c4af6-212f-4230-98c2-40663842ae95",
+      "report_file_sha256": "f0d6a8d012a56ca7b1d12e6e0e44779f8efd167578fd84e6bc11ef9db355d3c9"
+    },
+    {
+      "control_id": "A.8.15",
+      "assessment_id": "440f1ada-c04d-4c0b-bec1-c55aa4771e10",
+      "job_id": "2de79a05-dd56-435f-a6e8-e3ca3e9db1d0",
+      "evaluation_id": 40,
+      "evidence_ids": [
+        "WEB-3c78d8a659c15a89965aa64aae4ae8c3",
+        "WEB-aff5cbbb539a20e34795a75fb3351066",
+        "WEB-b94a754f2e1560e9b4348af959e2321b",
+        "WEB-fe0da03c60bdede4831d3746bc7f09ea"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=440f1ada-c04d-4c0b-bec1-c55aa4771e10&control=A.8.15&job=2de79a05-dd56-435f-a6e8-e3ca3e9db1d0",
+      "report_file_sha256": "fcb8fdaa19472fe3bbdd55e89f2852358aae0da1862698ae6e7cedf544e19b97"
+    },
+    {
+      "control_id": "A.8.15",
+      "assessment_id": "2cdc3cff-1786-4256-8e94-b9ad1287059d",
+      "job_id": "4f3a7fc9-83aa-436b-8fda-b90f1865df31",
+      "evaluation_id": 41,
+      "evidence_ids": [
+        "WEB-60338f6aa76939908209447072a542ef",
+        "WEB-b7c30bfd3693da93132087c3e10744fd",
+        "WEB-ca3e1306d8d2002d753f328ed32a0964",
+        "WEB-d8cb8c3b6606bbca9fa489cec4fa4cb9"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=2cdc3cff-1786-4256-8e94-b9ad1287059d&control=A.8.15&job=4f3a7fc9-83aa-436b-8fda-b90f1865df31",
+      "report_file_sha256": "ce55e8046ec3337d849c8c322529fbc468103cc757f7df6f49132512844f0159"
+    },
+    {
+      "control_id": "A.8.15",
+      "assessment_id": "94f3a6dd-716d-4f38-a667-9dbe4e057a47",
+      "job_id": "c295ec29-3b7f-4ded-a8ab-79f677e070a8",
+      "evaluation_id": 42,
+      "evidence_ids": [
+        "WEB-2db93ac5d943b27ad995dbc5704078c9",
+        "WEB-7f98ab546a9df91f98e42b09f7945f87",
+        "WEB-a3d6cab7348b8417389ca06dd4fee340",
+        "WEB-b8dcfbb8caf5519b2a4860f5192af357"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=94f3a6dd-716d-4f38-a667-9dbe4e057a47&control=A.8.15&job=c295ec29-3b7f-4ded-a8ab-79f677e070a8",
+      "report_file_sha256": "623384c40d3d05d928fb7af9cbfe1d1be4edca40aff75239ec06aa66c89ab828"
+    },
+    {
+      "control_id": "A.8.16",
+      "assessment_id": "585f8836-f6d1-47b8-b93f-7c0bf030799a",
+      "job_id": "cf8fe75f-1904-4b12-8c16-6d445220cc5a",
+      "evaluation_id": 43,
+      "evidence_ids": [
+        "WEB-36e52eab4c27c9a88eef3432c92dd9a8",
+        "WEB-39eb338cc7dbd1266ce97bbba5aaabbc",
+        "WEB-63d6722738ff74779a01c9d96a279b7f",
+        "WEB-a770b519f810e8eda96f3a0d5dae4e2c"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=585f8836-f6d1-47b8-b93f-7c0bf030799a&control=A.8.16&job=cf8fe75f-1904-4b12-8c16-6d445220cc5a",
+      "report_file_sha256": "9e015eadcbb925edbf5885908d3ad2fa2d50489767edf01e18018c9fa9a95390"
+    },
+    {
+      "control_id": "A.8.16",
+      "assessment_id": "b6e81eb7-f2b0-4116-9795-ec8dd8d0c27a",
+      "job_id": "7f6e9e4f-5aff-4ab5-85a9-563d41a95a5f",
+      "evaluation_id": 44,
+      "evidence_ids": [
+        "WEB-452d1eea4444cb7130371d3ab3ec2c97",
+        "WEB-6459404023ecf776923231d92fac2d7c",
+        "WEB-793b25ac627b848d1e95d4ba028b255f",
+        "WEB-d0f87029bb147428f71a48308b8a4d84"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b6e81eb7-f2b0-4116-9795-ec8dd8d0c27a&control=A.8.16&job=7f6e9e4f-5aff-4ab5-85a9-563d41a95a5f",
+      "report_file_sha256": "6995f87c6dc7da965eaf28cdd1ac81a5c535e8e33aebf8c893323d8de71b3cb6"
+    },
+    {
+      "control_id": "A.8.16",
+      "assessment_id": "f617e996-0b92-4196-a0f0-29b83d1b6c46",
+      "job_id": "508e0422-3edc-4c8e-97d7-5790a063a0ce",
+      "evaluation_id": 45,
+      "evidence_ids": [
+        "WEB-1d16fb44ae2c9f302970f7fdb9a4bbae",
+        "WEB-3ca355bcfb460f178f539b9bd7fce128",
+        "WEB-6785947aa986163260b08c9dc525e810",
+        "WEB-f78284ebc9622432146b1a13b36a3470"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f617e996-0b92-4196-a0f0-29b83d1b6c46&control=A.8.16&job=508e0422-3edc-4c8e-97d7-5790a063a0ce",
+      "report_file_sha256": "9decd270a3a701933f71aff5e6a596dd47e18184d0aca418eb6570153c5592b2"
+    },
+    {
+      "control_id": "A.8.17",
+      "assessment_id": "0026faca-6fee-4762-bbcb-37bb7f4cb729",
+      "job_id": "5ba3ccb6-798e-4140-95ae-62167ac47535",
+      "evaluation_id": 46,
+      "evidence_ids": [
+        "WEB-257e8bc5dba8999194438bef89aa53b6",
+        "WEB-40eae18112053be5f00739795d7fbfb2",
+        "WEB-7093e3f7264dfb9ebc926b4fff91767b",
+        "WEB-903d8a8fc1cf9a0f3e762e56e0597fb8"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0026faca-6fee-4762-bbcb-37bb7f4cb729&control=A.8.17&job=5ba3ccb6-798e-4140-95ae-62167ac47535",
+      "report_file_sha256": "fc39bf52a245ebb1c7b9b6295d9a211efc604642692ebe6fe340c8258b5c0f61"
+    },
+    {
+      "control_id": "A.8.17",
+      "assessment_id": "d1af1c0c-4c51-445d-a569-5a0198b5e76d",
+      "job_id": "56515512-521d-4906-a367-ba404dc1ea01",
+      "evaluation_id": 47,
+      "evidence_ids": [
+        "WEB-2025b9442d3653218a28f3ba8845cf28",
+        "WEB-5662c797e237e240616421cdf59f2490",
+        "WEB-58d7ddddc718a9ce0aed595226528bd5",
+        "WEB-9331bbd06de052cb0956abcddb0bc11b"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d1af1c0c-4c51-445d-a569-5a0198b5e76d&control=A.8.17&job=56515512-521d-4906-a367-ba404dc1ea01",
+      "report_file_sha256": "b3bb64173adbcc3d7abbcb048e90b3df6e24bf39fdaf2a9acbcf826e613dbdb8"
+    },
+    {
+      "control_id": "A.8.17",
+      "assessment_id": "45a3e84d-ffe7-4d48-9386-0b022ae4d89e",
+      "job_id": "051a3277-25c4-435a-846d-b94608757cc3",
+      "evaluation_id": 48,
+      "evidence_ids": [
+        "WEB-0664a6598c3cb3589f00d777b0fe681f",
+        "WEB-0ea0f7ee3a2c0a16980442d51f093fae",
+        "WEB-53cb9ed8b34f5b2f07319caea9e9611b",
+        "WEB-cfb7870fc18639d3b8e4787e65338c0f"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=45a3e84d-ffe7-4d48-9386-0b022ae4d89e&control=A.8.17&job=051a3277-25c4-435a-846d-b94608757cc3",
+      "report_file_sha256": "4e6dcc7c086faa0f2091c891a9c139d7dc474b453cdfb7774fc0c8b3cc1ce7ce"
+    },
+    {
+      "control_id": "A.8.18",
+      "assessment_id": "e06039c2-a5d2-4c5b-b6eb-5d15067c9833",
+      "job_id": "772b6d0e-48f9-4868-96ec-f51ffb21f2c8",
+      "evaluation_id": 49,
+      "evidence_ids": [
+        "WEB-3174a6f52c6f6ef38125ac4121372265",
+        "WEB-7f1741f2075f0b1c414cf4710ac808b1",
+        "WEB-98594f029cefdfda29c2852d7f0433f8",
+        "WEB-b9fb6a7ee315028b432c017699edbefa"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=e06039c2-a5d2-4c5b-b6eb-5d15067c9833&control=A.8.18&job=772b6d0e-48f9-4868-96ec-f51ffb21f2c8",
+      "report_file_sha256": "6f0d797e7d7e9fb4a87c7c0fdaf587465bfd344f4f3321e7f32255b215e6a880"
+    },
+    {
+      "control_id": "A.8.18",
+      "assessment_id": "49bdfde3-0803-49f8-8f8d-39775a1266c6",
+      "job_id": "71d2fe3f-1966-4be3-88db-cb1aeda2b977",
+      "evaluation_id": 50,
+      "evidence_ids": [
+        "WEB-491719fae4d8f88f1696ca31442c3f90",
+        "WEB-6121fff07a49110a267d33f7b5eee8ee",
+        "WEB-84cba8e0118fdb962c91682019ccde96",
+        "WEB-cffa774c4ec1b98ce5ff40539c9df9d5"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=49bdfde3-0803-49f8-8f8d-39775a1266c6&control=A.8.18&job=71d2fe3f-1966-4be3-88db-cb1aeda2b977",
+      "report_file_sha256": "12f7f3fcef6dd2c1ba08fa54abc1dd4d29f860c50d4a297c8360c9ccad6c5b0b"
+    },
+    {
+      "control_id": "A.8.18",
+      "assessment_id": "06105db3-7787-4e50-86bc-993ad57b7b31",
+      "job_id": "2f616f99-c495-4f8f-a2cd-d6caeedd4f55",
+      "evaluation_id": 51,
+      "evidence_ids": [
+        "WEB-16115acd94717a4070d1abb7e1ca8d9d",
+        "WEB-3d13ab8ea4f765ecdee6f987f3259f5f",
+        "WEB-9837516aef90174521ade8ddb77d33a0",
+        "WEB-b600f6ef928d2b982af4c42b3a091d32"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=06105db3-7787-4e50-86bc-993ad57b7b31&control=A.8.18&job=2f616f99-c495-4f8f-a2cd-d6caeedd4f55",
+      "report_file_sha256": "117d8ee7e7ff4f3e01dec40d955156fe5fdfd1684944f13ca80667b02043fd92"
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "3bedeeea-1583-4a65-9ef4-e732d429b6b7",
+      "job_id": "89394910-e3fe-4bb7-81ca-16067dc4fce2",
+      "evaluation_id": 52,
+      "evidence_ids": [
+        "WEB-2faee00937213d94fb6fc9e5ddf72c84",
+        "WEB-7a769f64d2cd2e462d503aed2f3c7a79",
+        "WEB-ea287b50c0b845ca60f481c0a0ee0ca8",
+        "WEB-ebed7a37c94a15e244b2379f1afdc344"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=3bedeeea-1583-4a65-9ef4-e732d429b6b7&control=A.8.19&job=89394910-e3fe-4bb7-81ca-16067dc4fce2",
+      "report_file_sha256": "46641c5825a2e0b8e8766a3b61f60006f76f388b12f3c4536137f70ee418fe9a"
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "27d65cb5-c239-434e-b3fd-0c7dfa354e3f",
+      "job_id": "29cacb37-a7a9-4605-b0bb-c024573e25fc",
+      "evaluation_id": 53,
+      "evidence_ids": [
+        "WEB-44cd60147d9cb759eca2c3e323690154",
+        "WEB-7ca80dfb244de48fb51c8acf34fda10e",
+        "WEB-ac061b4e0334e2cbcb978e706e842076",
+        "WEB-ed8178564a7012988ae629fcc6ad37ca"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=27d65cb5-c239-434e-b3fd-0c7dfa354e3f&control=A.8.19&job=29cacb37-a7a9-4605-b0bb-c024573e25fc",
+      "report_file_sha256": "6066c389c0b79169aebc5f4f521946f1cf0a6abfe45cfd08fdb63d8d11ee67f9"
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "c695fd8b-9188-440c-811f-1e6e7ee2b4c2",
+      "job_id": "abff996d-e48e-405d-8464-36b740d2b68d",
+      "evaluation_id": 54,
+      "evidence_ids": [
+        "WEB-1aeeca9444afaabd74bd8fe659dd4e83",
+        "WEB-53f675fa42f8982faba46a98ee918678",
+        "WEB-61c949278293deca058b168952dd74bd",
+        "WEB-ff7a00c700d9a2f65cb8615fa0b35100"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c695fd8b-9188-440c-811f-1e6e7ee2b4c2&control=A.8.19&job=abff996d-e48e-405d-8464-36b740d2b68d",
+      "report_file_sha256": "347d112f96db0c57120025462ab8c80e95a3c7aa36e6a0dd37b668891b1e98b2"
+    },
+    {
+      "control_id": "A.8.20",
+      "assessment_id": "26faa303-005a-44c9-b3ad-95c097a4430d",
+      "job_id": "4c65f2c1-9445-4f76-9af4-547b9cde0e57",
+      "evaluation_id": 55,
+      "evidence_ids": [
+        "WEB-8b1e48c3fffb4159cba4ff634e69bcc5",
+        "WEB-917f7455aa76abdf3374658722ef7107",
+        "WEB-bedf89c18163c2065e25b6d2d2a79b7b",
+        "WEB-c01b6a311c8ec12a5cc323f5f5f04434"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=26faa303-005a-44c9-b3ad-95c097a4430d&control=A.8.20&job=4c65f2c1-9445-4f76-9af4-547b9cde0e57",
+      "report_file_sha256": "8d456c075a82c3a61cc07f7ff655b39746393ac0795ce8c237eac4e4492e3eb5"
+    },
+    {
+      "control_id": "A.8.20",
+      "assessment_id": "8cd998a8-4946-43b6-8671-1810d5f3b614",
+      "job_id": "f1759827-60bc-4652-b725-a2ac80e2fc9a",
+      "evaluation_id": 56,
+      "evidence_ids": [
+        "WEB-2a24e96f1047af2b4d935c475f3a3b61",
+        "WEB-ad4d15900723ad658030064cb783f06f",
+        "WEB-b6dd6b7bd3bb5d062af0f6f330a4fa80",
+        "WEB-e694a721eb040b54e23a7dd1bf4dbea9"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=8cd998a8-4946-43b6-8671-1810d5f3b614&control=A.8.20&job=f1759827-60bc-4652-b725-a2ac80e2fc9a",
+      "report_file_sha256": "fec68cb4962e673f5bb7efafd73111a87fa9a8e69a108c7870e1acfca8ce3f8b"
+    },
+    {
+      "control_id": "A.8.20",
+      "assessment_id": "4b6289ea-4c0d-4245-aa38-d3acb94e346c",
+      "job_id": "04ef70f4-39f9-4a53-9773-797e4863538a",
+      "evaluation_id": 57,
+      "evidence_ids": [
+        "WEB-2afb4a2515915d9174d58189e08f21f4",
+        "WEB-5624cdc4aefecea06fc62f39b62aca98",
+        "WEB-c37a224708e8976c02ff38c4a8395244",
+        "WEB-dfd1a08ddaa9783fb79d9be04256d235"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=4b6289ea-4c0d-4245-aa38-d3acb94e346c&control=A.8.20&job=04ef70f4-39f9-4a53-9773-797e4863538a",
+      "report_file_sha256": "c190d6f7b79cc94d3fe15c336460d427b64ee49d189bc8ff71c97a3ebe00b0fd"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "492839f2-c461-4daf-9d55-f6259fe0ad0f",
+      "job_id": "c0a9cc3c-3638-4e15-b072-67e96f16a428",
+      "evaluation_id": 58,
+      "evidence_ids": [
+        "WEB-537f2481ab15e9d003272b996646d29b",
+        "WEB-88f02bd37f78881d3b458bd64129929b",
+        "WEB-8cb9c5126ac6cb0199bbbcce9a69b581",
+        "WEB-caac7ee41295f33de2c4bb71ff27c3a4"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=492839f2-c461-4daf-9d55-f6259fe0ad0f&control=A.8.21&job=c0a9cc3c-3638-4e15-b072-67e96f16a428",
+      "report_file_sha256": "5945daf88a520b36e5bac00a541d53e4b264811677273fa6f615de12b5a6117e"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "ccbe7568-b560-46e3-b683-66ad26f9287e",
+      "job_id": "bc5a4ad5-48e4-49ed-bfe8-ebf473d9d629",
+      "evaluation_id": 59,
+      "evidence_ids": [
+        "WEB-203d6578f48e29d7169b0c24630733f4",
+        "WEB-2d175d5ca3fb8ba504e57bc5c2f3fa70",
+        "WEB-440f7ad7bc70f3478cc6aa5f6dd1d993",
+        "WEB-ef9c629630aa204cf1d283349b637082"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ccbe7568-b560-46e3-b683-66ad26f9287e&control=A.8.21&job=bc5a4ad5-48e4-49ed-bfe8-ebf473d9d629",
+      "report_file_sha256": "af282e9dfcd43a0f44555d67534c0d3eab01d6b92e0f2c6b5ed82594d2f809b3"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "6047eb65-96b1-4798-95ad-2f1c337d469e",
+      "job_id": "451266f7-cdca-48a8-928e-acf4185149f6",
+      "evaluation_id": 60,
+      "evidence_ids": [
+        "WEB-589eade6acff9dd9b9403cec92c3b0e9",
+        "WEB-7dbbf8d2b6ee183823e1f057de2797cc",
+        "WEB-dc4ea735291db9114b09bdbd99a6a95b",
+        "WEB-f30cea14210b71fc4af4aada33189e08"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=6047eb65-96b1-4798-95ad-2f1c337d469e&control=A.8.21&job=451266f7-cdca-48a8-928e-acf4185149f6",
+      "report_file_sha256": "8a04da0bea332b6bdec1e7e3176361a123f4d08636c6a325c9f99a5ab10fc9b9"
+    },
+    {
+      "control_id": "A.8.22",
+      "assessment_id": "1ccd2217-fec1-4966-abe4-73eb726f3b21",
+      "job_id": "1434b9e7-61e1-4ddd-a12a-aaea2503ed95",
+      "evaluation_id": 61,
+      "evidence_ids": [
+        "WEB-19addaf281a56a0d990081b38a28f628",
+        "WEB-233635f2da79d56e132d478358ee8f08",
+        "WEB-57df2fdbea25a86ce9d35073335c69c5",
+        "WEB-8ff95da7e57e90266ecfabe1bc480ea6"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_DEGRADED_MODEL_ERROR",
+      "route": "/#view=scope56&assessment=1ccd2217-fec1-4966-abe4-73eb726f3b21&control=A.8.22&job=1434b9e7-61e1-4ddd-a12a-aaea2503ed95",
+      "report_file_sha256": "0060fad77fcab3929fac416e3e7a6a2074a26018c4cae9988d346a2ef0b0f629"
+    },
+    {
+      "control_id": "A.8.22",
+      "assessment_id": "ce352667-5ff1-46f1-bf4d-9d9bc12461f9",
+      "job_id": "818ed86a-c6e8-4bbc-8da7-e9e0762dfc46",
+      "evaluation_id": 62,
+      "evidence_ids": [
+        "WEB-94b70e8bf0f2f6d724039f130f5c05ee",
+        "WEB-962ff9cb81ac30c466cf56b518ac0992",
+        "WEB-e2f2e9b8a2779d91e4f3802089c7b83f",
+        "WEB-ef904cd19a7e7a5b6d00798d2851f04d"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ce352667-5ff1-46f1-bf4d-9d9bc12461f9&control=A.8.22&job=818ed86a-c6e8-4bbc-8da7-e9e0762dfc46",
+      "report_file_sha256": "e7dd27881df74b7ba229120112fe437ad751be621894304061f7754fd33a2a6d"
+    },
+    {
+      "control_id": "A.8.22",
+      "assessment_id": "1ee10a81-9942-481e-a4a5-7e06d6b34c64",
+      "job_id": "0e17b9fb-a556-4db5-b884-ea843b9a7895",
+      "evaluation_id": 63,
+      "evidence_ids": [
+        "WEB-34e0a2c0b5537036d27803d5a5a65ff1",
+        "WEB-88e9faa66865b9d7d6d9621d8b74c272",
+        "WEB-a8ed668bf1932a9ea8065ddf8b57ddf4",
+        "WEB-b2bbc7a86a843b679c71c210a4c38df4"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1ee10a81-9942-481e-a4a5-7e06d6b34c64&control=A.8.22&job=0e17b9fb-a556-4db5-b884-ea843b9a7895",
+      "report_file_sha256": "10d406fa3a4d6d45539aa11212c54c9775da0128ce64c5dd404a2848bc1aada6"
+    },
+    {
+      "control_id": "A.8.23",
+      "assessment_id": "71e71bc7-6472-466a-8cd7-e0442212ce14",
+      "job_id": "9d54c6e8-e10f-4c73-ab60-90b15c41ba15",
+      "evaluation_id": 64,
+      "evidence_ids": [
+        "WEB-85de8c9dba24b33692579bfff2abdb5f",
+        "WEB-8c46a9203785b7486fa210563df4ecc3",
+        "WEB-ad15d4e6db4c553e790b386237d8aa45",
+        "WEB-d43979d1a77307338434602be9bafda5"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=71e71bc7-6472-466a-8cd7-e0442212ce14&control=A.8.23&job=9d54c6e8-e10f-4c73-ab60-90b15c41ba15",
+      "report_file_sha256": "69502d87054474b31468e214725090786d60692f2a437d3b9b6bbfc48bed9621"
+    },
+    {
+      "control_id": "A.8.23",
+      "assessment_id": "39d985f3-43c4-4d36-8a38-34dd9cb97907",
+      "job_id": "bc1ac660-6b91-4aea-99b2-8e3bc3f39a1f",
+      "evaluation_id": 65,
+      "evidence_ids": [
+        "WEB-31fabc36d6e28cc07299b502020ecf01",
+        "WEB-49f931a2812befe15d96067759a41d6a",
+        "WEB-e3ea7d29526ace7ff3dcff2716672527",
+        "WEB-e73aa8a920581de66f59c4abf8ffba94"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=39d985f3-43c4-4d36-8a38-34dd9cb97907&control=A.8.23&job=bc1ac660-6b91-4aea-99b2-8e3bc3f39a1f",
+      "report_file_sha256": "acdc88d05a42f9ee20dde5786a4f9c1282a9bc99ccd8a10d0ec0239108a2cf6b"
+    },
+    {
+      "control_id": "A.8.23",
+      "assessment_id": "781e7326-611f-4f61-b3db-6660b3848dfa",
+      "job_id": "39c2e5c0-a0a9-4b07-ade3-731a6f4ef396",
+      "evaluation_id": 66,
+      "evidence_ids": [
+        "WEB-5b1baab10f830fffdbe33f6cbac4f230",
+        "WEB-7713784962b50e02dc6de9153864c982",
+        "WEB-9bf57f2d5e0c5ee40640aed89bcea783",
+        "WEB-de432b6076366597fde3ada4e6192f5d"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=781e7326-611f-4f61-b3db-6660b3848dfa&control=A.8.23&job=39c2e5c0-a0a9-4b07-ade3-731a6f4ef396",
+      "report_file_sha256": "6a7d4d520edcfeb3057497f3e636e1d073b7e9a6298bc4a4f6ae1035638d0cab"
+    },
+    {
+      "control_id": "A.8.24",
+      "assessment_id": "373ce186-bb95-4e52-9265-756b53eff604",
+      "job_id": "024ed3d9-c916-4b4e-aa9b-8113250029d1",
+      "evaluation_id": 67,
+      "evidence_ids": [
+        "WEB-3148a00fa2cad9089d632542fe9e4c24",
+        "WEB-3efbd338d5157f7370ce5282be89816a",
+        "WEB-ae09b2bdecacd8d37ae77a30b74c5813",
+        "WEB-fa534242b09c105c48d056c1994081b0"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=373ce186-bb95-4e52-9265-756b53eff604&control=A.8.24&job=024ed3d9-c916-4b4e-aa9b-8113250029d1",
+      "report_file_sha256": "4e3fc87d2c29fa06756a6cfad16f41d598ac5eb4410c57ce1c0d0849518bfa77"
+    },
+    {
+      "control_id": "A.8.24",
+      "assessment_id": "f3e6f24f-9d88-4a30-af28-6bc523b4ff01",
+      "job_id": "54e10ec1-78c8-4c8d-b1c2-be8163469378",
+      "evaluation_id": 68,
+      "evidence_ids": [
+        "WEB-37d45eb9f6dbbba209b39c64e4d6f00f",
+        "WEB-9b03ed8913ff8abd46e90617386d5188",
+        "WEB-d523436619da7549f49e9d07797c1b81",
+        "WEB-f0e0c8a65661fe8d9e6b05fef3915e42"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f3e6f24f-9d88-4a30-af28-6bc523b4ff01&control=A.8.24&job=54e10ec1-78c8-4c8d-b1c2-be8163469378",
+      "report_file_sha256": "297f8b397da6be32305cd215019ea8b73d4a37a03f72b7a189ddbc6cd2fc1793"
+    },
+    {
+      "control_id": "A.8.24",
+      "assessment_id": "a39ffc40-2591-4af8-b454-a009d128aa68",
+      "job_id": "80dfcd73-09d1-471b-a0e7-ab1dabc83ec1",
+      "evaluation_id": 69,
+      "evidence_ids": [
+        "WEB-091284e42c8704702a5b3811698b9576",
+        "WEB-0d0a270f1eb6d4180cfbe35d907c8c7e",
+        "WEB-0e274624b551113237fb1d6f5be3a194",
+        "WEB-f9b36a854ec61ced13ee5b40b9303270"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a39ffc40-2591-4af8-b454-a009d128aa68&control=A.8.24&job=80dfcd73-09d1-471b-a0e7-ab1dabc83ec1",
+      "report_file_sha256": "9a0b2850127b27281702a964a7ca2770fa3cb2a2bd5151175b2dbbfa15349509"
+    },
+    {
+      "control_id": "A.8.25",
+      "assessment_id": "eb9b61e7-f81b-456e-8ec5-1c0d0e0f0b6e",
+      "job_id": "00ab07d7-e13e-46b4-904c-78bec57ac02e",
+      "evaluation_id": 70,
+      "evidence_ids": [
+        "WEB-07192427b8a7a0b6a66e6f593ae78a67",
+        "WEB-2d0d4dc31f52eb3d544103c9bbe60d11",
+        "WEB-6ac5c86b9aa57a55f5da931dddacb89b",
+        "WEB-c8c55f55f92402f9e638dcd5407c226d"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=eb9b61e7-f81b-456e-8ec5-1c0d0e0f0b6e&control=A.8.25&job=00ab07d7-e13e-46b4-904c-78bec57ac02e",
+      "report_file_sha256": "1df9da5b71fa4be33494ba4a4ecd5c4bc35f1bed9fe9d391ecaa1c48181cd1f3"
+    },
+    {
+      "control_id": "A.8.25",
+      "assessment_id": "0be6f99a-fa91-43ee-82bb-c935cdae5b2a",
+      "job_id": "233efc80-ff6b-4d93-904c-1c9395a2e729",
+      "evaluation_id": 71,
+      "evidence_ids": [
+        "WEB-2d30c14509299df255f3060a1ff14389",
+        "WEB-38561500f8b55db7e665bd7b2113e89c",
+        "WEB-3b47f8752017241303aba5e1ac7ce332",
+        "WEB-95a3384e205fcdfb3654ae4a39910290"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0be6f99a-fa91-43ee-82bb-c935cdae5b2a&control=A.8.25&job=233efc80-ff6b-4d93-904c-1c9395a2e729",
+      "report_file_sha256": "4afdf2e7d80c24bdc19524db15609ae94cde472db088880945633dbffa974f77"
+    },
+    {
+      "control_id": "A.8.25",
+      "assessment_id": "13ab238d-f00d-4a7d-aa52-b328cece28bc",
+      "job_id": "6c8adbe0-78f6-47ea-9ac4-81a4c4ab01e8",
+      "evaluation_id": 72,
+      "evidence_ids": [
+        "WEB-09c97c6977971feeed2a44fd3260e9bc",
+        "WEB-17aa921f5c34afa5ec6171a292e59ce4",
+        "WEB-6bbd35452d139b4f9232b31433bfba14",
+        "WEB-cbb413621de8f28ed1639777f6106d04"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=13ab238d-f00d-4a7d-aa52-b328cece28bc&control=A.8.25&job=6c8adbe0-78f6-47ea-9ac4-81a4c4ab01e8",
+      "report_file_sha256": "9346fbf819febc8d63b7d58851b0831aa4afcd2e0a793bf25cb3b06b6e838eec"
+    },
+    {
+      "control_id": "A.8.26",
+      "assessment_id": "41b877d6-4479-4f76-98df-aa0dc4848761",
+      "job_id": "2b0ec2f3-9fbc-4e10-9e34-d3cc7121c506",
+      "evaluation_id": 73,
+      "evidence_ids": [
+        "WEB-278728e2f753f52a67bb7413edd72a1b",
+        "WEB-32961e2cacbd59667b7b815146c9b8c0",
+        "WEB-7533467a5f8130f8d2a9f53b907d913a",
+        "WEB-d008499d45ef02f267432d31366b1ab1"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=41b877d6-4479-4f76-98df-aa0dc4848761&control=A.8.26&job=2b0ec2f3-9fbc-4e10-9e34-d3cc7121c506",
+      "report_file_sha256": "6c67a0695c1e07685f806d24e1c036f931c6943ce0d345a2393b8f532ee4fe7a"
+    },
+    {
+      "control_id": "A.8.26",
+      "assessment_id": "a1927fff-4174-4f9f-a70c-3660aefb0302",
+      "job_id": "300e81a4-50e3-428c-be8d-69438c707d44",
+      "evaluation_id": 74,
+      "evidence_ids": [
+        "WEB-1094d55ca765d6cf79fcf0fcdc215e29",
+        "WEB-a574b67024a8bf28e914b02b878a3563",
+        "WEB-cab83f836dea97831cde2044fd67da27",
+        "WEB-f5725bb0aa23f80fb6892dc89207aab0"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a1927fff-4174-4f9f-a70c-3660aefb0302&control=A.8.26&job=300e81a4-50e3-428c-be8d-69438c707d44",
+      "report_file_sha256": "c81d8536af88495a3407bfff57d1da683d6e0a9c82d6e5828db80ac280c0afd5"
+    },
+    {
+      "control_id": "A.8.26",
+      "assessment_id": "181538ac-75fe-4f0a-9e6d-704913d2c4c3",
+      "job_id": "f8fe4092-1f8a-42b5-9bcf-b2c6a63141d5",
+      "evaluation_id": 75,
+      "evidence_ids": [
+        "WEB-6b2df168e06de3be72e4d0e5d188d7ff",
+        "WEB-91faaa828115a18d4338a73e9ef5f0e4",
+        "WEB-92dd03226e6d0a5b63df5112b99e9430",
+        "WEB-e24a4517dd894569343b3d2bf86b216c"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=181538ac-75fe-4f0a-9e6d-704913d2c4c3&control=A.8.26&job=f8fe4092-1f8a-42b5-9bcf-b2c6a63141d5",
+      "report_file_sha256": "7559fe16f7134f7ca1e94e882edeeddd5923dc3d79674bc6c57132a5e110d354"
+    },
+    {
+      "control_id": "A.8.27",
+      "assessment_id": "ac1ec128-02ed-4d60-bff8-a17df198f4de",
+      "job_id": "f24770d4-177f-45d0-ad23-b9ed1bf3bef0",
+      "evaluation_id": 76,
+      "evidence_ids": [
+        "WEB-3d8a5a5951c46c5e0722fc7bd69d8bcb",
+        "WEB-4894f39022e30c92390cc2d370254451",
+        "WEB-50565f4d8ee78487fab04892004cb939",
+        "WEB-562fbd720c179634103950a752bd4832"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ac1ec128-02ed-4d60-bff8-a17df198f4de&control=A.8.27&job=f24770d4-177f-45d0-ad23-b9ed1bf3bef0",
+      "report_file_sha256": "9571d335d5cf3faa9b0221eeee65c0a5c83c5d2a001ff3f078fcb153131bd43d"
+    },
+    {
+      "control_id": "A.8.27",
+      "assessment_id": "7c4ee97a-1c7c-4316-be6c-a9eca9949ed5",
+      "job_id": "6d0a0b6c-6fb8-428a-adc3-2ec2b9b37ef7",
+      "evaluation_id": 77,
+      "evidence_ids": [
+        "WEB-350af337b13491b1a7ea046ae998a3a5",
+        "WEB-c287127c8cd9cce71dd63caeef2b3051",
+        "WEB-d81febec456cb463cef3ccf2e374266e",
+        "WEB-edac2c9f677ce0c658f6eced74b29a10"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=7c4ee97a-1c7c-4316-be6c-a9eca9949ed5&control=A.8.27&job=6d0a0b6c-6fb8-428a-adc3-2ec2b9b37ef7",
+      "report_file_sha256": "a62e4d5d21d67f858f90d9d4ea861451e6c6a845cc40f253568596b08b167323"
+    },
+    {
+      "control_id": "A.8.27",
+      "assessment_id": "1a161533-84a1-473b-9cb0-268d6086ede8",
+      "job_id": "46daafcf-2e5d-4c6d-a493-b3e79b3d0655",
+      "evaluation_id": 78,
+      "evidence_ids": [
+        "WEB-401a26b437cbcedca5207cd3ce3024c4",
+        "WEB-7c164bf1bcb52d66af9af27a1b030214",
+        "WEB-c9e8984a629c53996a8979c0acc4c974",
+        "WEB-f92f65b6cbf9bc49ddc22a9554a5a28f"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1a161533-84a1-473b-9cb0-268d6086ede8&control=A.8.27&job=46daafcf-2e5d-4c6d-a493-b3e79b3d0655",
+      "report_file_sha256": "3fb45977ff373ccdf6bd04778dcea3f3585f0c2e30922ee0574b5808c806d28c"
+    },
+    {
+      "control_id": "A.8.28",
+      "assessment_id": "eebf2b55-d843-49f3-84e1-a55ab740d6ff",
+      "job_id": "67c78439-92bd-400f-9603-904ea134ec4c",
+      "evaluation_id": 79,
+      "evidence_ids": [
+        "WEB-35c0e4aaa551a3983e265d60c02f4727",
+        "WEB-bd3928dca7069f2255e7c92408bb0f76",
+        "WEB-d4ec67445828138712c32b48377886f6",
+        "WEB-ec0533d1754120c2e9069fe833ea25ae"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=eebf2b55-d843-49f3-84e1-a55ab740d6ff&control=A.8.28&job=67c78439-92bd-400f-9603-904ea134ec4c",
+      "report_file_sha256": "bc3e756bcac750b9dc0abd1bced22732a45896b5fea55d72adf9c638db63b825"
+    },
+    {
+      "control_id": "A.8.28",
+      "assessment_id": "c741bc13-c896-4d06-a04e-56d93ca5dd55",
+      "job_id": "7128a886-c494-48fd-a5da-0a5d4aeb23eb",
+      "evaluation_id": 80,
+      "evidence_ids": [
+        "WEB-3d1715397b117e6f2e0ded5eb69276f2",
+        "WEB-6f600695e7ae01e8a2ac068aa2d71f53",
+        "WEB-b8dcfe7efc084fbe45af49bdaf5a739a",
+        "WEB-d8bbd3f98f388149b699e39bb99a1953"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c741bc13-c896-4d06-a04e-56d93ca5dd55&control=A.8.28&job=7128a886-c494-48fd-a5da-0a5d4aeb23eb",
+      "report_file_sha256": "6d7fdd162321cebd56cce1c6856f8f2df7eeef8327373ecd48b73820fafa6813"
+    },
+    {
+      "control_id": "A.8.28",
+      "assessment_id": "52e82f2e-56cd-46c0-b72a-183be1046fdf",
+      "job_id": "38bdaa73-7c65-4c08-8795-003b26a764ea",
+      "evaluation_id": 81,
+      "evidence_ids": [
+        "WEB-581a019575cec5e79e104a7c6fef9531",
+        "WEB-5b3c8ad5b837c49e29bd3d2115a766f6",
+        "WEB-6aa565cfcf89d721a860d3ce86f2bcdf",
+        "WEB-a1b016fd69f47050f561cf7c79fb3351"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=52e82f2e-56cd-46c0-b72a-183be1046fdf&control=A.8.28&job=38bdaa73-7c65-4c08-8795-003b26a764ea",
+      "report_file_sha256": "7f45a6d2870b2a0e05c431742a154cf7a8d0720efc5fd98098843c785b62b4bf"
+    },
+    {
+      "control_id": "A.8.29",
+      "assessment_id": "d21a734d-3e2d-41bc-89c3-f01bfff430f9",
+      "job_id": "db118bc0-dfd1-4c04-af5d-163561c3faf8",
+      "evaluation_id": 82,
+      "evidence_ids": [
+        "WEB-1064713d99b2c09e209f0cc0fd3efba6",
+        "WEB-427ec01580c5d3b82c784b938f806905",
+        "WEB-42c7fba89aa655c360b1d6c50467527b",
+        "WEB-e0e1cdb2b9de6b34840951ad09b977c3"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=d21a734d-3e2d-41bc-89c3-f01bfff430f9&control=A.8.29&job=db118bc0-dfd1-4c04-af5d-163561c3faf8",
+      "report_file_sha256": "84bd7adb39665cf912a64e3497dbcb4bbd7e277b78804f719d5ed9677cc7eba4"
+    },
+    {
+      "control_id": "A.8.29",
+      "assessment_id": "0cd09411-163e-491d-8946-da9818034aee",
+      "job_id": "f77bd45a-7338-4c20-b537-cd5b00890123",
+      "evaluation_id": 83,
+      "evidence_ids": [
+        "WEB-6e898e72a5975dd1f57aa17a9924231d",
+        "WEB-a8f41f510074762e824057108c958c0a",
+        "WEB-a9da5c09d13331854d9e582bce9f01ee",
+        "WEB-de873d445f392b5619e0106105ef7bb8"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=0cd09411-163e-491d-8946-da9818034aee&control=A.8.29&job=f77bd45a-7338-4c20-b537-cd5b00890123",
+      "report_file_sha256": "b5e5276802c1897e51dd66d32175955c9de13f94265b1cc26934bf9fea78df78"
+    },
+    {
+      "control_id": "A.8.29",
+      "assessment_id": "4b044879-6561-4bc3-acd3-3497efa6df6b",
+      "job_id": "fb59d0b6-a4dc-48e3-a77c-2eac80df65df",
+      "evaluation_id": 84,
+      "evidence_ids": [
+        "WEB-0ce70979df3cafadedf3ce70288ba3f0",
+        "WEB-2287694c5a0fce9a7ccdef34851dc184",
+        "WEB-8dafbee80b3651adb5b003ab2ffabae7",
+        "WEB-b5be3d0a8228bfc47ab384678657b55d"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=4b044879-6561-4bc3-acd3-3497efa6df6b&control=A.8.29&job=fb59d0b6-a4dc-48e3-a77c-2eac80df65df",
+      "report_file_sha256": "0d053235e7001ba035a56f2fdaca5654b68dd574c4ae20997e03bb68964295d7"
+    },
+    {
+      "control_id": "A.8.30",
+      "assessment_id": "74a77701-409a-49f9-86f8-5b7f6d927e71",
+      "job_id": "ccbe59b3-511d-4832-ba45-edc7f09e3bb6",
+      "evaluation_id": 85,
+      "evidence_ids": [
+        "WEB-4837273174d932f10e57ef7af5d753e6",
+        "WEB-97f5ce44507c285e2a8bd80f9db88045",
+        "WEB-a5ffe928c5dcc1eeba856bf6f0df39e2",
+        "WEB-f4d24f80d4ba2167c96615f7e322216d"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=74a77701-409a-49f9-86f8-5b7f6d927e71&control=A.8.30&job=ccbe59b3-511d-4832-ba45-edc7f09e3bb6",
+      "report_file_sha256": "fe12059790dcff0df05b38b5fc9dc8e86da62bd2103b4dd268d7e9ed5fc29b34"
+    },
+    {
+      "control_id": "A.8.30",
+      "assessment_id": "1985086d-01b3-409b-b743-0e2cc6f0b171",
+      "job_id": "ed606042-e10d-40da-af68-7c688e75d9d7",
+      "evaluation_id": 86,
+      "evidence_ids": [
+        "WEB-0921a68e21d133d6563ae96df71a6ee1",
+        "WEB-12f865ab07f3c504c47eff5aa6ccfac4",
+        "WEB-24d0e9d33e21f7beff45b79f8c0eb383",
+        "WEB-d3c466a802d0d69a62499bdcd0d15eb1"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1985086d-01b3-409b-b743-0e2cc6f0b171&control=A.8.30&job=ed606042-e10d-40da-af68-7c688e75d9d7",
+      "report_file_sha256": "2a7370306d78e23a2bc33292830f295d39b8690b9cab5e7ccfdc55eda8d0d1b4"
+    },
+    {
+      "control_id": "A.8.30",
+      "assessment_id": "bf2ce094-c75b-4d19-8420-4613ef74d826",
+      "job_id": "1cd43713-5793-444d-913a-b86e919887e9",
+      "evaluation_id": 87,
+      "evidence_ids": [
+        "WEB-523983725f42e5a9f5e6f65cccd53712",
+        "WEB-526d568916b2665a954fe760a24e91b6",
+        "WEB-575118c36429ff3fe00959ab13c63bd1",
+        "WEB-7b13b30369937ce4a516a25cb419bbf2"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=bf2ce094-c75b-4d19-8420-4613ef74d826&control=A.8.30&job=1cd43713-5793-444d-913a-b86e919887e9",
+      "report_file_sha256": "c662683fce120764a27e8d48f17b23c84c47ec346df971ab19ee724145b4d197"
+    },
+    {
+      "control_id": "A.8.31",
+      "assessment_id": "52e5c814-39a6-4182-86a6-0b22f04bbb88",
+      "job_id": "04ff33b1-c132-4171-962d-3aa4c38a832b",
+      "evaluation_id": 88,
+      "evidence_ids": [
+        "WEB-8aaf658e9424f949baff1f73c29e07c1",
+        "WEB-d6726cae804af74754dea26af6d9ef3a",
+        "WEB-e12eff35875a4cbda86573278f2af793",
+        "WEB-fbb9aa86cd1d4cad907e46ebd36d8fb0"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=52e5c814-39a6-4182-86a6-0b22f04bbb88&control=A.8.31&job=04ff33b1-c132-4171-962d-3aa4c38a832b",
+      "report_file_sha256": "97b4df07d8fab3324a8efef07e26e8ac75d8414672804bc68fcfb40c5a322d47"
+    },
+    {
+      "control_id": "A.8.31",
+      "assessment_id": "6a29962d-ea17-4f95-afcd-65fb1ced6e49",
+      "job_id": "c005f81f-abca-403d-b108-0f659cccb453",
+      "evaluation_id": 89,
+      "evidence_ids": [
+        "WEB-1145490b3bc9e59a7005cad9c1d3c7b4",
+        "WEB-35ad531a3671a6537c44fb33073889ce",
+        "WEB-af60443f4399ca729a782539ae7a6f9c",
+        "WEB-c8383dc8eb24e2b48f1f81b9fc11cb51"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=6a29962d-ea17-4f95-afcd-65fb1ced6e49&control=A.8.31&job=c005f81f-abca-403d-b108-0f659cccb453",
+      "report_file_sha256": "7b61423914ff50ec77d394a552a2d7ef7f2b570c9b9b1edab88fbe1147f434b1"
+    },
+    {
+      "control_id": "A.8.31",
+      "assessment_id": "ef541ec3-a887-49a6-9564-9d83d7191a57",
+      "job_id": "48310670-a814-4377-9dc8-7b193864233d",
+      "evaluation_id": 90,
+      "evidence_ids": [
+        "WEB-02f380279dfbe422340765ac850197d8",
+        "WEB-4d11320346f71c741d7a4defae0125e6",
+        "WEB-55ae08bc876971fced88142e3ce33a9f",
+        "WEB-dee9448ff6ff0b4082be2947bb691f7e"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ef541ec3-a887-49a6-9564-9d83d7191a57&control=A.8.31&job=48310670-a814-4377-9dc8-7b193864233d",
+      "report_file_sha256": "187e30a8de031b8a3609c6cb072e688cdf1a4cfea40d570acd47a9a6f644317b"
+    },
+    {
+      "control_id": "A.8.32",
+      "assessment_id": "b46504be-77fd-4715-8518-22d1693f4252",
+      "job_id": "0ea8caf4-8758-45c1-9513-75de8ef47c72",
+      "evaluation_id": 91,
+      "evidence_ids": [
+        "WEB-095ba7e3fba1dad7fc868e4788f90919",
+        "WEB-2fe7bad768ba734d5876206689160932",
+        "WEB-529d57ec5867e44a633fa3fac7c82a4e",
+        "WEB-c612b1e18a977c3c5ce46d65c755da0e"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=b46504be-77fd-4715-8518-22d1693f4252&control=A.8.32&job=0ea8caf4-8758-45c1-9513-75de8ef47c72",
+      "report_file_sha256": "2ff778733afffead739cbcd5561e388f88e6619750fcf38f1fc25901b8043f2a"
+    },
+    {
+      "control_id": "A.8.32",
+      "assessment_id": "a61b5b9a-0624-447c-9ec2-e32ef92d12af",
+      "job_id": "eef39533-529a-465a-a40c-93ca5022339f",
+      "evaluation_id": 92,
+      "evidence_ids": [
+        "WEB-2deb6fc9805a0981a5a415675fb5c516",
+        "WEB-771fb226257ed1d3455547387a44f753",
+        "WEB-844d1ef6caa121f3b108afdbaa6990e9",
+        "WEB-cf3aa1d3feb1e30a49f0c209a11d363e"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a61b5b9a-0624-447c-9ec2-e32ef92d12af&control=A.8.32&job=eef39533-529a-465a-a40c-93ca5022339f",
+      "report_file_sha256": "df1eb0ab5367712c791b436b16a7d2de75770d75ab8de7bb3d6dad8d3ef025c6"
+    },
+    {
+      "control_id": "A.8.32",
+      "assessment_id": "eaa89b7a-7eb2-4cb5-a3ba-29302eab0d7d",
+      "job_id": "1887872c-063d-4b42-84e9-485fc120934b",
+      "evaluation_id": 93,
+      "evidence_ids": [
+        "WEB-5f700832b17e1a7244f1192a1a9685d2",
+        "WEB-acc0e654d65836211dc70c45671164e9",
+        "WEB-becad9c37c4535410eccff99ddd6aef1",
+        "WEB-d9608a5a0573b645be6bf09ee6df73ef"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=eaa89b7a-7eb2-4cb5-a3ba-29302eab0d7d&control=A.8.32&job=1887872c-063d-4b42-84e9-485fc120934b",
+      "report_file_sha256": "a6056ad7ee7e7db9135b754247a38f525d10d95088354e418194cce7fe6b681f"
+    },
+    {
+      "control_id": "A.8.33",
+      "assessment_id": "a7326b79-b215-4694-b513-c02e429873e2",
+      "job_id": "fb4fe459-b7ab-4903-9e51-52eddb6b8181",
+      "evaluation_id": 94,
+      "evidence_ids": [
+        "WEB-0652e0dbb348cf782e90273f89017f34",
+        "WEB-8d211dbe4170038129aab22d1f74ccd6",
+        "WEB-c935430b8ead51d88a7aeffeaf55914d",
+        "WEB-cfafce6f2e5efb5a87d4a64383346e64"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a7326b79-b215-4694-b513-c02e429873e2&control=A.8.33&job=fb4fe459-b7ab-4903-9e51-52eddb6b8181",
+      "report_file_sha256": "d94bf5aa0e47f56341e4c1c46d95d4cfa3d960bac33588f2d1e61618bbeb53d9"
+    },
+    {
+      "control_id": "A.8.33",
+      "assessment_id": "22dede3a-ecb5-4b3f-8fac-4928ac68598c",
+      "job_id": "ad56b85b-76b7-4b86-a159-203ca349e74d",
+      "evaluation_id": 95,
+      "evidence_ids": [
+        "WEB-6a424e6ffafa6346e0eb1ef54e7034de",
+        "WEB-900b63c38388d1bc139271b62c3a9f57",
+        "WEB-94c11f27c0451aa88a45cb381865f5b7",
+        "WEB-a041da7039054af82767bae7b8bb0db2"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=22dede3a-ecb5-4b3f-8fac-4928ac68598c&control=A.8.33&job=ad56b85b-76b7-4b86-a159-203ca349e74d",
+      "report_file_sha256": "9c782e0c06beea0854cb634b6f08cc42ed7cefcdb0c7d1ab21cb52a0dc111a47"
+    },
+    {
+      "control_id": "A.8.33",
+      "assessment_id": "a1d0e0eb-dee5-4bbe-bd0f-e40aa7cd842c",
+      "job_id": "610d8641-4768-4d06-9d22-b29e713ad498",
+      "evaluation_id": 96,
+      "evidence_ids": [
+        "WEB-46205e974be88a83542eeaee497fd21d",
+        "WEB-4cdadd33eb87aeebaf3d15309b2e5db9",
+        "WEB-4dddfb681dc8d2e70eaa7d699d2733f0",
+        "WEB-7a0f97b55c14d5afb5746cab72cf4349"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=a1d0e0eb-dee5-4bbe-bd0f-e40aa7cd842c&control=A.8.33&job=610d8641-4768-4d06-9d22-b29e713ad498",
+      "report_file_sha256": "06a8e1862c1f309107a5f70de9cbe0d57c2fda3d6eade0660ae8466513a08835"
+    },
+    {
+      "control_id": "A.8.34",
+      "assessment_id": "ca2b5d5c-9b03-4097-9ab6-770dbb843bbb",
+      "job_id": "bccb95f3-8022-4c8a-9c84-e5fcbc8a653f",
+      "evaluation_id": 97,
+      "evidence_ids": [
+        "WEB-387775cf151db05cf4f92f2ab109f286",
+        "WEB-82ec9edad99105d9a60cf7b133b376b5",
+        "WEB-b5fce446d5b9d0fa247c98961269b04b",
+        "WEB-d7dfbcf9b629cf256c6f3e487e1bee7b"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=ca2b5d5c-9b03-4097-9ab6-770dbb843bbb&control=A.8.34&job=bccb95f3-8022-4c8a-9c84-e5fcbc8a653f",
+      "report_file_sha256": "cc2e1b93c4048b0c7be3c7f376253c1b0de7fcd771755561ecdc19c33414a419"
+    },
+    {
+      "control_id": "A.8.34",
+      "assessment_id": "1e18cd2f-f1b4-44ea-8042-89c451d49bb9",
+      "job_id": "a98bed4a-6475-4127-b18e-f5126614fdde",
+      "evaluation_id": 98,
+      "evidence_ids": [
+        "WEB-12737f91c4e4078ae798052ccf9881d4",
+        "WEB-30f98c3464ef34f1d6407ffa45c1fa60",
+        "WEB-3ec2189e5360add0a0156826fdf5d0dd",
+        "WEB-5f340ecad4a80a2f2d26056f13539064"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=1e18cd2f-f1b4-44ea-8042-89c451d49bb9&control=A.8.34&job=a98bed4a-6475-4127-b18e-f5126614fdde",
+      "report_file_sha256": "1323fea25b1f4c6ada1823e35037044e28321a03f25c97b7f80679da5b5bfb01"
+    },
+    {
+      "control_id": "A.8.34",
+      "assessment_id": "6ff7a453-20be-4f55-9928-d8511ae62585",
+      "job_id": "8275bd32-6be1-4fa3-899d-50976ce996af",
+      "evaluation_id": 99,
+      "evidence_ids": [
+        "WEB-37c9d4acd1908abc881d100231bf0a86",
+        "WEB-8702b73ebaac6778d4e89f52c3bb567b",
+        "WEB-9972f1b6933ebdf095f59c98be32ae50",
+        "WEB-cd9b01cce113abbdeda14e08c96e74a3"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=6ff7a453-20be-4f55-9928-d8511ae62585&control=A.8.34&job=8275bd32-6be1-4fa3-899d-50976ce996af",
+      "report_file_sha256": "1161dde8120932922ec01a5d680d4959283f3d371fc902ec52164e8cbd3ff925"
+    }
+  ],
+  "scope": "Synthetic supplied exports, not ISO accuracy, expert labels or VM execution",
+  "first_context": "abc7598 plus recorded diff manifest",
+  "http200": 295,
+  "elapsed_first_to_last_seconds": 1004.970121,
+  "current_recheck": [
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "9aae1baa-fc60-4a3f-b688-047f5007bbf1",
+      "job_id": "6dd9fc5f-d47f-4849-93d4-acf0363c909d",
+      "evaluation_id": 1,
+      "evidence_ids": [
+        "WEB-07da49975f2eeb69b8b2211549f70adc",
+        "WEB-64ad5b77ede8fa402689eab51100f8d0",
+        "WEB-ab2981051948f222f286f2a04f921799",
+        "WEB-fd5a6ee95f9c0b97ec8f9fbee7815c80"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=9aae1baa-fc60-4a3f-b688-047f5007bbf1&control=A.8.19&job=6dd9fc5f-d47f-4849-93d4-acf0363c909d"
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "599fd629-5910-46a7-a237-4f19e90a3768",
+      "job_id": "8169077c-2e01-4b86-b7e7-4301db2ed390",
+      "evaluation_id": 2,
+      "evidence_ids": [
+        "WEB-1a50fece68a40d7fd7bef2dc5ca2c527",
+        "WEB-52003e6450b9b1fb8133a5daa4ddf477",
+        "WEB-867a73fd0aee153f382797d078ad5ebc",
+        "WEB-eabe637a791739dd2957ed04442dce90"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=599fd629-5910-46a7-a237-4f19e90a3768&control=A.8.19&job=8169077c-2e01-4b86-b7e7-4301db2ed390"
+    },
+    {
+      "control_id": "A.8.19",
+      "assessment_id": "81e3e015-927f-47ac-a489-8eea3d421115",
+      "job_id": "bbac25d8-46b0-42e9-96f4-75bffe9244f9",
+      "evaluation_id": 3,
+      "evidence_ids": [
+        "WEB-6526b490b6d00d984555b5d6144d58dc",
+        "WEB-bf9e805e24cc47019f96a81191b5cc67",
+        "WEB-ec2871a89424f033bf27cd101f0fa004",
+        "WEB-fe3e6b04b5320f9a2b15d06dc62a41e8"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=81e3e015-927f-47ac-a489-8eea3d421115&control=A.8.19&job=bbac25d8-46b0-42e9-96f4-75bffe9244f9"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "494bd11a-fecf-46ee-a100-3364936d0f54",
+      "job_id": "5e01c214-f620-40f5-a4fd-f0dd4d4b3a32",
+      "evaluation_id": 4,
+      "evidence_ids": [
+        "WEB-22b4bf5b1127f3646937cb4959513d3a",
+        "WEB-4498b7c264ff4d878fa69474fb3489a1",
+        "WEB-d41cee4eb8bc87d79871e4512ef772b6",
+        "WEB-f0ffe44846715350acc7e044527f84f5"
+      ],
+      "case": "complete",
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=494bd11a-fecf-46ee-a100-3364936d0f54&control=A.8.21&job=5e01c214-f620-40f5-a4fd-f0dd4d4b3a32"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "f8dfb3b6-2903-485e-ad34-4cf548b0c5c8",
+      "job_id": "1d09dcdb-15b6-479e-b838-3e1f3410d37f",
+      "evaluation_id": 5,
+      "evidence_ids": [
+        "WEB-5eac344d010f5772c238ccdccb6ca95d",
+        "WEB-76c39d88db24cc2d617468ac88334fee",
+        "WEB-8b41d56ed03b8c642971af35732b55f1",
+        "WEB-c3e1ce96f165609280324df0f0a14831"
+      ],
+      "case": "bad",
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=f8dfb3b6-2903-485e-ad34-4cf548b0c5c8&control=A.8.21&job=1d09dcdb-15b6-479e-b838-3e1f3410d37f"
+    },
+    {
+      "control_id": "A.8.21",
+      "assessment_id": "c7077ede-82c4-43ba-95da-a9b524142bfe",
+      "job_id": "6473692e-45ed-4759-8c88-4ad2664a977c",
+      "evaluation_id": 6,
+      "evidence_ids": [
+        "WEB-0e083183d1248a36c5ff15b3a31b30c1",
+        "WEB-c0c81c38f251aa7b2d9cdabd59f71205",
+        "WEB-c9531e4ed059d2f9759796e25df85e5a",
+        "WEB-dc9fc4e437078316b78fc29bd886b8ca"
+      ],
+      "case": "missing",
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "mapped": true,
+      "matched": true,
+      "execution_mode": "REACT_TRACE",
+      "route": "/#view=scope56&assessment=c7077ede-82c4-43ba-95da-a9b524142bfe&control=A.8.21&job=6473692e-45ed-4759-8c88-4ad2664a977c"
+    }
+  ],
+  "current_recheck_context": "936bfd6 plus recorded diff manifest",
+  "current_recheck_http200": 18,
+  "readonly_source_replay_unchanged": 99
+}
