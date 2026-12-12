@@ -111,7 +111,7 @@ def initialize_database() -> None:
                         Jsonb(control["pass_criteria"]),
                         Jsonb(control["expected_evidence_types"]),
                         control["automation_level"],
-                        Jsonb({}),
+                        Jsonb(control.get('deterministic_rule',{})),
                     ),
                 )
 

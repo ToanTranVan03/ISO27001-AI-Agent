@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## Ma trận 56 · nền đối chiếu hồ sơ
+
+IN_PROGRESS — đã đăng ký 56 profile luật nghiệp vụ trên hồ sơ có cấu trúc, chưa thay probe endpoint. Đồng bộ A.7.5 và nhãn tự động hóa; giữ khai báo cũ và lịch sử DB. Nhóm nền 77 test đạt; xem [hợp đồng và giới hạn](CONTROL_RECORD_RULES_56.md). Chưa đổi AC, chuyên gia, zlib1g hoặc SoA đợt chính.
+
 ## AC06 · 10 nhóm tình huống trên React · 12/12/2026
 
 Đã chốt mã `5cdeaf4` và sửa hash `e90e5a1`. Hai lượt Edge/Qwen đạt, nguồn/trace/actor theo từng hồ sơ. [Kết quả, mẫu số và lệnh tái lập](AC06_10_NHOM_TINH_HUONG.md). Python 885 đạt, 8 skip mặc định; PostgreSQL riêng 8/8, JavaScript 28/28, lint/build/Ruff/mypy đạt. Không có phiếu chuyên gia mới, giữ 11/15 PASS. Nhật ký cá nhân không thay đổi.

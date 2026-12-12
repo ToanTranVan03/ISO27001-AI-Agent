@@ -1,0 +1,1402 @@
+{
+  "A.6.1": {
+    "version": "control-record-rules-v1",
+    "name": "Screening",
+    "checks": [
+      {
+        "op": "before",
+        "left": "screened_at",
+        "right": "employment_started_at",
+        "policy": false,
+        "description": "Đối chiếu screened_at với hồ sơ employment_started_at",
+        "remediation": "Rà nguồn screened_at, căn cứ employment_started_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_screening_roles",
+        "right": "reviewed_roles",
+        "policy": false,
+        "description": "Đối chiếu required_screening_roles với hồ sơ reviewed_roles",
+        "remediation": "Rà nguồn required_screening_roles, căn cứ reviewed_roles, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.2": {
+    "version": "control-record-rules-v1",
+    "name": "Terms and conditions of employment",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "in_scope_employees",
+        "right": "contract_signatories",
+        "policy": false,
+        "description": "Đối chiếu in_scope_employees với hồ sơ contract_signatories",
+        "remediation": "Rà nguồn in_scope_employees, căn cứ contract_signatories, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_security_clauses",
+        "right": "contract_clause_ids",
+        "policy": false,
+        "description": "Đối chiếu required_security_clauses với hồ sơ contract_clause_ids",
+        "remediation": "Rà nguồn required_security_clauses, căn cứ contract_clause_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.3": {
+    "version": "control-record-rules-v1",
+    "name": "Information security awareness, education and training",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_learner_ids",
+        "right": "completed_learner_ids",
+        "policy": false,
+        "description": "Đối chiếu required_learner_ids với hồ sơ completed_learner_ids",
+        "remediation": "Rà nguồn required_learner_ids, căn cứ completed_learner_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "min",
+        "left": "retest_score",
+        "right": "training_min_score",
+        "policy": true,
+        "description": "Đối chiếu retest_score với chính sách training_min_score",
+        "remediation": "Rà nguồn retest_score, căn cứ training_min_score, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.4": {
+    "version": "control-record-rules-v1",
+    "name": "Disciplinary process",
+    "checks": [
+      {
+        "op": "equal",
+        "left": "published_procedure_version",
+        "right": "approved_procedure_version",
+        "policy": false,
+        "description": "Đối chiếu published_procedure_version với hồ sơ approved_procedure_version",
+        "remediation": "Rà nguồn published_procedure_version, căn cứ approved_procedure_version, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_recipient_ids",
+        "right": "communication_receipt_ids",
+        "policy": false,
+        "description": "Đối chiếu required_recipient_ids với hồ sơ communication_receipt_ids",
+        "remediation": "Rà nguồn required_recipient_ids, căn cứ communication_receipt_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.5": {
+    "version": "control-record-rules-v1",
+    "name": "Responsibilities after termination or change of employment",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "remaining_active_accounts",
+        "right": "approved_retention_accounts",
+        "policy": false,
+        "description": "Đối chiếu remaining_active_accounts với hồ sơ approved_retention_accounts",
+        "remediation": "Rà nguồn remaining_active_accounts, căn cứ approved_retention_accounts, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_return_asset_ids",
+        "right": "receipted_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu required_return_asset_ids với hồ sơ receipted_asset_ids",
+        "remediation": "Rà nguồn required_return_asset_ids, căn cứ receipted_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.6": {
+    "version": "control-record-rules-v1",
+    "name": "Confidentiality or non-disclosure agreements",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "in_scope_parties",
+        "right": "nda_signatories",
+        "policy": false,
+        "description": "Đối chiếu in_scope_parties với hồ sơ nda_signatories",
+        "remediation": "Rà nguồn in_scope_parties, căn cứ nda_signatories, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "signed_document_versions",
+        "right": "valid_document_versions",
+        "policy": false,
+        "description": "Đối chiếu signed_document_versions với hồ sơ valid_document_versions",
+        "remediation": "Rà nguồn signed_document_versions, căn cứ valid_document_versions, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.7": {
+    "version": "control-record-rules-v1",
+    "name": "Remote working",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "remote_users",
+        "right": "approved_remote_users",
+        "policy": false,
+        "description": "Đối chiếu remote_users với hồ sơ approved_remote_users",
+        "remediation": "Rà nguồn remote_users, căn cứ approved_remote_users, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "remote_asset_ids",
+        "right": "protected_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu remote_asset_ids với hồ sơ protected_asset_ids",
+        "remediation": "Rà nguồn remote_asset_ids, căn cứ protected_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.6.8": {
+    "version": "control-record-rules-v1",
+    "name": "Information security event reporting",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "reported_event_ids",
+        "right": "received_event_ids",
+        "policy": false,
+        "description": "Đối chiếu reported_event_ids với hồ sơ received_event_ids",
+        "remediation": "Rà nguồn reported_event_ids, căn cứ received_event_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "max",
+        "left": "response_seconds",
+        "right": "max_response_seconds",
+        "policy": true,
+        "description": "Đối chiếu response_seconds với chính sách max_response_seconds",
+        "remediation": "Rà nguồn response_seconds, căn cứ max_response_seconds, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.1": {
+    "version": "control-record-rules-v1",
+    "name": "Physical security perimeters",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_zone_ids",
+        "right": "inspected_zone_ids",
+        "policy": false,
+        "description": "Đối chiếu required_zone_ids với hồ sơ inspected_zone_ids",
+        "remediation": "Rà nguồn required_zone_ids, căn cứ inspected_zone_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_boundary_points",
+        "right": "protected_boundary_points",
+        "policy": false,
+        "description": "Đối chiếu required_boundary_points với hồ sơ protected_boundary_points",
+        "remediation": "Rà nguồn required_boundary_points, căn cứ protected_boundary_points, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.2": {
+    "version": "control-record-rules-v1",
+    "name": "Physical entry",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "entry_subject_ids",
+        "right": "authorized_subject_ids",
+        "policy": false,
+        "description": "Đối chiếu entry_subject_ids với hồ sơ authorized_subject_ids",
+        "remediation": "Rà nguồn entry_subject_ids, căn cứ authorized_subject_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "visitor_event_ids",
+        "right": "escorted_visitor_event_ids",
+        "policy": false,
+        "description": "Đối chiếu visitor_event_ids với hồ sơ escorted_visitor_event_ids",
+        "remediation": "Rà nguồn visitor_event_ids, căn cứ escorted_visitor_event_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.3": {
+    "version": "control-record-rules-v1",
+    "name": "Securing offices, rooms and facilities",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_room_ids",
+        "right": "inspected_room_ids",
+        "policy": false,
+        "description": "Đối chiếu required_room_ids với hồ sơ inspected_room_ids",
+        "remediation": "Rà nguồn required_room_ids, căn cứ inspected_room_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "after_hours_room_ids",
+        "right": "secured_room_ids",
+        "policy": false,
+        "description": "Đối chiếu after_hours_room_ids với hồ sơ secured_room_ids",
+        "remediation": "Rà nguồn after_hours_room_ids, căn cứ secured_room_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.4": {
+    "version": "control-record-rules-v1",
+    "name": "Physical security monitoring",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_monitoring_points",
+        "right": "covered_monitoring_points",
+        "policy": false,
+        "description": "Đối chiếu required_monitoring_points với hồ sơ covered_monitoring_points",
+        "remediation": "Rà nguồn required_monitoring_points, căn cứ covered_monitoring_points, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "min",
+        "left": "retention_days",
+        "right": "required_retention_days",
+        "policy": true,
+        "description": "Đối chiếu retention_days với chính sách required_retention_days",
+        "remediation": "Rà nguồn retention_days, căn cứ required_retention_days, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.5": {
+    "version": "control-record-rules-v1",
+    "name": "Protecting against physical and environmental threats",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "identified_hazard_ids",
+        "right": "mitigated_hazard_ids",
+        "policy": false,
+        "description": "Đối chiếu identified_hazard_ids với hồ sơ mitigated_hazard_ids",
+        "remediation": "Rà nguồn identified_hazard_ids, căn cứ mitigated_hazard_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "environment_test_at",
+        "right": "inspection_due_at",
+        "policy": false,
+        "description": "Đối chiếu environment_test_at với hồ sơ inspection_due_at",
+        "remediation": "Rà nguồn environment_test_at, căn cứ inspection_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.6": {
+    "version": "control-record-rules-v1",
+    "name": "Working in secure areas",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "secure_area_visits",
+        "right": "supervised_visits",
+        "policy": false,
+        "description": "Đối chiếu secure_area_visits với hồ sơ supervised_visits",
+        "remediation": "Rà nguồn secure_area_visits, căn cứ supervised_visits, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "secure_area_worker_ids",
+        "right": "briefed_worker_ids",
+        "policy": false,
+        "description": "Đối chiếu secure_area_worker_ids với hồ sơ briefed_worker_ids",
+        "remediation": "Rà nguồn secure_area_worker_ids, căn cứ briefed_worker_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.7": {
+    "version": "control-record-rules-v1",
+    "name": "Clear desk and clear screen",
+    "checks": [
+      {
+        "op": "max",
+        "left": "screen_lock_seconds",
+        "right": "max_screen_lock_seconds",
+        "policy": true,
+        "description": "Đối chiếu screen_lock_seconds với chính sách max_screen_lock_seconds",
+        "remediation": "Rà nguồn screen_lock_seconds, căn cứ max_screen_lock_seconds, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "inspected_desk_ids",
+        "right": "clear_desk_ids",
+        "policy": false,
+        "description": "Đối chiếu inspected_desk_ids với hồ sơ clear_desk_ids",
+        "remediation": "Rà nguồn inspected_desk_ids, căn cứ clear_desk_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.8": {
+    "version": "control-record-rules-v1",
+    "name": "Equipment siting and protection",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "critical_asset_ids",
+        "right": "located_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu critical_asset_ids với hồ sơ located_asset_ids",
+        "remediation": "Rà nguồn critical_asset_ids, căn cứ located_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "exposed_asset_ids",
+        "right": "physically_protected_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu exposed_asset_ids với hồ sơ physically_protected_asset_ids",
+        "remediation": "Rà nguồn exposed_asset_ids, căn cứ physically_protected_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.9": {
+    "version": "control-record-rules-v1",
+    "name": "Security of assets off-premises",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "offsite_asset_ids",
+        "right": "authorized_offsite_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu offsite_asset_ids với hồ sơ authorized_offsite_asset_ids",
+        "remediation": "Rà nguồn offsite_asset_ids, căn cứ authorized_offsite_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "offsite_asset_ids",
+        "right": "protected_offsite_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu offsite_asset_ids với hồ sơ protected_offsite_asset_ids",
+        "remediation": "Rà nguồn offsite_asset_ids, căn cứ protected_offsite_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.10": {
+    "version": "control-record-rules-v1",
+    "name": "Storage media",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_media_ids",
+        "right": "registered_media_ids",
+        "policy": false,
+        "description": "Đối chiếu observed_media_ids với hồ sơ registered_media_ids",
+        "remediation": "Rà nguồn observed_media_ids, căn cứ registered_media_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "transferred_media_ids",
+        "right": "custody_receipt_media_ids",
+        "policy": false,
+        "description": "Đối chiếu transferred_media_ids với hồ sơ custody_receipt_media_ids",
+        "remediation": "Rà nguồn transferred_media_ids, căn cứ custody_receipt_media_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.11": {
+    "version": "control-record-rules-v1",
+    "name": "Supporting utilities",
+    "checks": [
+      {
+        "op": "min",
+        "left": "tested_autonomy_minutes",
+        "right": "required_autonomy_minutes",
+        "policy": true,
+        "description": "Đối chiếu tested_autonomy_minutes với chính sách required_autonomy_minutes",
+        "remediation": "Rà nguồn tested_autonomy_minutes, căn cứ required_autonomy_minutes, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "utility_maintenance_at",
+        "right": "utility_due_at",
+        "policy": false,
+        "description": "Đối chiếu utility_maintenance_at với hồ sơ utility_due_at",
+        "remediation": "Rà nguồn utility_maintenance_at, căn cứ utility_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.12": {
+    "version": "control-record-rules-v1",
+    "name": "Cabling security",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_cable_routes",
+        "right": "inspected_cable_routes",
+        "policy": false,
+        "description": "Đối chiếu required_cable_routes với hồ sơ inspected_cable_routes",
+        "remediation": "Rà nguồn required_cable_routes, căn cứ inspected_cable_routes, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "exposed_cable_routes",
+        "right": "protected_cable_routes",
+        "policy": false,
+        "description": "Đối chiếu exposed_cable_routes với hồ sơ protected_cable_routes",
+        "remediation": "Rà nguồn exposed_cable_routes, căn cứ protected_cable_routes, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.13": {
+    "version": "control-record-rules-v1",
+    "name": "Equipment maintenance",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "due_maintenance_asset_ids",
+        "right": "maintained_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu due_maintenance_asset_ids với hồ sơ maintained_asset_ids",
+        "remediation": "Rà nguồn due_maintenance_asset_ids, căn cứ maintained_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "maintenance_completed_at",
+        "right": "maintenance_due_at",
+        "policy": false,
+        "description": "Đối chiếu maintenance_completed_at với hồ sơ maintenance_due_at",
+        "remediation": "Rà nguồn maintenance_completed_at, căn cứ maintenance_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.7.14": {
+    "version": "control-record-rules-v1",
+    "name": "Secure disposal or re-use of equipment",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "disposed_media_ids",
+        "right": "sanitization_receipt_media_ids",
+        "policy": false,
+        "description": "Đối chiếu disposed_media_ids với hồ sơ sanitization_receipt_media_ids",
+        "remediation": "Rà nguồn disposed_media_ids, căn cứ sanitization_receipt_media_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "disposed_asset_id",
+        "right": "authorized_disposal_asset_id",
+        "policy": false,
+        "description": "Đối chiếu disposed_asset_id với hồ sơ authorized_disposal_asset_id",
+        "remediation": "Rà nguồn disposed_asset_id, căn cứ authorized_disposal_asset_id, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.1": {
+    "version": "control-record-rules-v1",
+    "name": "User endpoint devices",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "in_scope_endpoint_ids",
+        "right": "protected_endpoint_ids",
+        "policy": false,
+        "description": "Đối chiếu in_scope_endpoint_ids với hồ sơ protected_endpoint_ids",
+        "remediation": "Rà nguồn in_scope_endpoint_ids, căn cứ protected_endpoint_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "encryption_required_asset_ids",
+        "right": "encrypted_asset_ids",
+        "policy": false,
+        "description": "Đối chiếu encryption_required_asset_ids với hồ sơ encrypted_asset_ids",
+        "remediation": "Rà nguồn encryption_required_asset_ids, căn cứ encrypted_asset_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.2": {
+    "version": "control-record-rules-v1",
+    "name": "Privileged access rights",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_privileged_grants",
+        "right": "approved_privileged_grants",
+        "policy": false,
+        "description": "Đối chiếu observed_privileged_grants với hồ sơ approved_privileged_grants",
+        "remediation": "Rà nguồn observed_privileged_grants, căn cứ approved_privileged_grants, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "privilege_review_at",
+        "right": "privilege_review_due_at",
+        "policy": false,
+        "description": "Đối chiếu privilege_review_at với hồ sơ privilege_review_due_at",
+        "remediation": "Rà nguồn privilege_review_at, căn cứ privilege_review_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.3": {
+    "version": "control-record-rules-v1",
+    "name": "Information access restriction",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_access_pairs",
+        "right": "authorized_access_pairs",
+        "policy": false,
+        "description": "Đối chiếu observed_access_pairs với hồ sơ authorized_access_pairs",
+        "remediation": "Rà nguồn observed_access_pairs, căn cứ authorized_access_pairs, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "access_review_at",
+        "right": "access_review_due_at",
+        "policy": false,
+        "description": "Đối chiếu access_review_at với hồ sơ access_review_due_at",
+        "remediation": "Rà nguồn access_review_at, căn cứ access_review_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.4": {
+    "version": "control-record-rules-v1",
+    "name": "Access to source code",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "repository_write_subjects",
+        "right": "approved_repository_writers",
+        "policy": false,
+        "description": "Đối chiếu repository_write_subjects với hồ sơ approved_repository_writers",
+        "remediation": "Rà nguồn repository_write_subjects, căn cứ approved_repository_writers, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "min",
+        "left": "required_reviewers",
+        "right": "policy_min_reviewers",
+        "policy": true,
+        "description": "Đối chiếu required_reviewers với chính sách policy_min_reviewers",
+        "remediation": "Rà nguồn required_reviewers, căn cứ policy_min_reviewers, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.5": {
+    "version": "control-record-rules-v1",
+    "name": "Secure authentication",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "mfa_required_accounts",
+        "right": "mfa_enforced_accounts",
+        "policy": false,
+        "description": "Đối chiếu mfa_required_accounts với hồ sơ mfa_enforced_accounts",
+        "remediation": "Rà nguồn mfa_required_accounts, căn cứ mfa_enforced_accounts, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "min",
+        "left": "password_min_length",
+        "right": "policy_password_min_length",
+        "policy": true,
+        "description": "Đối chiếu password_min_length với chính sách policy_password_min_length",
+        "remediation": "Rà nguồn password_min_length, căn cứ policy_password_min_length, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.6": {
+    "version": "control-record-rules-v1",
+    "name": "Capacity management",
+    "checks": [
+      {
+        "op": "max",
+        "left": "peak_utilization_percent",
+        "right": "capacity_limit_percent",
+        "policy": true,
+        "description": "Đối chiếu peak_utilization_percent với chính sách capacity_limit_percent",
+        "remediation": "Rà nguồn peak_utilization_percent, căn cứ capacity_limit_percent, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_alert_ids",
+        "right": "delivered_alert_ids",
+        "policy": false,
+        "description": "Đối chiếu required_alert_ids với hồ sơ delivered_alert_ids",
+        "remediation": "Rà nguồn required_alert_ids, căn cứ delivered_alert_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.7": {
+    "version": "control-record-rules-v1",
+    "name": "Protection against malware",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "in_scope_endpoint_ids",
+        "right": "active_protection_endpoint_ids",
+        "policy": false,
+        "description": "Đối chiếu in_scope_endpoint_ids với hồ sơ active_protection_endpoint_ids",
+        "remediation": "Rà nguồn in_scope_endpoint_ids, căn cứ active_protection_endpoint_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "signature_updated_at",
+        "right": "signature_expiry_at",
+        "policy": false,
+        "description": "Đối chiếu signature_updated_at với hồ sơ signature_expiry_at",
+        "remediation": "Rà nguồn signature_updated_at, căn cứ signature_expiry_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.8": {
+    "version": "control-record-rules-v1",
+    "name": "Management of technical vulnerabilities",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_scan_period_ids",
+        "right": "completed_scan_period_ids",
+        "policy": false,
+        "description": "Đối chiếu required_scan_period_ids với hồ sơ completed_scan_period_ids",
+        "remediation": "Rà nguồn required_scan_period_ids, căn cứ completed_scan_period_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_patch_ids",
+        "right": "verified_installed_patch_ids",
+        "policy": false,
+        "description": "Đối chiếu required_patch_ids với hồ sơ verified_installed_patch_ids",
+        "remediation": "Rà nguồn required_patch_ids, căn cứ verified_installed_patch_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.9": {
+    "version": "control-record-rules-v1",
+    "name": "Configuration management",
+    "checks": [
+      {
+        "op": "equal",
+        "left": "observed_config_sha256",
+        "right": "approved_baseline_sha256",
+        "policy": false,
+        "description": "Đối chiếu observed_config_sha256 với hồ sơ approved_baseline_sha256",
+        "remediation": "Rà nguồn observed_config_sha256, căn cứ approved_baseline_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "observed_change_ids",
+        "right": "authorized_change_ids",
+        "policy": false,
+        "description": "Đối chiếu observed_change_ids với hồ sơ authorized_change_ids",
+        "remediation": "Rà nguồn observed_change_ids, căn cứ authorized_change_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.10": {
+    "version": "control-record-rules-v1",
+    "name": "Information deletion",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "expired_object_ids",
+        "right": "deletion_receipt_object_ids",
+        "policy": false,
+        "description": "Đối chiếu expired_object_ids với hồ sơ deletion_receipt_object_ids",
+        "remediation": "Rà nguồn expired_object_ids, căn cứ deletion_receipt_object_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "deleted_object_id",
+        "right": "retention_scope_object_id",
+        "policy": false,
+        "description": "Đối chiếu deleted_object_id với hồ sơ retention_scope_object_id",
+        "remediation": "Rà nguồn deleted_object_id, căn cứ retention_scope_object_id, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.11": {
+    "version": "control-record-rules-v1",
+    "name": "Data masking",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_sensitive_fields",
+        "right": "masked_fields",
+        "policy": false,
+        "description": "Đối chiếu required_sensitive_fields với hồ sơ masked_fields",
+        "remediation": "Rà nguồn required_sensitive_fields, căn cứ masked_fields, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "unmasked_reader_ids",
+        "right": "authorized_unmasked_reader_ids",
+        "policy": false,
+        "description": "Đối chiếu unmasked_reader_ids với hồ sơ authorized_unmasked_reader_ids",
+        "remediation": "Rà nguồn unmasked_reader_ids, căn cứ authorized_unmasked_reader_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.12": {
+    "version": "control-record-rules-v1",
+    "name": "Data leakage prevention",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "prohibited_transfer_ids",
+        "right": "blocked_transfer_ids",
+        "policy": false,
+        "description": "Đối chiếu prohibited_transfer_ids với hồ sơ blocked_transfer_ids",
+        "remediation": "Rà nguồn prohibited_transfer_ids, căn cứ blocked_transfer_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "blocked_transfer_ids",
+        "right": "audited_transfer_ids",
+        "policy": false,
+        "description": "Đối chiếu blocked_transfer_ids với hồ sơ audited_transfer_ids",
+        "remediation": "Rà nguồn blocked_transfer_ids, căn cứ audited_transfer_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.13": {
+    "version": "control-record-rules-v1",
+    "name": "Information backup",
+    "checks": [
+      {
+        "op": "equal",
+        "left": "backup_content_sha256",
+        "right": "restored_content_sha256",
+        "policy": false,
+        "description": "Đối chiếu backup_content_sha256 với hồ sơ restored_content_sha256",
+        "remediation": "Rà nguồn backup_content_sha256, căn cứ restored_content_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "backup_id",
+        "right": "restored_backup_id",
+        "policy": false,
+        "description": "Đối chiếu backup_id với hồ sơ restored_backup_id",
+        "remediation": "Rà nguồn backup_id, căn cứ restored_backup_id, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.14": {
+    "version": "control-record-rules-v1",
+    "name": "Redundancy of information processing facilities",
+    "checks": [
+      {
+        "op": "max",
+        "left": "measured_recovery_seconds",
+        "right": "rto_seconds",
+        "policy": true,
+        "description": "Đối chiếu measured_recovery_seconds với chính sách rto_seconds",
+        "remediation": "Rà nguồn measured_recovery_seconds, căn cứ rto_seconds, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "before_failover_data_sha256",
+        "right": "after_failover_data_sha256",
+        "policy": false,
+        "description": "Đối chiếu before_failover_data_sha256 với hồ sơ after_failover_data_sha256",
+        "remediation": "Rà nguồn before_failover_data_sha256, căn cứ after_failover_data_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.15": {
+    "version": "control-record-rules-v1",
+    "name": "Logging",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "emitted_event_ids",
+        "right": "received_event_ids",
+        "policy": false,
+        "description": "Đối chiếu emitted_event_ids với hồ sơ received_event_ids",
+        "remediation": "Rà nguồn emitted_event_ids, căn cứ received_event_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "sealed_log_sha256",
+        "right": "observed_log_sha256",
+        "policy": false,
+        "description": "Đối chiếu sealed_log_sha256 với hồ sơ observed_log_sha256",
+        "remediation": "Rà nguồn sealed_log_sha256, căn cứ observed_log_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.16": {
+    "version": "control-record-rules-v1",
+    "name": "Monitoring activities",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "expected_detection_ids",
+        "right": "detected_event_ids",
+        "policy": false,
+        "description": "Đối chiếu expected_detection_ids với hồ sơ detected_event_ids",
+        "remediation": "Rà nguồn expected_detection_ids, căn cứ detected_event_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "detected_event_ids",
+        "right": "triaged_event_ids",
+        "policy": false,
+        "description": "Đối chiếu detected_event_ids với hồ sơ triaged_event_ids",
+        "remediation": "Rà nguồn detected_event_ids, căn cứ triaged_event_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.17": {
+    "version": "control-record-rules-v1",
+    "name": "Clock synchronization",
+    "checks": [
+      {
+        "op": "max",
+        "left": "absolute_clock_offset_ms",
+        "right": "max_clock_offset_ms",
+        "policy": true,
+        "description": "Đối chiếu absolute_clock_offset_ms với chính sách max_clock_offset_ms",
+        "remediation": "Rà nguồn absolute_clock_offset_ms, căn cứ max_clock_offset_ms, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "configured_time_source",
+        "right": "approved_time_source",
+        "policy": false,
+        "description": "Đối chiếu configured_time_source với hồ sơ approved_time_source",
+        "remediation": "Rà nguồn configured_time_source, căn cứ approved_time_source, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.18": {
+    "version": "control-record-rules-v1",
+    "name": "Use of privileged utility programs",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_privileged_utilities",
+        "right": "approved_privileged_utilities",
+        "policy": false,
+        "description": "Đối chiếu observed_privileged_utilities với hồ sơ approved_privileged_utilities",
+        "remediation": "Rà nguồn observed_privileged_utilities, căn cứ approved_privileged_utilities, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "utility_executor_ids",
+        "right": "approved_executor_ids",
+        "policy": false,
+        "description": "Đối chiếu utility_executor_ids với hồ sơ approved_executor_ids",
+        "remediation": "Rà nguồn utility_executor_ids, căn cứ approved_executor_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.19": {
+    "version": "control-record-rules-v1",
+    "name": "Installation of software on operational systems",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "installed_package_versions",
+        "right": "approved_package_versions",
+        "policy": false,
+        "description": "Đối chiếu installed_package_versions với hồ sơ approved_package_versions",
+        "remediation": "Rà nguồn installed_package_versions, căn cứ approved_package_versions, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "installation_actor_ids",
+        "right": "approved_installer_ids",
+        "policy": false,
+        "description": "Đối chiếu installation_actor_ids với hồ sơ approved_installer_ids",
+        "remediation": "Rà nguồn installation_actor_ids, căn cứ approved_installer_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.20": {
+    "version": "control-record-rules-v1",
+    "name": "Networks security",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_open_services",
+        "right": "approved_open_services",
+        "policy": false,
+        "description": "Đối chiếu observed_open_services với hồ sơ approved_open_services",
+        "remediation": "Rà nguồn observed_open_services, căn cứ approved_open_services, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "prohibited_flow_ids",
+        "right": "denied_flow_ids",
+        "policy": false,
+        "description": "Đối chiếu prohibited_flow_ids với hồ sơ denied_flow_ids",
+        "remediation": "Rà nguồn prohibited_flow_ids, căn cứ denied_flow_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.21": {
+    "version": "control-record-rules-v1",
+    "name": "Security of network services",
+    "checks": [
+      {
+        "op": "equal",
+        "left": "service_configuration_version",
+        "right": "approved_service_configuration_version",
+        "policy": false,
+        "description": "Đối chiếu service_configuration_version với hồ sơ approved_service_configuration_version",
+        "remediation": "Rà nguồn service_configuration_version, căn cứ approved_service_configuration_version, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "max",
+        "left": "measured_service_recovery_seconds",
+        "right": "contractual_recovery_seconds",
+        "policy": true,
+        "description": "Đối chiếu measured_service_recovery_seconds với chính sách contractual_recovery_seconds",
+        "remediation": "Rà nguồn measured_service_recovery_seconds, căn cứ contractual_recovery_seconds, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.22": {
+    "version": "control-record-rules-v1",
+    "name": "Segregation of networks",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "prohibited_zone_flow_ids",
+        "right": "denied_zone_flow_ids",
+        "policy": false,
+        "description": "Đối chiếu prohibited_zone_flow_ids với hồ sơ denied_zone_flow_ids",
+        "remediation": "Rà nguồn prohibited_zone_flow_ids, căn cứ denied_zone_flow_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "required_business_flow_ids",
+        "right": "successful_business_flow_ids",
+        "policy": false,
+        "description": "Đối chiếu required_business_flow_ids với hồ sơ successful_business_flow_ids",
+        "remediation": "Rà nguồn required_business_flow_ids, căn cứ successful_business_flow_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.23": {
+    "version": "control-record-rules-v1",
+    "name": "Web filtering",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "prohibited_test_domain_ids",
+        "right": "blocked_test_domain_ids",
+        "policy": false,
+        "description": "Đối chiếu prohibited_test_domain_ids với hồ sơ blocked_test_domain_ids",
+        "remediation": "Rà nguồn prohibited_test_domain_ids, căn cứ blocked_test_domain_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "allowed_test_domain_ids",
+        "right": "reachable_test_domain_ids",
+        "policy": false,
+        "description": "Đối chiếu allowed_test_domain_ids với hồ sơ reachable_test_domain_ids",
+        "remediation": "Rà nguồn allowed_test_domain_ids, căn cứ reachable_test_domain_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.24": {
+    "version": "control-record-rules-v1",
+    "name": "Use of cryptography",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_crypto_suites",
+        "right": "approved_crypto_suites",
+        "policy": false,
+        "description": "Đối chiếu observed_crypto_suites với hồ sơ approved_crypto_suites",
+        "remediation": "Rà nguồn observed_crypto_suites, căn cứ approved_crypto_suites, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "before",
+        "left": "key_rotated_at",
+        "right": "key_rotation_due_at",
+        "policy": false,
+        "description": "Đối chiếu key_rotated_at với hồ sơ key_rotation_due_at",
+        "remediation": "Rà nguồn key_rotated_at, căn cứ key_rotation_due_at, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.25": {
+    "version": "control-record-rules-v1",
+    "name": "Secure development life cycle",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_sdlc_gate_ids",
+        "right": "passed_sdlc_gate_ids",
+        "policy": false,
+        "description": "Đối chiếu required_sdlc_gate_ids với hồ sơ passed_sdlc_gate_ids",
+        "remediation": "Rà nguồn required_sdlc_gate_ids, căn cứ passed_sdlc_gate_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "release_commit",
+        "right": "security_gate_commit",
+        "policy": false,
+        "description": "Đối chiếu release_commit với hồ sơ security_gate_commit",
+        "remediation": "Rà nguồn release_commit, căn cứ security_gate_commit, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.26": {
+    "version": "control-record-rules-v1",
+    "name": "Application security requirements",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_security_requirement_ids",
+        "right": "specified_security_requirement_ids",
+        "policy": false,
+        "description": "Đối chiếu required_security_requirement_ids với hồ sơ specified_security_requirement_ids",
+        "remediation": "Rà nguồn required_security_requirement_ids, căn cứ specified_security_requirement_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "specified_security_requirement_ids",
+        "right": "verified_requirement_ids",
+        "policy": false,
+        "description": "Đối chiếu specified_security_requirement_ids với hồ sơ verified_requirement_ids",
+        "remediation": "Rà nguồn specified_security_requirement_ids, căn cứ verified_requirement_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.27": {
+    "version": "control-record-rules-v1",
+    "name": "Secure system architecture and engineering principles",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "identified_threat_ids",
+        "right": "mitigated_threat_ids",
+        "policy": false,
+        "description": "Đối chiếu identified_threat_ids với hồ sơ mitigated_threat_ids",
+        "remediation": "Rà nguồn identified_threat_ids, căn cứ mitigated_threat_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "implemented_architecture_version",
+        "right": "approved_architecture_version",
+        "policy": false,
+        "description": "Đối chiếu implemented_architecture_version với hồ sơ approved_architecture_version",
+        "remediation": "Rà nguồn implemented_architecture_version, căn cứ approved_architecture_version, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.28": {
+    "version": "control-record-rules-v1",
+    "name": "Secure coding",
+    "checks": [
+      {
+        "op": "max",
+        "left": "unresolved_critical_sast_findings",
+        "right": "max_critical_sast_findings",
+        "policy": true,
+        "description": "Đối chiếu unresolved_critical_sast_findings với chính sách max_critical_sast_findings",
+        "remediation": "Rà nguồn unresolved_critical_sast_findings, căn cứ max_critical_sast_findings, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "sast_commit",
+        "right": "release_commit",
+        "policy": false,
+        "description": "Đối chiếu sast_commit với hồ sơ release_commit",
+        "remediation": "Rà nguồn sast_commit, căn cứ release_commit, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.29": {
+    "version": "control-record-rules-v1",
+    "name": "Security testing in development and acceptance",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_security_test_ids",
+        "right": "executed_security_test_ids",
+        "policy": false,
+        "description": "Đối chiếu required_security_test_ids với hồ sơ executed_security_test_ids",
+        "remediation": "Rà nguồn required_security_test_ids, căn cứ executed_security_test_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "tested_build_sha256",
+        "right": "accepted_build_sha256",
+        "policy": false,
+        "description": "Đối chiếu tested_build_sha256 với hồ sơ accepted_build_sha256",
+        "remediation": "Rà nguồn tested_build_sha256, căn cứ accepted_build_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.30": {
+    "version": "control-record-rules-v1",
+    "name": "Outsourced development",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "required_vendor_security_clauses",
+        "right": "signed_vendor_clause_ids",
+        "policy": false,
+        "description": "Đối chiếu required_vendor_security_clauses với hồ sơ signed_vendor_clause_ids",
+        "remediation": "Rà nguồn required_vendor_security_clauses, căn cứ signed_vendor_clause_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "vendor_delivery_commit",
+        "right": "reviewed_delivery_commit",
+        "policy": false,
+        "description": "Đối chiếu vendor_delivery_commit với hồ sơ reviewed_delivery_commit",
+        "remediation": "Rà nguồn vendor_delivery_commit, căn cứ reviewed_delivery_commit, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.31": {
+    "version": "control-record-rules-v1",
+    "name": "Separation of development, test and production environments",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "observed_cross_environment_grants",
+        "right": "approved_cross_environment_grants",
+        "policy": false,
+        "description": "Đối chiếu observed_cross_environment_grants với hồ sơ approved_cross_environment_grants",
+        "remediation": "Rà nguồn observed_cross_environment_grants, căn cứ approved_cross_environment_grants, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "prohibited_environment_flow_ids",
+        "right": "denied_environment_flow_ids",
+        "policy": false,
+        "description": "Đối chiếu prohibited_environment_flow_ids với hồ sơ denied_environment_flow_ids",
+        "remediation": "Rà nguồn prohibited_environment_flow_ids, căn cứ denied_environment_flow_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.32": {
+    "version": "control-record-rules-v1",
+    "name": "Change management",
+    "checks": [
+      {
+        "op": "equal",
+        "left": "executed_change_sha256",
+        "right": "approved_change_sha256",
+        "policy": false,
+        "description": "Đối chiếu executed_change_sha256 với hồ sơ approved_change_sha256",
+        "remediation": "Rà nguồn executed_change_sha256, căn cứ approved_change_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "equal",
+        "left": "rollback_result_sha256",
+        "right": "rollback_expected_sha256",
+        "policy": false,
+        "description": "Đối chiếu rollback_result_sha256 với hồ sơ rollback_expected_sha256",
+        "remediation": "Rà nguồn rollback_result_sha256, căn cứ rollback_expected_sha256, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.33": {
+    "version": "control-record-rules-v1",
+    "name": "Test information",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "test_data_sources",
+        "right": "authorized_test_data_sources",
+        "policy": false,
+        "description": "Đối chiếu test_data_sources với hồ sơ authorized_test_data_sources",
+        "remediation": "Rà nguồn test_data_sources, căn cứ authorized_test_data_sources, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "max",
+        "left": "unmasked_sensitive_record_count",
+        "right": "max_unmasked_sensitive_records",
+        "policy": true,
+        "description": "Đối chiếu unmasked_sensitive_record_count với chính sách max_unmasked_sensitive_records",
+        "remediation": "Rà nguồn unmasked_sensitive_record_count, căn cứ max_unmasked_sensitive_records, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  },
+  "A.8.34": {
+    "version": "control-record-rules-v1",
+    "name": "Protection of information systems during audit testing",
+    "checks": [
+      {
+        "op": "subset",
+        "left": "audit_operation_ids",
+        "right": "approved_audit_operation_ids",
+        "policy": false,
+        "description": "Đối chiếu audit_operation_ids với hồ sơ approved_audit_operation_ids",
+        "remediation": "Rà nguồn audit_operation_ids, căn cứ approved_audit_operation_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      },
+      {
+        "op": "subset",
+        "left": "audit_write_operation_ids",
+        "right": "approved_audit_write_operation_ids",
+        "policy": false,
+        "description": "Đối chiếu audit_write_operation_ids với hồ sơ approved_audit_write_operation_ids",
+        "remediation": "Rà nguồn audit_write_operation_ids, căn cứ approved_audit_write_operation_ids, xử lý chênh lệch và nộp phép đo mới đúng đích."
+      }
+    ],
+    "automation": "STRUCTURED_RECORD_COMPARISON",
+    "policy_origin": "research_or_tenant_policy",
+    "limitation": "Hồ sơ người dùng nộp; chưa phải probe trực tiếp hoặc xác thực chuyên gia."
+  }
+}

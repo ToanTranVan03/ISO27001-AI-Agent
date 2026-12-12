@@ -72,7 +72,7 @@
     "Non-Compliant": "Không có hệ thống giám sát an ninh vật lý hoặc hệ thống không hoạt động."
   },
   "A.7.5": {
-    "control_name": "Protecting against external and environmental threats",
+    "control_name": "Protecting against physical and environmental threats",
     "Compliant": "Có hệ thống phòng cháy chữa cháy tự động, hệ thống làm mát dự phòng, thiết bị chống rò rỉ nước tại phòng Server. Đã thực hiện đánh giá rủi ro môi trường định kỳ.",
     "Partially Compliant": "Các hệ thống bảo vệ vật lý (PCCC, làm mát) đã được trang bị nhưng chưa được bảo trì, kiểm định định kỳ hoặc thiếu đánh giá rủi ro.",
     "Non-Compliant": "Phòng Server không có hệ thống báo cháy, chữa cháy tự động, không có biện pháp đối phó với rủi ro môi trường (cháy, nổ, lụt)."
