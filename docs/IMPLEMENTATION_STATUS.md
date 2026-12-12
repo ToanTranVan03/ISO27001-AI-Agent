@@ -1,5 +1,12 @@
 # Trạng thái triển khai
 
+## Runner Qwen tuần tự có checkpoint · 12/12/2026
+
+PASS cho cơ chế job/resume được kiểm: 56 job kết thúc, 170 HTTP 200, 52 trace
+thông thường/bốn degraded; khớp smoke 55/56. Hậu kiểm đầu lỗi giả định có viện dẫn,
+đã sửa và kiểm lại ba control qua Edge/PG. Giữ số lần đầu, không đổi AC hoặc nhận
+đây là 56 mapper nguồn nghiệp vụ. [Kết quả và giới hạn](CONTROL_BATCH_QWEN_1212.md).
+
 ## A.6.3 · nguồn gốc và bổ sung chứng từ · 12/12/2026
 
 PASS trong phạm vi đối chiếu hồ sơ thử: XLSX 50 nhân viên + CSV + chính sách JSON,

@@ -570,6 +570,9 @@ def main():
                 ROOT/'scripts/training_source_fixtures.py',ROOT/'scripts/check_training_exports.py',
                 ROOT/'frontend-react/src/AssessmentRunReport.jsx',ROOT/'frontend-react/tests/live-training-sources.spec.js',
                 ROOT/'frontend-react/tests/training-source-repair.js']}}
+        if os.getenv('ISO_REAL_CONTROL_BATCH')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'scripts/run_control_batch.py',ROOT/'scripts/control_batch_snapshot.py',ROOT/'frontend-react/tests/live-control-batch.spec.js']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -649,6 +652,7 @@ def main():
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
+                if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
@@ -704,11 +708,8 @@ def main():
                 if args.record_matrix and report['passed']:
                     proof=json.loads((directory/'record-matrix-56.json').read_text(encoding='utf-8'))
                     with psycopg.connect(env['DATABASE_URL']) as con:
-                        for item in proof['results']:
-                            saved=con.execute('SELECT evidence_ids FROM evaluations WHERE evaluation_id=%s AND assessment_id=%s',
-                                              (item['evaluation_id'],item.get('assessment_id',proof['assessment_id']))).fetchone()
-                            if not saved or item['evidence_id'] not in saved[0]:
-                                raise ValueError('Record report does not match PostgreSQL evidence_ids')
+                        from scripts.run_control_batch import validate_persisted_citations
+                        validate_persisted_citations(con,proof)
                     report['record_matrix']={'controls':proof['exercised_controls'],'postgres_citations_match':True,
                                              'classification':'deterministic supplied-record rules; not model grading'}
                     if env.get('ISO_CLEAN_DEMO_MODEL'):
