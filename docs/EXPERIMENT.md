@@ -1,5 +1,98 @@
 # Báo cáo kết quả thực nghiệm · ISO27001-AI-Agent
 
+## Thực nghiệm kiểm soát chiến lược thu nguồn · 12/12/2026
+
+Nền ứng dụng `a8a179c`, runner
+`python -m scripts.compare_collection_strategies --output work/so-sanh-moi --repeats 3`.
+Đầu vào/nhãn khóa trước suy luận; model không nhận nhãn.15 ca supplied-record
+trên A.6.3/A.7.2/A.8.8/A.8.13/A.8.19, mỗi mã có đủ/thiếu/mâu thuẫn; ba lượt
+đo mỗi ca, thứ tự hai phương pháp đảo theo lần lặp. Đây là bộ phát triển để
+so điều phối, không phải held-out mới hoặc nhãn chuyên gia.
+
+A (luật và thu cố định) và B (tuyến tính đọc hết) được gộp vì cùng đọc ba bucket
+được cấp quyền rồi chạy cùng evaluator/VERIFY. C dùng Qwen cục bộ qua graph thật
+và giới hạn mặc định3lượt/35giây cho thu nguồn. Không yếu hóa baseline bằng việc
+giấu nguồn hoặc bỏ VERIFY. Các method cùng pool/rubric/đích, không gọi model
+ngoài hoặc ghi DB vận hành. Biên nhận model và trace giữ trong `work/`.
+
+Giới hạn: adapter đọc là snapshot in-memory; không đo độ trễ Docker, HTTP, DB,
+OCR hay thao tác khắc phục. Baseline materialize toàn bộ snapshot trực tiếp;
+cột tool_calls của baseline là3 **bucket logic định sẵn**, không phải3 lần gọi
+endpoint hoặc subprocess được đo. Agent ghi số observation thực tế; hai số chỉ
+so về bước logic, không suy ra tiết kiệm I/O thật. Không truyền source-index
+metadata của API vào state thử; đây không phải benchmark mọi tối ưu của API.
+Nguồn sai phạm vi trong bộ luật hiện hành gây Unknown chứ không đơn giản bị
+bỏ qua; không định nghĩa oracle theo trực giác sau khi nhìn output.
+
+Bộ phát triển đầu bị dừng vì nhãn met nhưng kèm nguồn sai scope. Khóa đầu và
+kết quả đầu vẫn tại `work/collection-comparison-1212/`, không trộn vào bộ v2
+đã sửa thiết kế trước khi chạy. Không dùng ca này để sửa graph/rubric hoặc tô
+ưu thế Agent. Các bộ120/36 M4 và36 hồ sơ doanh nghiệp phía dưới giữ nguyên.
+
+### Các mẫu số độc lập phục vụ đồ án
+
+Kết quả v2 (ba lần/15ca, không phải45ca độc lập):
+
+| Chỉ số | A/B tuyến tính | C ReAct |
+| --- | --- | --- |
+| Khớp nhãn thiết kế |45/45=100%|43/45=95,56%|
+| Nhận thiếu đúng |30/30|29/30|
+| Đạt sai trong30lượt không-Đạt |0/30|0/30|
+| Nguồn được materialize/thu vào state |90|80|
+| Bước bucket logic / observation |135 định sẵn|123 quan sát thực tế|
+| Gọi model, gồm lần lỗi |0|134|
+| ResponseError ở provider |0|4/134; chỉ ghi class lỗi, không suy thành timeout|
+| Quay lại sau VERIFY |0|4|
+| Lượt có ID viện dẫn |45/45|42/45; không phải điểm chất lượng viện dẫn|
+| Ngoại lệ làm hỏng lượt |0/45|0/45; khác với lỗi provider được graph xử lý|
+| Trung vị thời gian |0,000831giây|9,752679giây|
+| Khoảng min–max |0,000671–0,212153giây|5,936156–15,883884giây|
+
+[JSON từng quan sát, hash snapshot và thời gian theo ca](a8-results/collection-strategies-1212.json).
+Trace/response nguyên gốc và HTML mở từng ca giữ tại
+`work/collection-comparison-1212-v2/index.html`, `results.json` và `locked-cases.json`.
+Hai bất đồng: R07/A.8.8/lặp1 chọn dừng khi chưa thu được nguồn và vẫn Unknown
+dù pool có hồ sơ met; R09/A.8.8/lặp1 sau VERIFY thu riêng nguồn bất lợi và kết
+luận Non-Compliant, chưa thu nguồn đối nghịch trong pool nên lệch Unknown.
+VERIFY kiểm nguồn đã thu, không tự biết nội dung chưa đọc. Giữ nguyên lỗi này,
+không sửa prompt/rubric/nhãn rồi chọn lượt đẹp hơn.
+
+Trường `unrelated_reads` trong JSON chỉ đếm ID nguồn ngoài phạm vi30/26lượt,
+**không phải nguồn đọc thừa**: theo rubric, sai scope tác động kết luận Unknown.
+Số nguồn thật sự không cần thiết chưa có phép gán độc lập: N/A. Không dùng
+chênh lệch90→80 làm bằng chứng tiết kiệm an toàn vì có hai lỗi do thu chưa đủ.
+
+Ma trận45lượt: tuyến tính C→C15,Unknown→Unknown30; ReAct C→C14,C→Unknown1,
+Unknown→Unknown29,Unknown→Non-Compliant1; các ô khác0. ReAct C cóP=1,R=14/15,
+F1=28/29; Unknown cóP=29/30,R=29/30,F1=29/30. Non-Compliant không có mẫu dương
+tham chiếu, NA/Partial không có mẫu; không báo F1 tổng quát khi thiếu lớp.
+Không chạy kiểm định ý nghĩa thống kê vì các lần lặp dùng cùng15ca.
+
+**Kết luận nghiên cứu:** với hồ sơ cấu trúc và pool cố định nhỏ, luật/đọc hết
+đơn giản hơn, nhanh hơn và ổn định hơn trong phép này. Chưa chứng minh ReAct
+chính xác hơn hoặc rẻ hơn. Agent có khả năng lựa chọn/thu bổ sung/giải thích và
+điều phối có kiểm soát, nhưng lợi ích hiệu suất trên nguồn lớn/dị thể hoặc IO
+đắt vẫn cần bằng chứng khác. Không lấy tên ReAct thay cho kết quả thực nghiệm.
+Phần AI ngữ nghĩa có giá trị hỗ trợ nhưng còn lỗi C06; giữ người thẩm định.
+
+| Bộ | Câu hỏi được đo | Kết quả giữ nguyên |
+| --- | --- | --- |
+| 120 ca M1–M4 | Hồi quy trên20 doanh nghiệp tổng hợp | Gốc120/120,72/120,72/120,100/120; M4 sau sửa120/120 |
+| 36 ca M4 mới | Ảnh hưởng VERIFY trên bộ khóa mới |27/36→35/36; còn H03 |
+| 36 hồ sơ doanh nghiệp mới | Join/mapping/luật trên A.6.3,A.7.4,A.8.19 |36/36;5C,8Partial,23Unknown; Unknown23/23; Đạt sai0/31 |
+| 56 báo cáo chọn trước | Có thực thi model và truy nguồn không |56/56 có receipt;168 calls trong audit; không phải accuracy |
+| AC06 model2 | Đồng ý giữa model và đề xuất có căn cứ |27/27 từ khóa;18/19 Qwen;8ý không viện dẫn tách riêng |
+| A.8.8 model2 | Kết luận trước/sau VERIFY |1/2 Qwen đầu,2/2 sau VERIFY; không phải chuyên gia |
+| GNU Find | Cùng quyền ghi/tài khoản/tài sản |2/2, không đo lịch sử quét hoặc vá VM |
+
+Ma trận của36 hồ sơ có đường chéo5/8/23 cho C/Partial/Unknown, ngoài chéo0;
+P/R/F1=1 cho ba lớp có mẫu dương. Non-Compliant và NA không có mẫu dương nên
+P/R/F1=N/A. [JSON từng ca và chỉ số](new-company-validation-1212.json).
+Không tính accuracy toàn hệ thống từ audit56calls hoặc số test phần mềm.
+Model2 là đồng thuận kỹ thuật, GNUFind là công cụ cùng thuộc tính, rubric là
+đáp án thiết kế; chuyên gia thật vẫn0/27 và0/2. C06/T02 cho thấy lý do cần
+VERIFY/người rà, không chứng minh mọi lỗi đều bị chặn.
+
 Nhóm 11 · Chốt ngày 11/12/2026 · Tác giả tổng hợp: Codex.
 
 **Bổ sung 12/12 · luật hồ sơ 56 control:** [Bảng đầy đủ từng mã, trước–sau và giới hạn](defense/control-records-56.html).

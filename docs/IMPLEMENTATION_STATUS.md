@@ -1,5 +1,18 @@
 # Trạng thái triển khai
 
+## Đóng băng chức năng · đối chứng workflow · 12/12/2026
+
+Nền a8a179c; [báo cáo thống nhất](EXPERIMENT.md) và runner
+`python -m scripts.compare_collection_strategies --output work/so-sanh-moi --repeats 3`.
+15ca/5control, ba lần đo, cùng pool và evaluator/VERIFY. Tuyến tính45/45,
+ReAct43/45; trung vị0,000831s/9,752679s trên adapter bộ nhớ, không phải IO lab.
+Hai ca lệch và4ResponseError giữ nguyên, không sửa model để nâng điểm.16 test
+graph/runner đạt; nguyên bản phát triển sai thiết kế và kết quả v2 giữ ngoàiGit.
+Các mẫu số120M4/36M4/36hồ sơ/56receipt/model2/GNUFind được tách rõ. Không nâng
+AC11/15. Kiến trúc và AC11 đã push riêngd3f2d26; CI đúng SHA đạt. Hyper-V hiện
+có nhưng thiếu quyền VM, không cài hypervisor hoặc thay host. Không diễn tập,
+không ghi nhật ký cá nhân hoặc dữ liệu vận hành vào Git.
+
 ## Hoàn thiện sản phẩm · bàn giao sạch · 12/12/2026
 
 [Bản bàn giao và giới hạn](BAN_GIAO_SAN_PHAM_1212.md): source Git cộng diff công
