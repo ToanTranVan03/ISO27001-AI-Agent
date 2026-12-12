@@ -455,6 +455,7 @@ def main():
     parser.add_argument('--a819-react-only',action='store_true',help='Run isolated Debian package ReAct assessment')
     parser.add_argument('--handover-only',action='store_true',help='Run the employee and asset handover scenario only')
     parser.add_argument('--training',action='store_true',help='Run the employee interview, training and retest in React')
+    parser.add_argument('--training-topics',choices=('basic','adversarial'),help='Run the locked ten-topic research bank with bounded employee follow-ups')
     parser.add_argument('--keep-training',action='store_true',help='Keep the loopback training demo and its disposable database')
     parser.add_argument('--blind-handoff-only',action='store_true',help='Verify the four sealed cases with real isolated accounts')
     parser.add_argument('--remediation-only',action='store_true',help='Run only the remediation browser scenario')
@@ -484,6 +485,8 @@ def main():
     if args.handover_only and not args.employee_workflows:parser.error('--handover-only requires --employee-workflows')
     if args.keep_training and (not args.training or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-training requires --training, --artifact-dir and Windows')
+    if args.training_topics and not args.training:
+        parser.error('--training-topics requires --training')
     if args.keep_a813_soa and (not args.a813_soa_revalidation or os.name!='nt' or not args.artifact_dir):
         parser.error('--keep-a813-soa requires --a813-soa-revalidation, --artifact-dir and Windows')
     if args.keep_a815_soa and (not args.a815_soa_report or os.name!='nt' or not args.artifact_dir):
@@ -549,6 +552,10 @@ def main():
     if args.training:
         env.update(REMEDIATION_SMTP_ENABLED='0', ISO_ARTIFACT_DIRECTORY=str(directory))
         env['ISO_TRAINING_SEMANTIC_MODEL']=os.environ.get('ISO_CLEAN_DEMO_MODEL','')
+        if args.training_topics:
+            filename='training-scenario-cases.json' if args.training_topics=='basic' else 'training-scenario-adversarial.json'
+            env.update(ISO_TRAINING_SCENARIO_BANK='1',ISO_TRAINING_FOLLOWUP='1',
+                       ISO_TRAINING_CASES=str(ROOT/'frontend-react/tests'/filename))
     if args.a813_soa_revalidation:
         env.update(REMEDIATION_SMTP_ENABLED='0')
     if args.a815_soa_report:
@@ -638,9 +645,10 @@ def main():
                     (directory/'action-benchmark.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
                     report.update(benchmark_exit_code=result.returncode, benchmark_result=str(benchmark/'report.json'))
                 else:
-                    result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
-                        cwd=ROOT/'frontend-react',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240)
-                    (directory/'browser.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
+                    browser_timeout=1800 if args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
+                    with (directory/'browser.log').open('w',encoding='utf-8') as browser_log:
+                        result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
+                            cwd=ROOT/'frontend-react',env=env,stdout=browser_log,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=browser_timeout)
                     report['browser_exit_code']=result.returncode
                 report['passed']=result.returncode==0
                 if args.verify_job_retry and report['passed']:

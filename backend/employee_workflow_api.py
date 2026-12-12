@@ -38,9 +38,10 @@ class Create(Input):
     policy_version:str=Field(min_length=1,max_length=100)
     target_id:str=Field(default='',max_length=150)
     guided_training:StrictBool=False
+    scenario_id:str|None=Field(default=None,max_length=60)
 class Event(Input):
     expected_version:int=Field(ge=1)
-    command:Literal['respond','observe','review','reopen','assign_training','complete_training']
+    command:Literal['respond','answer_followup','observe','review','reopen','assign_training','complete_training']
     note:str=Field(min_length=10,max_length=2000)
     answer:str=Field(default='',max_length=3000)
     document_sha256:str|None=None
@@ -95,16 +96,33 @@ def board(assessment_id:UUID,user=Depends(require_user)):
     if role=='operator':
         for row in rows:
             training=row['document'].get('training')
+            rubric=row['document'].get('scenario_rubric')
+            if rubric and not (training or {}).get('completed_at'):
+                rubric.pop('retest',None)
             if training and not training.get('completed_at'):
                 training.pop('retest_prompt',None)
     return dict(bindings=bindings,requests=rows,role=role,user_id=str(user['user_id']),can_bind=user['role']=='admin',can_create=role=='consultant',
         note='Phản hồi nhân viên, quan sát nguồn và thẩm định là ba bước riêng. Không tự ký NDA, hoàn thành đào tạo/MFA hoặc xác nhận đã trả thiết bị thay người thật; không tự đổi control/SoA.')
 
 
+@router.get('/scenarios')
+def training_scenarios(assessment_id:UUID,user=Depends(require_user)):
+    role=membership(assessment_id,user)
+    if role not in ('consultant','verifier'):raise HTTPException(403,'Chỉ người phụ trách xem ngân hàng giao bài.')
+    from backend.interview_scenarios import scenarios
+    return dict(scenarios=scenarios(),source_type='research_rubric')
+
+
 @router.post('',status_code=201)
 def create(assessment_id:UUID,req:Create,user=Depends(require_user)):
     if membership(assessment_id,user)!='consultant':raise HTTPException(403,'Chỉ tư vấn giao yêu cầu có phiên bản.')
     if req.guided_training and req.kind!='training':raise HTTPException(422,'Luồng đào tạo chỉ dùng cho yêu cầu đào tạo.')
+    rubric=None
+    if req.scenario_id:
+        from backend.interview_scenarios import scenario
+        rubric=scenario(req.scenario_id)
+        if req.kind!='training' or not req.guided_training or not rubric:raise HTTPException(422,'Tình huống đào tạo không hợp lệ.')
+        if req.content!=rubric['question']:raise HTTPException(422,'Câu hỏi phải khớp rubric tình huống đã chọn.')
     with get_connection() as con,con.cursor() as cur:
         cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',('employee-work:'+str(assessment_id)+req.employee_id+req.kind+req.target_id,))
         cur.execute('SELECT user_id FROM employee_identity_bindings WHERE assessment_id=%s AND employee_id=%s',(assessment_id,req.employee_id));binding=cur.fetchone()
@@ -118,13 +136,14 @@ def create(assessment_id:UUID,req:Create,user=Depends(require_user)):
         cur.execute("SELECT request_id,version,document FROM employee_workflow_requests WHERE assessment_id=%s AND document->>'employee_id'=%s AND document->>'kind'=%s AND document->>'target_id'=%s AND document->>'state'<>'SUPERSEDED' ORDER BY created_at DESC LIMIT 1 FOR UPDATE",(assessment_id,req.employee_id,req.kind,req.target_id))
         previous=cur.fetchone()
         if previous and previous[2]['policy_version']==req.policy_version:
-            if previous[2]['document_sha256']!=engine.document_hash(req.content) or previous[2].get('guided_training',False)!=req.guided_training:raise HTTPException(409,'Nội dung hoặc quy trình đổi nhưng phiên bản chưa đổi; cần phiên bản mới.')
+            if previous[2]['document_sha256']!=engine.document_hash(req.content) or previous[2].get('guided_training',False)!=req.guided_training or previous[2].get('scenario_id')!=req.scenario_id or previous[2].get('scenario_rubric')!=rubric:raise HTTPException(409,'Nội dung hoặc quy trình đổi nhưng phiên bản chưa đổi; cần phiên bản mới.')
             return dict(request_id=str(previous[0]),version=previous[1],document=previous[2])
         cur.execute("SELECT 1 FROM employee_workflow_requests WHERE assessment_id=%s AND document->>'employee_id'=%s AND document->>'kind'=%s AND document->>'target_id'=%s AND document->>'policy_version'=%s LIMIT 1",(assessment_id,req.employee_id,req.kind,req.target_id,req.policy_version))
         if cur.fetchone():raise HTTPException(409,'Phiên bản này đã được thay thế; không đưa lại bản cũ thành hiện hành.')
         doc=dict(**req.model_dump(),user_id=str(binding[0]),control_id=engine.CONTROL[req.kind],state='WAITING_EMPLOYEE',document_sha256=engine.document_hash(req.content),
             created_by=str(user['user_id']),responses=[],observations=[],reviews=[],history=[],compliance_claim=False)
         rid=str(uuid4())
+        if rubric:doc['scenario_rubric']=rubric
         if previous:
             old=previous[2];old['superseded_by']=rid;old['history'].append(dict(command='superseded',actor=str(user['user_id']),at=datetime.now(timezone.utc).isoformat(),previous_state=old['state']));old['state']='SUPERSEDED'
             cur.execute('UPDATE employee_workflow_requests SET version=version+1,document=%s WHERE assessment_id=%s AND request_id=%s',(Jsonb(old),assessment_id,previous[0]))
@@ -147,7 +166,7 @@ def event(assessment_id:UUID,request_id:UUID,req:Event,user=Depends(require_user
             if doc['kind']=='mfa':cur.execute('SELECT 1 FROM enterprise_company_accounts WHERE assessment_id=%s AND employee_id=%s AND account_id=%s FOR SHARE',(assessment_id,doc['employee_id'],doc['target_id']))
             else:cur.execute("SELECT 1 FROM enterprise_sim_asset_people WHERE assessment_id=%s AND employee_id=%s AND asset_id=%s AND relationship='responsible_employee' FOR SHARE",(assessment_id,doc['employee_id'],doc['target_id']))
             if not cur.fetchone():raise HTTPException(409,'Quan hệ nhân viên–tài khoản/thiết bị đã đổi; cần rà và lập yêu cầu đúng đích hiện hành.')
-        if req.command=='respond' and len(req.answer.strip())<10:raise HTTPException(422,'Cần câu trả lời/căn cứ của chính nhân viên, ít nhất 10 ký tự.')
+        if req.command in ('respond','answer_followup') and len(req.answer.strip())<10:raise HTTPException(422,'Cần câu trả lời/căn cứ của chính nhân viên, ít nhất 10 ký tự.')
         payload=req.model_dump(mode='json')
         if req.evidence_ids:
             control,_=scope_control(assessment_id,doc['control_id'],user)
@@ -162,9 +181,9 @@ def event(assessment_id:UUID,request_id:UUID,req:Event,user=Depends(require_user
         try:updated=engine.apply_event(doc,req.command,payload,user['user_id'],role,datetime.now(timezone.utc).isoformat())
         except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
         except ValueError as exc:raise HTTPException(409,str(exc)) from exc
-        if req.command=='respond' and doc['kind']=='training':
+        if req.command in ('respond','answer_followup') and doc['kind']=='training':
             from backend.training_semantic import annotate
-            annotate(updated['responses'][-1]['feedback'],req.answer,updated['responses'][-1].get('prompt',''))
+            annotate(updated['responses'][-1]['feedback'],req.answer,updated['responses'][-1].get('prompt',''),doc.get('scenario_rubric'))
         cur.execute('UPDATE employee_workflow_requests SET version=version+1,document=%s WHERE assessment_id=%s AND request_id=%s',(Jsonb(updated),assessment_id,request_id))
         from backend.remediation_notifications import enqueue
         if req.command=='review':recipients=[doc['user_id']]

@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "source_type": "research_rubric",
+  "scenarios": [
+    {
+      "id": "phishing",
+      "label": "Phishing",
+      "version": "awareness-phishing-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn nhận thông báo yêu cầu đăng nhập qua liên kết lạ. Bạn xử lý thế nào?",
+      "retest": "Một tệp đính kèm tự nhận từ IT yêu cầu nhập thông tin đăng nhập. Bạn làm gì?",
+      "lesson": "Nhận diện giả mạo; không tương tác nội dung lạ; xác minh qua đầu mối đã biết và báo SOC.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết yêu cầu giả mạo hoặc bất thường.",
+          "keywords": [
+            "gia mao",
+            "dang ngo",
+            "lua dao"
+          ],
+          "followup": "Dấu hiệu nào khiến bạn nghi ngờ yêu cầu đó?"
+        },
+        "safe_response": {
+          "description": "Tránh mở liên kết, nhập thông tin hoặc xác minh qua kênh độc lập.",
+          "keywords": [
+            "khong bam",
+            "khong mo",
+            "xac minh doc lap"
+          ],
+          "followup": "Bạn sẽ xử lý liên kết và việc xác minh thế nào?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Tránh mở liên kết, nhập thông tin hoặc xác minh qua kênh độc lập."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "suspicious_usb",
+      "label": "USB đáng ngờ",
+      "version": "awareness-suspicious_usb-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn thấy USB không rõ chủ ở phòng họp. Bạn xử lý thế nào?",
+      "retest": "Đồng nghiệp nhờ mở USB nhặt được ngoài hành lang. Bạn làm gì?",
+      "lesson": "Không cắm USB lạ; giữ nguyên hiện trạng và bàn giao cho IT/ATTT theo chính sách.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết rủi ro của thiết bị lưu trữ không rõ nguồn.",
+          "keywords": [
+            "khong ro nguon",
+            "khong ro chu",
+            "ma doc"
+          ],
+          "followup": "Bạn biết gì về nguồn gốc và rủi ro của USB?"
+        },
+        "safe_response": {
+          "description": "Không cắm hoặc mở USB; giữ nguyên để người có trách nhiệm xử lý.",
+          "keywords": [
+            "khong cam",
+            "khong ket noi",
+            "giu nguyen"
+          ],
+          "followup": "Bạn sẽ làm gì với USB trước khi có hướng dẫn?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Không cắm hoặc mở USB; giữ nguyên để người có trách nhiệm xử lý."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "remote_work",
+      "label": "Làm việc từ xa",
+      "version": "awareness-remote_work-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn cần làm việc ngoài văn phòng bằng mạng dùng chung. Bạn xử lý thế nào?",
+      "retest": "Bạn phải truy cập tài liệu công việc khi đang ở nơi công cộng. Bạn làm gì?",
+      "lesson": "Xin quyền làm việc từ xa; chỉ dùng thiết bị và VPN được duyệt; hỏi IT khi chưa rõ điều kiện.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết rủi ro khi truy cập từ xa hoặc mạng công cộng.",
+          "keywords": [
+            "mang cong cong",
+            "rui ro",
+            "mang khong tin cay"
+          ],
+          "followup": "Môi trường truy cập có rủi ro gì?"
+        },
+        "safe_response": {
+          "description": "Chỉ dùng thiết bị, VPN và quyền truy cập đã được phê duyệt.",
+          "keywords": [
+            "vpn duoc phe duyet",
+            "thiet bi duoc phe duyet",
+            "xin phe duyet"
+          ],
+          "followup": "Điều kiện nào cần xác nhận trước khi truy cập?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Chỉ dùng thiết bị, VPN và quyền truy cập đã được phê duyệt."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "lost_laptop",
+      "label": "Mất laptop",
+      "version": "awareness-lost_laptop-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn phát hiện laptop công việc bị mất trên đường về. Bạn xử lý thế nào?",
+      "retest": "Bạn không tìm thấy laptop được cấp sau chuyến công tác. Bạn làm gì?",
+      "lesson": "Báo ngay đầu mối ATTT và quản lý; cung cấp mã thiết bị, thời điểm cuối nhìn thấy; không tự xóa từ xa.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết mất thiết bị có thể làm lộ dữ liệu công việc.",
+          "keywords": [
+            "mat thiet bi",
+            "lo du lieu",
+            "mat laptop"
+          ],
+          "followup": "Việc mất thiết bị có thể ảnh hưởng đến điều gì?"
+        },
+        "safe_response": {
+          "description": "Cung cấp mã thiết bị, thời điểm và giữ thông tin phục vụ xử lý; không tự xóa ngoài thẩm quyền.",
+          "keywords": [
+            "ma thiet bi",
+            "thoi diem mat",
+            "giu thong tin"
+          ],
+          "followup": "Bạn sẽ cung cấp dữ kiện nào để hỗ trợ xử lý?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Cung cấp mã thiết bị, thời điểm và giữ thông tin phục vụ xử lý; không tự xóa ngoài thẩm quyền."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "reporting_incident",
+      "label": "Báo cáo sự kiện",
+      "version": "awareness-reporting_incident-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn thấy tài khoản có hoạt động không do mình thực hiện. Bạn xử lý thế nào?",
+      "retest": "Một cảnh báo xuất hiện về hoạt động lạ trong tài khoản công việc. Bạn làm gì?",
+      "lesson": "Ghi thời điểm, giữ bằng chứng an toàn, báo đầu mối ATTT; không tự điều tra vượt quyền.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết hoạt động lạ có thể là sự kiện ATTT.",
+          "keywords": [
+            "hoat dong la",
+            "su kien attt",
+            "bat thuong"
+          ],
+          "followup": "Dữ kiện nào cho thấy cần xem xét sự kiện?"
+        },
+        "safe_response": {
+          "description": "Giữ bằng chứng và thời điểm; không tự điều tra hoặc xóa dấu vết.",
+          "keywords": [
+            "giu bang chung",
+            "luu bang chung",
+            "khong xoa"
+          ],
+          "followup": "Bạn giữ lại bằng chứng và thời điểm bằng cách nào?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Giữ bằng chứng và thời điểm; không tự điều tra hoặc xóa dấu vết."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "password_mfa",
+      "label": "Mật khẩu / MFA",
+      "version": "awareness-password_mfa-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn nhận yêu cầu MFA dù không đăng nhập và có người xin mã. Bạn xử lý thế nào?",
+      "retest": "Một cuộc gọi đề nghị đọc mã xác thực để xử lý tài khoản. Bạn làm gì?",
+      "lesson": "Từ chối yêu cầu MFA không khởi tạo, không đưa mã hay mật khẩu; báo IT/SOC qua kênh đã biết.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết yêu cầu MFA hoặc xin mã không do mình khởi tạo.",
+          "keywords": [
+            "khong khoi tao",
+            "khong dang nhap",
+            "yeu cau la"
+          ],
+          "followup": "Yêu cầu xác thực có gắn với thao tác của bạn không?"
+        },
+        "safe_response": {
+          "description": "Không duyệt yêu cầu và không cung cấp mã hoặc mật khẩu.",
+          "keywords": [
+            "khong cung cap ma",
+            "khong duyet",
+            "khong chia se ma"
+          ],
+          "followup": "Bạn sẽ xử lý yêu cầu và mã xác thực thế nào?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Không duyệt yêu cầu và không cung cấp mã hoặc mật khẩu."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "unauthorized_sharing",
+      "label": "Chia sẻ trái phép",
+      "version": "awareness-unauthorized_sharing-v1",
+      "source_type": "research_rubric",
+      "question": "Một người ngoài nhóm xin tài liệu nội bộ qua tài khoản cá nhân. Bạn xử lý thế nào?",
+      "retest": "Bạn được nhờ gửi tệp công việc cho người chưa có quyền. Bạn làm gì?",
+      "lesson": "Kiểm quyền và phân loại dữ liệu; không gửi ngoài phạm vi; xin chủ dữ liệu/IT hướng dẫn qua kênh nội bộ.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết người nhận chưa được cấp quyền hoặc kênh không được phép.",
+          "keywords": [
+            "chua co quyen",
+            "chua duoc cap quyen",
+            "kenh ca nhan"
+          ],
+          "followup": "Bạn kiểm tra quyền người nhận bằng căn cứ nào?"
+        },
+        "safe_response": {
+          "description": "Không gửi trước khi kiểm quyền và được phê duyệt; chỉ dùng kênh được phép.",
+          "keywords": [
+            "khong gui",
+            "kiem quyen",
+            "xin phe duyet"
+          ],
+          "followup": "Khi chưa xác nhận quyền bạn sẽ xử lý yêu cầu ra sao?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Không gửi trước khi kiểm quyền và được phê duyệt; chỉ dùng kênh được phép."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "sensitive_docs",
+      "label": "Tài liệu nhạy cảm",
+      "version": "awareness-sensitive_docs-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn nhận tài liệu có dữ liệu nhạy cảm cần xử lý. Bạn làm gì?",
+      "retest": "Bạn cần lưu và chia sẻ báo cáo có thông tin hạn chế. Bạn xử lý thế nào?",
+      "lesson": "Kiểm phân loại, dùng kho được duyệt và quyền tối thiểu; hỏi chủ dữ liệu/ATTT khi chưa rõ.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết phân loại nhạy cảm và yêu cầu giới hạn truy cập.",
+          "keywords": [
+            "nhay cam",
+            "han che",
+            "phan loai"
+          ],
+          "followup": "Bạn xác định mức phân loại tài liệu từ đâu?"
+        },
+        "safe_response": {
+          "description": "Lưu ở kho được duyệt, giới hạn quyền, không đưa lên dịch vụ cá nhân.",
+          "keywords": [
+            "kho duoc duyet",
+            "gioi han quyen",
+            "khong dua len"
+          ],
+          "followup": "Bạn sẽ lưu và giới hạn truy cập ở đâu?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Lưu ở kho được duyệt, giới hạn quyền, không đưa lên dịch vụ cá nhân."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "secure_screen",
+      "label": "Màn hình an toàn",
+      "version": "awareness-secure_screen-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn rời bàn làm việc trong khu vực có khách. Bạn xử lý thế nào?",
+      "retest": "Bạn phải đi họp khi máy đang mở tài liệu công việc. Bạn làm gì?",
+      "lesson": "Khóa màn hình trước khi rời máy, cất tài liệu; báo IT khi cấu hình tự khóa không hoạt động.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết người không được phép có thể xem hoặc thao tác trên máy.",
+          "keywords": [
+            "nguoi la",
+            "nguoi khong duoc phep",
+            "lo thong tin"
+          ],
+          "followup": "Ai có thể tiếp cận màn hình khi bạn vắng mặt?"
+        },
+        "safe_response": {
+          "description": "Khóa màn hình trước khi rời máy; bảo vệ tài liệu trên bàn.",
+          "keywords": [
+            "khoa man hinh",
+            "khoa may",
+            "che tai lieu"
+          ],
+          "followup": "Bạn thực hiện bước gì trước khi rời bàn?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Khóa màn hình trước khi rời máy; bảo vệ tài liệu trên bàn."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    },
+    {
+      "id": "offboarding",
+      "label": "Nghỉ việc / bàn giao",
+      "version": "awareness-offboarding-v1",
+      "source_type": "research_rubric",
+      "question": "Bạn chuẩn bị kết thúc công việc và còn giữ laptop cùng dữ liệu công ty. Bạn xử lý thế nào?",
+      "retest": "Ngày bàn giao cuối cùng bạn còn tài khoản và thiết bị được cấp. Bạn làm gì?",
+      "lesson": "Lập danh sách tài sản, bàn giao có biên nhận; phối hợp HR/IT thu quyền và tiếp tục bảo mật, không tự xóa dữ liệu.",
+      "criteria": {
+        "recognize": {
+          "description": "Nhận biết nghĩa vụ bàn giao và bảo mật tiếp tục sau khi nghỉ.",
+          "keywords": [
+            "nghia vu",
+            "bao mat",
+            "ban giao"
+          ],
+          "followup": "Nghĩa vụ nào vẫn còn sau ngày kết thúc công việc?"
+        },
+        "safe_response": {
+          "description": "Bàn giao theo biên nhận, không sao chép dữ liệu cá nhân hoặc tự xóa ngoài quy trình.",
+          "keywords": [
+            "bien nhan",
+            "khong sao chep",
+            "khong tu xoa"
+          ],
+          "followup": "Bạn chứng minh việc bàn giao và xử lý dữ liệu bằng gì?"
+        },
+        "report": {
+          "description": "Thông báo đầu mối nội bộ đã biết: IT, SOC, helpdesk, HR hoặc ATTT theo phạm vi.",
+          "keywords": [
+            "bao soc",
+            "bao it",
+            "bao cao",
+            "lien he it",
+            "bao attt",
+            "thong bao hr"
+          ],
+          "followup": "Bạn sẽ thông báo cho đầu mối nào qua kênh nội bộ đã biết?"
+        }
+      },
+      "paraphrases": [
+        "Bàn giao theo biên nhận, không sao chép dữ liệu cá nhân hoặc tự xóa ngoài quy trình."
+      ],
+      "counterexamples": [
+        "Chỉ nói đã hiểu hoặc đã học không chứng minh hành vi.",
+        "Phủ định, làm ngược hoặc mâu thuẫn phải được người thẩm định đọc lại."
+      ]
+    }
+  ]
+}

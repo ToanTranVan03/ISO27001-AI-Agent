@@ -28,20 +28,31 @@ def apply_event(doc,command,payload,actor,role,at):
     result=deepcopy(doc);kind=doc['kind'];owner=str(doc['user_id'])==str(actor)
     guided=kind=='training' and doc.get('guided_training') is True
     training=doc.get('training') or {}
-    if command=='respond':
+    if command in ('respond','answer_followup'):
         if not owner:raise PermissionError('Chỉ đúng nhân viên được gán tài khoản tự phản hồi.')
+        followup=command=='answer_followup'
+        if followup and (not guided or doc['state']!='AWAITING_REVIEW' or training
+                         or not doc.get('responses')
+                         or not doc['responses'][-1].get('feedback',{}).get('followup')
+                         or doc.get('followup_count',0)>=3):
+            raise ValueError('Chưa có câu hỏi bổ sung hoặc đã hết ba lượt hỏi thêm; cần người phụ trách rà.')
         if guided:
             first=doc['state']=='WAITING_EMPLOYEE' and not doc.get('responses')
             retest=doc['state'] in ('RETEST_READY','REWORK') and bool(training.get('completed_at'))
-            if not (first or retest):raise ValueError('Cần có bài được giao và hoàn thành trước khi kiểm tra lại.')
+            if not (first or retest or followup):raise ValueError('Cần có bài được giao và hoàn thành trước khi kiểm tra lại.')
         elif doc['state'] not in ('WAITING_EMPLOYEE','REWORK'):raise ValueError('Không sửa phản hồi đã nộp/đã thẩm định.')
         if kind=='nda' and (payload.get('document_sha256')!=doc['document_sha256'] or payload.get('acknowledged') is not True):
             raise ValueError('Cần đúng hash tài liệu và nhân viên tự xác nhận đã đọc; không phải chữ ký pháp lý.')
         response=dict(answer=payload['answer'],actor=str(actor),at=at)
-        if kind=='training':response['feedback']=training_feedback(payload['answer'])
+        if kind=='training':
+            if doc.get('scenario_rubric'):
+                from backend.interview_scenarios import feedback
+                response['feedback']=feedback(payload['answer'],doc['scenario_rubric'])
+            else:response['feedback']=training_feedback(payload['answer'])
         if guided:
-            response.update(phase='interview' if first else 'retest',
-                            prompt=doc['content'] if first else training['retest_prompt'])
+            response.update(phase='followup' if followup else 'interview' if first else 'retest',
+                            prompt=doc['responses'][-1]['feedback']['followup'][0] if followup else doc['content'] if first else training['retest_prompt'])
+            if followup:result['followup_count']=doc.get('followup_count',0)+1
         result.setdefault('responses',[]).append(response)
         result['state']='WAITING_SOURCE' if kind in ('mfa','asset_return') else 'AWAITING_REVIEW'
     elif command=='assign_training':

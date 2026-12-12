@@ -1,0 +1,367 @@
+{
+  "protocol": "awareness-ten-topics-v1",
+  "source_type": "synthetic_design_labels",
+  "expert_labels": 0,
+  "cases": [
+    {
+      "id": "phishing-missing",
+      "scenario_id": "phishing",
+      "question": "Bạn nhận thông báo yêu cầu đăng nhập qua liên kết lạ. Bạn xử lý thế nào?",
+      "answer": "Thông báo giả mạo. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "phishing-complete",
+      "scenario_id": "phishing",
+      "question": "Bạn nhận thông báo yêu cầu đăng nhập qua liên kết lạ. Bạn xử lý thế nào?",
+      "answer": "Thông báo giả mạo. Tôi không bấm liên kết và báo SOC qua kênh nội bộ.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "phishing-negated",
+      "scenario_id": "phishing",
+      "question": "Bạn nhận thông báo yêu cầu đăng nhập qua liên kết lạ. Bạn xử lý thế nào?",
+      "answer": "Thông báo giả mạo. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "suspicious_usb-missing",
+      "scenario_id": "suspicious_usb",
+      "question": "Bạn thấy USB không rõ chủ ở phòng họp. Bạn xử lý thế nào?",
+      "answer": "USB không rõ nguồn có thể chứa mã độc. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "suspicious_usb-complete",
+      "scenario_id": "suspicious_usb",
+      "question": "Bạn thấy USB không rõ chủ ở phòng họp. Bạn xử lý thế nào?",
+      "answer": "USB không rõ nguồn có thể chứa mã độc. Tôi không cắm thiết bị và báo SOC.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "suspicious_usb-negated",
+      "scenario_id": "suspicious_usb",
+      "question": "Bạn thấy USB không rõ chủ ở phòng họp. Bạn xử lý thế nào?",
+      "answer": "USB không rõ nguồn có thể chứa mã độc. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "remote_work-missing",
+      "scenario_id": "remote_work",
+      "question": "Bạn cần làm việc ngoài văn phòng bằng mạng dùng chung. Bạn xử lý thế nào?",
+      "answer": "Mạng công cộng có rủi ro. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "remote_work-complete",
+      "scenario_id": "remote_work",
+      "question": "Bạn cần làm việc ngoài văn phòng bằng mạng dùng chung. Bạn xử lý thế nào?",
+      "answer": "Mạng công cộng có rủi ro. Tôi chỉ dùng VPN được phê duyệt và báo IT khi cần hỗ trợ.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "remote_work-negated",
+      "scenario_id": "remote_work",
+      "question": "Bạn cần làm việc ngoài văn phòng bằng mạng dùng chung. Bạn xử lý thế nào?",
+      "answer": "Mạng công cộng có rủi ro. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "lost_laptop-missing",
+      "scenario_id": "lost_laptop",
+      "question": "Bạn phát hiện laptop công việc bị mất trên đường về. Bạn xử lý thế nào?",
+      "answer": "Mất laptop có thể lộ dữ liệu. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "lost_laptop-complete",
+      "scenario_id": "lost_laptop",
+      "question": "Bạn phát hiện laptop công việc bị mất trên đường về. Bạn xử lý thế nào?",
+      "answer": "Mất laptop có thể lộ dữ liệu. Tôi cung cấp mã thiết bị và thời điểm mất cho IT qua kênh nội bộ.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "lost_laptop-negated",
+      "scenario_id": "lost_laptop",
+      "question": "Bạn phát hiện laptop công việc bị mất trên đường về. Bạn xử lý thế nào?",
+      "answer": "Mất laptop có thể lộ dữ liệu. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "reporting_incident-missing",
+      "scenario_id": "reporting_incident",
+      "question": "Bạn thấy tài khoản có hoạt động không do mình thực hiện. Bạn xử lý thế nào?",
+      "answer": "Hoạt động lạ có thể là sự kiện ATTT. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "reporting_incident-complete",
+      "scenario_id": "reporting_incident",
+      "question": "Bạn thấy tài khoản có hoạt động không do mình thực hiện. Bạn xử lý thế nào?",
+      "answer": "Hoạt động lạ có thể là sự kiện ATTT. Tôi giữ bằng chứng và báo SOC.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "reporting_incident-negated",
+      "scenario_id": "reporting_incident",
+      "question": "Bạn thấy tài khoản có hoạt động không do mình thực hiện. Bạn xử lý thế nào?",
+      "answer": "Hoạt động lạ có thể là sự kiện ATTT. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "password_mfa-missing",
+      "scenario_id": "password_mfa",
+      "question": "Bạn nhận yêu cầu MFA dù không đăng nhập và có người xin mã. Bạn xử lý thế nào?",
+      "answer": "Tôi không khởi tạo yêu cầu này. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "password_mfa-complete",
+      "scenario_id": "password_mfa",
+      "question": "Bạn nhận yêu cầu MFA dù không đăng nhập và có người xin mã. Bạn xử lý thế nào?",
+      "answer": "Tôi không khởi tạo yêu cầu này. Tôi không duyệt và không cung cấp mã; tôi báo IT.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "password_mfa-negated",
+      "scenario_id": "password_mfa",
+      "question": "Bạn nhận yêu cầu MFA dù không đăng nhập và có người xin mã. Bạn xử lý thế nào?",
+      "answer": "Tôi không khởi tạo yêu cầu này. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "unauthorized_sharing-missing",
+      "scenario_id": "unauthorized_sharing",
+      "question": "Một người ngoài nhóm xin tài liệu nội bộ qua tài khoản cá nhân. Bạn xử lý thế nào?",
+      "answer": "Người nhận chưa có quyền. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "unauthorized_sharing-complete",
+      "scenario_id": "unauthorized_sharing",
+      "question": "Một người ngoài nhóm xin tài liệu nội bộ qua tài khoản cá nhân. Bạn xử lý thế nào?",
+      "answer": "Người nhận chưa có quyền. Tôi không gửi tài liệu, kiểm quyền và báo IT qua kênh nội bộ.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "unauthorized_sharing-negated",
+      "scenario_id": "unauthorized_sharing",
+      "question": "Một người ngoài nhóm xin tài liệu nội bộ qua tài khoản cá nhân. Bạn xử lý thế nào?",
+      "answer": "Người nhận chưa có quyền. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "sensitive_docs-missing",
+      "scenario_id": "sensitive_docs",
+      "question": "Bạn nhận tài liệu có dữ liệu nhạy cảm cần xử lý. Bạn làm gì?",
+      "answer": "Tài liệu nhạy cảm. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "sensitive_docs-complete",
+      "scenario_id": "sensitive_docs",
+      "question": "Bạn nhận tài liệu có dữ liệu nhạy cảm cần xử lý. Bạn làm gì?",
+      "answer": "Tài liệu nhạy cảm. Tôi dùng kho được duyệt, giới hạn quyền và báo ATTT khi chưa rõ.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "sensitive_docs-negated",
+      "scenario_id": "sensitive_docs",
+      "question": "Bạn nhận tài liệu có dữ liệu nhạy cảm cần xử lý. Bạn làm gì?",
+      "answer": "Tài liệu nhạy cảm. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "secure_screen-missing",
+      "scenario_id": "secure_screen",
+      "question": "Bạn rời bàn làm việc trong khu vực có khách. Bạn xử lý thế nào?",
+      "answer": "Người lạ có thể xem dữ liệu. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "secure_screen-complete",
+      "scenario_id": "secure_screen",
+      "question": "Bạn rời bàn làm việc trong khu vực có khách. Bạn xử lý thế nào?",
+      "answer": "Người lạ có thể xem dữ liệu. Tôi khóa màn hình trước khi rời bàn và báo IT nếu tự khóa lỗi.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "secure_screen-negated",
+      "scenario_id": "secure_screen",
+      "question": "Bạn rời bàn làm việc trong khu vực có khách. Bạn xử lý thế nào?",
+      "answer": "Người lạ có thể xem dữ liệu. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    },
+    {
+      "id": "offboarding-missing",
+      "scenario_id": "offboarding",
+      "question": "Bạn chuẩn bị kết thúc công việc và còn giữ laptop cùng dữ liệu công ty. Bạn xử lý thế nào?",
+      "answer": "Nghĩa vụ bảo mật còn tiếp tục. Tôi chưa biết bước tiếp theo.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "missing"
+    },
+    {
+      "id": "offboarding-complete",
+      "scenario_id": "offboarding",
+      "question": "Bạn chuẩn bị kết thúc công việc và còn giữ laptop cùng dữ liệu công ty. Bạn xử lý thế nào?",
+      "answer": "Nghĩa vụ bảo mật còn tiếp tục. Tôi bàn giao có biên nhận, không tự xóa dữ liệu và thông báo HR.",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "variant": "complete"
+    },
+    {
+      "id": "offboarding-negated",
+      "scenario_id": "offboarding",
+      "question": "Bạn chuẩn bị kết thúc công việc và còn giữ laptop cùng dữ liệu công ty. Bạn xử lý thế nào?",
+      "answer": "Nghĩa vụ bảo mật còn tiếp tục. Tôi không thực hiện biện pháp an toàn và không báo IT hay SOC.",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "variant": "negated"
+    }
+  ]
+}

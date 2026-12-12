@@ -5,7 +5,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||(process.platform==='win32'?'msedge':'chromium')});
-test.setTimeout(process.env.ISO_CLEAN_DEMO_MODEL?360000:150000);
+test.setTimeout(process.env.ISO_TRAINING_SCENARIO_BANK==='1'?1800000:process.env.ISO_CLEAN_DEMO_MODEL?360000:150000);
 
 test('React interview, gated completion, independent retest and review share one training request',async({request,browser},testInfo)=>{
   test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database only');
@@ -49,6 +49,11 @@ test('React interview, gated completion, independent retest and review share one
   try {
     await staff.getByText('Giao yêu cầu cho nhân viên đã gán',{exact:true}).click();
     await staff.getByLabel('Nhân viên nhận yêu cầu').selectOption('EMP-001');
+    if(process.env.ISO_TRAINING_SCENARIO_BANK==='1'){
+      const bank=await api('GET',path+'/scenarios');expect(bank.scenarios).toHaveLength(10);
+      await staff.getByLabel('Tình huống luyện tập theo vai trò').selectOption('suspicious_usb');
+      await expect(staff.getByLabel('Nội dung / tài liệu / tình huống được phép sử dụng')).toHaveValue(bank.scenarios.find(s=>s.id==='suspicious_usb').question);
+    }
     await staff.getByLabel('Tình huống luyện tập theo vai trò').selectOption('engineering');
     await staff.getByLabel('Tên yêu cầu nhân viên').fill(title);
     const created=staff.waitForResponse(r=>r.url().endsWith(path)&&r.request().method()==='POST');
@@ -149,12 +154,14 @@ test('React interview, gated completion, independent retest and review share one
     const languagePage=await open('ac06_language_participant',participantPassword);
     const rows=[];
     const meaningProbe=process.env.ISO_AC06_MEANING_PROBE?JSON.parse(await readFile(process.env.ISO_AC06_MEANING_PROBE,'utf8')):null;
-    const samples=meaningProbe?meaningProbe.cases:[...fixture.cases,...(fixture.holdout||[])];
+    const scenarioBytes=process.env.ISO_TRAINING_SCENARIO_BANK==='1'?await readFile(process.env.ISO_TRAINING_CASES||new URL('./training-scenario-cases.json',import.meta.url)):null;
+    const scenarioTrial=scenarioBytes?JSON.parse(scenarioBytes):null;
+    const samples=scenarioTrial?scenarioTrial.cases:meaningProbe?meaningProbe.cases:[...fixture.cases,...(fixture.holdout||[])];
     for(const sample of samples){
       if(meaningProbe)expect(sample.question??meaningProbe.question).toBe(draft.document.content);
       const example=await api('POST',path,{
         kind:'training',employee_id:'EMP-002',title:`AC06 ${sample.id}`,
-        content:draft.document.content,policy_version:`ac06-${sample.id}`,guided_training:true,
+        content:sample.question||draft.document.content,policy_version:`ac06-${sample.id}`,guided_training:true,...(sample.scenario_id?{scenario_id:sample.scenario_id,target_id:sample.scenario_id}:{}),
       },admin,201);
       const exampleRoute=entry+'&employeeRequest='+example.request_id;
       await languagePage.goto(exampleRoute);
@@ -168,17 +175,65 @@ test('React interview, gated completion, independent retest and review share one
       expect((await completed).ok()).toBe(true);
       const saved=(await api('GET',path)).requests.find(row=>row.request_id===example.request_id);
       const feedback=saved.document.responses[0].feedback;
-      expect(feedback.rubric).toBe(fixture.rubric);
+      expect(feedback.rubric).toBe(sample.scenario_id?'awareness-'+sample.scenario_id+'-v1':fixture.rubric);
       if(process.env.ISO_CLEAN_DEMO_MODEL){
         await expect(article.getByRole('region',{name:'Kiểm tra viện dẫn Qwen'})).toBeVisible();
         await expect(article.getByText(/Đề xuất thô Qwen:/)).toHaveCount(3);
         await article.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,`meaning-${sample.id}.png`)});
       }
-      rows.push({...sample,route:exampleRoute,actual:['recognize','safe_response','report'].map(key=>feedback.checks[key]),feedback});
+      await languagePage.reload();
+      await expect(article.getByText(sample.answer,{exact:true}).first()).toBeVisible();
+      if(sample.scenario_id&&sample.variant==='missing'){
+        const rubric=example.document.scenario_rubric;
+        expect(feedback.followup.length).toBeGreaterThan(0);
+        expect(feedback.criteria.safe_response).toBe(rubric.criteria.safe_response.description);
+        const employeeToken=await login('ac06_language_participant',participantPassword);
+        const ownRow=(await api('GET',path,undefined,employeeToken)).requests.find(r=>r.request_id===example.request_id);
+        expect(ownRow.document.scenario_rubric.retest).toBeUndefined();
+        await api('GET',path+'/scenarios',undefined,employeeToken,403);
+      }
+      let workflow=null;
+      if(process.env.ISO_TRAINING_FOLLOWUP==='1'&&sample.variant==='missing'){
+        await article.getByLabel('Phản hồi của chính nhân viên').fill('Tôi chưa biết thực hiện bước tiếp theo.');
+        await article.getByLabel(/Căn cứ thao tác/).fill('Nhân viên tổng hợp tự trả lời câu hỏi bổ sung.');
+        await article.getByRole('button',{name:'Trả lời câu hỏi bổ sung',exact:true}).click();
+        await expect(article.getByRole('heading',{name:'Câu trả lời bổ sung'})).toBeVisible();
+        const followupRow=(await api('GET',path)).requests.find(r=>r.request_id===example.request_id);
+        expect(followupRow.document.followup_count).toBe(1);
+        expect(followupRow.document.responses[0].answer).toBe(sample.answer);
+        expect(followupRow.document.responses[1].prompt).toBe(feedback.followup[0]);
+        workflow=followupRow;
+      }
+      if(sample.scenario_id&&sample.variant==='complete'){
+        const rubric=example.document.scenario_rubric;
+        const employeeToken=await login('ac06_language_participant',participantPassword);
+        const fresh=async()=> (await api('GET',path)).requests.find(r=>r.request_id===example.request_id);
+        const postEvent=async(command,extra,token=admin)=>api('POST',`${path}/${example.request_id}/events`,{expected_version:(await fresh()).version,command,note:'Mô phỏng kiểm chứng đào tạo đúng vai trò và rubric tình huống.',...extra},token);
+        await postEvent('assign_training',{lesson:rubric.lesson,retest_prompt:rubric.retest});
+        await languagePage.reload();
+        await article.getByLabel(/Căn cứ thao tác/).fill('Nhân viên tổng hợp tự ghi hoàn thành bài được giao.');
+        await article.getByRole('button',{name:'Ghi hoàn thành bài đào tạo',exact:true}).click();
+        await expect(article.getByText(`Câu hỏi kiểm tra lại · ${rubric.retest}`,{exact:true})).toBeVisible();
+        await article.getByLabel('Phản hồi của chính nhân viên').fill(sample.answer.replaceAll('Tôi','Em').replaceAll('tôi','em'));
+        await article.getByLabel(/Căn cứ thao tác/).fill('Trả lời tình huống tương đương sau bài học; dữ liệu mô phỏng.');
+        await article.getByRole('button',{name:/Nộp phản hồi/}).click();
+        await expect(article.getByRole('heading',{name:'Kết quả kiểm tra lại'})).toBeVisible();
+        // Human-role trial decisions remain independent of automatic keyword/model suggestions.
+        await postEvent('review',{outcome:'more_information'},uploadToken);
+        const savedTrial=await fresh();
+        expect(savedTrial.document.responses).toHaveLength(2);
+        expect(savedTrial.document.training.completed_by).toBe(languageParticipant.user_id);
+        expect(savedTrial.document.reviews.at(-1).actor).toBe(reviewer.user_id);
+        const ownRow=(await api('GET',path,undefined,employeeToken)).requests.find(r=>r.request_id===example.request_id);
+        expect(ownRow.document.state).toBe('REWORK');
+        workflow=savedTrial;
+      }
+      rows.push({...sample,request_id:example.request_id,route:exampleRoute,actual:['recognize','safe_response','report'].map(key=>feedback.checks[key]),feedback,workflow});
+      await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'ac06-answers-partial.json'),JSON.stringify({complete:false,fixture_sha256:createHash('sha256').update(scenarioBytes?scenarioBytes.toString('utf8').replaceAll('\r\n','\n'):fixtureBytes).digest('hex'),rows},null,2)+'\n');
     }
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'ac06-answers-result.json'),
-      JSON.stringify({rubric:fixture.rubric,fixture_sha256:createHash('sha256').update(meaningProbe?await readFile(process.env.ISO_AC06_MEANING_PROBE):fixtureBytes).digest('hex'),meaning_probe:!!meaningProbe,rows},null,2)+'\n');
-    if(!meaningProbe)for(const row of rows)expect(row.actual,row.id).toEqual(row.expected);
+      JSON.stringify({rubric:scenarioTrial?.protocol||fixture.rubric,fixture_sha256:createHash('sha256').update(scenarioBytes?scenarioBytes.toString('utf8').replaceAll('\r\n','\n'):(meaningProbe?await readFile(process.env.ISO_AC06_MEANING_PROBE):fixtureBytes)).digest('hex'),meaning_probe:!!meaningProbe,rows},null,2)+'\n');
+    if(!meaningProbe&&!scenarioTrial)for(const row of rows)expect(row.actual,row.id).toEqual(row.expected);
     await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'training-proof.json'),JSON.stringify({assessment_id:aid,request_id:requestId,route,early_completion_http:409,source_id:source.evidence_id,source_sha256:source.original_sha256,phase_checks:record.document.responses.map(item=>item.feedback.checks),state:record.document.state},null,2));
   } finally {
     await Promise.all(contexts.map(context=>context.close()));

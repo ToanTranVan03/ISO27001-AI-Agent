@@ -13,7 +13,7 @@ export default function TrainingModelReview({answer,model}){
     <p>Nhận xét mô hình và kiểm tra ý nghĩa đều là tham khảo. Người thẩm định đọc câu gốc và tự lưu quyết định; đây chưa phải kết luận control.</p>
     <ul>{reasons.map(reason=><li key={reason}>{reviewReasonText[reason]||reason}</li>)}</ul>
     {rows.map(row=><div key={row.criterion} className="space-y-1 border-t border-slate-600 pt-2" aria-label={`Viện dẫn ${row.criterion}`}>
-      <p className="font-semibold">{interviewCriteria[row.criterion]}</p>
+      <p className="font-semibold">{model.criteria?.[row.criterion]||interviewCriteria[row.criterion]}</p>
       <p>Đề xuất thô Qwen: {row.raw_proposed_label==='present'?'Có ý':'Chưa gán nhãn'}</p>
       {row.quotes.map((quote,i)=><blockquote key={i} className="whitespace-pre-wrap border-l-2 border-slate-500 pl-2">{quote}</blockquote>)}
       {row.quotes.length>0&&<p>Trích có nguyên văn: {row.literal_valid?'Có':'Không'}</p>}
