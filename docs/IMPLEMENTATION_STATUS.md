@@ -1,5 +1,12 @@
 # Trạng thái triển khai
 
+## Nguồn công nghệ A.8 · 12/12/2026
+
+PASS cho kiểm đơn vị 33 adapter nguồn ngoài A.8.13: 114 bài nguồn + ba bài
+export, gồm danh mục hết hạn, thiếu thật, tool success/đo sai và hash sai.
+IN_PROGRESS cho lượt nghiệm thu Qwen 99 bộ; chưa dùng kết quả đang chạy để chốt.
+[Phạm vi nghiệp vụ, lệnh và manifest](TECHNICAL_RAW_SOURCE_1212.md).
+
 ## Nguồn vật lý A.7 · 12/12/2026
 
 PASS cho đối chiếu hồ sơ thử của 13 control còn lại: 39 job/39 khớp thiết kế,

@@ -169,6 +169,15 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE PHYSICAL INSPECTION SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
+    if state.get('control_id','').startswith('A.8.') and state.get('assessment_id') and rubric_override is None:
+        from agent_core.technical_sources import evaluate as evaluate_technical
+        joined=evaluate_technical(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'])
+        if joined is not None:
+            state.update(control_record_report=joined,compliance_status=joined['conclusion'],confidence=0.0,
+                rationale=joined['scope'],proposed_evidence_ids=joined['evidence_ids'])
+            state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
+            state['audit_trail'].append('EVALUATE TECHNICAL SOURCE JOIN; NO LLM CLASSIFICATION')
+            return state
     if state.get('assessment_id') and rubric_override is None:
         report=evaluate_records(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'],decision=decision)
         if report is not None:
@@ -452,7 +461,7 @@ def evaluate_a88_model(state, rubric_version, rows):
 
 def node_verify(state: AgentState):
     report=state.get('control_record_report',{})
-    if report.get('protocol') in ('training-source-join-v1','physical-entry-source-join-v1','backup-restore-source-join-v1','people-source-join-v1','physical-inspection-source-join-v1'):
+    if report.get('protocol') in ('training-source-join-v1','physical-entry-source-join-v1','backup-restore-source-join-v1','people-source-join-v1','physical-inspection-source-join-v1','technical-source-join-v1'):
         from collections import Counter
         subjects=report.get('subjects',[])
         actual=dict(Counter(s['conclusion'] for s in subjects))

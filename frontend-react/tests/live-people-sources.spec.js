@@ -7,24 +7,24 @@ test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHA
 test('domain controls read raw source files through the real application',async({page,request})=>{
  test.setTimeout(1600000);expect(process.env.ISO_ISOLATED_TEST).toBe('1');
  const out=process.env.ISO_ARTIFACT_DIRECTORY,results=[];
- const physical=process.env.ISO_PHYSICAL_SOURCE_TRIAL==='1';
- const selected=(physical?process.env.ISO_PHYSICAL_CONTROLS:process.env.ISO_PEOPLE_CONTROLS)?.split(',');
- const controls=(physical?Array.from({length:14},(_,i)=>'A.7.'+(i+1)).filter(c=>c!=='A.7.2'):['A.6.1','A.6.2','A.6.4','A.6.5','A.6.6','A.6.7','A.6.8']).filter(c=>!selected||selected.includes(c));
- const protocol=physical?'physical-inspection-source-join-v1':'people-source-join-v1',fixture=physical?'scripts.physical_source_fixtures':'scripts.people_source_fixtures',proofFile=physical?'physical-source-proof.json':'people-source-proof.json';
+ const physical=process.env.ISO_PHYSICAL_SOURCE_TRIAL==='1',technical=process.env.ISO_TECHNICAL_SOURCE_TRIAL==='1';
+ const selected=(technical?process.env.ISO_TECHNICAL_CONTROLS:physical?process.env.ISO_PHYSICAL_CONTROLS:process.env.ISO_PEOPLE_CONTROLS)?.split(',');
+ const controls=(technical?Array.from({length:34},(_,i)=>'A.8.'+(i+1)).filter(c=>c!=='A.8.13'):physical?Array.from({length:14},(_,i)=>'A.7.'+(i+1)).filter(c=>c!=='A.7.2'):['A.6.1','A.6.2','A.6.4','A.6.5','A.6.6','A.6.7','A.6.8']).filter(c=>!selected||selected.includes(c));
+ const protocol=technical?'technical-source-join-v1':physical?'physical-inspection-source-join-v1':'people-source-join-v1',fixture=technical?'scripts.technical_source_fixtures':physical?'scripts.physical_source_fixtures':'scripts.people_source_fixtures',proofFile=technical?'technical-source-proof.json':physical?'physical-source-proof.json':'people-source-proof.json';
  const cases=[['complete','Compliant'],['bad','Partially Compliant'],['missing','Insufficient Evidence']];
- await writeFile(join(out,'people-locked-expected.json'),JSON.stringify({controls,cases,synthetic:true,scope:'Design expectations, not supplied to model'}));
+ await writeFile(join(out,'domain-locked-expected.json'),JSON.stringify({controls,cases,synthetic:true,scope:'Design expectations, not supplied to model'}));
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);
  await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.INITIAL_ADMIN_PASSWORD);await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
  await expect(page.getByRole('heading',{name:'Tổng quan đánh giá tuân thủ',exact:true})).toBeVisible();
  const token=await page.evaluate(()=>sessionStorage.getItem('iso_team_token')),headers={Authorization:'Bearer '+token};
  const get=async path=>{const r=await request.get(path,{headers});expect(r.ok(),await r.text()).toBe(true);return r.json();};
  for(const [ci,cid] of controls.entries())for(const [index,[name,expected]] of cases.entries()){
-  const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · HR '+ci+' '+index,sector:'Lab',contact:'Synthetic test role',data_classification:'synthetic_development',campaign:{name:'HR source '+ci+' '+index,isms_scope:'Synthetic personnel document scope, no real employee data'}}});expect(created.status()).toBe(201);
+  const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · '+cid+' '+index,sector:'Lab',contact:'Synthetic test role',data_classification:'synthetic_development',campaign:{name:'Domain sources '+ci+' '+index,isms_scope:'Synthetic source records; not production or real physical/VM execution'}}});expect(created.status()).toBe(201);
   const aid=(await created.json()).campaign.assessment_id,folder=join(out,cid+'-'+name);
   execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
   await page.goto(`/?people=${aid}#view=scope56&assessment=${aid}&control=${cid}`);
   for(const file of await readdir(folder)){
-   await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill(physical?'DỮ LIỆU THỬ · inspection XLSX/CSV/DOCX, not an on-site physical inspection':'DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');
+   await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill(technical?'DỮ LIỆU THỬ · configuration export JSON/XLSX/DOCX, not an actual VM or technical probe':physical?'DỮ LIỆU THỬ · inspection XLSX/CSV/DOCX, not an on-site physical inspection':'DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');
    await page.getByLabel('Chọn bản gốc bằng chứng').setInputFiles(join(folder,file));await page.getByRole('button',{name:'Lưu nguồn và bản gốc',exact:true}).click();
    await expect(page.getByText('Đã lưu nguồn mới',{exact:true})).toBeVisible();
   }

@@ -613,6 +613,9 @@ def main():
         if os.getenv('ISO_PHYSICAL_SOURCE_TRIAL')=='1':
             report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
                 ROOT/'agent_core/physical_sources.py',ROOT/'scripts/physical_source_fixtures.py',ROOT/'frontend-react/tests/live-people-sources.spec.js']})
+        if os.getenv('ISO_TECHNICAL_SOURCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'agent_core/technical_sources.py',ROOT/'scripts/technical_source_fixtures.py',ROOT/'evidence_collectors/synthetic_test_records.py',ROOT/'frontend-react/tests/live-people-sources.spec.js']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -696,6 +699,7 @@ def main():
                 if args.record_matrix and env.get('ISO_OPERATIONAL_SOURCE_TRIAL')=='1':specs=['tests/live-operational-sources.spec.js']
                 if args.record_matrix and env.get('ISO_PEOPLE_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.record_matrix and env.get('ISO_PHYSICAL_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
+                if args.record_matrix and env.get('ISO_TECHNICAL_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
