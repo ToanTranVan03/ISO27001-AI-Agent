@@ -1,36 +1,12 @@
 """Join supplied training records by identity, system and period; no expert claims."""
 import json
-import unicodedata
 from datetime import datetime
 from collections import Counter
 
 
 def table(wrapper: dict) -> list:
-    """Infer a table from inert cell locations, not the filename."""
-    groups={}
-    for entry in wrapper.get('source_locations',{}).get('entries',[]):
-        loc=entry['location'];row=loc.get('row',loc.get('line_end'));col=loc.get('column')
-        if row is not None and col is not None:
-            group=('sheet',loc['sheet']) if 'sheet' in loc else ('table',loc['table']) if 'table' in loc else ('csv',None)
-            groups.setdefault(group,{}).setdefault(row,{})[col]=entry
-    result=[]
-    for rows in groups.values():
-        ordered=sorted(rows)
-        if not ordered:continue
-        header=rows[ordered[0]]
-        aliases={'ma_nhan_vien':'employee_id','he_thong':'system_id','ky_danh_gia':'period','trang_thai':'status',
-                 'diem':'score','hoan_thanh_luc':'completed_at','het_han_luc':'expires_at','tong_so':'total','so_hoan_thanh':'completed',
-                 'staff_id':'employee_id','employee_code':'employee_id','system':'system_id','assessment_period':'period',
-                 'course_status':'status','training_score':'score','completion_time':'completed_at','expiry_time':'expires_at'}
-        def name(value):
-            key=''.join(c for c in unicodedata.normalize('NFD',str(value).strip().lower()) if not unicodedata.combining(c)).replace('đ','d').replace(' ','_')
-            return aliases.get(key,key)
-        names={c:name(v['value']) for c,v in header.items()}
-        if len(set(names.values()))!=len(names):raise ValueError('Trùng tên cột')
-        for i in ordered[1:]:
-            result.append(({names[c]:v['value'] for c,v in rows[i].items() if c in names},
-                           {names[c]:v['location'] for c,v in rows[i].items() if c in names}))
-    return result
+    from evidence_collectors.table_mapping import read_rows
+    return read_rows(wrapper)
 
 
 def instant(value) -> datetime:

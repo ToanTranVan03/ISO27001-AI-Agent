@@ -1,5 +1,16 @@
 # Trạng thái triển khai
 
+## Hoàn thiện sản phẩm · bảng và ánh xạ · 12/12/2026
+
+PASS trong phạm vi [header review và nguồn NOVA37](TABLE_MAPPING_1212.md): nhiều
+sheet/tiêu đề lệch/dòng trống/alias Việt–Anh, annotation gắn hash và actor, đề xuất
+Qwen chỉ tên cột với schema và xác nhận riêng. Lượt Edge mới ba ca: unknown trước
+mapping,37 hồ sơ đạt điều kiện sau mapping và unknown khi có hai dòng mâu thuẫn;
+PDF/Excel/PG và reload khớp.10 HTTP200 gồm cả tác vụ phụ đề xuất, không gán cả10
+cho ReAct. Full1362 Python/8 skip mặc định,10 test mới và JS mapping31/31 đạt.
+Giữ lỗi fixture và đề xuất model sai đầu tiên; không lấy điểm ca phát triển làm
+chuyên gia. OCR b999a2e đã push và CI đúng SHA đạt. Các cổng AC vẫn11/15.
+
 ## Hoàn thiện sản phẩm · OCR · 12/12/2026
 
 PASS trong phạm vi [OCR cục bộ](OCR_LOCAL_1212.md): PNG/JPEG/PDF scan, tọa độ từng

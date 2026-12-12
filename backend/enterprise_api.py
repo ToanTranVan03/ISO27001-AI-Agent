@@ -457,19 +457,24 @@ class CollectPackage(BaseModel):
 @router.post('/scope56/controls/{control_id}/sources/validate')
 async def validate_control_source(assessment_id: UUID,control_id: str,
         evidence_type: str=Form(...),origin: str=Form(...),observed_at: str | None=Form(None),
-        note: str=Form(''),file: UploadFile=File(...),user: dict=Depends(require_user)):
+        note: str=Form(''),mapping_spec: str=Form(''),mapping_confirmed: bool=Form(False),file: UploadFile=File(...),user: dict=Depends(require_user)):
     from evidence_collectors import source_intake,control_packages
     from evidence_collectors.source_quality import text_quality
+    from evidence_collectors.table_mapping import discover,FIELDS
     import json
     require_campaign(assessment_id,user)
     raw=await file.read(control_packages.MAX_BYTES+1)
     if len(raw)>control_packages.MAX_BYTES:raise HTTPException(413,'Tệp quá 15MB.')
     from starlette.concurrency import run_in_threadpool
-    try:item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note)
+    try:
+        if len(mapping_spec)>20000:raise ValueError('Ánh xạ quá lớn.')
+        item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note,
+            field_mapping=json.loads(mapping_spec) if mapping_spec else None,mapping_confirmation=user['user_id'] if mapping_confirmed else None)
     except (ValueError,UnicodeError) as exc:raise HTTPException(422,str(exc)) from exc
     return dict(preflight_only=True,original_preserved=False,evidence_saved=False,
         original_sha256=item['sha256_hash'],quality=text_quality(json.loads(item['extracted_text'])['content']),
         extraction=json.loads(item['extracted_text']).get('extraction'),
+        table_preview=discover(json.loads(item['extracted_text'])),mapping_fields=FIELDS,
         preview_text=(json.loads(item['extracted_text'])['content'] if
             (json.loads(item['extracted_text']).get('extraction') or {}).get('ocr_pages') else None),
         warnings=['Chưa lưu nguồn; kiểm tra kỹ thuật không xác nhận nguồn thật hoặc đủ tiêu chí.']+
@@ -479,21 +484,50 @@ async def validate_control_source(assessment_id: UUID,control_id: str,
 @router.post('/scope56/controls/{control_id}/sources/upload',status_code=201)
 async def upload_control_source(assessment_id: UUID,control_id: str,
         evidence_type: str=Form(...),origin: str=Form(...),observed_at: str | None=Form(None),
-        note: str=Form(''),reading_confirmed: bool=Form(False),file: UploadFile=File(...),user: dict=Depends(require_user)):
+        note: str=Form(''),reading_confirmed: bool=Form(False),mapping_spec: str=Form(''),mapping_confirmed: bool=Form(False),file: UploadFile=File(...),user: dict=Depends(require_user)):
     from evidence_collectors import source_intake,control_packages
     require_campaign(assessment_id,user)
     raw=await file.read(control_packages.MAX_BYTES+1)
     if len(raw)>control_packages.MAX_BYTES:raise HTTPException(413,'Tệp quá 15MB.')
     from starlette.concurrency import run_in_threadpool
     try:
+        import json
+        if len(mapping_spec)>20000:raise ValueError('Ánh xạ quá lớn.')
         item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin,observed_at,note,
-            reading_confirmation=user['user_id'] if reading_confirmed else None)
+            reading_confirmation=user['user_id'] if reading_confirmed else None,
+            field_mapping=json.loads(mapping_spec) if mapping_spec else None,mapping_confirmation=user['user_id'] if mapping_confirmed else None)
         source_intake.preserve(str(assessment_id),raw)
         result=control_packages.store(str(assessment_id),control_id,user['user_id'],{'items':[item],'issues':[]})
     except (ValueError,UnicodeError) as exc:raise HTTPException(422,str(exc)) from exc
     except OSError as exc:raise HTTPException(503,'Không lưu được bản gốc. Chưa xác nhận thu nhận nguồn.') from exc
     return {**result,'evidence_id':item['evidence_id'],'original_sha256':item['sha256_hash'],
             'provenance_verified':False,'original_preserved':True}
+
+
+@router.post('/scope56/controls/{control_id}/sources/suggest-mapping')
+async def suggest_source_mapping(assessment_id: UUID,control_id: str,
+        evidence_type: str=Form(...),origin: str=Form(...),file: UploadFile=File(...),user: dict=Depends(require_user)):
+    from evidence_collectors import source_intake,control_packages
+    from evidence_collectors.mapping_proposals import propose
+    from starlette.concurrency import run_in_threadpool
+    from pathlib import Path
+    import json
+    require_campaign(assessment_id,user)
+    if Path(file.filename or '').suffix.lower() not in ('.xlsx','.csv','.tsv','.docx'):
+        raise HTTPException(422,'Đề xuất trường chỉ nhận XLSX/CSV/TSV/DOCX; OCR vẫn cần rà chữ riêng.')
+    raw=await file.read(control_packages.MAX_BYTES+1)
+    if len(raw)>control_packages.MAX_BYTES:raise HTTPException(413,'Tệp quá15MB.')
+    try:
+        item=await run_in_threadpool(source_intake.prepare,str(assessment_id),control_id,file.filename,raw,evidence_type,origin)
+        result=await run_in_threadpool(propose,json.loads(item['extracted_text']),control_id)
+    except (ValueError,UnicodeError) as exc:raise HTTPException(422,str(exc)) from exc
+    except Exception as exc:raise HTTPException(503,'Ollama chưa đưa được đề xuất hợp lệ; giữ nguyên nguồn và dùng ánh xạ thủ công.') from exc
+    from backend.database import get_connection
+    from backend.teamwork import log_event
+    with get_connection() as con,con.cursor() as cur:
+        log_event(cur,str(assessment_id),control_id,user['user_id'],'FIELD_MAPPING_PROPOSED',
+            {k:v for k,v in result.items() if k not in ('raw_proposal','spec')})
+    return result
 
 
 @router.get('/scope56/controls/{control_id}/sources/{evidence_id}/original')

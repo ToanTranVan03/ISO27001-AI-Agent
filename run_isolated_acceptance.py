@@ -628,6 +628,11 @@ def main():
                 ROOT/'evidence_collectors/visual_reader.py',ROOT/'evidence_collectors/source_quality.py',
                 ROOT/'backend/enterprise_api.py',ROOT/'frontend-react/src/SourceIntake.jsx',
                 ROOT/'scripts/ocr_source_fixtures.py',ROOT/'frontend-react/tests/live-ocr-source.spec.js',ROOT/'docker/ocr.Dockerfile']})
+        if os.getenv('ISO_MAPPING_SOURCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'evidence_collectors/table_mapping.py',ROOT/'evidence_collectors/mapping_proposals.py',
+                ROOT/'evidence_collectors/located_reader.py',ROOT/'backend/enterprise_api.py',ROOT/'frontend-react/src/SourceIntake.jsx',
+                ROOT/'frontend-react/src/MappingReview.jsx',ROOT/'scripts/atypical_source_fixtures.py',ROOT/'frontend-react/tests/live-table-mapping.spec.js']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -715,6 +720,7 @@ def main():
                 if args.record_matrix and env.get('ISO_TRAINING_AWARENESS_TRIAL')=='1':specs=['tests/live-training-awareness.spec.js']
                 if args.record_matrix and env.get('ISO_NEW_COMPANY_TRIAL')=='1':specs=['tests/live-new-company-sources.spec.js']
                 if args.record_matrix and env.get('ISO_OCR_SOURCE_TRIAL')=='1':specs=['tests/live-ocr-source.spec.js']
+                if args.record_matrix and env.get('ISO_MAPPING_SOURCE_TRIAL')=='1':specs=['tests/live-table-mapping.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']

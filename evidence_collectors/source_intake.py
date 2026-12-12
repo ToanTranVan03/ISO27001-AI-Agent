@@ -11,7 +11,7 @@ from evidence_collectors.source_quality import text_quality
 ORIGINALS=Path(__file__).resolve().parents[1]/'data'/'evidence-originals'
 
 
-def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_at=None,note='',*,reading_confirmation=None):
+def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_at=None,note='',*,reading_confirmation=None,field_mapping=None,mapping_confirmation=None):
     aid=str(UUID(str(assessment_id)))
     control=next((c for c in controls() if c['control_id']==control_id),None)
     if control is None or evidence_type not in control['expected_evidence_types']:
@@ -57,6 +57,13 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
         origin=origin,observed_at=observed_at,note=note,content=text,provenance_verified=False,
         original_sha256=raw_hash,original_preserved=True,source_locations=locations)
     if visual is not None:payload['extraction']=visual['extraction']
+    from evidence_collectors.table_mapping import discover,validate
+    if field_mapping:
+        if not mapping_confirmation:raise ValueError('Cần xác nhận ánh xạ trước khi dùng trường đã đổi.')
+        reviewed=validate(field_mapping,payload)
+        payload['field_mappings']=dict(tables=reviewed,original_sha256=raw_hash,confirmed_by=str(mapping_confirmation),
+            scope='User confirmed header interpretation, not source authenticity or compliance')
+    payload['table_interpretation']=[{k:v for k,v in table.items() if k!='rows'} for table in discover(payload)]
     content=json.dumps(payload,ensure_ascii=False,sort_keys=True)
     identity=f'{aid}:{control_id}:{evidence_type}:{raw_hash}:{content}'
     return dict(evidence_id='WEB-'+hashlib.sha256(identity.encode()).hexdigest()[:32],

@@ -32,12 +32,20 @@ def read_locations(filename: str, raw: bytes) -> dict:
                                      formula_not_executed=cell.data_type=='f'),str(cell.value) if cell.data_type=='f' else cell.value)
         finally:book.close()
     elif extension in ('.csv','.tsv'):
+        from evidence_collectors.table_mapping import normalize,FIELDS
         reader=csv.reader(StringIO(raw.decode('utf-8-sig')),delimiter='\t' if extension=='.tsv' else ',')
-        width=None
+        rows=[]
         for row in reader:
-            if width is None:width=len(row)
-            if len(row)!=width:raise ValueError(f'Sai số cột tại dòng CSV kết thúc {reader.line_num}.')
-            for col,value in enumerate(row,1):add(dict(line_end=reader.line_num,column=col),value)
+            rows.append((reader.line_num,row))
+        nonempty=[(number,row) for number,row in rows if any(v.strip() for v in row)]
+        headers=[(number,row) for number,row in nonempty[:20] if sum(normalize(v) in FIELDS for v in row)>=2]
+        header,width=(headers or nonempty or [(0,[])])[0]
+        width=len(width)
+        for number,row in rows:
+            if not any(v.strip() for v in row):
+                add(dict(line_end=number,column=1,blank_row=True),'');continue
+            if number>=header and len(row)!=width:raise ValueError(f'Sai số cột tại dòng CSV kết thúc {number}.')
+            for col,value in enumerate(row,1):add(dict(line_end=number,column=col),value)
     elif extension=='.json':
         def pairs(items):
             result={}
