@@ -2,6 +2,15 @@
 
 Nhóm 11 · Chốt ngày 11/12/2026 · Tác giả tổng hợp: Codex.
 
+**Bổ sung 12/12 · luật hồ sơ 56 control:** [Bảng đầy đủ từng mã, trước–sau và giới hạn](defense/control-records-56.html).
+Nền rà `de89f34`, registry `2c7cd98`, tích hợp `53916cb`, runner/CI `2763376`.
+56 mã có profile trường dữ liệu riêng, 392/392 tình huống kỹ thuật tổng hợp khớp
+mong đợi; HTTP/graph/PG đã chạy đủ56, Edge ba nhóm truy nguồn/thẩm định thử/SoA.
+Qwen chọn công cụ; kết luận hồ sơ do luật xác định. 56 profile không phải56 probe
+hoặc56 control được xác nhận toàn nội dung. Probe Docker đại diện vẫn18.
+Nguồn vận hành/nhãn chuyên gia/quyết định chính không được lấy từ các dữ liệu thử này.
+Checklist giữ11/15; các mốc thực nghiệm phía dưới giữ nguyên SHA và mẫu số lịch sử.
+
 **Kết luận:** nguyên mẫu đã bàn giao được để demo và kiểm chứng trên dữ liệu tổng hợp/lab. Checklist đạt **11/15 PASS (73,3%)**, không phải tỷ lệ tuân thủ ISO hoặc độ chính xác của Agent. AC06/AC13 còn một phần; AC03/AC11 bị chặn. Chưa đủ căn cứ tuyên bố hoàn tất toàn bộ đề tài hoặc chứng nhận tổ chức.
 
 [Bắt đầu bảo vệ](defense/start.html) · [Kịch bản trực tiếp và PDF/Excel](CHOT_BAO_VE_A88_A819_A816.md) · [Bảng AC01–AC15 có lịch sử](ACCEPTANCE.md) · [Đặc tả v1.0](../CODEX_BUILD_SPEC.md)
@@ -12,7 +21,7 @@ Mở biên bản gốc của lần rà: [AC06 · kiểm kho nhận phiếu](defe
 
 ## Phạm vi và phiên bản được báo cáo
 
-Bản nộp kỹ thuật được rà trên `main` và `origin/main` cùng **284055db467f22b836decac45ed181ad1a3a5677**, workspace sạch trước khi chốt tài liệu. Bản báo cáo ban đầu được biên tập từ **a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1**; các bổ sung sau đó giữ SHA riêng trong từng minh chứng. **d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b là SHA chạy hai ca ReAct**; **a7c3e66 là commit bàn giao minh chứng**, không gán commit bàn giao làm SHA chạy mô hình. GNU Find được đo trên nền `89d3816` cộng runner đã niêm phong hash và bàn giao ở `284055d`. Các ca lịch sử khác giữ đúng mã lượt và phiên bản ghi trong từng artifact; trường không có ghi “không ghi nhận”. Lần chốt tài liệu này dùng lại kết quả đã lưu, không chạy lại model hoặc áp dụng cập nhật.
+Phần nộp kỹ thuật lịch sử được rà trên `main` và `origin/main` cùng **284055db467f22b836decac45ed181ad1a3a5677**, workspace sạch trước khi chốt tài liệu. Bản báo cáo ban đầu được biên tập từ **a7c3e66d9a03c111bfc5ecca2e5d490cc167d2f1**; các bổ sung sau đó giữ SHA riêng trong từng minh chứng. **d907ca31e3817b68ddf55f46f1ea52c4bfe2b94b là SHA chạy hai ca ReAct**; **a7c3e66 là commit bàn giao minh chứng**, không gán commit bàn giao làm SHA chạy mô hình. GNU Find được đo trên nền `89d3816` cộng runner đã niêm phong hash và bàn giao ở `284055d`. Các ca lịch sử khác giữ đúng mã lượt và phiên bản ghi trong từng artifact; trường không có ghi “không ghi nhận”. Lần chốt tài liệu này dùng lại kết quả đã lưu, không chạy lại model hoặc áp dụng cập nhật.
 
 Đáp án lab là rubric nghiên cứu của đề tài, không phải trích dẫn ISO được cấp phép hoặc nhãn chuyên gia. Phân biệt người thực hiện vai trò thử, công cụ thực thi, phép đọc độc lập và người xác minh. Tài liệu ISO có quyền sử dụng, phiếu chuyên gia và VM được cấp quyền vẫn là điều kiện riêng.
 

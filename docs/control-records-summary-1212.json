@@ -1,0 +1,1931 @@
+{
+  "protocol": "control-record-delivery-summary-v1",
+  "date": "2026-12-12",
+  "author": "Codex",
+  "baseline": "de89f345f6f548c5f24ddbf05489bd0b19a762c4",
+  "record_rules_commit": "53916cba542f6f8a36204774dfa95b2b3f12a900",
+  "scope": "Supplied structured-record fields only; not full-control acceptance",
+  "synthetic": true,
+  "independent_expert_labels": false,
+  "totals": {
+    "controls": 56,
+    "cases": 392,
+    "passed": 392
+  },
+  "locked_manifest_sha256": "adb267db8997c05cb7275ba4a0763c1813c8175a0c7d8397d45b095522084c96",
+  "controls": [
+    {
+      "control_id": "A.6.1",
+      "name_vi": "Sàng lọc",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "screened_at",
+          "op": "before",
+          "right": "employment_started_at"
+        },
+        {
+          "left": "required_screening_roles",
+          "op": "subset",
+          "right": "reviewed_roles"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.2",
+      "name_vi": "Điều khoản tuyển dụng",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "in_scope_employees",
+          "op": "subset",
+          "right": "contract_signatories"
+        },
+        {
+          "left": "required_security_clauses",
+          "op": "subset",
+          "right": "contract_clause_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.3",
+      "name_vi": "Nhận thức, giáo dục và đào tạo ATTT",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_learner_ids",
+          "op": "subset",
+          "right": "completed_learner_ids"
+        },
+        {
+          "left": "retest_score",
+          "op": "min",
+          "right": "training_min_score"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.4",
+      "name_vi": "Quy trình kỷ luật",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "published_procedure_version",
+          "op": "equal",
+          "right": "approved_procedure_version"
+        },
+        {
+          "left": "required_recipient_ids",
+          "op": "subset",
+          "right": "communication_receipt_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.5",
+      "name_vi": "Trách nhiệm sau nghỉ việc/chuyển công tác",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "remaining_active_accounts",
+          "op": "subset",
+          "right": "approved_retention_accounts"
+        },
+        {
+          "left": "required_return_asset_ids",
+          "op": "subset",
+          "right": "receipted_asset_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.6",
+      "name_vi": "Thỏa thuận bảo mật",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "in_scope_parties",
+          "op": "subset",
+          "right": "nda_signatories"
+        },
+        {
+          "left": "signed_document_versions",
+          "op": "subset",
+          "right": "valid_document_versions"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.7",
+      "name_vi": "Làm việc từ xa",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "remote_users",
+          "op": "subset",
+          "right": "approved_remote_users"
+        },
+        {
+          "left": "remote_asset_ids",
+          "op": "subset",
+          "right": "protected_asset_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.6.8",
+      "name_vi": "Báo cáo sự kiện ATTT",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "reported_event_ids",
+          "op": "subset",
+          "right": "received_event_ids"
+        },
+        {
+          "left": "response_seconds",
+          "op": "max",
+          "right": "max_response_seconds"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Nguồn nhân sự hợp lệ; đối chiếu từng người/phiên bản; người đánh giá xác thực"
+    },
+    {
+      "control_id": "A.7.1",
+      "name_vi": "Vành đai an ninh vật lý",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_zone_ids",
+          "op": "subset",
+          "right": "inspected_zone_ids"
+        },
+        {
+          "left": "required_boundary_points",
+          "op": "subset",
+          "right": "protected_boundary_points"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.2",
+      "name_vi": "Kiểm soát ra vào",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "entry_subject_ids",
+          "op": "subset",
+          "right": "authorized_subject_ids"
+        },
+        {
+          "left": "visitor_event_ids",
+          "op": "subset",
+          "right": "escorted_visitor_event_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.3",
+      "name_vi": "Bảo vệ văn phòng, phòng và cơ sở",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_room_ids",
+          "op": "subset",
+          "right": "inspected_room_ids"
+        },
+        {
+          "left": "after_hours_room_ids",
+          "op": "subset",
+          "right": "secured_room_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.4",
+      "name_vi": "Giám sát an ninh vật lý",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_monitoring_points",
+          "op": "subset",
+          "right": "covered_monitoring_points"
+        },
+        {
+          "left": "retention_days",
+          "op": "min",
+          "right": "required_retention_days"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.5",
+      "name_vi": "Bảo vệ trước nguy cơ vật lý và môi trường",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "identified_hazard_ids",
+          "op": "subset",
+          "right": "mitigated_hazard_ids"
+        },
+        {
+          "left": "environment_test_at",
+          "op": "fresh",
+          "right": "inspection_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.6",
+      "name_vi": "Làm việc trong khu vực an toàn",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "secure_area_visits",
+          "op": "subset",
+          "right": "supervised_visits"
+        },
+        {
+          "left": "secure_area_worker_ids",
+          "op": "subset",
+          "right": "briefed_worker_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.7",
+      "name_vi": "Bàn sạch và màn hình sạch",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "screen_lock_seconds",
+          "op": "max",
+          "right": "max_screen_lock_seconds"
+        },
+        {
+          "left": "inspected_desk_ids",
+          "op": "subset",
+          "right": "clear_desk_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.8",
+      "name_vi": "Bố trí và bảo vệ thiết bị",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "critical_asset_ids",
+          "op": "subset",
+          "right": "located_asset_ids"
+        },
+        {
+          "left": "exposed_asset_ids",
+          "op": "subset",
+          "right": "physically_protected_asset_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.9",
+      "name_vi": "An toàn tài sản ngoài cơ sở",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "offsite_asset_ids",
+          "op": "subset",
+          "right": "authorized_offsite_asset_ids"
+        },
+        {
+          "left": "offsite_asset_ids",
+          "op": "subset",
+          "right": "protected_offsite_asset_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.10",
+      "name_vi": "Phương tiện lưu trữ",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_media_ids",
+          "op": "subset",
+          "right": "registered_media_ids"
+        },
+        {
+          "left": "transferred_media_ids",
+          "op": "subset",
+          "right": "custody_receipt_media_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.11",
+      "name_vi": "Tiện ích hỗ trợ",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "tested_autonomy_minutes",
+          "op": "min",
+          "right": "required_autonomy_minutes"
+        },
+        {
+          "left": "utility_maintenance_at",
+          "op": "fresh",
+          "right": "utility_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.12",
+      "name_vi": "An toàn cáp",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_cable_routes",
+          "op": "subset",
+          "right": "inspected_cable_routes"
+        },
+        {
+          "left": "exposed_cable_routes",
+          "op": "subset",
+          "right": "protected_cable_routes"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.13",
+      "name_vi": "Bảo trì thiết bị",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "due_maintenance_asset_ids",
+          "op": "subset",
+          "right": "maintained_asset_ids"
+        },
+        {
+          "left": "maintenance_completed_at",
+          "op": "fresh",
+          "right": "maintenance_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.7.14",
+      "name_vi": "Thải bỏ/tái sử dụng thiết bị an toàn",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "disposed_media_ids",
+          "op": "subset",
+          "right": "sanitization_receipt_media_ids"
+        },
+        {
+          "left": "disposed_asset_id",
+          "op": "equal",
+          "right": "authorized_disposal_asset_id"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Biên bản đúng địa điểm/tài sản/kỳ; quan sát và người xác nhận thực tế"
+    },
+    {
+      "control_id": "A.8.1",
+      "name_vi": "Thiết bị đầu cuối",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "in_scope_endpoint_ids",
+          "op": "subset",
+          "right": "protected_endpoint_ids"
+        },
+        {
+          "left": "encryption_required_asset_ids",
+          "op": "subset",
+          "right": "encrypted_asset_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.2",
+      "name_vi": "Quyền truy cập đặc quyền",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_privileged_grants",
+          "op": "subset",
+          "right": "approved_privileged_grants"
+        },
+        {
+          "left": "privilege_review_at",
+          "op": "fresh",
+          "right": "privilege_review_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.3",
+      "name_vi": "Hạn chế truy cập thông tin",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_access_pairs",
+          "op": "subset",
+          "right": "authorized_access_pairs"
+        },
+        {
+          "left": "access_review_at",
+          "op": "fresh",
+          "right": "access_review_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.4",
+      "name_vi": "Truy cập mã nguồn",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "repository_write_subjects",
+          "op": "subset",
+          "right": "approved_repository_writers"
+        },
+        {
+          "left": "required_reviewers",
+          "op": "min",
+          "right": "policy_min_reviewers"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.5",
+      "name_vi": "Xác thực an toàn",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "mfa_required_accounts",
+          "op": "subset",
+          "right": "mfa_enforced_accounts"
+        },
+        {
+          "left": "password_min_length",
+          "op": "min",
+          "right": "policy_password_min_length"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.6",
+      "name_vi": "Quản lý năng lực tài nguyên",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "peak_utilization_percent",
+          "op": "max",
+          "right": "capacity_limit_percent"
+        },
+        {
+          "left": "required_alert_ids",
+          "op": "subset",
+          "right": "delivered_alert_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.7",
+      "name_vi": "Chống mã độc",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "in_scope_endpoint_ids",
+          "op": "subset",
+          "right": "active_protection_endpoint_ids"
+        },
+        {
+          "left": "signature_updated_at",
+          "op": "fresh",
+          "right": "signature_expiry_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.8",
+      "name_vi": "Quản lý lỗ hổng kỹ thuật",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_scan_period_ids",
+          "op": "subset",
+          "right": "completed_scan_period_ids"
+        },
+        {
+          "left": "required_patch_ids",
+          "op": "subset",
+          "right": "verified_installed_patch_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.9",
+      "name_vi": "Quản lý cấu hình",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_config_sha256",
+          "op": "equal",
+          "right": "approved_baseline_sha256"
+        },
+        {
+          "left": "observed_change_ids",
+          "op": "subset",
+          "right": "authorized_change_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.10",
+      "name_vi": "Xóa thông tin",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "expired_object_ids",
+          "op": "subset",
+          "right": "deletion_receipt_object_ids"
+        },
+        {
+          "left": "deleted_object_id",
+          "op": "equal",
+          "right": "retention_scope_object_id"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.11",
+      "name_vi": "Che giấu dữ liệu",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_sensitive_fields",
+          "op": "subset",
+          "right": "masked_fields"
+        },
+        {
+          "left": "unmasked_reader_ids",
+          "op": "subset",
+          "right": "authorized_unmasked_reader_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.12",
+      "name_vi": "Ngăn rò rỉ dữ liệu",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "prohibited_transfer_ids",
+          "op": "subset",
+          "right": "blocked_transfer_ids"
+        },
+        {
+          "left": "blocked_transfer_ids",
+          "op": "subset",
+          "right": "audited_transfer_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.13",
+      "name_vi": "Sao lưu",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "backup_content_sha256",
+          "op": "equal",
+          "right": "restored_content_sha256"
+        },
+        {
+          "left": "backup_id",
+          "op": "equal",
+          "right": "restored_backup_id"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.14",
+      "name_vi": "Dự phòng hệ thống xử lý",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "measured_recovery_seconds",
+          "op": "max",
+          "right": "rto_seconds"
+        },
+        {
+          "left": "before_failover_data_sha256",
+          "op": "equal",
+          "right": "after_failover_data_sha256"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.15",
+      "name_vi": "Ghi nhật ký",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "emitted_event_ids",
+          "op": "subset",
+          "right": "received_event_ids"
+        },
+        {
+          "left": "sealed_log_sha256",
+          "op": "equal",
+          "right": "observed_log_sha256"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.16",
+      "name_vi": "Giám sát hoạt động",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "expected_detection_ids",
+          "op": "subset",
+          "right": "detected_event_ids"
+        },
+        {
+          "left": "detected_event_ids",
+          "op": "subset",
+          "right": "triaged_event_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.17",
+      "name_vi": "Đồng bộ đồng hồ",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "absolute_clock_offset_ms",
+          "op": "max",
+          "right": "max_clock_offset_ms"
+        },
+        {
+          "left": "configured_time_source",
+          "op": "equal",
+          "right": "approved_time_source"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.18",
+      "name_vi": "Tiện ích đặc quyền",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_privileged_utilities",
+          "op": "subset",
+          "right": "approved_privileged_utilities"
+        },
+        {
+          "left": "utility_executor_ids",
+          "op": "subset",
+          "right": "approved_executor_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.19",
+      "name_vi": "Cài đặt phần mềm",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "installed_package_versions",
+          "op": "subset",
+          "right": "approved_package_versions"
+        },
+        {
+          "left": "installation_actor_ids",
+          "op": "subset",
+          "right": "approved_installer_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.20",
+      "name_vi": "An ninh mạng",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_open_services",
+          "op": "subset",
+          "right": "approved_open_services"
+        },
+        {
+          "left": "prohibited_flow_ids",
+          "op": "subset",
+          "right": "denied_flow_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.21",
+      "name_vi": "An toàn dịch vụ mạng",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "service_configuration_version",
+          "op": "equal",
+          "right": "approved_service_configuration_version"
+        },
+        {
+          "left": "measured_service_recovery_seconds",
+          "op": "max",
+          "right": "contractual_recovery_seconds"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.22",
+      "name_vi": "Phân tách mạng",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "prohibited_zone_flow_ids",
+          "op": "subset",
+          "right": "denied_zone_flow_ids"
+        },
+        {
+          "left": "required_business_flow_ids",
+          "op": "subset",
+          "right": "successful_business_flow_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.23",
+      "name_vi": "Lọc web",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "prohibited_test_domain_ids",
+          "op": "subset",
+          "right": "blocked_test_domain_ids"
+        },
+        {
+          "left": "allowed_test_domain_ids",
+          "op": "subset",
+          "right": "reachable_test_domain_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.24",
+      "name_vi": "Sử dụng mật mã",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_crypto_suites",
+          "op": "subset",
+          "right": "approved_crypto_suites"
+        },
+        {
+          "left": "key_rotated_at",
+          "op": "fresh",
+          "right": "key_rotation_due_at"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.25",
+      "name_vi": "Vòng đời phát triển an toàn",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_sdlc_gate_ids",
+          "op": "subset",
+          "right": "passed_sdlc_gate_ids"
+        },
+        {
+          "left": "release_commit",
+          "op": "equal",
+          "right": "security_gate_commit"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.26",
+      "name_vi": "Yêu cầu an toàn ứng dụng",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_security_requirement_ids",
+          "op": "subset",
+          "right": "specified_security_requirement_ids"
+        },
+        {
+          "left": "specified_security_requirement_ids",
+          "op": "subset",
+          "right": "verified_requirement_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.27",
+      "name_vi": "Kiến trúc và nguyên tắc hệ thống an toàn",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "identified_threat_ids",
+          "op": "subset",
+          "right": "mitigated_threat_ids"
+        },
+        {
+          "left": "implemented_architecture_version",
+          "op": "equal",
+          "right": "approved_architecture_version"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.28",
+      "name_vi": "Lập trình an toàn",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "unresolved_critical_sast_findings",
+          "op": "max",
+          "right": "max_critical_sast_findings"
+        },
+        {
+          "left": "sast_commit",
+          "op": "equal",
+          "right": "release_commit"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.29",
+      "name_vi": "Kiểm thử an toàn khi phát triển/nghiệm thu",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_security_test_ids",
+          "op": "subset",
+          "right": "executed_security_test_ids"
+        },
+        {
+          "left": "tested_build_sha256",
+          "op": "equal",
+          "right": "accepted_build_sha256"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.30",
+      "name_vi": "Phát triển thuê ngoài",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "required_vendor_security_clauses",
+          "op": "subset",
+          "right": "signed_vendor_clause_ids"
+        },
+        {
+          "left": "vendor_delivery_commit",
+          "op": "equal",
+          "right": "reviewed_delivery_commit"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.31",
+      "name_vi": "Tách môi trường phát triển/kiểm thử/vận hành",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "observed_cross_environment_grants",
+          "op": "subset",
+          "right": "approved_cross_environment_grants"
+        },
+        {
+          "left": "prohibited_environment_flow_ids",
+          "op": "subset",
+          "right": "denied_environment_flow_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.32",
+      "name_vi": "Quản lý thay đổi",
+      "before_specific_partial": true,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "executed_change_sha256",
+          "op": "equal",
+          "right": "approved_change_sha256"
+        },
+        {
+          "left": "rollback_result_sha256",
+          "op": "equal",
+          "right": "rollback_expected_sha256"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": true,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.33",
+      "name_vi": "Thông tin kiểm thử",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "test_data_sources",
+          "op": "subset",
+          "right": "authorized_test_data_sources"
+        },
+        {
+          "left": "unmasked_sensitive_record_count",
+          "op": "max",
+          "right": "max_unmasked_sensitive_records"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    },
+    {
+      "control_id": "A.8.34",
+      "name_vi": "Bảo vệ hệ thống khi kiểm toán",
+      "before_specific_partial": false,
+      "record_rules": true,
+      "criteria_fields": [
+        {
+          "left": "audit_operation_ids",
+          "op": "subset",
+          "right": "approved_audit_operation_ids"
+        },
+        {
+          "left": "audit_write_operation_ids",
+          "op": "subset",
+          "right": "approved_audit_write_operation_ids"
+        }
+      ],
+      "synthetic_cases_passed": 7,
+      "synthetic_cases_total": 7,
+      "native_representative_probe": false,
+      "full_control_acceptance": false,
+      "remaining": "Export/đo gốc đúng tài sản, chính sách và thời điểm; phủ các tiêu chí còn lại"
+    }
+  ],
+  "acceptance_runner_commit": "2763376",
+  "http_56": {
+    "base_head": "2763376d04ff8fae99ef3dc4ba2d432bb7a10db8",
+    "receipt_sha256": "d31f5503fbf624f6ef8f7f27f23d62a49abefc2196081289ab4df5231178a0a8",
+    "passed": true,
+    "controls": 56,
+    "main_table_counts_unchanged": true,
+    "model_mode": "MOCK_TEST_ONLY",
+    "ollama_http_200": null,
+    "scope": "Synthetic records only; not expert judgments",
+    "runs": [
+      {
+        "control_id": "A.6.1",
+        "job_id": "96606f26-42f1-4cd2-84bf-103e2afe575a",
+        "evaluation_id": 1,
+        "evidence_id": "WEB-d30c6255d6ec2a8bd2b6fa5500796fc9",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "2b697cca73f9abcc9846c7c1f6dcf62cbb9a653b934533d7665155fef8489290",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.2",
+        "job_id": "06735e8b-4a49-4dc5-a818-0e9709678b50",
+        "evaluation_id": 2,
+        "evidence_id": "WEB-dd9fe5483aa034a659ef4a7d04369461",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "abc98fd363cc415ea0879d4c850c1876f4c09e3889bb664d124ae7a32d93a298",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.3",
+        "job_id": "b7cf19f8-efa6-4ffe-87ad-08336c33e1b6",
+        "evaluation_id": 3,
+        "evidence_id": "WEB-82160d5d6aea31e289c3f9c97666ccde",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "6025bcd262b42c4118874b76b20a98d14897771808279b557cb4611048b59d63",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.4",
+        "job_id": "97044201-0aaf-4252-9009-7a5440601d4b",
+        "evaluation_id": 4,
+        "evidence_id": "WEB-376f6014ee78874ecfc3c3dbc079d227",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "cac5514c1ce353d26ed3c6516a27732b3c787d296ab3c232c3783b87775f554a",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.5",
+        "job_id": "0c476a3f-c1cd-48d7-9b10-d2185be6e83f",
+        "evaluation_id": 5,
+        "evidence_id": "WEB-e0e93d2e0fa6b00b34bc3247f3ec0275",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "1a1512282138c3ee630c196d506c11fc82a96e9b456c295553f42e06461b0339",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.6",
+        "job_id": "d46a8dff-572a-4555-b04a-9b75ac845d4f",
+        "evaluation_id": 6,
+        "evidence_id": "WEB-85f30dc9a3a2502ecddc67cc797774de",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "23f4220718f8ef9a554245d9dc2a0d8cef394c9647ef674690842a8e72aa3e23",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.7",
+        "job_id": "520e64a2-486b-421a-9245-03c6311d227a",
+        "evaluation_id": 7,
+        "evidence_id": "WEB-f240fa06f5c92a8583e4d80594c601dd",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "46f7b04fcc138f52cea00b1092e57eed62593bfa0f828123841342d8d611e7fb",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.6.8",
+        "job_id": "995ebd0a-4701-4cac-a842-f64ad33b3752",
+        "evaluation_id": 8,
+        "evidence_id": "WEB-23130136211d23bc6ad577c88dcca1b3",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "0d3415c5024f86eee958898afafb113286d1009378526153c34b6f6911e4909a",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.1",
+        "job_id": "bd189663-3b7e-466b-ba66-37c35f697fc7",
+        "evaluation_id": 9,
+        "evidence_id": "WEB-e60e56bd8ebfabdc475a103f93035853",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "f4cbdc69376867eb134e1738ae75a04b0bf836359d346a373a29bb0ee1eec1a0",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.2",
+        "job_id": "9743d1f7-889a-4c0a-ac8e-948b5b0caad9",
+        "evaluation_id": 10,
+        "evidence_id": "WEB-ece990b3ff0c5bf96729bede25096ddd",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "9fdaa6fda46b26cfa8929a532cf9818a8405df223eb4e4254d444a643a2cae6c",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.3",
+        "job_id": "7e07364e-277a-4a94-9731-4443f622f39b",
+        "evaluation_id": 11,
+        "evidence_id": "WEB-7d3a071b1bd78166cb98d10803fd5958",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "507fdd4529610c78e7f494059fabf93040293cb22198dd870d1611c60f83955a",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.4",
+        "job_id": "9dd364ca-73de-45cd-a745-1bc73bb14355",
+        "evaluation_id": 12,
+        "evidence_id": "WEB-d34ba6fe3a25826b05bf1d2df795b7f8",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "1e5fc5d2172638bfb8d64928aba1dd3c7e5682e31fb4455fc58680b401fc7850",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.5",
+        "job_id": "d8645f77-64d4-4bf7-b359-b190593de041",
+        "evaluation_id": 13,
+        "evidence_id": "WEB-591723dd0d62338a6643737a4176ac56",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "1d4156946f9e3a57b41c929a7689e969c08d500ba317fa69277cfb099de7d334",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.6",
+        "job_id": "2baed1bc-2c35-4bf6-9eeb-454fb35a6725",
+        "evaluation_id": 14,
+        "evidence_id": "WEB-5bcc372e4d9f41e8b9da34ada20d7456",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "008886f4c1785f1acbc84ec3661287f5a786c70f394f5a4a6ddc79f1ad5cc883",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.7",
+        "job_id": "f640d37c-3c62-4cbb-be39-c2313909263b",
+        "evaluation_id": 15,
+        "evidence_id": "WEB-005b8d5815f34cd910b0b60ec1f37a57",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "54b9598d661e4387d476717e34e7551b925fbc4b5c5561f1209402365afb61a4",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.8",
+        "job_id": "b0d52eaa-f986-43d0-bf9b-cc8b9e91ee32",
+        "evaluation_id": 16,
+        "evidence_id": "WEB-f457906e86d19c13c79b40b21bae00e4",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "f2e9fecfde91129faa6d9548d54192501206fd298d47cbec38c1737de60297cc",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.9",
+        "job_id": "6f9d7c20-da23-479c-8693-0a204b0cf4f2",
+        "evaluation_id": 17,
+        "evidence_id": "WEB-694f8f5c2da9c21df75b313e34e8924e",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "10d59006eadcc4aaf2ee57a4bdcbf6ec026ad6e0f89645d95c43b30d1b5a2a0e",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.10",
+        "job_id": "875ecce0-e240-4a41-aab1-2537f1798b70",
+        "evaluation_id": 18,
+        "evidence_id": "WEB-6a6150f8c80a4b8d4a50c87b15fd5009",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "5b47afde2a29582cb4b7c3563b3b4041eeecd2c1f1a9cf15a33146d139813883",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.11",
+        "job_id": "8e07e446-5b11-4a33-992f-33aaaac6a826",
+        "evaluation_id": 19,
+        "evidence_id": "WEB-89d3d43008e8af5383ff34af48a7c578",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "4d49df100ae7fe40d0916481f2c37d8093d5553f511844e59335301d5a104faa",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.12",
+        "job_id": "6a540ed3-6154-4e03-a040-1d9811485f2a",
+        "evaluation_id": 20,
+        "evidence_id": "WEB-ae30b0ac150edcba5b7f5503236e3b6e",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "09519886dbbe71308bd338306752fccf6eddd5c685f2ff3db313705c7b2e78fd",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.13",
+        "job_id": "f20ce38d-e944-49f3-8d3d-d8f6f6e4b372",
+        "evaluation_id": 21,
+        "evidence_id": "WEB-72d28635be32a34b8d1ed583f451fbaa",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "62d78b214f271e5c204d54d858567e1d79e04d21a501fd1df72b8ab5a02a6609",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.14",
+        "job_id": "438af4c2-63c0-4ca4-b7cd-2d8a63c805fb",
+        "evaluation_id": 22,
+        "evidence_id": "WEB-61280d326a63d3e108b21d657a37791f",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "df393296b5d2be8d611c5064ac42b758c271e4b371426a6b05a353230e46e826",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.1",
+        "job_id": "beeacdeb-551e-40dd-82a7-6aa90d85c4d7",
+        "evaluation_id": 23,
+        "evidence_id": "WEB-4907fbf1c495920cdbf7bad47304a008",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "65c654792f5a8cdb397df0c1b6e9d54ac6bcffb43e21b0d27c480118f0bfcac3",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.2",
+        "job_id": "e80dfab0-6376-47dc-b5fd-9bfdfdff4a80",
+        "evaluation_id": 24,
+        "evidence_id": "WEB-a9e4480a64b2b7c864632ef499736c15",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "4ca9ec539aab9f1dd2abf4badc9838fdb26d13b1a6f59693743a617ca506b362",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.3",
+        "job_id": "6b882a8e-9110-4569-bdb2-cbcc0f54538c",
+        "evaluation_id": 25,
+        "evidence_id": "WEB-506193f98c98044e0b4d6428684bad23",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "89bae1359eaae31d9dab4324404ebf93932ea59bda29164fd3011755c0c9629a",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.4",
+        "job_id": "f2f4f832-bb82-4f7e-b9be-e18466872ed9",
+        "evaluation_id": 26,
+        "evidence_id": "WEB-b352f994ada16399c41d23c96e0ae2f0",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "cb51c92eaf241f91697017db23e1ec1db45d622ce28ecec68197f76b514fb1ec",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.5",
+        "job_id": "167ef177-4195-42dd-ab86-430288c48a07",
+        "evaluation_id": 27,
+        "evidence_id": "WEB-b0fb500553a16c792bfaf2928b716be8",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "1e3e7c1b9261ab208f78224bdbb2c7536e0233993a69452e37f161de3568d058",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.6",
+        "job_id": "8265b6b8-8281-4c4a-b63a-957705228394",
+        "evaluation_id": 28,
+        "evidence_id": "WEB-21b415f081066e4771ab298fa0ac60f8",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "e746583df29de2a252e3a4be5c32418dd058a322e45d943818bcf98bb5850d16",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.7",
+        "job_id": "5dba36bc-1b85-42e3-8fdc-a5bed9736480",
+        "evaluation_id": 29,
+        "evidence_id": "WEB-7feb9a1da8717b718fd6b556c5d1b1b4",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "6f80839efc3582a928a30301a43803e86a97c09c966f501ae91a6cb3833ba225",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.8",
+        "job_id": "adbf5f19-c54f-4421-81a2-7ea55bc347df",
+        "evaluation_id": 30,
+        "evidence_id": "WEB-c74c9cfed82978377c7b955c29fa61b0",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "5d323e78c36f86dfb67213b867cb7d1240d072de994c6f251aacbf6204411b85",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.9",
+        "job_id": "d40fa60c-8f30-411e-8ab2-56c7a265c4ca",
+        "evaluation_id": 31,
+        "evidence_id": "WEB-b6fa545b248ac348135bdef0a1670faa",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "edd0efb99b3e4b4e56c9f8aecc5a72f5564f188c357a0af73ddcb6e41197fe6b",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.10",
+        "job_id": "1d8d29ed-6838-43fb-86c4-565c879d829c",
+        "evaluation_id": 32,
+        "evidence_id": "WEB-bafc50490c4b8c4c542e937ea3fc3112",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "c4ca93d268fc4f2539309f7dbd5912127208f577f995c0de60a7d325872be38f",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.11",
+        "job_id": "9baf97c5-5ead-47b9-b9fc-23f204794af7",
+        "evaluation_id": 33,
+        "evidence_id": "WEB-c69f3bf54c9052938844ed7db7860fb3",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "bdfc239ccbebf81356c7b9b824d166a991a43308f1700a5e794c4f92bb20f4b3",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.12",
+        "job_id": "d1f1ba7b-79f0-4574-9966-2d2bb903f10b",
+        "evaluation_id": 34,
+        "evidence_id": "WEB-356e27dff2a4842f6d82e58765a83983",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "fcea5f9393359f63a84acbbb55d40f5b4886e473dda3b8329a21adb99b5367b7",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.13",
+        "job_id": "613b514d-6740-4109-9176-b1e893b06e97",
+        "evaluation_id": 35,
+        "evidence_id": "WEB-8dccb040d437df6f532c4e34d43e0dc8",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "3c7b3b4361f6b9d1ffd51b9563f6723de58bc866fc79abf3e5844605ca40ab59",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.14",
+        "job_id": "d83d6193-b29b-4c2a-82f3-590effaaa31d",
+        "evaluation_id": 36,
+        "evidence_id": "WEB-44524cf76dd805f7ee3cc8b7c591dd75",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "a186f64cd79923ba098f187dfa41e77fa599bd913edec4dfd299d99ad283e14c",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.15",
+        "job_id": "41be05e0-628a-4062-a88f-b1af6eb76f31",
+        "evaluation_id": 37,
+        "evidence_id": "WEB-fac17c48b4749fefd88b616a25ce381c",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "19b441399d178465ff398e917dd44e057c419e9576aaf0bcd398a07ecad3dbab",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.16",
+        "job_id": "2ac6740f-3bbe-4a93-bc0e-658e5e4b3da4",
+        "evaluation_id": 38,
+        "evidence_id": "WEB-d6a9155e68b8f23210ea541ed6fa67cb",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "a14df7020671df809dddc778ccc30dd931f12fcdfd0f517314b7e093b98295ac",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.17",
+        "job_id": "f6e5685c-cec8-4acf-af8d-43be1c2302cd",
+        "evaluation_id": 39,
+        "evidence_id": "WEB-54bb2b36cd9c2304b8b48e5452726863",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "4b30f48572f4fb7f93453a9c9d142566a1a01d8ff0777ff0d39b2901dcd85637",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.18",
+        "job_id": "e7071062-3a66-4c25-a913-7ee8f6f3af42",
+        "evaluation_id": 40,
+        "evidence_id": "WEB-2089f306848cc2b54b8697c04326af46",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "5aa859bc167820fc54259cef99093adc0973b634c654f569b9a225ec17dea832",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.19",
+        "job_id": "4cb9f2ba-aa09-44b1-ad3e-33a7e5f60ce3",
+        "evaluation_id": 41,
+        "evidence_id": "WEB-bef485a0a56e842029d8afe6056a07d4",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "9276e636cb324e24124138e2039c6fdf64a3670ea0ec106da01d84e997b6453a",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.20",
+        "job_id": "4b2a3e58-be6f-4131-9eef-2693d5faa969",
+        "evaluation_id": 42,
+        "evidence_id": "WEB-8ad9196dca9e030e9902ad57609f77a0",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "ad2e91a245593eb74dcd140d12159b1e62c8494de958911194ddbfe94daf6a10",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.21",
+        "job_id": "1cb019c4-6a9d-4bce-bd32-671d8bb97219",
+        "evaluation_id": 43,
+        "evidence_id": "WEB-53be48815243203fee72c4dd412558ba",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "034e547057c5e2a289e057ac6a124ffa492c22ae2c2ce8ff38cc3531547b14a7",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.22",
+        "job_id": "5066642e-b09f-41f5-b56f-2e486fd4222a",
+        "evaluation_id": 44,
+        "evidence_id": "WEB-2bd4e4f80e3474488a2740511c1697a0",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "e63750299e6a34f9920a8239378f9fba56c808328334cede2d0892cdf1d0b6d8",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.23",
+        "job_id": "2b481c44-146e-43eb-a0e1-1ceacd09d633",
+        "evaluation_id": 45,
+        "evidence_id": "WEB-7f8263a24d927cdcd27411a7ab03880c",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "418e5738cd0d553b5202dede434a2235136ae0a3685d616cf7bfcf3540182ad1",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.24",
+        "job_id": "50a68d48-d7a8-48cc-bd79-a9c9a902eefb",
+        "evaluation_id": 46,
+        "evidence_id": "WEB-c27aecc26e912f9349fc68a6e4315ef1",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "70dd938dd8de3259cd203ca48eabbc5c51c616217c16d22cbfc63e017f0bd495",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.25",
+        "job_id": "7b332ca1-5d07-4300-920e-703980286ad2",
+        "evaluation_id": 47,
+        "evidence_id": "WEB-d5f41afc27f33b202f05c06dbfd99dd0",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "9516a0ad64daf86271ccc28b7e53bde33ccc4ea00e68fd950bf621498a09c113",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.26",
+        "job_id": "7400a50c-237a-4c79-9a01-3caef9a19f60",
+        "evaluation_id": 48,
+        "evidence_id": "WEB-17af3035d91f0d0ef6dd54ddc691a044",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "0d84f0fb04b3206cf10c48fe2d882325da1d05346575ae33ae7c4b37bf7b128e",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.27",
+        "job_id": "4f4020f1-2bfc-4e6b-b4bd-1fb78ddfa71b",
+        "evaluation_id": 49,
+        "evidence_id": "WEB-865b37fb83c6cd7583eef34bfa15f2e4",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "1dfe30ccad82c8fd900a0b3f616c823ba198cd82c8fc892a2a6e2423a4228cd4",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.28",
+        "job_id": "8b1fc6a2-0c13-4b91-a523-ab1b192b6583",
+        "evaluation_id": 50,
+        "evidence_id": "WEB-a413edecc557243feb0a6fb0ba51b204",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "29fa3026e179bab61975dc62dd781eea79fbb7d404683f823b5804aa458017ee",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.29",
+        "job_id": "65745a42-af91-473a-8241-676e15644d83",
+        "evaluation_id": 51,
+        "evidence_id": "WEB-0fd33f7c2564c4cbe3cd96a68004dd72",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "b1cd51a34b014cbd5ada9e5d4f3d7b23c50af6106c0bbf2f12591408184658e5",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.30",
+        "job_id": "a1a93d1b-4e05-4693-907b-2989d694e125",
+        "evaluation_id": 52,
+        "evidence_id": "WEB-de43426d4df80971226e9fd8778d098b",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "2290efdb5d0ce3d2ffaca6fee2b8f686db9b8112353abaa81e235a1f9e6b651c",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.31",
+        "job_id": "a292b074-4703-4857-b86c-b6578c8aa6e0",
+        "evaluation_id": 53,
+        "evidence_id": "WEB-f998801a250c8db41e6798b1603d481e",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "2830b74b184c7a2fe6c5d1e097f066b1b52e298434d2150f407b71fb6a640494",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.32",
+        "job_id": "ea3cf2b8-ada4-4f3f-87db-387eb146733e",
+        "evaluation_id": 54,
+        "evidence_id": "WEB-8d05473de4b36afb10e3fe847c3d0044",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "c3e4e5ec71e92619f58e861c3f24eb989edcd9d73bff482ead171768ac8ad64d",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.33",
+        "job_id": "083fd2f4-bb78-45ad-852f-7b29ef356972",
+        "evaluation_id": 55,
+        "evidence_id": "WEB-146d97f3c62f88eaafdf5378fb6c0085",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "4b32f1003d1568a0ba0c87a6d90a10a63a0e5f8c83783763f28a8801f1d82704",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.34",
+        "job_id": "967eb6e3-7760-4490-87f2-b5ccfbd4546f",
+        "evaluation_id": 56,
+        "evidence_id": "WEB-156b1519c698926c3e3692ae7ccf60a7",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "3f40970a8929d6ac17c2f602b46b6362a9014a419e9c1f44b1c3ff6748e3db19",
+        "synthetic": true
+      }
+    ]
+  },
+  "qwen_three_groups": {
+    "base_head": "2763376d04ff8fae99ef3dc4ba2d432bb7a10db8",
+    "receipt_sha256": "ee280e8d99e4019b5f795baf97fd2e56d032bb5bb457f13d291a941ac0981e6a",
+    "passed": true,
+    "controls": 3,
+    "main_table_counts_unchanged": true,
+    "model_mode": "LOCAL_OLLAMA",
+    "ollama_http_200": 9,
+    "scope": "Synthetic records only; not expert judgments",
+    "runs": [
+      {
+        "control_id": "A.6.2",
+        "job_id": "a6ac760f-501b-4933-b613-8c1961b25bab",
+        "evaluation_id": 1,
+        "evidence_id": "WEB-e84c55805debc0870abbc834345e873b",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "57d3701f257c0573a64f076db215ed84d1258aebcb43386ebd4790acf3a08569",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.7.2",
+        "job_id": "e7a4daa2-0e9c-4dcd-b292-17ef894851e0",
+        "evaluation_id": 2,
+        "evidence_id": "WEB-ed12b44b3b95e1242903261b93855a98",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "cf2a375fe40f5e1870c247f7f314f9029b92c3bb9e89ea40d94980df3e4db9d6",
+        "synthetic": true
+      },
+      {
+        "control_id": "A.8.28",
+        "job_id": "ef00e9c4-ce07-450b-97ad-060bb6cfc838",
+        "evaluation_id": 3,
+        "evidence_id": "WEB-74cf607b152949579320f755285be3d3",
+        "conclusion": "Compliant",
+        "criteria_count": 2,
+        "original_sha256": "2edf0a446c21574346893135254a1212557769ed73bdbaa0a67836129a446e14",
+        "synthetic": true
+      }
+    ]
+  },
+  "clean_source_trial": {
+    "passed": true,
+    "receipt_sha256": "662426143ce7bd536f4b4d1c86bf47ffa8a6b2b33c901c77dfa8bf197759b374",
+    "database_dropped": true,
+    "controls": 56,
+    "scope": "Source archive plus proposed patches; installed Python dependencies reused locally; fresh dependencies also exercised by CI"
+  },
+  "ci_code_sha": "2763376d04ff8fae99ef3dc4ba2d432bb7a10db8",
+  "ci_url": "https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48922875753",
+  "ci_conclusion": "success"
+}

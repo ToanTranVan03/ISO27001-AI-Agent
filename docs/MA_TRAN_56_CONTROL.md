@@ -2,6 +2,11 @@
 
 # Ma trận triển khai toàn bộ 56 control
 
+**Mốc 12/12/2026:** [Bảng trước–sau và phép đối chiếu riêng đủ 56 mã](CONTROL_56_DELIVERY_1212.md).
+56 mã đã có profile hồ sơ chạy trong graph/React và kiểm thử riêng; 18 probe lab
+đại diện được giữ riêng. Bảng dưới là mô tả nền trước lần bổ sung này, không dùng
+để suy ra hiện tại còn25 mã chưa có luật. Chưa kết luận hoàn tất toàn nội dung ISO.
+
 ## Phạm vi thống nhất
 
 Đồ án phải triển khai phạm vi 56 control: 8 A.6 (con người), 14 A.7 (phần cứng/vật lý), 34 A.8 (phần mềm/kỹ thuật). 18 A.8 là nhóm ưu tiên thực nghiệm sâu theo góp ý sau tuần 4, không phải thu hẹp đề tài.

@@ -531,3 +531,21 @@ thi, không gán nhãn mô hình. Biên nhận, hash, log và mật khẩu lab �
 Đây là 56 profile đối chiếu hồ sơ, không phải 56 probe, kiểm vật lý hoặc nghiệm thu
 ISO hoàn chỉnh. Probe Docker đại diện vẫn18; AC giữ11/15, chuyên gia AC06 0/27,
 A.8.8 0/2; không đóng zlib1g hoặc duyệt SoA chính. Xem [hợp đồng và giới hạn](CONTROL_RECORD_RULES_56.md).
+
+## Chốt công cụ chạy lại và bảng 56 mã · 12/12/2026
+
+Registry `2c7cd98`, tích hợp `53916cb`, runner/CI `2763376` đều đã push và đạt CI.
+`python scripts/check_control_record_matrix.py --output <thư mục mới>`: **392/392**
+trường hợp của56 profile. `python scripts/check_disposable.py records --headed
+--output <thư mục mới>` đã chạy từ source sạch, PostgreSQL Docker mới và dọn sạch DB.
+Giữ riêng bản demo56 hồ sơ và ba hồ sơ Qwen thật đúngSHA2763376, có manifest mã,
+9 HTTP200, sourceIDs và phép tải lại/truy nguồn. Luật quyết định nhãn; không gọi
+các kết quả này là độ đúng model hoặc thẩm định chuyên gia.
+
+Kết quả cuối: **1.020 Python đạt/8 skip mặc định**, PostgreSQL riêng **8/8**,
+JavaScript **28/28**, lint/build, Ruff và mypy38 tệp đạt. Fingerprint scope gồm nội
+dung registry; SoA giữ giới hạn trường hồ sơ và nhãn mô phỏng. Không tự duyệt toàn
+SoA hoặc biến112 phép so nghiên cứu thành toàn nội dung ISO. [Bảng đủ56 mã, mức
+triển khai và thiếu hụt](CONTROL_56_DELIVERY_1212.md) · [Bản trình bày](defense/control-records-56.html).
+AC giữ11/15, nguồn chính19/56 (18 đọc được), thẩm định/quyết định chính0; zlib1g
+AWAITING_VERIFICATION. Nhật ký riêng và các tệp đang sửa riêng không được đưa vào commit.

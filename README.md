@@ -26,6 +26,8 @@ Hệ thống hỗ trợ người đánh giá thu thập bằng chứng, kiểm t
 tiêu chí và truy nguồn trong LangGraph/React. Đây là rubric nghiên cứu bán tự động,
 không phải 56 probe thiết bị hoặc xác nhận hoàn thành toàn bộ nội dung ISO.
 [Hợp đồng dữ liệu, cách dùng và giới hạn](docs/CONTROL_RECORD_RULES_56.md).
+[Bảng trước–sau đủ 56 mã và các phần còn thiếu](docs/CONTROL_56_DELIVERY_1212.md).
+[Mở bản trình bày trên Edge](docs/defense/control-records-56.html).
 
 ## Chức năng chính
 
