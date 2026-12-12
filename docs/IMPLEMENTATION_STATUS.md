@@ -1,5 +1,14 @@
 # Trạng thái triển khai
 
+## Hoàn thiện sản phẩm · giao diện và quyền · 12/12/2026
+
+[Biên bản website](WEBSITE_NGHIEM_THU_1212.md): PASS ba độ rộng390/768/1366,
+bộ đếm API56, tám trạng thái và lọc không dấu; sửa tràn ngang bảng độ phủ,
+header theo chiều cao thật và giữ mã nhân viên ngoài EMP-999.36/36 JavaScript,
+lint/build đạt. Sáu spec nghiệp vụ/quyền mới đạt6/6, DB thử dọn và bảng chính
+không đổi; không suy thành mọi tổ hợp nút/role. Inventory125 route/51 component.
+Nguồn/model/phiếu chuyên gia vẫn tách riêng; checklist không đổi11/15.
+
 ## Hoàn thiện sản phẩm · bảng và ánh xạ · 12/12/2026
 
 PASS trong phạm vi [header review và nguồn NOVA37](TABLE_MAPPING_1212.md): nhiều

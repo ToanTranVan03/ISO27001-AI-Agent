@@ -89,7 +89,10 @@ main { animation: reveal-page .25s ease-out; }
 
 .account-dialog::backdrop { background: #020617bb; backdrop-filter: blur(5px); }
 
+.app-page { padding-top: calc(var(--app-header-height, 112px) + 24px); }
+.app-page .scroll-mt-28 { scroll-margin-top: calc(var(--app-header-height, 112px) + 24px); }
+
 @media (max-width: 1023px) {
-  .app-page { padding-top: 148px; }
-  .app-page .scroll-mt-28 { scroll-margin-top: 148px; }
+  .app-page { padding-top: calc(var(--app-header-height, 148px) + 20px); }
+  .app-page .scroll-mt-28 { scroll-margin-top: calc(var(--app-header-height, 148px) + 20px); }
 }

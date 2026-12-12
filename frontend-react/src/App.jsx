@@ -23,6 +23,14 @@ export default function App() {
   const [error, setError] = useState("");
   const [navigation,setNavigation]=useState(()=>readNavigation(window.location.hash));
   const [focusDetails,setFocusDetails]=useState(false);
+  useLayoutEffect(()=>{
+    if(!user)return;
+    const header=document.querySelector('[data-app-header]');
+    if(!header)return;
+    const measure=()=>document.documentElement.style.setProperty('--app-header-height',`${header.getBoundingClientRect().height}px`);
+    const observer=new ResizeObserver(measure);observer.observe(header);measure();
+    return()=>{observer.disconnect();document.documentElement.style.removeProperty('--app-header-height');};
+  },[user]);
   useLayoutEffect(()=>{const previous=window.history.scrollRestoration;window.history.scrollRestoration='manual';window.scrollTo({top:0,behavior:'instant'});return()=>{window.history.scrollRestoration=previous;};},[]);
   const navigationRef=useRef(navigation);
   const view=navigation.view;
@@ -153,7 +161,7 @@ if (user && assessment && token) {
   }
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] border-b border-slate-700/70 bg-slate-950/95 text-white shadow-lg backdrop-blur-xl">
+      <header data-app-header className="fixed inset-x-0 top-0 z-[100] border-b border-slate-700/70 bg-slate-950/95 text-white shadow-lg backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 lg:flex-nowrap lg:gap-3"><div className="mr-auto flex shrink-0 items-center gap-2 lg:mr-0 lg:gap-3"><span className="rounded-xl bg-teal-400/10 p-2 text-teal-300"><ShieldCheck size={24}/></span><span className="text-sm font-bold">ISO 27001<span className="block text-[8px] font-normal tracking-wider text-slate-400 sm:text-[10px]">AI AGENT · ĐÁNH GIÁ TUÂN THỦ</span></span></div>
         <nav aria-label="Điều hướng chính" className="order-last flex w-full min-w-0 gap-1 overflow-x-auto lg:order-none lg:w-auto lg:flex-1">{[
           ['scope56','Tổng quan 56 control',LayoutDashboard],['a8','Thực nghiệm A.8',FlaskConical],['company','Doanh nghiệp',Building2],['dossier','Hồ sơ ISO',FolderCheck]

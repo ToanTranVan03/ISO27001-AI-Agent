@@ -20,8 +20,8 @@ export function RecordCoverage({coverage}){
  if(!coverage)return null;
  return <section aria-label="Độ phủ chức năng và nguồn" className="rounded border border-slate-700 p-3">
   <h3>Độ phủ chức năng và nguồn</h3><p>{coverage.meaning}</p>
-  <table className="w-full text-sm"><thead><tr><th>Nhóm</th><th>Luật hồ sơ</th><th>Probe lab đại diện</th><th>Nguồn mô phỏng</th><th>Nguồn nộp vận hành</th><th>Thẩm định hiện hành</th></tr></thead>
-  <tbody>{coverage.groups.map(g=><tr key={g.group}><td>{g.group}</td><td>{g.record_rule_profiles}/{g.total}</td><td>{g.representative_lab_probes}/{g.total}</td><td>{g.controls_with_synthetic_sources}/{g.total}</td><td>{g.controls_with_operational_submissions}/{g.total}</td><td>{g.current_human_reviews}/{g.total}</td></tr>)}</tbody></table>
+  <div className="max-w-full overflow-x-auto" tabIndex={0} aria-label="Độ phủ theo nhóm — cuộn ngang để xem đủ cột"><table className="w-full text-sm"><thead><tr><th>Nhóm</th><th>Luật hồ sơ</th><th>Probe lab đại diện</th><th>Nguồn mô phỏng</th><th>Nguồn nộp vận hành</th><th>Thẩm định hiện hành</th></tr></thead>
+  <tbody>{coverage.groups.map(g=><tr key={g.group}><td>{g.group}</td><td>{g.record_rule_profiles}/{g.total}</td><td>{g.representative_lab_probes}/{g.total}</td><td>{g.controls_with_synthetic_sources}/{g.total}</td><td>{g.controls_with_operational_submissions}/{g.total}</td><td>{g.current_human_reviews}/{g.total}</td></tr>)}</tbody></table></div>
   <p className="text-xs">Có nguồn không xác nhận nguồn thật hoặc đủ tiêu chí. Probe đại diện không thay kiểm tra vật lý, VM hoặc thẩm định.</p>
  </section>;
 }

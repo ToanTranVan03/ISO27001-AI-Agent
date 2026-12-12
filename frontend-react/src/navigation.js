@@ -5,7 +5,7 @@ export function normalizeNavigation(input={}){
  const cid=value('controlId'),parts=/^A\.([678])\.(\d{1,2})$/.exec(cid);
  const validControl=parts&&!parts[2].startsWith('0')&&Number(parts[2])>=1&&Number(parts[2])<=({'6':8,'7':14,'8':34}[parts[1]]);
  return {view:views.has(input.view)?input.view:'scope56',controlId:validControl?cid:'',
-  employeeId:/^EMP-\d{3}$/.test(value('employeeId'))?value('employeeId'):'',
+  employeeId:/^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,79}$/u.test(value('employeeId'))?value('employeeId'):'',
   ...(uuid.test(value('findingId'))?{findingId:value('findingId').toLowerCase()}:{}),
   ...(uuid.test(value('jobId'))?{jobId:value('jobId').toLowerCase()}:{}),
   ...(input.view==='company'&&uuid.test(value('employeeRequestId'))?{employeeRequestId:value('employeeRequestId').toLowerCase()}:{}),

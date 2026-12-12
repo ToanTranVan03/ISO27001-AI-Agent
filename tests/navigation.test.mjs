@@ -24,6 +24,10 @@ test('source links and employee scope use explicit evidence references only',()=
  assert.equal(controlReferencesEmployee({evidence:[]},'EMP-001'),false);
 });
 
+test('nonstandard bounded employee identifiers survive navigation without permitting paths',()=>{
+ for(const employeeId of ['HR017','NOVA-37_001','NV.015'])assert.equal(readNavigation(navigationHash({employeeId})).employeeId,employeeId);
+ for(const employeeId of ['../secret','a/b','a'.repeat(81),'abc\n'])assert.equal(readNavigation(navigationHash({employeeId})).employeeId,'');
+});
 test('finding links survive page changes and clear on scope changes',()=>{
  const finding='00000000-0000-0000-0000-000000000034';
  const n=readNavigation(navigationHash({controlId:'A.8.8',assessmentId:run,findingId:finding}));

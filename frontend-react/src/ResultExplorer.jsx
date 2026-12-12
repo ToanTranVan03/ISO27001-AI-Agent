@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {CheckCircle2,AlertTriangle,XCircle,FileQuestion,Search,ArrowRight,ShieldCheck} from 'lucide-react';
 
 const outcomes=[
+ {id:'Not Applicable',label:'Không áp dụng',icon:FileQuestion,tone:'border-violet-400/40 bg-violet-400/10 text-violet-200'},
  {id:'Compliant',label:'Tuân thủ',icon:CheckCircle2,tone:'border-emerald-400/40 bg-emerald-400/10 text-emerald-200'},
  {id:'Partially Compliant',label:'Tuân thủ một phần',icon:AlertTriangle,tone:'border-amber-400/40 bg-amber-400/10 text-amber-200'},
  {id:'Non-Compliant',label:'Không tuân thủ',icon:XCircle,tone:'border-rose-400/40 bg-rose-400/10 text-rose-200'},

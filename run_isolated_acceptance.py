@@ -721,6 +721,7 @@ def main():
                 if args.record_matrix and env.get('ISO_NEW_COMPANY_TRIAL')=='1':specs=['tests/live-new-company-sources.spec.js']
                 if args.record_matrix and env.get('ISO_OCR_SOURCE_TRIAL')=='1':specs=['tests/live-ocr-source.spec.js']
                 if args.record_matrix and env.get('ISO_MAPPING_SOURCE_TRIAL')=='1':specs=['tests/live-table-mapping.spec.js']
+                if args.clean_demo and env.get('ISO_WEBSITE_SURFACE_TRIAL')=='1':specs=['tests/live-website-surface.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
