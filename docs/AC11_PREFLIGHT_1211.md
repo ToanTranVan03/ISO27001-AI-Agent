@@ -1,5 +1,25 @@
 # AC11 · nghiệm thu điều kiện VM ngày 11/12/2026
 
+## Kiểm tra chỉ đọc bổ sung · 12/12/2026 · nền a8a179c
+
+Windows10 Pro, phiên bản10.0.19045. Cmdlet Hyper-V `Get-VM` có sẵn nhưng
+truy vấn VM bị từ chối theo authorization policy. Không phát hiện `vmrun` hoặc
+`VBoxManage` trong PATH; điều này không chứng minh chắc chắn phần mềm không
+cài ở nơi khác. Thuộc tính firmware virtualization không trả dữ liệu đủ để
+kết luận, không suy Hyper-V/WSL đang có thành một VM Windows được phép thử.
+Preflight cấu hình VMware mẫu trả BLOCKED, enabled=false, connected=false,
+executed=false; log tại `work/ac11-final-readonly.json`. Không nâng quyền hoặc
+thay cấu hình host. Lần đọc CIM thường bị sandbox từ chối; lượt công cụ được
+phép đọc hệ thống lấy được OS, nhưng quyền Hyper-V vẫn bị từ chối.
+
+Phương án ít thêm phần mềm nhất là tận dụng Hyper-V đã có **nếu chủ máy cấp
+quyền và có Windows VM cô lập hợp lệ**. Cần VM/snapshot, allowlist, tài khoản
+thử, phiếu duyệt thao tác và phục hồi. Ưu tiên thay đổi screen-lock timeout nhỏ
+theo adapter hiện có, không vá OS chỉ để đạt AC11. Nếu không có VM/giấy phép,
+không tự tải ảnh Windows hoặc cài hypervisor khác. Codex đã có preflight,
+schema/gate/script đọc–đổi–đọc lại; chỉ thực thi khi đầu vào quyền được bàn giao.
+AC11 giữ BLOCKED; không thể khép lại chỉ bằng phần mềm trong repo.
+
 Tác giả: Codex. SHA kiểm tra `e34e0063bac025cffaec7da66880d01792eb9300`. [Kết quả máy đọc được đã lọc thông tin riêng](defense/ac11-preflight-1211.json). Trạng thái **BLOCKED → BLOCKED**; không có thao tác ghi VM hoặc thay đổi host.
 
 ## Điều kiện gốc và phương án thay thế có căn cứ
