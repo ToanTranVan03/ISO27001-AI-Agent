@@ -151,7 +151,7 @@ Trạng thái theo [bảng nghiệm thu authoritative](ACCEPTANCE.md), đối ch
 
 **Tổng 11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. Phiếu Codex, dữ liệu thử hoặc bản xuất mô phỏng không làm tăng số PASS.
 
-Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; hiện chưa có cấu hình model đối chứng phù hợp ngoài hai Qwen3B/7B. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
+Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; đã có lượt chấm mù bằng model thứ hai `gpt-6.2-astra` qua phiên Codex cô lập, nhưng chưa có căn cứ thực nghiệm gọi model này là cao cấp hơn hẳn Qwen. [Giao thức, phiếu đã khóa và mẫu số](DOI_CHIEU_MODEL_CHAM_MU_1211.md) tách riêng kết quả này với nhãn chuyên gia thật. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
 
 ## 6. Kiểm thử, đối chiếu báo cáo nhánh và tái lập
 

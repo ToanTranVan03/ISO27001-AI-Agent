@@ -1,5 +1,17 @@
 # Trạng thái triển khai
 
+## Rà điều kiện còn mở · 12/12/2026
+
+Nền `1327733`, kiểm lại artifact có sẵn, không chạy lại benchmark hoặc chấm chuyên gia.
+`audit_public_control_references.py` kiểm đúng hai hash snapshot: 26/26 mã, 26 tiêu chí,
+20 họ kịch bản và 74 dòng tham chiếu; vẫn không có quyền toàn văn hoặc bản rà chuyên gia.
+`audit_benchmark_artifacts.py --output work/ac13-audit-1212.json` đạt; giữ nguyên các mẫu số đã công bố.
+Preflight VMware/WinRM vẫn BLOCKED: không có vmrun, snapshot chưa xác minh, thiếu tài khoản;
+Hyper-V có dịch vụ vmms nhưng truy vấn Get-VM bị từ chối quyền. Không thực thi thay đổi VM.
+Đã sửa câu lỗi thời trong EXPERIMENT về model đối chứng: có model thứ hai, chưa chứng minh cao cấp hơn.
+AC03/AC11 vẫn BLOCKED, AC13 vẫn IN_PROGRESS; nhãn chuyên gia không thay đổi.
+
+
 ## Hai phiên chấm mù bằng model thứ hai · 11/12/2026
 
 [Biên bản phương pháp và kết quả](DOI_CHIEU_MODEL_CHAM_MU_1211.md) · [Tổng hợp công khai/hash](defense/second-model-blind-review-1211.json). Nền 53c78f9; dùng tag gpt-6.2-astra qua tài khoản Codex/ChatGPT hiện có, hai phiên ephemeral ngoài repo, không lịch sử/bộ nhớ, tắt công cụ và project docs. Chỉ cấp nội dung hai ZIP khóa; ghi và khóa phản hồi đầu bằng SHA trước khi mở snapshot hệ thống. Hai event stream có turn.completed, không tool call; không sửa/lặp để chọn kết quả. Tag/backend revision được phân biệt, không tự tuyên bố cao cấp hơn Qwen hoặc chuyên gia.
