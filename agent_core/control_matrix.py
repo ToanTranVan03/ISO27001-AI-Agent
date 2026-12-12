@@ -1,6 +1,8 @@
 """Versioned research checks over supplied records, never proof of physical inspection."""
 from datetime import datetime, timezone
 from pathlib import Path
+from hashlib import sha256
+from typing import Any
 import json
 
 VERSION='control-record-rules-v1'
@@ -8,17 +10,17 @@ TRACE='CONTROL CRITERIA REPORT '
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def profiles():
+def profiles() -> dict[str,dict[str,Any]]:
     return json.loads((ROOT/'configs/control_record_rules.json').read_text(encoding='utf-8'))
 
 
-def date(value):
+def date(value: str) -> datetime:
     result=datetime.fromisoformat(value)
     if result.tzinfo is None:raise ValueError('Thời gian phải có múi giờ')
     return result
 
 
-def compare(rule, facts, policy, now=None):
+def compare(rule: dict[str,Any], facts: dict[str,Any], policy: dict[str,Any], now: datetime | None=None) -> bool:
     """No executable expressions, coercion of bools or model-selected operators."""
     left=facts[rule['left']];right=policy[rule['right']] if rule.get('policy') else facts[rule['right']]
     op=rule['op']
@@ -44,7 +46,7 @@ def compare(rule, facts, policy, now=None):
     raise ValueError('Phép so không được đăng ký')
 
 
-def unpack(source):
+def unpack(source: dict[str,Any]) -> dict[str,Any] | None:
     raw=source.get('content','')
     for _ in range(3):
         if isinstance(raw,str):
@@ -57,7 +59,7 @@ def unpack(source):
     return None
 
 
-def materialize(packet):
+def materialize(packet: dict[str,Any]) -> dict[str,Any]:
     """Project optional inspection/HR rows, retaining their provenance for review."""
     if 'record_rows' not in packet:return packet['facts']
     rows=packet['record_rows']
@@ -81,7 +83,8 @@ def materialize(packet):
     return grouped
 
 
-def evaluate(control_id, sources, assessment_id, *, now=None, decision=None):
+def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, *,
+             now: datetime | None=None, decision: dict[str,Any] | None=None) -> dict[str,Any] | None:
     """Only trusted runtime may supply scope decisions. Payload cannot approve itself."""
     now=now or datetime.now(timezone.utc)
     profile=profiles().get(control_id)
@@ -138,7 +141,9 @@ def evaluate(control_id, sources, assessment_id, *, now=None, decision=None):
     verdict='Insufficient Evidence' if 'Insufficient Evidence' in states else 'Partially Compliant' if len(states)>1 else next(iter(states))
     if excluded:verdict='Not Applicable'
     return dict(protocol=VERSION,control_id=control_id,conclusion=verdict,criteria=rows,
+        rule_profile_sha256=sha256(json.dumps(profile,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
         assessed_at=now.isoformat(),evidence_ids=sorted({eid for eid,_ in packets}),
+        source_bindings=[dict(evidence_id=eid,**{key:p[key] for key in ('target_id','observed_at','valid_until','policy_version','policy_scope','origin_reference')}) for eid,p in packets],
         applicability_decision=decision if excluded else None,
         scope='Đối chiếu hồ sơ có cấu trúc do người dùng nộp; không xác nhận toàn bộ control ISO.',
         certification_claim=False,professional_confirmation=False,

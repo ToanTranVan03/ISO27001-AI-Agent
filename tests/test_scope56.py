@@ -24,6 +24,31 @@ def test_experiment_pass_is_not_promoted_to_formal_conclusion():
     assert next(e for e in report['soa']['entries'] if e['control_id']=='A.8.5')['implementation_status']=='Chưa đánh giá'
 
 
+def test_soa_exports_the_limited_record_scope_and_synthetic_label():
+    from agent_core.control_matrix import TRACE
+    metadata=dict(control_id='A.7.2',protocol='control-record-rules-v1',scope='Supplied record fields only',
+                  synthetic=True,certification_claim=False,professional_confirmation=False)
+    dossier={'controls':[dict(control_id='A.7.2',latest_evaluation_id=42,conclusion='Compliant',
+        evaluation_history=[dict(evaluation_id=42,audit_trail=[TRACE+__import__('json').dumps(metadata)])])]}
+    result=build_scope('a',dossier)
+    row=next(e for e in result['soa']['entries'] if e['control_id']=='A.7.2')
+    assert row['machine_evaluation_scope']=='SUPPLIED_RECORD_FIELDS_ONLY'
+    assert row['record_result_scope']['synthetic'] is True
+    assert row['record_result_scope']['certification_claim'] is False
+    assert row['human_review_current'] is False
+
+
+def test_record_rule_change_invalidates_current_rubric_fingerprint(monkeypatch):
+    from agent_core import control_matrix
+    before=build_scope('a',{'controls':[]})
+    changed=control_matrix.profiles()
+    changed['A.8.6']['checks'][0]['op']='min'
+    monkeypatch.setattr(control_matrix,'profiles',lambda:changed)
+    after=build_scope('a',{'controls':[]})
+    assert before['rubric_sha256']!=after['rubric_sha256']
+    assert before['controls'][0]['review_token']!=after['controls'][0]['review_token']
+
+
 def test_acceptance_counts_do_not_turn_synthetic_sources_into_submitted_evidence():
     formal={'controls':[dict(control_id='A.8.5',evidence=[
         dict(evidence_id='lab',sha256_hash='a',is_synthetic=True,evidence_type='lab')]) ]}

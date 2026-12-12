@@ -22,6 +22,11 @@ Liên kết ứng dụng trên trang dùng DB lab đã giữ ở máy trình bà
 
 Hệ thống hỗ trợ người đánh giá thu thập bằng chứng, kiểm tra tiêu chí, theo dõi khắc phục và lập bản tuyên bố áp dụng dự thảo (SoA). Phạm vi quản lý gồm **56 control**, chia thành 8 control về con người (A.6), 14 về vật lý (A.7) và 34 về công nghệ (A.8). Các lượt demo kiểm chứng những tiêu chí đại diện trên lab cô lập. [Ma trận 56 control](docs/MA_TRAN_56_CONTROL.md)
 
+**Bổ sung 12/12:** cả 56 mã có bộ luật đối chiếu hồ sơ có cấu trúc, kết quả từng
+tiêu chí và truy nguồn trong LangGraph/React. Đây là rubric nghiên cứu bán tự động,
+không phải 56 probe thiết bị hoặc xác nhận hoàn thành toàn bộ nội dung ISO.
+[Hợp đồng dữ liệu, cách dùng và giới hạn](docs/CONTROL_RECORD_RULES_56.md).
+
 ## Chức năng chính
 
 - **Quản lý hồ sơ theo đợt đánh giá.** Theo dõi doanh nghiệp, tiêu chí và tài sản theo phạm vi từng đợt. Lưu nguồn gốc, phiên bản và SHA-256 của bằng chứng để truy lại khi thẩm định.
@@ -70,6 +75,31 @@ npm.cmd --prefix frontend-react run build
 ```
 
 `requirements.txt` dùng các phiên bản trong `requirements.lock` và bổ sung bộ đọc, xuất bằng chứng cùng client Ollama. `requirements-dev.txt` dùng cùng bộ phiên bản để chạy test và CI.
+
+### Kiểm lại bộ luật hồ sơ 56 control
+
+Sau khi cài phụ thuộc, chạy từ gốc repo với một thư mục đầu ra chưa tồn tại:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_control_record_matrix.py --output work/kiem-luat-56
+Start-Process msedge.exe (Resolve-Path work/kiem-luat-56/index.html).Path
+```
+
+Runner khóa đầu vào/đáp án thử trước khi chạy 392 tình huống cho 56 mã; xuất JSON,
+CSV và HTML. Đây là kiểm thử kỹ thuật với dữ liệu tổng hợp, không phải điểm chuyên gia.
+Để kiểm thêm HTTP → LangGraph → PostgreSQL và React → thẩm định thử → SoA dự thảo,
+bật Docker, cài bộ dev/Playwright như phần kiểm thử rồi chạy:
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe scripts/check_disposable.py records --headed --output work/kiem-luong-56
+```
+
+Lệnh này tạo và dọn PostgreSQL riêng, không cần DB, `.env` hoặc biên nhận của máy
+trình bày. Kết quả ở `work/kiem-luong-56/browser/`; selector mặc định MOCK_TEST_ONLY.
+Thêm `--real-model qwen2.5:7b` khi đã bật Ollama cục bộ và có model. Khi đó Qwen
+chọn công cụ đọc; kết luận trường hồ sơ vẫn do luật xác định. Log HTTP model riêng
+không biến thành nhãn chuyên gia. Không dùng lệnh này để ghi quyết định đợt chính.
 
 ### Demo tổng hợp có thể chạy lại
 

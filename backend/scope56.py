@@ -12,8 +12,9 @@ CATALOG=Path(__file__).resolve().parents[1]/'docs'/'56_controls_scope.json'
 
 
 def scope_rubric_hash(controls):
+    from agent_core.control_matrix import profiles
     rubric_file=CATALOG.parent/'compliance_rubrics.json'
-    return digest({'controls':controls,'rubrics':json.loads(rubric_file.read_text(encoding='utf-8'))})
+    return digest({'controls':controls,'rubrics':json.loads(rubric_file.read_text(encoding='utf-8')),'record_rules':profiles()})
 
 
 def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,approvals=None,rubric_approvals=None):
@@ -42,6 +43,20 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
             experiment_results=(studies or {}).get(cid,[]),applicability=decision)
         row['evidence_package_supported']=True
         row['record_evaluation_profile']=record_profiles[cid]
+        latest=next((h for h in row['history'] if h.get('evaluation_id')==row['latest_evaluation_id']),{})
+        row['machine_evaluation_scope']='LEGACY_OR_OTHER_WORKFLOW'
+        row['record_result_scope']=None
+        from agent_core.control_matrix import TRACE as RECORD_TRACE
+        for event in reversed(latest.get('audit_trail') or []):
+            if isinstance(event,str) and event.startswith(RECORD_TRACE):
+                try:record_result=json.loads(event[len(RECORD_TRACE):])
+                except ValueError:break
+                if isinstance(record_result,dict) and record_result.get('control_id')==cid:
+                    row['machine_evaluation_scope']='SUPPLIED_RECORD_FIELDS_ONLY'
+                    row['record_result_scope']={key:record_result.get(key) for key in (
+                        'protocol','scope','synthetic','certification_claim','professional_confirmation','rule_profile_sha256')}
+                    row['development_note']+=' Kết luận máy của lượt này chỉ đối chiếu trường hồ sơ đã đăng ký.'
+                break
         if os.getenv('ISO_ISOLATED_TEST')=='1':
             # Explicit laboratory uploads remain synthetic; production intake counts do not change.
             lab_records=[e for e in row['evidence'] if e.get('evidence_origin')=='CONTROL_RECORD_SYNTHETIC']
@@ -90,6 +105,7 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
             applicability_recorded_by=r['applicability'].get('recorded_by') if r['applicability'] else None,
             implementation_status=r['human_review']['conclusion'] if r['human_review_current'] else r['conclusion'],
             machine_conclusion=r['conclusion'],human_review_current=r['human_review_current'],
+            machine_evaluation_scope=r['machine_evaluation_scope'],record_result_scope=r['record_result_scope'],
             human_review=r['human_review'],evidence_ids=[e['evidence_id'] for e in r['evidence']],
             evidence_hashes=[e['sha256_hash'] for e in r['evidence']],assessment_state=r['assessment_state'],
             treatment=r['applicability']['treatment'] if r['applicability'] else 'Chờ xác định kế hoạch xử lý/thu thập bằng chứng.',

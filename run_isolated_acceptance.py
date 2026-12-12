@@ -66,6 +66,14 @@ def isolated_app():
         if not model:
             from agent_core import graph_builder
             graph_builder.ollama.Client = SmokeModel
+        elif os.environ.get('ISO_RECORD_MATRIX')=='1':
+            from agent_core import graph_builder
+            from scripts.record_model_trace import recorder
+            original_client=graph_builder.ollama.Client
+            class RecordedClient(original_client):
+                def __init__(self,**kwargs):
+                    super().__init__(**kwargs,event_hooks={'response':[recorder(directory/'record-matrix-ollama.jsonl')]})
+            graph_builder.ollama.Client=RecordedClient
     if os.environ.get('ISO_TEST_A88_NOOP')=='1':
         from functools import partial
         from lab_a8 import software_update_demo
@@ -89,9 +97,9 @@ class SmokeModel:
         content = messages[-1]['content']
         if content.startswith('{'):
             selector = json.loads(content)
-            assert selector['control'] == 'A.6.1'
+            assert selector['control'] == 'A.6.1' or os.environ.get('ISO_RECORD_MATRIX')=='1'
             return {'message': {'content': json.dumps({
-                'tool': 'read_configuration'
+                'tool': selector['tools'][0] if os.environ.get('ISO_RECORD_MATRIX')=='1' else 'read_configuration'
                 if 'read_configuration' in selector['tools'] else 'finish',
                 'reason': 'MOCK_TEST_ONLY',
             })}}
@@ -436,6 +444,8 @@ def main():
     parser.add_argument('--output')
     parser.add_argument('--artifact-dir', type=Path)
     parser.add_argument('--clean-demo', action='store_true', help='Run the browser smoke with generated sources')
+    parser.add_argument('--record-matrix',action='store_true',help='Exercise 56 structured record profiles through the normal API on a disposable DB')
+    parser.add_argument('--keep-record-matrix',action='store_true',help='Keep the successful loopback record-matrix trial; Windows DPAPI only')
     parser.add_argument('--a88-action-benchmark', action='store_true', help='Measure approved sample updates in disposable Linux targets')
     parser.add_argument('--verify-job-retry', action='store_true')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
@@ -467,6 +477,11 @@ def main():
     parser.add_argument('--clients',action='store_true',help='Also verify client isolation and real UI on disposable records')
     parser.add_argument('--employee-workflows',action='store_true',help='Verify employee participation on disposable clients')
     args=parser.parse_args()
+    if args.record_matrix and not args.clean_demo:parser.error('--record-matrix requires --clean-demo')
+    if args.keep_record_matrix and (not args.record_matrix or not args.artifact_dir or os.name!='nt'):
+        parser.error('--keep-record-matrix requires --record-matrix, --artifact-dir and Windows')
+    if args.keep_record_matrix and (not Path(args.output or '').resolve().is_relative_to((ROOT/'work').resolve()) or not args.artifact_dir.resolve().is_relative_to((ROOT/'work').resolve())):
+        parser.error('Retained record-matrix artifacts must stay under work/')
     if args.resume_training:
         return resume_training_handoff(args.resume_training)
     if args.resume_a88_draft:
@@ -544,6 +559,13 @@ def main():
     report=dict(protocol='isolated-real-write-acceptance-v1',checked_at=datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(),
         database=name,test_data_only=True,human_assessment=False,professional_approval=False,
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
+    if args.record_matrix:
+        report['code_state']={'head':subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,text=True,capture_output=True).stdout.strip() or 'NOT_RECORDED_SOURCE_EXPORT',
+            'sha256':{str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'agent_core/control_matrix.py',ROOT/'agent_core/graph_builder.py',ROOT/'backend/database.py',
+                ROOT/'backend/scope56.py',ROOT/'backend/team_api.py',ROOT/'evidence_collectors/control_packages.py',
+                ROOT/'evidence_collectors/source_intake.py',ROOT/'configs/control_record_rules.json',
+                ROOT/'frontend-react/tests/live-control-matrix.spec.js',ROOT/'run_isolated_acceptance.py']}}
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -567,6 +589,7 @@ def main():
                    ISO_A819_REACT_LIVE_READS='0', ISO_CLEAN_DEMO='0')
     if args.clean_demo:
         env['ISO_CLEAN_DEMO']='1'
+        if args.record_matrix:env['ISO_RECORD_MATRIX']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
     if args.artifact_dir:
         env['ISO_ARTIFACT_DIRECTORY'] = str(directory)
@@ -620,6 +643,7 @@ def main():
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
                 if args.training:specs=['tests/live-training.spec.js']
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
+                if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']
@@ -645,7 +669,7 @@ def main():
                     (directory/'action-benchmark.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
                     report.update(benchmark_exit_code=result.returncode, benchmark_result=str(benchmark/'report.json'))
                 else:
-                    browser_timeout=1800 if args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
+                    browser_timeout=1800 if args.record_matrix or args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
                     with (directory/'browser.log').open('w',encoding='utf-8') as browser_log:
                         result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
                             cwd=ROOT/'frontend-react',env=env,stdout=browser_log,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=browser_timeout)
@@ -672,6 +696,26 @@ def main():
                     if args.keep_training:
                         seal_a88_handoff_access(directory/'training-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         report['retained_training']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
+                if args.record_matrix and report['passed']:
+                    proof=json.loads((directory/'record-matrix-56.json').read_text(encoding='utf-8'))
+                    with psycopg.connect(env['DATABASE_URL']) as con:
+                        for item in proof['results']:
+                            saved=con.execute('SELECT evidence_ids FROM evaluations WHERE evaluation_id=%s AND assessment_id=%s',
+                                              (item['evaluation_id'],proof['assessment_id'])).fetchone()
+                            if not saved or item['evidence_id'] not in saved[0]:
+                                raise ValueError('Record report does not match PostgreSQL evidence_ids')
+                    report['record_matrix']={'controls':proof['exercised_controls'],'postgres_citations_match':True,
+                                             'classification':'deterministic supplied-record rules; not model grading'}
+                    if env.get('ISO_CLEAN_DEMO_MODEL'):
+                        events=[json.loads(line) for line in (directory/'record-matrix-ollama.jsonl').read_text(encoding='utf-8').splitlines()]
+                        if not {r['control_id'] for r in proof['results']}<={e['control_id'] for e in events if e['status_code']==200}:
+                            raise ValueError('Missing real Ollama HTTP response for a selected control')
+                        report['record_matrix']['ollama_http_200']=sum(e['status_code']==200 for e in events)
+                    if args.keep_record_matrix:
+                        seal_a88_handoff_access(directory/'record-matrix-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
+                        first=proof['results'][0]
+                        report['retained_record_matrix']={'port':port,'url':env['UI_BASE_URL']+
+                            f"/#view=scope56&assessment={proof['assessment_id']}&control={first['control_id']}&job={first['job_id']}"}
                 if args.a813_soa_revalidation and report['passed']:
                     proof=json.loads((directory/'a813-review-revalidation-proof.json').read_text(encoding='utf-8'))
                     if not proof['soa_row_opens_records']:
@@ -771,13 +815,14 @@ def main():
             report['main_table_counts_unchanged']=counts(admin)==before
             keep=report['passed'] and report['main_table_counts_unchanged'] and any(
                 report.get(key) for key in ('retained_a88_draft','retained_training','retained_a813_soa',
-                                            'retained_a815_soa','retained_a819_soa'))
+                                            'retained_a815_soa','retained_a819_soa','retained_record_matrix'))
             if not keep:
                 report.pop('retained_a88_draft',None)
                 report.pop('retained_training',None)
                 report.pop('retained_a813_soa',None)
                 report.pop('retained_a815_soa',None)
                 report.pop('retained_a819_soa',None)
+                report.pop('retained_record_matrix',None)
                 stop_backend(child)
             if created and not keep:
                 validate_database(name,source['dbname'])
@@ -787,6 +832,7 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
+                         'record-matrix-56.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
                          'collection-steps.png','collection-steps.txt',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',

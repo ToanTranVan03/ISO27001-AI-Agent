@@ -34,6 +34,12 @@ automation_level hiện là SEMI_AUTO vì kết luận đầy đủ cần kiểm
 deterministic_rule liên kết registry thực; DB mới lưu liên kết này khi seed.
 Không sửa ngược bản ghi đánh giá hoặc quyết định lịch sử của DB đang phục vụ demo.
 
+Fingerprint thẩm định bao gồm nội dung registry, không chỉ tên phiên bản. Thay luật
+làm thẩm định cũ mất tính hiện hành; lịch sử vẫn còn. JSON từng lượt lưu hash profile
+và binding nguồn/đích/thời điểm/chính sách. SoA xuất giữ SUPPLIED_RECORD_FIELDS_ONLY,
+nhãn mô phỏng và cờ không xác nhận toàn control. Kết luận hai trường không bị nâng
+thành kết luận ISO chỉ vì xuất sang SoA.
+
 Kiểm thử nền: `python -m pytest -q tests/test_control_matrix.py`.
 56 mã đều có ca đạt, không đạt, một phần, thiếu trường, mâu thuẫn và không áp dụng
 có quyết định tin cậy; thêm ca sai scope, thời gian và kiểu dữ liệu.
