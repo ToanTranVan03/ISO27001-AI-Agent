@@ -529,6 +529,7 @@ def node_verify(state: AgentState):
     unread = unread_indexed_tools(state) if state.get('react_enabled') else []
     if unread and state.get('compliance_status') in ('Compliant','Non-Compliant','Partially Compliant'):
         state['compliance_status'] = 'Insufficient Evidence'
+        state['confidence'] = 0.0
         state['rationale'] = 'Còn bucket nguồn cùng control chưa đọc; cần thu bổ sung hoặc thẩm định độ đầy đủ.'
         state['react_finished'] = not state.get('react_recheck', False)
         state['audit_trail'].append('VERIFY UNREAD INDEXED SOURCES '+json.dumps(unread))

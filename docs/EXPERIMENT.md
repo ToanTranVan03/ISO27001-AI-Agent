@@ -1,5 +1,131 @@
 # Báo cáo kết quả thực nghiệm · ISO27001-AI-Agent
 
+## Chốt độ tin cậy thu nguồn sau a26bee9 · 12/12/2026
+
+Đã đóng băng mở rộng sản phẩm. Chỉ sửa planner/VERIFY, logging và runner thực
+nghiệm; không đổi rubric/nhãn v2, không ghi DB vận hành hoặc nâng AC. Dữ liệu
+[trước–sau và từng quan sát](a8-results/reliability-comparison-1212.json) giữ
+riêng bộ hồi quy và bộ mới. Kết quả v2 bên dưới vẫn nguyên vẹn.
+
+### Nguyên nhân và thay đổi có căn cứ
+
+R07/lặp1: Qwen chọn finish trước đọc; prompt cũ cho phép gửi hồ sơ thiếu để
+đánh giá. VERIFY thấy thiếu nên quay lại, Qwen chọn probe rỗng rồi dừng.
+R09/lặp1: cùng khởi đầu, nhưng probe chứa nguồn bất lợi; sau đánh giá lại,
+rubric kết luận Non-Compliant từ nguồn đó. Nguồn thuận lợi/mâu thuẫn chưa được
+đọc; VERIFY trước chỉ xét nguồn đã có, không kiểm độ đầy đủ pool.
+
+**Harness v2 không cấp source-index dù API đã có.** Bản cải tiến sử dụng index
+số nguồn theo bucket được cấp quyền, không đọc nội dung nguồn ẩn. Nếu Qwen
+muốn finish khi còn bucket có nguồn chưa thu, yêu cầu xem lại tối đa một lần
+mỗi quyết định; không chọn tool thay Qwen. Bucket chắc chắn rỗng được bỏ; source
+đã có trong state không tự bị coi là thiếu. Khi còn nguồn có thể đổi kết luận,
+VERIFY giữ Unknown, confidence0, ghi rõ lý do và dùng vòng thu sau VERIFY hiện
+có. Hết thời gian/lượt đọc thì Unknown, không vòng vô hạn. Không ưu tiên nguồn
+thuận hay bất lợi; scope/thời điểm/phiên bản/mâu thuẫn vẫn do rubric kiểm sau đọc.
+
+Logging giữ cả quyết định gốc, finish_reconsidered, metadata bucket còn lại,
+HTTP status/class/kind lỗi khi có. Retry tối đa hai attempt trong deadline,
+retry lỗi kết nối/timeout/429/5xx; lỗi4xx không retry mù. Không xóa lỗi nếu lần
+sau thành công; provider_error vẫn làm trace degraded, không có tool fallback
+deterministic được tính thành Qwen thành công. Luật hồ sơ vốn có không phải
+fallback của model. Đồng bộ record-report trace với kết luận cuối để PDF/JSON
+không lấy lại nhãn cũ sau guard.
+
+Bốn ResponseError lịch sử chỉ lưu tên class, không đủ HTTP status/body để
+quy nguyên nhân. Các lần chạy mới không có lỗi provider, **không chứng minh
+retry đã chữa nguyên nhân của bốn lỗi đó**. Retry503 và không retry400 được
+kiểm bằng dữ liệu thử; không gọi đó là phục hồi lỗi provider thực đã quan sát.
+
+### Hồi quy: cùng15ca, ba lần lặp
+
+Hash snapshot cả hai mốc:
+`5944146f7a68bed66bacc1906d8dc791fbb007883591ec82b92a3c53926089f2`.
+Ứng dụng trước a26bee9; guard mới d6c8d0d, bổ sung đồng bộ trace701a858.
+**Đây là hiệu quả gộp của index + guard; không gán toàn bộ cải thiện cho prompt
+hoặc VERIFY riêng.** Điều kiện model/pool/rubric/3lượt đọc/35giây giữ nguyên;
+45lượt đo không phải45ca độc lập.
+
+| Chỉ số | Tuyến tính lượt mới | ReAct v2 | ReAct sau |
+| --- | --- | --- | --- |
+| Khớp nhãn thiết kế |45/45|43/45|45/45|
+| Thiếu bằng chứng đúng |30/30|29/30|30/30|
+| Đạt sai / lượt không-Đạt |0/30|0/30|0/30|
+| Không đạt sai / lượt không-NonCompliant |0/45|1/45|0/45|
+| Nguồn đưa vào state |90|80|90|
+| ID trong pool chưa thu |0|10|0|
+| Nguồn thật sự không cần thiết |N/A|N/A|N/A|
+| Bước bucket logic / observation |135 định sẵn|123 quan sát|90 quan sát|
+| Model call, gồm lỗi |0|134|112|
+| Thu sau VERIFY |0|4|9|
+| Lỗi provider / attempt |0|4/134|0/112|
+| Trung vị giây |0,000897|9,752679|9,053857|
+| Min–max giây |0,000703–0,240434|5,936156–15,883884|3,009731–10,590316|
+
+R07/R09 không tái diễn ở ba lần đo mới. Đổi nguồn80→90 là tăng độ đầy đủ,
+**không phải tiết kiệm nguồn**. Precision/recall/F1 của C và Unknown trên bộ
+này đều1 sau sửa; các lớp chưa có mẫu dương không suy ra chất lượng tổng quát.
+Không dùng bộ đã sửa lỗi để gọi là kiểm định độc lập mới.
+
+### Bộ mới:8ca, hai lần/ca, cùng index ở cả hai phiên bản
+
+Khóa trước suy luận, seed4729, mục tiêu mới101–108, đổi bucket/thứ tự nguồn;
+scope xen kẽ, mâu thuẫn giữa bucket, hết hạn, sai target, thiếu thật và nguồn
+đủ từ đầu. Một bản khóa sơ bộ được giữ riêng; bản dùng chạy có hash
+`e0572854845e6b257d32868ce2b8c36ed502446a25ff1141881928d65f59d5e4`.
+Không dùng output bộ này để sửa planner. Runner nạp graph a26bee9 từ Git trong
+bộ nhớ; kiểm trace cũ không có guard mới. Bản sau dùng701a858; phần chốt cuối
+chỉ chuẩn hóa confidence/trace và đóng gói, không đổi nhãn hoặc cách chọn tool.
+
+| Chỉ số | Tuyến tính lượt sau | ReAct trước, có index | ReAct sau, có index |
+| --- | --- | --- | --- |
+| Khớp nhãn |16/16|16/16|16/16|
+| Thiếu đúng |10/10|10/10|10/10|
+| Đạt sai / không-Đạt |0/10|0/10|0/10|
+| Không đạt sai / không-NonCompliant |0/16|0/16|0/16|
+| Nguồn trong state |22|22|21|
+| ID pool chưa thu |0|0|1|
+| Bucket logic / observation |48 định sẵn|44|19|
+| Model call |0|48|27|
+| Thu sau VERIFY |0|0|3|
+| Provider error |0|0|0|
+| Trung vị giây |0,000769|9,182150|4,546240|
+| Min–max giây |0,000650–0,163472|8,988371–9,559735|2,860870–9,243254|
+
+Ma trận tham chiếu C6,Unknown10; cả ba phương pháp đúng các ô đó. P/R/F1=1
+cho hai lớp có mẫu; các lớp khác không có mẫu dương. Không có lỗi nhãn trên
+bộ mới nhưng chỉ8ca, không kết luận không còn lỗi. Không chạy kiểm định thống
+kê từ các lần lặp cùng ca. Thời gian đo tuần tự trên cùng máy/model/adapter
+bộ nhớ; không đo IO Docker/DB, không chứng minh ưu thế tốc độ toàn hệ thống.
+
+N103/lặp0 chỉ đọc nguồn hợp lệ `holdout-103-1`; chưa đọc nguồn sai scope
+`holdout-103-0`. Guard giữ Unknown vì còn nguồn trong index. **Không ghi rằng
+Agent đã phát hiện sai scope của nội dung chưa đọc**. Đây là khớp nhãn ở mức
+kết luận, chưa đủ căn cứ giải thích toàn bộ bất thường; cần thu hoặc thẩm định
+tiếp. Nguồn ngoài scope trong rubric có thể đổi kết luận nên không tự gán là
+nguồn đọc thừa. Chỉ số nguồn không cần thiết vẫn N/A.
+
+### Tái lập và quyết định đóng băng
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.compare_collection_strategies --source-index --output work/reliability-moi --repeats 3
+.\.venv\Scripts\python.exe -X utf8 -m scripts.prepare_reliability_holdout --output work/holdout-moi
+.\.venv\Scripts\python.exe -X utf8 -m scripts.replay_collection_version --sha a26bee9 --locked-input work/holdout-moi/locked-cases.json --output work/holdout-truoc --repeats 2
+.\.venv\Scripts\python.exe -X utf8 -m scripts.compare_collection_strategies --source-index --locked-input work/holdout-moi/locked-cases.json --output work/holdout-sau --repeats 2
+```
+
+Cần Git có lịch sử a26bee9 và Ollama/qwen2.5:7b cục bộ; chạy tuần tự, không
+chồng tải model. Snapshot dùng hiệu lực ngày12/12; chạy thời điểm khác có thể
+đúng là hết hạn, không đổi ngày/nhãn để lấy điểm cũ. Artifact tại
+`work/collection-reliability-1212-v3/`, `work/reliability-holdout-before-1212/`
+và `work/reliability-holdout-after-1212/`; mở `index.html` để xem trace/response.
+
+Chốt: dùng luật/đọc hết cho pool cấu trúc nhỏ đã biết; Qwen/ReAct cung cấp lựa
+chọn và điều phối linh hoạt nhưng chưa chứng minh chính xác hơn baseline.
+Guard làm giảm kết luận quá mức, không khiến Qwen tự hiểu mọi mâu thuẫn.
+Vẫn cần người thẩm định cho ngữ nghĩa/nguồn chưa hiểu. Giữ11/15 PASS, chuyên
+gia0/27 và0/2; không đổi zlib1g, SoA chính hoặc quyền VM. Dừng mở rộng sau chốt.
+
 ## Thực nghiệm kiểm soát chiến lược thu nguồn · 12/12/2026
 
 Nền ứng dụng `a8a179c`, runner

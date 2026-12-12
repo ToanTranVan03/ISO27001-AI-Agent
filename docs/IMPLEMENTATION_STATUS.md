@@ -1,5 +1,19 @@
 # Trạng thái triển khai
 
+## Chốt hồi quy và bộ mới của guard · 12/12/2026
+
+[Báo cáo và JSON trước–sau](EXPERIMENT.md) đã đồng bộ HTML/hash. V2 giữ nguyên
+43/45; hồi quy cùng hash15ca/3lần đạt45/45, thiếu đúng30/30, đọc90 nguồn,
+112model calls, trung vị9,053857s. Không gọi đây là tiết kiệm nguồn hoặc ưu thế
+so với tuyến tính. Thay đổi gồm index (v2 thiếu) và guard, không chỉ prompt.
+Bộ mới8ca/2lần, cùng index: mã a26bee9 và701a858 đều16/16; model48→27,
+trung vị9,182150→4,546240s, vẫn chậm hơn tuyến tính. N103 còn một nguồn chưa
+thu; Unknown do độ đầy đủ chứ không giả là đã thấy nội dung sai scope.
+Không có provider lỗi ở lượt mới;4ResponseError lịch sử chưa rõ HTTP/body.
+46 test liên quan và full1371/8skip mặc định đạt; CI d6c8d0d/701a858 đạt.
+Kết luận/trace/Unknown confidence được đồng bộ; không đổi nhãn tham chiếu,
+không chấm chuyên gia, không ghi DB vận hành hoặc nhật ký riêng. Chốt chức năng.
+
 ## Cải thiện độ tin cậy thu nguồn · nền a26bee9 · 12/12/2026
 
 R07 dừng trước thu, sau đó đọc bucket rỗng; R09 chỉ đọc nguồn bất lợi sau VERIFY.

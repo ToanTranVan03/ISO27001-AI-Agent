@@ -22,7 +22,9 @@ def summarize(output):
     raw = (output / "locked-cases.json").read_bytes()
     assert sha256(raw).hexdigest() == (output / "locked-cases.sha256").read_text().strip()
     report = json.loads((output / "summary.json").read_text(encoding="utf8"))
-    assert len(rows) == 15 * 2 * report["repeats"], "Incomplete experiment; keep partial records"
+    assert len(rows) == report.get("distinct_cases", 15) * 2 * report["repeats"], (
+        "Incomplete experiment; keep partial records"
+    )
     assert len({(r["case_id"], r["repeat"], r["method"]) for r in rows}) == len(rows)
     for method in ("linear", "react"):
         group = [r for r in rows if r["method"] == method]
@@ -85,7 +87,7 @@ def summarize(output):
     return report
 
 
-def run(output, repeats=3):
+def run(output, repeats=3, locked_input=None, source_index=False):
     output.mkdir(parents=True, exist_ok=False)
     frozen = []
     for cid in ("A.6.3", "A.7.2", "A.8.8", "A.8.13", "A.8.19"):
@@ -113,6 +115,8 @@ def run(output, repeats=3):
                     expected=expected,
                 )
             )
+    if locked_input is not None:
+        frozen = json.loads(locked_input.read_text(encoding="utf8"))
     raw = json.dumps(frozen, ensure_ascii=False, sort_keys=True).encode()
     (output / "locked-cases.json").write_bytes(raw)
     (output / "locked-cases.sha256").write_text(sha256(raw).hexdigest())
@@ -143,7 +147,13 @@ def run(output, repeats=3):
                             )
                             return response
                         except Exception as exc:
-                            calls.append({"error": type(exc).__name__})
+                            calls.append(
+                                {
+                                    "error": type(exc).__name__,
+                                    "http_status": getattr(exc, "status_code", None),
+                                    "detail": str(exc)[:2048],
+                                }
+                            )
                             raise
 
                 def collect(*_):
@@ -161,6 +171,12 @@ def run(output, repeats=3):
                     collected_evidences=[],
                     audit_trail=[],
                 )
+                state["collected_evidences"] = deepcopy(case.get("initial_sources", []))
+                if source_index:
+                    state["stored_source_counts"] = {
+                        tool: sum(react_collection.source_tool(s) == tool for s in case["sources"])
+                        for tool in react_collection.TOOLS
+                    }
                 started = time.perf_counter()
                 error = None
                 result = {}
@@ -226,13 +242,16 @@ def run(output, repeats=3):
         )
     report = dict(
         scope=(
-            "15 synthetic supplied-record cases; repeated measurements are not independent cases. "
+            f"{len(frozen)} synthetic supplied-record cases; "
+            "repeated measurements are not independent cases. "
             "In-memory read adapter, real Qwen, production graph/evaluator; "
             "no Docker probe latency."
         ),
         model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b"),
         snapshot_sha256=sha256(raw).hexdigest(),
         repeats=repeats,
+        distinct_cases=len(frozen),
+        source_index_enabled=source_index,
         summary=summary,
     )
     (output / "summary.json").write_text(json.dumps(report, indent=2), encoding="utf8")
@@ -243,6 +262,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--repeats", type=int, choices=(1, 2, 3), default=3)
+    p.add_argument("--locked-input", type=Path)
+    p.add_argument("--source-index", action="store_true")
     a = p.parse_args()
-    run(a.output, a.repeats)
+    run(a.output, a.repeats, a.locked_input, a.source_index)
     summarize(a.output)

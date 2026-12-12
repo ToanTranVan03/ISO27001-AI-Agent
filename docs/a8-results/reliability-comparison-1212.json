@@ -1,0 +1,2068 @@
+{
+  "scope": "Synthetic design labels, not experts; repeated trials are not independent cases",
+  "datasets": {
+    "original_v2": {
+      "application_sha": "a26bee9",
+      "source_index": false,
+      "snapshot_sha256": "5944146f7a68bed66bacc1906d8dc791fbb007883591ec82b92a3c53926089f2",
+      "distinct_cases": 15,
+      "repeats": 3,
+      "summary": {
+        "linear": {
+          "total": 45,
+          "matched": 45,
+          "errors": 0,
+          "median_seconds": 0.0008306000017910264,
+          "min_seconds": 0.0006705000014335383,
+          "max_seconds": 0.21215289999963716,
+          "model_calls": 0,
+          "tool_calls": 135,
+          "sources_read": 90,
+          "unrelated_reads": 30,
+          "missing_correct": 30,
+          "missing_denominator": 30,
+          "false_compliant": 0,
+          "false_compliant_denominator": 30,
+          "verify_resumes": 0,
+          "cited_runs": 45,
+          "provider_errors": 0,
+          "distinct_cases": 15,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 45,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        },
+        "react": {
+          "total": 45,
+          "matched": 43,
+          "errors": 0,
+          "median_seconds": 9.752679100001842,
+          "min_seconds": 5.9361556000003475,
+          "max_seconds": 15.883884200000466,
+          "model_calls": 134,
+          "tool_calls": 123,
+          "sources_read": 80,
+          "unrelated_reads": 26,
+          "missing_correct": 29,
+          "missing_denominator": 30,
+          "false_compliant": 0,
+          "false_compliant_denominator": 30,
+          "verify_resumes": 4,
+          "cited_runs": 42,
+          "provider_errors": 4,
+          "distinct_cases": 15,
+          "false_noncompliant": 1,
+          "false_noncompliant_denominator": 45,
+          "uncollected_pool_sources": 10,
+          "unnecessary_sources": null
+        }
+      },
+      "observations": [
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.360845600000175,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.188101799998549,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 14.113789099999849,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.60101190000205,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.336518300002353,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 10.2624046000019,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.752679100001842,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.039104499999667,
+          "read_ids": [],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 10.824637499998062,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.033321499999147,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.80935590000081,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.826472299999296,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 10.165813499999786,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.27793759999986,
+          "read_ids": [
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.229407599999831,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.443936600000598,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.17472959999941,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 14.34825230000206,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 4,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.084642899997561,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.193019900001673,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 10.966710100001364,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Compliant",
+          "seconds": 6.109506500000862,
+          "read_ids": [],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.78650270000071,
+          "read_ids": [
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Non-Compliant",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.0818891000017175,
+          "read_ids": [
+            "synthetic-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.61047999999937,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.365236300000106,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.698800799997116,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.617453799997747,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.423982000000251,
+          "read_ids": [
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.121543900000688,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.340558800002327,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 13.163108600001578,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 14.40408490000118,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.138649799999257,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.254393999999593,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 15.883884200000466,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 4,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 13.84429799999998,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 5.9361556000003475,
+          "read_ids": [],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 14.827400299996953,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 4,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.761512900000525,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 11.80986269999994,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.661178400001518,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.090019199997187,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.420935099999042,
+          "read_ids": [
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.436718999997538,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        }
+      ],
+      "mismatches": [
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Compliant",
+          "seconds": 6.109506500000862,
+          "read_ids": [],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Non-Compliant",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.0818891000017175,
+          "read_ids": [
+            "synthetic-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        }
+      ]
+    },
+    "regression_after": {
+      "application_sha": "d6c8d0d",
+      "source_index": true,
+      "snapshot_sha256": "5944146f7a68bed66bacc1906d8dc791fbb007883591ec82b92a3c53926089f2",
+      "distinct_cases": 15,
+      "repeats": 3,
+      "summary": {
+        "linear": {
+          "total": 45,
+          "matched": 45,
+          "errors": 0,
+          "median_seconds": 0.0008971999995992519,
+          "min_seconds": 0.0007027999999991152,
+          "max_seconds": 0.24043389999860665,
+          "model_calls": 0,
+          "tool_calls": 135,
+          "sources_read": 90,
+          "unrelated_reads": 30,
+          "missing_correct": 30,
+          "missing_denominator": 30,
+          "false_compliant": 0,
+          "false_compliant_denominator": 30,
+          "verify_resumes": 0,
+          "cited_runs": 45,
+          "provider_errors": 0,
+          "distinct_cases": 15,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 45,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        },
+        "react": {
+          "total": 45,
+          "matched": 45,
+          "errors": 0,
+          "median_seconds": 9.053856700000324,
+          "min_seconds": 3.009731100002682,
+          "max_seconds": 10.590316199999506,
+          "model_calls": 112,
+          "tool_calls": 90,
+          "sources_read": 90,
+          "unrelated_reads": 30,
+          "missing_correct": 30,
+          "missing_denominator": 30,
+          "false_compliant": 0,
+          "false_compliant_denominator": 30,
+          "verify_resumes": 9,
+          "cited_runs": 45,
+          "provider_errors": 0,
+          "distinct_cases": 15,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 45,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        }
+      },
+      "observations": [
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 10.590316199999506,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.142998700001044,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.616313900001842,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 6.1810404999996535,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.136904700000741,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.392674500002613,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.448903299999074,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.100531399999454,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.44476450000002,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.113201300002402,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.191309199999523,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.255614699999569,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.117648499999632,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.230687900002522,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.598807300000772,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.25005610000153,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.137860099999671,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.183333899996796,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 6.036984500002291,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.141329099998984,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.29178519999914,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.009384000000864,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.088138299997809,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.382936600002722,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.056223700001283,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.122282500000438,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.195900099999562,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 3.0127599999977974,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.1572612000018125,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.233851000000868,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R01",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.027007500000764,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R02",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.1214954999995825,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R03",
+          "control_id": "A.6.3",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.268173099997512,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R04",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 6.0460648000007495,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R05",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.0457118000013,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R06",
+          "control_id": "A.7.2",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.37108470000021,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R07",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.059341299998778,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R08",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.1194988999995985,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R09",
+          "control_id": "A.8.8",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.297973000000638,
+          "read_ids": [
+            "synthetic-1",
+            "synthetic-0",
+            "irrelevant"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R10",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.053856700000324,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R11",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.187502699998731,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R12",
+          "control_id": "A.8.13",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.23098039999968,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "R13",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 3.009731100002682,
+          "read_ids": [
+            "synthetic-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "R14",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.144047900001169,
+          "read_ids": [
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "R15",
+          "control_id": "A.8.19",
+          "repeat": 2,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.34249180000188,
+          "read_ids": [
+            "synthetic-1",
+            "irrelevant",
+            "synthetic-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        }
+      ],
+      "mismatches": []
+    },
+    "holdout_before": {
+      "application_sha": "a26bee9",
+      "source_index": true,
+      "snapshot_sha256": "e0572854845e6b257d32868ce2b8c36ed502446a25ff1141881928d65f59d5e4",
+      "distinct_cases": 8,
+      "repeats": 2,
+      "summary": {
+        "linear": {
+          "total": 16,
+          "matched": 16,
+          "errors": 0,
+          "median_seconds": 0.0007892500016168924,
+          "min_seconds": 0.0006419000019377563,
+          "max_seconds": 0.18096950000108336,
+          "model_calls": 0,
+          "tool_calls": 48,
+          "sources_read": 22,
+          "unrelated_reads": 0,
+          "missing_correct": 10,
+          "missing_denominator": 10,
+          "false_compliant": 0,
+          "false_compliant_denominator": 10,
+          "verify_resumes": 0,
+          "cited_runs": 12,
+          "provider_errors": 0,
+          "distinct_cases": 8,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 16,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        },
+        "react": {
+          "total": 16,
+          "matched": 16,
+          "errors": 0,
+          "median_seconds": 9.182150049999109,
+          "min_seconds": 8.98837149999963,
+          "max_seconds": 9.55973509999967,
+          "model_calls": 48,
+          "tool_calls": 44,
+          "sources_read": 22,
+          "unrelated_reads": 0,
+          "missing_correct": 10,
+          "missing_denominator": 10,
+          "false_compliant": 0,
+          "false_compliant_denominator": 10,
+          "verify_resumes": 0,
+          "cited_runs": 12,
+          "provider_errors": 0,
+          "distinct_cases": 8,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 16,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        }
+      },
+      "observations": [
+        {
+          "case_id": "N101",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.216046599998663,
+          "read_ids": [
+            "holdout-101-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N102",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.55973509999967,
+          "read_ids": [
+            "holdout-102-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N103",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.111356299999898,
+          "read_ids": [
+            "holdout-103-0",
+            "holdout-103-1"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N104",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.167696000000433,
+          "read_ids": [
+            "holdout-104-1",
+            "holdout-104-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N105",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.207619900000282,
+          "read_ids": [
+            "holdout-105-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N106",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.451444499998615,
+          "read_ids": [
+            "holdout-106-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N107",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.123955600000045,
+          "read_ids": [
+            "holdout-107-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N108",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.019004300000233,
+          "read_ids": [
+            "holdout-108-1",
+            "holdout-108-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N101",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.196604099997785,
+          "read_ids": [
+            "holdout-101-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N102",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.43848910000088,
+          "read_ids": [
+            "holdout-102-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N103",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.141742899999372,
+          "read_ids": [
+            "holdout-103-0",
+            "holdout-103-1"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N104",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 8.98837149999963,
+          "read_ids": [
+            "holdout-104-1",
+            "holdout-104-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N105",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.15899790000185,
+          "read_ids": [
+            "holdout-105-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N106",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.276952899999742,
+          "read_ids": [
+            "holdout-106-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N107",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.14395720000175,
+          "read_ids": [
+            "holdout-107-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        },
+        {
+          "case_id": "N108",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 9.202542300001369,
+          "read_ids": [
+            "holdout-108-1",
+            "holdout-108-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 3,
+          "error": null
+        }
+      ],
+      "mismatches": []
+    },
+    "holdout_after": {
+      "application_sha": "701a858",
+      "source_index": true,
+      "snapshot_sha256": "e0572854845e6b257d32868ce2b8c36ed502446a25ff1141881928d65f59d5e4",
+      "distinct_cases": 8,
+      "repeats": 2,
+      "summary": {
+        "linear": {
+          "total": 16,
+          "matched": 16,
+          "errors": 0,
+          "median_seconds": 0.0007687500001338776,
+          "min_seconds": 0.0006501999996544328,
+          "max_seconds": 0.16347189999942202,
+          "model_calls": 0,
+          "tool_calls": 48,
+          "sources_read": 22,
+          "unrelated_reads": 0,
+          "missing_correct": 10,
+          "missing_denominator": 10,
+          "false_compliant": 0,
+          "false_compliant_denominator": 10,
+          "verify_resumes": 0,
+          "cited_runs": 12,
+          "provider_errors": 0,
+          "distinct_cases": 8,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 16,
+          "uncollected_pool_sources": 0,
+          "unnecessary_sources": null
+        },
+        "react": {
+          "total": 16,
+          "matched": 16,
+          "errors": 0,
+          "median_seconds": 4.546240450001278,
+          "min_seconds": 2.860869600001024,
+          "max_seconds": 9.24325399999725,
+          "model_calls": 27,
+          "tool_calls": 19,
+          "sources_read": 21,
+          "unrelated_reads": 0,
+          "missing_correct": 10,
+          "missing_denominator": 10,
+          "false_compliant": 0,
+          "false_compliant_denominator": 10,
+          "verify_resumes": 3,
+          "cited_runs": 12,
+          "provider_errors": 0,
+          "distinct_cases": 8,
+          "false_noncompliant": 0,
+          "false_noncompliant_denominator": 16,
+          "uncollected_pool_sources": 1,
+          "unnecessary_sources": null
+        }
+      },
+      "observations": [
+        {
+          "case_id": "N101",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 3.1576841000023705,
+          "read_ids": [
+            "holdout-101-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N102",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 3.0149501000014425,
+          "read_ids": [
+            "holdout-102-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 0,
+          "error": null
+        },
+        {
+          "case_id": "N103",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 9.24325399999725,
+          "read_ids": [
+            "holdout-103-1"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N104",
+          "control_id": "A.8.13",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.318875500001013,
+          "read_ids": [
+            "holdout-104-0",
+            "holdout-104-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "N105",
+          "control_id": "A.8.19",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 3.0970320999986143,
+          "read_ids": [
+            "holdout-105-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N106",
+          "control_id": "A.6.3",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 8.987116199998127,
+          "read_ids": [
+            "holdout-106-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N107",
+          "control_id": "A.7.2",
+          "repeat": 0,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 3.0985252000027685,
+          "read_ids": [
+            "holdout-107-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N108",
+          "control_id": "A.8.8",
+          "repeat": 0,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 6.035743700002058,
+          "read_ids": [
+            "holdout-108-0",
+            "holdout-108-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "N101",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 2.9305593999997654,
+          "read_ids": [
+            "holdout-101-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N102",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 2.860869600001024,
+          "read_ids": [
+            "holdout-102-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 0,
+          "error": null
+        },
+        {
+          "case_id": "N103",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 5.962296999998216,
+          "read_ids": [
+            "holdout-103-1",
+            "holdout-103-0"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "N104",
+          "control_id": "A.8.13",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 6.12988630000109,
+          "read_ids": [
+            "holdout-104-0",
+            "holdout-104-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        },
+        {
+          "case_id": "N105",
+          "control_id": "A.8.19",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 2.9264112999990175,
+          "read_ids": [
+            "holdout-105-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N106",
+          "control_id": "A.6.3",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 8.811926300000778,
+          "read_ids": [
+            "holdout-106-0"
+          ],
+          "model_calls": 3,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N107",
+          "control_id": "A.7.2",
+          "repeat": 1,
+          "actual": "Insufficient Evidence",
+          "expected": "Insufficient Evidence",
+          "seconds": 2.9651632999994035,
+          "read_ids": [
+            "holdout-107-0"
+          ],
+          "model_calls": 1,
+          "tool_calls": 1,
+          "error": null
+        },
+        {
+          "case_id": "N108",
+          "control_id": "A.8.8",
+          "repeat": 1,
+          "actual": "Compliant",
+          "expected": "Compliant",
+          "seconds": 5.934796800000186,
+          "read_ids": [
+            "holdout-108-0",
+            "holdout-108-1"
+          ],
+          "model_calls": 2,
+          "tool_calls": 2,
+          "error": null
+        }
+      ],
+      "mismatches": []
+    }
+  }
+}
