@@ -39,9 +39,13 @@ def prepare(assessment_id,control_id,filename,raw,evidence_type,origin,observed_
         document=json.loads(text)
         declared_synthetic=isinstance(document,dict) and document.get('protocol')=='control-record-evidence-v1' and document.get('is_synthetic') is True
     raw_hash=hashlib.sha256(raw).hexdigest()
+    from evidence_collectors.located_reader import read_locations
+    locations=read_locations(filename,raw)
+    locations['context']=dict(assessment_id=aid,control_id=control_id,observed_at=observed_at,
+        document_version=None,identity_scope_verified=False)
     payload=dict(source_kind='USER_PROVIDED_WEB_SOURCE',control_id=control_id,file=filename,
         origin=origin,observed_at=observed_at,note=note,content=text,provenance_verified=False,
-        original_sha256=raw_hash,original_preserved=True)
+        original_sha256=raw_hash,original_preserved=True,source_locations=locations)
     content=json.dumps(payload,ensure_ascii=False,sort_keys=True)
     identity=f'{aid}:{control_id}:{evidence_type}:{raw_hash}:{content}'
     return dict(evidence_id='WEB-'+hashlib.sha256(identity.encode()).hexdigest()[:32],

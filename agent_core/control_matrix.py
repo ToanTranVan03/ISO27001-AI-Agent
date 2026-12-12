@@ -79,7 +79,11 @@ def materialize(packet: dict[str,Any]) -> dict[str,Any]:
             grouped.setdefault(row['field'],[]).extend(value)
         elif row['field'] in grouped and grouped[row['field']]!=value:raise ValueError('Dòng hồ sơ mâu thuẫn cùng trường')
         else:grouped[row['field']]=value
-    if packet.get('facts') and packet['facts']!=grouped:raise ValueError('Tóm tắt facts khác dữ liệu dòng gốc')
+    if packet.get('facts') and packet['facts']!=grouped:
+        differences={k:dict(summary_only=sorted(set(v)-set(grouped.get(k,[]))),
+                            detail_only=sorted(set(grouped.get(k,[]))-set(v)))
+                     for k,v in packet['facts'].items() if isinstance(v,list) and isinstance(grouped.get(k),list) and set(v)!=set(grouped[k])}
+        raise ValueError('Tóm tắt facts khác dữ liệu dòng gốc: '+json.dumps(differences,ensure_ascii=False))
     return grouped
 
 
@@ -126,6 +130,7 @@ def evaluate(control_id: str, sources: list[dict[str,Any]], assessment_id: str, 
             try:
                 value=compare(rule,p['facts'],p['policy'],date(p['observed_at']))
                 observations.append(dict(evidence_id=eid,value=value,
+                    problematic_ids=sorted(set(p['facts'][rule['left']])-set((p['policy'] if rule.get('policy') else p['facts'])[rule['right']])) if rule['op']=='subset' else [],
                     fields=[f"facts.{rule['left']}",('policy.' if rule.get('policy') else 'facts.')+rule['right']],
                     left=p['facts'][rule['left']],right=(p['policy'] if rule.get('policy') else p['facts'])[rule['right']]))
             except (KeyError,ValueError,TypeError) as exc:errors.append(str(exc))

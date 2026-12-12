@@ -253,6 +253,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
           <h5>{row.description} · {VERDICT_LABELS[row.conclusion]}</h5>
           <p>{row.rationale}</p><p>Còn thiếu: {row.missing_evidence.join(' · ')||'Không thiếu trường theo hợp đồng hồ sơ'}</p>
           <p>Khắc phục: {row.remediation}</p>
+          {row.observations.some(o=>o.problematic_ids?.length>0)&&<p>Đối tượng chưa đáp ứng: {[...new Set(row.observations.flatMap(o=>o.problematic_ids||[]))].join(' · ')}</p>}
           <details><summary>Mở trường dữ liệu và mã nguồn đối chiếu</summary><pre className="overflow-auto whitespace-pre-wrap">{JSON.stringify(row.observations,null,2)}</pre></details>
           {[...new Set(row.observations.map(o=>o.evidence_id))].map(id=><button key={id} type="button" disabled={busy} onClick={()=>recordOriginal(id)} className="rounded border p-2">Mở nguồn viện dẫn {id}</button>)}
         </article>)}

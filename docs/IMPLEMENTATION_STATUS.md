@@ -559,3 +559,12 @@ A.8.8/A.8.19; không gọi model mới hoặc sửa kết quả lịch sử cho 
 Kiểm chốt **1.024 Python đạt/8 PostgreSQL skip mặc định**, 156/156 nhóm luật/graph/
 A.8.8/A.8.19 và Ruff đạt. PostgreSQL riêng8/8, JavaScript28/28, lint/build và mypy
 dùng kết quả cùng phần mã không đổi; CI kiểm lại đúng SHA của gate.
+
+## Chiều sâu nguồn · 12/12/2026 · IN_PROGRESS
+
+[Reader có tọa độ và đối tượng thiếu](SOURCE_DEPTH_1212.md): nối vào source_intake,
+giữ sheet/ô/trang/dòng/JSON Pointer và SHA, chặn JSON trùng/CSV lỗi, không chạy
+công thức. A.6.3 tổng hợp50/chi tiết47 chỉ đúng ba mã thiếu; React hiển thị mã lỗi.
+Kiểm1028 Python đạt/8 PostgreSQL skip mặc định; nhóm157 bài đạt, lint/build và Ruff
+đạt. Sau thêm context nguồn đã kiểm lại25 bài intake/reader. Đây chưa phải nghiệm
+thu mới56 control bằng Qwen hoặc hoàn tất mapping nghiệp vụ/khắc phục ba nhóm.
