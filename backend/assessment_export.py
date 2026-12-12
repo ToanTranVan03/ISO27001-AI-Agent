@@ -25,12 +25,12 @@ def xlsx(report: dict) -> bytes:
     sheet=book.create_sheet('Từng đối tượng');sheet.append(['Mã đối tượng','Kết luận','Lý do','Nguồn/vị trí/hash','Khắc phục'])
     for row in rows(report):sheet.append([excel_text(v) for v in row])
     criteria=book.create_sheet('Từng tiêu chí');criteria.append(['Mã đối tượng','Chỉ số tiêu chí','Mô tả','Kết luận','Lý do','Số trường không hiển thị'])
-    fields=book.create_sheet('Trường viện dẫn');fields.append(['Mã đối tượng','Chỉ số tiêu chí','Mã nguồn','JSON pointer','Giá trị xem trước','SHA-256 giá trị JSON','Số ký tự'])
+    fields=book.create_sheet('Trường viện dẫn');fields.append(['Mã đối tượng','Chỉ số tiêu chí','Mã nguồn','JSON pointer','Giá trị xem trước','SHA-256 giá trị JSON','Số ký tự','Vị trí reader'])
     for subject in detail.get('subjects',[]):
         for item in subject.get('criterion_results',[]):
             index=item['criterion_index'];descriptions=detail.get('criteria',[]);reasons=subject.get('reasons',[])
             criteria.append([excel_text(subject['subject_id']),index+1,excel_text(descriptions[index].get('description','') if index<len(descriptions) else ''),excel_text(item['conclusion']),excel_text(reasons[index] if index<len(reasons) else ''),item.get('omitted_field_references',0)])
-            for field in item.get('source_fields',[]):fields.append([excel_text(subject['subject_id']),index+1,*[excel_text(field.get(k,'')) for k in ('evidence_id','json_pointer','value_preview','value_sha256','value_characters')]])
+            for field in item.get('source_fields',[]):fields.append([excel_text(subject['subject_id']),index+1,*[excel_text(field.get(k,'')) for k in ('evidence_id','json_pointer','value_preview','value_sha256','value_characters')],excel_text(json.dumps(field.get('reader_location'),ensure_ascii=False))])
     trail=book.create_sheet('Trace')
     for event in report.get('audit_trail',[]):
         # JSON remains the full trace if a single event exceeds the spreadsheet cell limit.

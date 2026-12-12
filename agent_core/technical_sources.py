@@ -63,6 +63,13 @@ def checks(cid,observed,asset,policy,at,document):
     def doc(key):
         phrase=text(policy,key);lines=[' '.join(line.split()).casefold() for line in document.splitlines() if line.strip()]
         if ' '.join(phrase.split()).casefold() not in lines:raise ValueError('Chưa tìm được điều khoản độc lập trong tài liệu: '+key)
+        trace=_FIELD_TRACE.get()
+        if trace is not None:
+            evidence_id,entries=trace['document']
+            for entry in entries:
+                if ' '.join(str(entry.get('value','')).split()).casefold()==' '.join(phrase.split()).casefold():
+                    raw=json.dumps(entry['value'],ensure_ascii=False,sort_keys=True)
+                    trace['used'][(evidence_id,str(entry['location']))]=dict(evidence_id=evidence_id,reader_location=entry['location'],value_preview=raw[:160],value_sha256=sha256(raw.encode()).hexdigest(),value_characters=len(raw))
         return True
     def fresh(path,age):
         when=instant(text(observed,path));seconds=(at-when).total_seconds()
@@ -302,8 +309,10 @@ def evaluate(cid: str,sources: list[dict],assessment_id: str) -> dict | None:
                 if len(functions)!=len(descriptions):raise ValueError('Bộ luật chưa phủ đúng số tiêu chí')
                 for function in functions:
                     index_map=field_index(observed,loaded['configuration_export'][0]['evidence_id'],'/records/'+str(index));field_index(policy,policies[0][0]['evidence_id'],'',index_map)
-                    trace={'index':index_map,'used':{}};token=_FIELD_TRACE.set(trace)
-                    try:values.append('Compliant' if function() else 'Non-Compliant');reasons.append('Đối chiếu trường export và chính sách được viện dẫn; không phải xác thực endpoint ngoài nguồn nộp.')
+                    trace={'index':index_map,'used':{},'document':(loaded['policy_document'][0]['evidence_id'],loaded['policy_document'][1].get('source_locations',{}).get('entries',[]))};token=_FIELD_TRACE.set(trace)
+                    try:
+                        met=function();values.append('Compliant' if met else 'Non-Compliant')
+                        reasons.append(('Trường nguồn đáp ứng: ' if met else 'Trường nguồn không đáp ứng: ')+descriptions[len(values)-1]+'. Xem giá trị và chính sách ở các trường viện dẫn; chưa xác thực endpoint ngoài nguồn nộp.')
                     except (KeyError,ValueError,TypeError,OverflowError) as exc:values.append('Insufficient Evidence');reasons.append(str(exc))
                     finally:_FIELD_TRACE.reset(token)
                     fields=list(trace['used'].values());details.append(dict(criterion_index=len(values)-1,conclusion=values[-1],source_fields=fields[:128],omitted_field_references=max(0,len(fields)-128)))

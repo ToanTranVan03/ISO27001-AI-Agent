@@ -30,6 +30,13 @@ không thay VM ở tiêu chí vá OS; `success` không thay giá trị sau hành
 
 ## Kiểm thử và trạng thái nghiệm thu
 
+Bổ sung sau bản adapter: viện dẫn điều khoản giữ đúng paragraph/table của reader,
+React giữ lý do đáp ứng/không đáp ứng theo tên tiêu chí; Excel có cột Vị trí reader.
+`value_sha256` là hash chuỗi JSON của giá trị được sắp khóa, không phải hash tệp.
+`original_sha256` mới là hash bytes tệp gốc. Nhóm nguồn hiện115 bài, cộng ba bài
+export là118. Bổ sung này không thay nhãn hoặc SHA của lượt model đang chạy;
+hậu kiểm phát lại nguồn sẽ được ghi tách khỏi lượt Qwen.
+
 114 bài nguồn công nghệ gồm 99 bộ đủ/sai/thiếu cho 33 mã và hồi quy thời điểm,
 không áp dụng, tool success nhưng đo sai, hash nghiệm thu sai và lỗi công cụ.
 Ba bài PDF/Excel kiểm Unicode, chống công thức Excel và trường viện dẫn.

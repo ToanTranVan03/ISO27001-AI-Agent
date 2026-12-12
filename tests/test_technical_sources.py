@@ -93,3 +93,11 @@ def test_explicit_scoped_not_applicable_precedes_raw_document_grading(tmp_path,m
     settings=store/AID/'settings';settings.mkdir(parents=True);(settings/'scope56-decisions.json').write_text(json.dumps([dict(control_id='A.8.19',applicable=False,recorded_by='lab-admin',reason='Explicit test exclusion')]))
     state=dict(control_id='A.8.19',assessment_id=AID,collected_evidences=load(folder,'A.8.19'),audit_trail=[])
     assert node_evaluate(state)['compliance_status']=='Not Applicable'
+
+
+def test_document_clause_retains_exact_paragraph_alongside_configuration_fields(tmp_path):
+    folder=tmp_path/'input';create('A.8.21',AID,folder)
+    result=evaluate('A.8.21',load(folder,'A.8.21'),AID)
+    fields=result['subjects'][0]['criterion_results'][0]['source_fields']
+    assert any(f.get('reader_location',{}).get('paragraph') for f in fields)
+    assert all(f['evidence_id'] in result['evidence_ids'] for f in fields)
