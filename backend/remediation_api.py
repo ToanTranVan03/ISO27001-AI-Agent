@@ -536,6 +536,10 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
                 cur.execute('SELECT 1 FROM assessment_members WHERE assessment_id=%s AND user_id=%s',(assessment_id,uid))
                 if not cur.fetchone():raise HTTPException(422,'Người phối hợp không thuộc đợt.')
         control,scope=scope_control(assessment_id,doc['control_id'],user)
+        if req.command=='attach':
+            cur.execute('SELECT metadata FROM enterprise_company WHERE assessment_id=%s',(assessment_id,))
+            campaign=cur.fetchone()
+            control['_synthetic_campaign']=bool(campaign and campaign[0].get('synthetic_dataset') is True)
         if scope['rubric_sha256']!=doc['rubric_sha256']:raise HTTPException(409,'Rubric đã đổi; cần rà phát hiện trên phiên bản mới.')
         if doc.get('software_target') and req.command=='attach':
             observed=read_software_evidence(cur,assessment_id,req.evidence_id,'after')

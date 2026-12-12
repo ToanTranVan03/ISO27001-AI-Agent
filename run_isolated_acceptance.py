@@ -569,10 +569,14 @@ def main():
                 ROOT/'agent_core/training_sources.py',ROOT/'backend/assessment_export.py',
                 ROOT/'scripts/training_source_fixtures.py',ROOT/'scripts/check_training_exports.py',
                 ROOT/'frontend-react/src/AssessmentRunReport.jsx',ROOT/'frontend-react/tests/live-training-sources.spec.js',
-                ROOT/'frontend-react/tests/training-source-repair.js']}}
+                ROOT/'frontend-react/tests/training-source-repair.js',ROOT/'backend/remediation.py',ROOT/'backend/remediation_api.py']}}
         if os.getenv('ISO_REAL_CONTROL_BATCH')=='1':
             report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
                 ROOT/'scripts/run_control_batch.py',ROOT/'scripts/control_batch_snapshot.py',ROOT/'frontend-react/tests/live-control-batch.spec.js']})
+        if os.getenv('ISO_OPERATIONAL_SOURCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'agent_core/operational_sources.py',ROOT/'scripts/a813_source_lab.py',ROOT/'scripts/physical_entry_fixtures.py',
+                ROOT/'backend/remediation.py',ROOT/'backend/remediation_api.py',ROOT/'frontend-react/tests/live-operational-sources.spec.js']})
     if args.remediation_only or args.a88_react_remediation or args.a88_action_benchmark:
         env['ISO_MFA_DEMO_ENABLED']='1'
     if args.a88_action_benchmark:
@@ -653,6 +657,7 @@ def main():
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']
+                if args.record_matrix and env.get('ISO_OPERATIONAL_SOURCE_TRIAL')=='1':specs=['tests/live-operational-sources.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']

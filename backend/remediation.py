@@ -136,11 +136,13 @@ def transition(document,action_id,command,payload,actor,role,control):
         if command=='attach':
             evidence=next((e for e in control['evidence'] if e['evidence_id']==payload.get('evidence_id')),None)
             if not evidence or evidence.get('source_quality',{}).get('usable') is False:raise ValueError('Nguồn không thuộc control hoặc không dùng được.')
-            if not (evidence.get('is_synthetic') is False or (evidence.get('source') or '').startswith('a8-capture://')):
+            synthetic_upload=(control.get('_synthetic_campaign') is True and evidence.get('is_synthetic') is True and (evidence.get('source') or '').startswith('upload-source://'))
+            if not (evidence.get('is_synthetic') is False or synthetic_upload or (evidence.get('source') or '').startswith('a8-capture://')):
                 raise ValueError('Snapshot/preset tự sinh không thay bằng chứng thực hiện; cần nguồn nộp hoặc bản thu lab rõ xuất xứ.')
             baseline={e['evidence_id'] for e in doc['baseline']['evidence']}
             if evidence['evidence_id'] in baseline:raise ValueError('Nguồn này đã có trước khắc phục; cần nguồn sau thực hiện.')
             ref=dict(evidence_id=evidence['evidence_id'],sha256_hash=evidence['sha256_hash'])
+            if synthetic_upload:ref['synthetic_campaign']=True
             if ref not in item['evidence']:item['evidence'].append(ref)
         if command=='submit':
             if item.get('agent_proposal') and (item.get('agent_after') or {}).get('decision')!='REQUEST_REVIEW':

@@ -56,6 +56,17 @@ def test_permissions_dependencies_and_submission_require_actual_new_sources():
     with pytest.raises(ValueError):move(d,aid,'attach',c,'operator','operator',evidence_id='preset')
 
 
+def test_synthetic_upload_attachment_requires_server_confirmed_synthetic_campaign():
+    c,d,aid=case();d=move(d,aid,'approve',c,assignee='operator',due_date='2099-12-31')
+    c['evidence'].append(dict(evidence_id='trial',sha256_hash='test',is_synthetic=True,source='upload-source://A.8.13/restore.txt'))
+    with pytest.raises(ValueError):move(d,aid,'attach',c,'operator','operator',evidence_id='trial')
+    c['_synthetic_campaign']=True
+    result=move(d,aid,'attach',c,'operator','operator',evidence_id='trial')
+    assert result['actions'][0]['evidence'][0]['synthetic_campaign'] is True
+    c['evidence'].append(dict(evidence_id='preset',sha256_hash='test',is_synthetic=True,source='lab://preset'))
+    with pytest.raises(ValueError):move(d,aid,'attach',c,'operator','operator',evidence_id='preset')
+
+
 def test_stale_baseline_and_self_verification_are_rejected_without_mutation():
     c,d,aid=case();original=deepcopy(d);c['review_token']='new'
     with pytest.raises(ValueError):move(d,aid,'approve',c,assignee='operator',due_date='2099-12-31')

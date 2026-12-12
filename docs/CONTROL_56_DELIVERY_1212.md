@@ -1,5 +1,15 @@
 # Bàn giao luật hồ sơ 56 control · 12/12/2026
 
+**Bổ sung sau reader `9f12b9f`:** A.6.3 đã đọc XLSX/CSV gốc cho 50 nhân viên;
+A.7.2 đọc/ghép quyền và nhật ký theo vùng/thời điểm; A.8.13 đối chiếu bytes bản
+sao–khôi phục. Ba chu trình khắc phục có vai trò thử, nguồn mới, đánh giá lại và
+SoA đã chạy; xem [A.6.3](A63_RAW_SOURCE_ACCEPTANCE_1212.md) và
+[hai ca vận hành thử](OPERATIONAL_SOURCE_LOOPS_1212.md).
+[Runner Qwen 56](CONTROL_BATCH_QWEN_1212.md) là kiểm đường chạy hồ sơ cấu trúc:
+56 job hoàn tất/52 trace thường/bốn degraded, khớp smoke55/56. Không thay cột
+"thiếu để kết luận toàn control" bằng số lượt Qwen hoặc coi53 mã khác đã có
+adapter nguồn nghiệp vụ mới.
+
 **Kết quả:** 56/56 mã có profile đối chiếu hồ sơ chạy được trong LangGraph/React; chưa phải 56 control được nghiệm thu toàn nội dung ISO. Bộ luật nghiên cứu so hai tiêu chí trường dữ liệu mỗi mã, tổng 112 phép so. Hồ sơ và chính sách do người dùng cung cấp vẫn cần xác thực/thẩm định.
 
 Nền rà `de89f34`; nền registry `2c7cd98`; tích hợp `53916cb`; runner/CI `2763376`. [Hợp đồng và đường dùng](CONTROL_RECORD_RULES_56.md) · [JSON tổng hợp](control-records-summary-1212.json) · [Registry thực thi](../configs/control_record_rules.json).

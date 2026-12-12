@@ -1,5 +1,16 @@
 # Trạng thái triển khai
 
+## Nguồn A.7.2/A.8.13 và khắc phục · 12/12/2026
+
+PASS trong phạm vi hai phép thử nguồn: quyền/nhật ký CSV mô phỏng và bytes
+khôi phục thật trên container mới cô lập. Bốn job/Qwen thật/12 HTTP 200, hai hành
+động tiêu chí CLOSED bởi vai trò xác minh thử, PDF/Excel/SoA tải và truy được
+vai trò cùng nguồn mới. Nguồn đợt thử giữ cờ mô phỏng; đợt chính không đổi.
+Hồi quy A.6.3 bảy ca + bổ sung đạt trên luồng nhãn mới. [Minh chứng và giới hạn](OPERATIONAL_SOURCE_LOOPS_1212.md).
+Giai đoạn nguồn nghiệp vụ 56 vẫn IN_PROGRESS: ba adapter nguồn riêng mới đã
+nghiệm thu (A.6.3/A.7.2/A.8.13), không dùng kết quả smoke 56 để nhận đã hoàn tất
+53 adapter nguồn còn lại. Các probe/luồng cũ vẫn được theo dõi riêng.
+
 ## Runner Qwen tuần tự có checkpoint · 12/12/2026
 
 PASS cho cơ chế job/resume được kiểm: 56 job kết thúc, 170 HTTP 200, 52 trace

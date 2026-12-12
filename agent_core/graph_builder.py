@@ -115,6 +115,22 @@ def node_collect(state: AgentState):
 def node_evaluate(state: AgentState, rubric_override=None):
     from evidence_collectors import a819_live_reads, a88_live_reads
     from agent_core.control_matrix import evaluate as evaluate_records,TRACE as RECORD_TRACE
+    decision=None
+    if state.get('assessment_id') and rubric_override is None:
+        from uuid import UUID
+        from backend import a8_api
+        try:
+            path=a8_api.STORE/str(UUID(str(state['assessment_id'])))/'settings'/'scope56-decisions.json'
+            if path.exists():
+                decision=next((r for r in reversed(json.loads(path.read_text(encoding='utf-8'))) if r.get('control_id')==state['control_id']),None)
+        except (ValueError,TypeError,OSError):pass
+        if decision and decision.get('applicable') is False:
+            excluded=evaluate_records(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'],decision=decision)
+            if excluded and excluded.get('applicability_decision'):
+                state.update(control_record_report=excluded,compliance_status=excluded['conclusion'],confidence=0.0,
+                    rationale=excluded['scope'],proposed_evidence_ids=[])
+                state['audit_trail'].append(RECORD_TRACE+json.dumps(excluded,ensure_ascii=False))
+                return state
     if state.get('control_id')=='A.6.3' and state.get('assessment_id') and rubric_override is None:
         from agent_core.training_sources import evaluate as evaluate_training
         training=evaluate_training(state.get('collected_evidences',[]),state['assessment_id'])
@@ -124,15 +140,17 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(training,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE TRAINING SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
+    if state.get('control_id') in ('A.7.2','A.8.13') and state.get('assessment_id') and rubric_override is None:
+        from agent_core.operational_sources import physical_entry,backup_restore
+        handler=physical_entry if state['control_id']=='A.7.2' else backup_restore
+        joined=handler(state.get('collected_evidences',[]),state['assessment_id'])
+        if joined is not None:
+            state.update(control_record_report=joined,compliance_status=joined['conclusion'],confidence=0.0,
+                rationale=joined['scope'],proposed_evidence_ids=joined['evidence_ids'])
+            state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
+            state['audit_trail'].append('EVALUATE OPERATIONAL SOURCE JOIN; NO LLM CLASSIFICATION')
+            return state
     if state.get('assessment_id') and rubric_override is None:
-        from uuid import UUID
-        from backend import a8_api
-        decision=None
-        try:
-            path=a8_api.STORE/str(UUID(str(state['assessment_id'])))/'settings'/'scope56-decisions.json'
-            if path.exists():
-                decision=next((r for r in reversed(json.loads(path.read_text(encoding='utf-8'))) if r.get('control_id')==state['control_id']),None)
-        except (ValueError,TypeError,OSError):pass
         report=evaluate_records(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'],decision=decision)
         if report is not None:
             state.update(control_record_report=report,compliance_status=report['conclusion'],confidence=0.0,
@@ -415,7 +433,7 @@ def evaluate_a88_model(state, rubric_version, rows):
 
 def node_verify(state: AgentState):
     report=state.get('control_record_report',{})
-    if report.get('protocol')=='training-source-join-v1':
+    if report.get('protocol') in ('training-source-join-v1','physical-entry-source-join-v1','backup-restore-source-join-v1'):
         from collections import Counter
         subjects=report.get('subjects',[])
         actual=dict(Counter(s['conclusion'] for s in subjects))

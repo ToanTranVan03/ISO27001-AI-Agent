@@ -106,10 +106,13 @@ def store(assessment_id,control_id,user_id,packet,*,origin="USER_PROVIDED_PACKAG
         cur.execute('SELECT workflow_status FROM control_progress WHERE assessment_id=%s AND control_id=%s FOR UPDATE',(assessment_id,control_id))
         row=cur.fetchone()
         if not row or row[0]=='RUNNING':raise ValueError('Control không tồn tại hoặc đang đánh giá.')
+        cur.execute('SELECT metadata FROM enterprise_company WHERE assessment_id=%s',(assessment_id,))
+        company=cur.fetchone()
+        synthetic_campaign=bool(company and company[0].get('synthetic_dataset') is True)
         for item in packet['items']:
             from agent_core.control_matrix import unpack
             record=unpack({'content':item['extracted_text']})
-            synthetic=item.get('is_synthetic') is True or bool(record and record.get('is_synthetic') is True)
+            synthetic=synthetic_campaign or item.get('is_synthetic') is True or bool(record and record.get('is_synthetic') is True)
             cur.execute('''INSERT INTO evidence(evidence_id,control_id,evidence_type,source,extracted_text,sha256_hash,
                 assessment_id,uploaded_by,is_sample,is_synthetic,evidence_origin)
                 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,FALSE,%s,%s)
