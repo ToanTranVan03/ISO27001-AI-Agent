@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -55,11 +56,18 @@ def main():
     if args.create:
         if receipt.exists():
             parser.error('Đã có biên nhận; mở lại không tạo trùng hoặc ghi đè.')
+        trial = ROOT/'work/defense-trials'/uuid4().hex/'receipt.json'
+        trial.parent.mkdir(parents=True, exist_ok=False)
         subprocess.run([sys.executable, '-X', 'utf8', 'run_isolated_acceptance.py', '--execute',
                         '--a88-react-only', '--a88-react-remediation', '--defense-demo',
                         '--keep-a88-draft', '--defense-port', str(PORT), '--headed',
-                        '--output', str(receipt), '--artifact-dir', str(receipt.parent/'browser')],
+                        '--output', str(trial), '--artifact-dir', str(trial.parent/'browser')],
                        cwd=ROOT, check=True)
+        # A failed attempt remains in its own folder and never becomes the
+        # current demo pointer or prevents a later authorized fresh attempt.
+        write_index(trial)
+        receipt.parent.mkdir(parents=True, exist_ok=True)
+        receipt.write_bytes(trial.read_bytes())
     if not receipt.is_file():
         parser.error('Chưa có DB demo tại máy. Chạy scripts/Start-Defense.ps1 -Create; cần Docker/Ollama/PostgreSQL.')
     index = write_index(receipt)

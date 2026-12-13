@@ -52,3 +52,22 @@ def test_a88_does_not_hide_other_indexed_dossier_tools(monkeypatch):
     assert rc.remaining_tools(state) == ['read_configuration']
     state['react_observations'].append({'tool': 'read_configuration', 'source_kind': 'stored_dossier'})
     assert rc.remaining_tools(state) == list(rc.a88_live_reads.COMMANDS)
+
+
+def test_failed_defense_create_keeps_log_without_publishing_current_pointer(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+    from pathlib import Path
+    from scripts import defense_demo
+    monkeypatch.setattr(defense_demo, 'ROOT', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['defense_demo.py', '--create'])
+    def failed(args, **kwargs):
+        output = Path(args[args.index('--output')+1])
+        output.write_text('{"passed":false}', encoding='utf8')
+        raise subprocess.CalledProcessError(1, args)
+    monkeypatch.setattr(subprocess, 'run', failed)
+    with pytest.raises(subprocess.CalledProcessError):
+        defense_demo.main()
+    assert not (tmp_path/'work/defense-current/receipt.json').exists()
+    failures = list((tmp_path/'work/defense-trials').glob('*/receipt.json'))
+    assert len(failures) == 1 and 'false' in failures[0].read_text()
