@@ -19,6 +19,7 @@ import socket
 import subprocess
 from pathlib import Path
 from typing import Any, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -54,6 +55,7 @@ class Target(BaseModel):
     hostname: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9.-]{1,100}$")
     snapshot: str = Field(min_length=1, max_length=160)
     provider: Literal["vmware", "hyperv", "winrm_only"] = "vmware"
+    vm_id: UUID | None = None
     vmx_path: str | None = Field(default=None, min_length=5, max_length=400)
     winrm_host: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:-]{1,100}$")
     winrm_port: int = Field(default=5985, ge=1, le=65535)
@@ -215,15 +217,18 @@ def probe_hyperv(target: Target) -> dict[str, Any]:
                 "-NoProfile",
                 "-NonInteractive",
                 "-Command",
-                f"Get-VM -Name '{target.hostname}' -ErrorAction Stop | "
-                "Select-Object Name,State | ConvertTo-Json -Compress",
+                f"$vm = Get-VM -Name '{target.hostname}' -ErrorAction Stop; "
+                "$snaps = @($vm | Get-VMSnapshot -ErrorAction Stop | "
+                "Select-Object Name,Id,VMId); "
+                "[pscustomobject]@{Name=$vm.Name;Id=[string]$vm.Id;"
+                "State=[string]$vm.State;Snapshots=$snaps} | ConvertTo-Json -Depth 4 -Compress",
             ],
             capture_output=True,
             text=True,
             timeout=15,
             check=False,
         )
-    except OSError as exc:
+    except (OSError, subprocess.SubprocessError) as exc:
         return {
             "provider": "hyperv",
             "available": False,
@@ -246,13 +251,43 @@ def probe_hyperv(target: Target) -> dict[str, Any]:
         info = json.loads(proc.stdout.strip() or "{}")
     except json.JSONDecodeError:
         info = {}
+    if not isinstance(info, dict):
+        info = {}
     state = str(info.get("State", ""))
+    identity = str(info.get("Id", ""))
+    try:
+        actual_id = UUID(identity)
+    except ValueError:
+        actual_id = None
+    identity_matches = (
+        actual_id is not None
+        and str(info.get("Name", "")).casefold() == target.hostname.casefold()
+        and (target.vm_id is None or actual_id == target.vm_id)
+    )
+    snapshots = info.get("Snapshots", [])
+    if isinstance(snapshots, dict):
+        snapshots = [snapshots]
+    if not isinstance(snapshots, list):
+        snapshots = []
+    snapshot_verified = identity_matches and any(
+        isinstance(row, dict) and row.get("Name") == target.snapshot
+        and str(row.get("VMId", "")).casefold() == identity.casefold()
+        and bool(row.get("Id")) for row in snapshots
+    )
+    vm_running = identity_matches and state.casefold() in {"running", "2"}
     return {
         "provider": "hyperv",
         "available": True,
-        "vm_running": state.casefold() in {"running", "2"},
-        "snapshot_verified": False,
-        "error": None if state.casefold() in {"running", "2"} else "VM Hyper-V chưa chạy.",
+        "vm_running": vm_running,
+        "vm_id": identity,
+        "snapshot_verified": snapshot_verified,
+        "snapshots": snapshots,
+        "error": (
+            "Định danh VM Hyper-V không khớp allowlist."
+            if not identity_matches else "VM Hyper-V chưa chạy."
+            if not vm_running else "Chưa thấy checkpoint đúng VM và tên đã đăng ký."
+            if not snapshot_verified else None
+        ),
     }
 
 

@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "network": "isolated",
+  "targets": [{
+    "id": "windows-lab-example",
+    "hostname": "LAB-WIN11-01",
+    "vm_id": "00000000-0000-0000-0000-000000000000",
+    "snapshot": "OPERATOR-MUST-SELECT-EXISTING-CHECKPOINT",
+    "provider": "hyperv",
+    "allowed_user": "lab-test-user"
+  }]
+}

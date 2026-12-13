@@ -99,3 +99,25 @@ dọn là hồ sơ còn hoạt động. Lượt Qwen trước cũng đạt nhưn
 Kiểm tổng giữa lượt: 1.426 Python đạt/8 PostgreSQL skip mặc định; PostgreSQL
 riêng 8/8; JavaScript 36/36, lint/build, Ruff và mypy đạt. Đây là kiểm mã cục bộ,
 không phải nhãn chuyên gia hoặc chứng minh mười nhóm đã được kiểm nghĩa đầy đủ.
+
+## AC11 · checkpoint Hyper-V và ranh giới thực thi
+
+`probe_hyperv` trước đây luôn trả snapshot_verified=false. Nay truy vấn chỉ đọc
+Get-VM + Get-VMSnapshot, so tên VM, GUID (nếu allowlist khai báo), tên checkpoint
+và VMId của checkpoint. JSON hỏng, thiếu ID, checkpoint khác VM, từ chối quyền
+hoặc timeout đều chặn. Không nội suy tên checkpoint vào câu PowerShell; không
+chạy Restore/Checkpoint/Set-VM. 17/17 kiểm thử adapter/biên/optional dependency đạt,
+Ruff và mypy đạt. Đây là kết quả mock, chưa phải đã thấy checkpoint trên host.
+
+Mẫu `configs/lab.hyperv.example.json` mặc định tắt, GUID zero là chỗ thay,
+không phải VM thật. Kiểm cấu hình an toàn từ gốc:
+`python -m compliance_ai.cli lab-check --config configs/lab.hyperv.example.json --read-only`.
+Chỉ chủ lab cung cấp VM/GUID/checkpoint/tài khoản/phạm vi mới dùng `--probe`.
+Hiện không có đích hợp lệ, không probe VM tùy ý, không tạo VM hoặc nâng quyền.
+
+Luồng phê duyệt/idempotency/biên nhận/rollback của `actions.py` vẫn là SIMULATION.
+`lab-plan --dry-run` chỉ kiểm điều kiện, luôn executed=false; có phiếu chuỗi
+không đồng nghĩa phê duyệt có xác thực. Script screen-lock cố định và đọc lại
+đã có, nhưng chưa nối thành executor LAB/khôi phục checkpoint đã nghiệm thu.
+Phần này vẫn cần triển khai/kiểm qua đích VM được duyệt trước mọi thao tác thật;
+không bật execution_mode khác hoặc quảng cáo mock thành LAB. **AC11 BLOCKED**.
