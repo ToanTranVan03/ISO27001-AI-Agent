@@ -1,5 +1,15 @@
 # Trạng thái triển khai
 
+## Phase 12 ? AC11 contract/transport th? ? 13/12/2026 ? IN_PROGRESS
+
+?? b? sung `compliance_ai.ac11`: schema LAB t?ch SIMULATION, ??nh danh
+doanh nghi?p/??t/t?i s?n/VM/checkpoint/SID, baseline v? hash k? ho?ch/script,
+LangGraph ??c?rubric??? xu?t, ph? duy?t t?ch ng??i, ??c m?i v? ph?c h?i.
+Ch? c? transport `MOCK_TEST_ONLY`, kh?ng c? network/PowerShell executor.
+`python -m pytest -q tests/test_ac11_execution.py`: **23/23 ??t**; Ruff/mypy
+module ??t. ??y l? ph?n contract th?, **AC11 v?n BLOCKED**; ch?a c? VM th?t.
+B??c ti?p: API/PostgreSQL/React v? b?o c?o tr?n DB c? l?p, sau ?? b?n giao ?i?u ki?n VM.
+
 ## Phase 11/15 · chốt riêng hành động zlib1g · 13/12/2026 · PASS trong phạm vi một gói
 
 Đã kiểm chỉ đọc API/PostgreSQL/Edge sau reload: kế nhiệm CLOSED, tài khoản verifier lưu accepted lúc17:45:58 và đóng17:46:44; tách tài khoản thực hiện. Hai nguồn + sáu tham chiếu khớp8/8 hash, PDF/Excel/JSON và scope/thời gian khớp DB. [Kết quả và giới hạn](ZLIB1G_CLOSED_1213.md). Không đồng nhất với chuyên gia0/27,0/2; AC vẫn11/15. [AC11 còn thiếu executor LAB/đo lại/phục hồi và VM/quyền](AC11_LO_TRINH_SAU_ZLIB_1213.md). Các trạng thái zlib1g phía dưới là snapshot lịch sử, không phải trạng thái hiện hành.
