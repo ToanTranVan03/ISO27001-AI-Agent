@@ -104,7 +104,12 @@ def remaining_tools(state):
         ) else ("read_configuration",)
     if (a88_live_reads.available(state.get("assessment_id"), state.get("control_id"))
             and any(row.get("source_kind") == "stored_dossier" for row in observed)):
-        tools = tuple(a88_live_reads.COMMANDS)
+        # A first dossier read may cover inventory but not the separately indexed
+        # application baseline. Do not hide unread stored tools after that read.
+        counts = state.get('stored_source_counts', {})
+        unread = tuple(tool for tool in TOOLS if counts.get(tool, 0) > 0
+                       and all(row['tool'] != tool for row in observed))
+        tools = unread or tuple(a88_live_reads.COMMANDS)
         report = state.get("criterion_report")
         if state.get("react_feedback") and report and not any(
             row["criterion_id"] == a88_criteria.PATCH and row["conclusion"] == a88_criteria.MISSING

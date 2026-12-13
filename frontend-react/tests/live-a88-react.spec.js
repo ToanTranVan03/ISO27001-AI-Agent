@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {completeDefenseFlow} from './support/a88-defense-flow.js';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -115,9 +116,16 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     expect(raw.asset_id).toMatch(/^08b11382ce92/);
     expect(Date.parse(raw.observed_at)).toBeGreaterThan(0);
   }
-  if(!packageLab&&resumed){
+  if(!packageLab&&(resumed||remediation)){
     expect(sources.length).toBeGreaterThanOrEqual(1);
     expect(sources.length).toBeLessThanOrEqual(2);
+    if(remediation){
+      // Indexed inventory and the separate application baseline consume real
+      // reads too; do not require two live reads irrespective of that budget.
+      expect(reads).toHaveLength(3);
+      expect(reads.filter(r=>r.source_kind==='stored_dossier')).toHaveLength(2);
+      expect(sources).toHaveLength(1);
+    }
   }else{
     expect(sources).toHaveLength(packageLab?1:2);
   }
@@ -196,9 +204,13 @@ test('React starts the real ReAct job and exports the same report',async({page,r
       expect(exported.ok(),await exported.text()).toBe(true);
       await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,'a88-react-remediation-draft.'+format),await exported.body());
     }
+    let finalState=action.state;
+    if(process.env.ISO_DEFENSE_ACCEPTANCE==='1'){
+      finalState=await completeDefenseFlow({page,request,base,headers,record,assessment,job_id});
+    }
     await writeFile(join(process.env.ISO_ISOLATED_DIRECTORY,'a88-react-remediation-link.json'),JSON.stringify({
       job_id,finding_id:findingId,action_id:action.action_id,baseline_id:baselineId,
-      status:action.state,unauthorized_execution_status:blocked.status(),report_receipt:receipt,
+      status:finalState,unauthorized_execution_status:blocked.status(),report_receipt:receipt,
     },null,2));
   }
 });

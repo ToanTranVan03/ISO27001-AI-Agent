@@ -89,6 +89,14 @@ def isolated_app():
                 def __init__(self,**kwargs):
                     super().__init__(**kwargs,event_hooks={'response':[recorder(directory/'record-matrix-ollama.jsonl')]})
             graph_builder.ollama.Client=RecordedClient
+    if os.environ.get('ISO_DEFENSE_ACCEPTANCE')=='1':
+        from agent_core import graph_builder
+        from scripts.record_model_trace import recorder
+        original_client=graph_builder.ollama.Client
+        class DefenseRecordedClient(original_client):
+            def __init__(self,**kwargs):
+                super().__init__(**kwargs,event_hooks={'response':[recorder(directory/'a88-ollama.jsonl')]})
+        graph_builder.ollama.Client=DefenseRecordedClient
     if os.environ.get('ISO_TEST_A88_NOOP')=='1':
         from functools import partial
         from lab_a8 import software_update_demo
@@ -308,19 +316,29 @@ def verify_restart(env,restart):
         session.close()
 
 
+def archived_a88_baseline():
+    """Read the frozen historical input shipped with source, not private operational DB rows."""
+    import base64
+    from scripts.verify_defense_archives import _ArchiveExtractor, verify_defense_archives
+    from evidence_collectors.a88_live_reads import ASSESSMENT
+    from evidence_collectors.source_intake import prepare
+    if not verify_defense_archives()['passed']:
+        raise ValueError('Defense archive integrity verification failed')
+    parser = _ArchiveExtractor()
+    parser.feed((ROOT/'docs/defense/a88-react-archive.html').read_text(encoding='utf8'))
+    item = json.loads(parser.payload)['a88-frozen-initial-source-1.json']
+    raw = base64.b64decode(item['base64'], validate=True)
+    if sha256(raw).hexdigest() != item['sha256']:
+        raise ValueError('Frozen baseline hash mismatch')
+    source = prepare(ASSESSMENT, 'A.8.8', 'historical-container-baseline.json', raw,
+                     'EVID_TECH_VULN_CONFIG', 'Historical lab input; simulated advisory; not a new measurement')
+    source['is_synthetic'] = True
+    return source, raw
+
+
 def seed_a88_react(source_connection, isolated_url, directory):
     from evidence_collectors.a88_live_reads import ASSESSMENT
-    from hashlib import sha256
-
-    evidence_id='WEB-d755782d3355988b69fce1647d8b5abf'
-    with source_connection.cursor() as cur:
-        cur.execute("""SELECT evidence_type,source,extracted_text,sha256_hash
-                       FROM evidence WHERE assessment_id=%s AND control_id='A.8.8'
-                       AND evidence_id=%s AND is_sample=false""",(ASSESSMENT,evidence_id))
-        row=cur.fetchone()
-    raw=(ROOT/'work/a88-container-inventory-initial-2911.json').read_bytes()
-    if not row or sha256(raw).hexdigest()!=row[3]:
-        raise ValueError('The designated lab baseline is missing or changed.')
+    source, raw = archived_a88_baseline()
     with psycopg.connect(isolated_url) as con, con.cursor() as cur:
         cur.execute('INSERT INTO assessment_campaigns(assessment_id,name) VALUES (%s,%s)',
                     (ASSESSMENT,'A.8.8 · nghiệm thu ReAct cô lập'))
@@ -330,10 +348,12 @@ def seed_a88_react(source_connection, isolated_url, directory):
                        SELECT %s,control_id FROM controls""",(ASSESSMENT,))
         cur.execute("""INSERT INTO evidence(evidence_id,assessment_id,control_id,evidence_type,
                        source,extracted_text,sha256_hash,is_sample,is_synthetic)
-                       VALUES (%s,%s,'A.8.8',%s,%s,%s,%s,false,false)""",(evidence_id,ASSESSMENT,*row))
+                       VALUES (%s,%s,'A.8.8',%s,%s,%s,%s,false,%s)""",
+                    (source['evidence_id'],ASSESSMENT,source['evidence_type'],source['source'],
+                     source['extracted_text'],source['sha256_hash'],source['is_synthetic']))
     archive=directory/'evidence-originals'/ASSESSMENT
     archive.mkdir(parents=True,exist_ok=True)
-    (archive/(row[3]+'.bin')).write_bytes(raw)
+    (archive/(source['sha256_hash']+'.bin')).write_bytes(raw)
 
 
 def prepare_a88_handoff_accounts(env):
@@ -434,7 +454,7 @@ def resume_record_handoff(path):
     serve();return 0
 
 
-def resume_a88_handoff(path):
+def resume_a88_handoff(path, port_override=None):
     path = Path(path).resolve()
     root = (ROOT/'work').resolve()
     if not path.is_relative_to(root):
@@ -448,9 +468,12 @@ def resume_a88_handoff(path):
     name = receipt['database']
     validate_database(name, source['dbname'])
     directory = root/name
-    port = receipt['retained_a88_draft']['port']
+    port = port_override if port_override is not None else receipt['retained_a88_draft']['port']
     if type(port) is not int or not 1024 <= port <= 65535 or not directory.is_dir():
         raise ValueError('Retained storage or port is invalid')
+    # Never terminate another service to reopen a retained disposable database.
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', port))
     database_url = make_conninfo(**{**source, 'dbname':name})
     with psycopg.connect(database_url, options='-c default_transaction_read_only=on') as con:
         draft = receipt['retained_a88_draft']
@@ -504,10 +527,13 @@ def main():
     parser.add_argument('--keep-record-matrix',action='store_true',help='Keep the successful loopback record-matrix trial; Windows DPAPI only')
     parser.add_argument('--a88-action-benchmark', action='store_true', help='Measure approved sample updates in disposable Linux targets')
     parser.add_argument('--verify-job-retry', action='store_true')
+    parser.add_argument('--defense-demo',action='store_true',help='Exercise the real A.8.8 remediation lifecycle with synthetic lab roles')
+    parser.add_argument('--defense-port',type=int,help='Fixed loopback port for the disposable defense demo only')
     parser.add_argument('--keep-a88-draft',action='store_true',help='Keep the successful isolated A.8.8 draft and local server for professional approval')
     parser.add_argument('--resume-training',help='Reopen a retained synthetic interview without recreating data')
     parser.add_argument('--resume-record-matrix',help='Reopen retained source reports without reseeding or model calls')
     parser.add_argument('--resume-a88-draft',help='Serve a retained A.8.8 draft using its isolated receipt from work/')
+    parser.add_argument('--resume-port',type=int,help='Explicit loopback port for reopening a retained A.8.8 demo; never replaces another service')
     parser.add_argument('--headed',action='store_true',help='Show the Playwright browser during acceptance')
     parser.add_argument('--three-control-soa',action='store_true',help='Verify three archived lab controls through the isolated SoA UI')
     parser.add_argument('--a813-soa-revalidation',action='store_true',help='Verify a stale and renewed A.8.13 review through the isolated SoA UI')
@@ -543,10 +569,16 @@ def main():
         return resume_training_handoff(args.resume_training)
     if args.resume_record_matrix:
         return resume_record_handoff(args.resume_record_matrix)
+    if args.resume_port is not None and not args.resume_a88_draft:
+        parser.error('--resume-port requires --resume-a88-draft')
     if args.resume_a88_draft:
-        return resume_a88_handoff(args.resume_a88_draft)
+        return resume_a88_handoff(args.resume_a88_draft,args.resume_port)
     if not args.output:
         parser.error('--output is required')
+    if args.defense_demo and not args.a88_react_remediation:
+        parser.error('--defense-demo requires --a88-react-remediation')
+    if args.defense_port is not None and (not args.defense_demo or not 1024 <= args.defense_port <= 65535):
+        parser.error('--defense-port requires --defense-demo and a port from 1024 to 65535')
     if args.keep_a88_draft and (not args.a88_react_remediation or os.name!='nt'):
         parser.error('--keep-a88-draft requires --a88-react-remediation and Windows DPAPI')
     if args.a88_react_remediation and not args.a88_react_only:
@@ -609,7 +641,7 @@ def main():
     name='iso_acceptance_'+uuid4().hex[:12];validate_database(name,source['dbname'])
     directory=ROOT/'work'/name;directory.mkdir(parents=True,exist_ok=False)
     with socket.socket() as sock:
-        sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+        sock.bind(('127.0.0.1',args.defense_port or 0));port=sock.getsockname()[1]
     env=os.environ.copy();env.update(DATABASE_URL=make_conninfo(**{**source,'dbname':name}),
         INITIAL_ADMIN_USERNAME='release_admin',INITIAL_ADMIN_PASSWORD=secrets.token_urlsafe(24),
         ISO_ASSESSOR_PASSWORD=secrets.token_urlsafe(24),ISO_SOURCE_DBNAME=source['dbname'],
@@ -618,6 +650,14 @@ def main():
     report=dict(protocol='isolated-real-write-acceptance-v1',checked_at=datetime.now(ZoneInfo('Asia/Bangkok')).isoformat(),
         database=name,test_data_only=True,human_assessment=False,professional_approval=False,
         api_mocked=False,passed=False,database_dropped=False,main_table_counts_unchanged=False)
+    if args.defense_demo:
+        files = ('run_isolated_acceptance.py', 'agent_core/react_collection.py',
+                 'frontend-react/tests/live-a88-react.spec.js',
+                 'frontend-react/tests/support/a88-defense-flow.js')
+        report['code_state'] = dict(
+            head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+            sha256={name:sha256((ROOT/name).read_bytes()).hexdigest() for name in files},
+            scope='Local source hashes; historical input is synthetic and current Linux reads are recorded separately')
     if args.record_matrix:
         report['code_state']={'head':subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,text=True,capture_output=True).stdout.strip() or 'NOT_RECORDED_SOURCE_EXPORT',
             'sha256':{str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
@@ -695,6 +735,8 @@ def main():
         env['ISO_ARTIFACT_DIRECTORY'] = str(directory)
     if args.a88_react_remediation:
         env['ISO_TEST_A88_REACT_LINK']='1'
+    if args.defense_demo:
+        env['ISO_DEFENSE_ACCEPTANCE']='1'
     if args.a88_react_only or args.a819_react_only:
         env['ISO_A88_REACT_LIVE_READS']='1' if args.a88_react_only else '0'
         env['ISO_A819_REACT_LIVE_READS']='1' if args.a819_react_only else '0'
@@ -767,8 +809,10 @@ def main():
                 if args.blind_handoff_only:specs=['tests/live-blind-handoff.spec.js']
                 if args.a88_react_only:
                     seed_a88_react(admin,env['DATABASE_URL'],directory)
-                    if args.keep_a88_draft:
+                    if args.keep_a88_draft or args.defense_demo:
                         handoff_accounts=prepare_a88_handoff_accounts(env)
+                        env['ISO_DEFENSE_OPERATOR_PASSWORD']=handoff_accounts['a88_operator']
+                        env['ISO_DEFENSE_VERIFIER_PASSWORD']=handoff_accounts['a88_verifier']
                     restart()
                     specs=['tests/live-a88-react.spec.js']
                 if args.a819_react_only:
@@ -915,7 +959,7 @@ def main():
                 if args.keep_a88_draft and report['passed']:
                     from evidence_collectors.a88_live_reads import ASSESSMENT
                     link=json.loads((directory/'a88-react-remediation-link.json').read_text(encoding='utf-8'))
-                    if link['status']!='PENDING_APPROVAL':
+                    if link['status']!=('REWORK' if args.defense_demo else 'PENDING_APPROVAL'):
                         raise ValueError('Expected a draft awaiting professional approval')
                     seal_a88_handoff_access(directory/'a88-access.dpapi',handoff_accounts)
                     report['retained_a88_draft']={key:link[key] for key in ('job_id','finding_id','action_id','baseline_id','status')}
@@ -945,7 +989,8 @@ def main():
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
                          'record-matrix-56.json','training-source-proof.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
-                         'collection-steps.png','collection-steps.txt',
+                         'collection-steps.png','collection-steps.txt','a88-defense-proof.json','a88-ollama.jsonl',
+                         'a88-defense-final.png','a88-defense-final.json','a88-defense-final.pdf','a88-defense-final.xlsx',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
                          'session-report.json','session-after-reload.png','soa-three-controls.json',
                          'domain-locked-expected.json','people-source-proof.json',
