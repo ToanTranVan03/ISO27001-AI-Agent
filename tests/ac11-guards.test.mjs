@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ac11Reason} from '../frontend-react/src/ac11Guards.js';
+import {ac11Reason,ac11NextStep} from '../frontend-react/src/ac11Guards.js';
 
 const doc={state:'WAITING_APPROVAL',plan:{requested_by:'proposer',operator:'operator',expires_at:'2099-01-01T00:00:00Z'}};
+test('AC11 abnormal outcomes explain next steps without claiming real execution',()=>{
+ assert.match(ac11NextStep({state:'UNKNOWN_OUTCOME'}),/Không thực thi lặp/);
+ assert.match(ac11NextStep({state:'BLOCKED'}),/SID\/profile/);
+ assert.match(ac11NextStep({state:'REWORK'}),/Không xác minh đạt/);
+ assert.match(ac11NextStep({state:'RECOVERY_FAILED'}),/Không tự chạy lặp/);
+ assert.match(ac11Reason('execute',doc,{state:'BLOCKED'},'',false),/chỉ đọc hồ sơ cũ/);
+ assert.match(ac11Reason('execute',{...doc,transport_id:'WINDOWS_PORT_TEST'},{transport_id:'MOCK_TEST_ONLY'},'',false),/Transport đã đổi/);
+ assert.match(ac11Reason('execute',{...doc,state:'BLOCKED',execution:{status:'PRECONDITION_FAILED'}},{user_id:'operator',role:'operator'},'',false),/Đã có biên nhận Bị chặn/);
+});
 test('AC11 requires separate approver and an explanatory note',()=>{
  assert.match(ac11Reason('approve',doc,{user_id:'proposer',role:'consultant'},'Đủ nhận xét rồi',false),/khác người/);
  assert.match(ac11Reason('approve',doc,{user_id:'approver',role:'consultant'},'',false),/10 ký tự/);

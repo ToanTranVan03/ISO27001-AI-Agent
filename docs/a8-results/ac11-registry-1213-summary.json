@@ -1,0 +1,103 @@
+{
+  "protocol": "ac11-windows-port-integration-v2",
+  "actual_lab_execution": false,
+  "ac11_status": "BLOCKED",
+  "passed": true,
+  "started_at": "2026-12-13T12:08:15.249108+00:00",
+  "concurrent_requests_same_result": true,
+  "execution_events": 1,
+  "edge_error_cases_passed": 12,
+  "api_db_json_match": true,
+  "pdf_excel_readable": true,
+  "source_hashes_valid": true,
+  "verification_snapshot_excludes_recovery": true,
+  "base_head": "bf805fa",
+  "python_passed": 1971,
+  "postgres_default_skipped": 8,
+  "postgres_separate_passed": 8,
+  "javascript_passed": 44,
+  "related_tests_passed": 66,
+  "checklist_pass": 11,
+  "expert_ac06": 0,
+  "expert_a88": 0,
+  "driver": "WINDOWS_PORT_TEST",
+  "adapter": "WindowsTransport",
+  "profile_checked": true,
+  "server_owned_registry": true,
+  "real_windows_port_registered": false,
+  "error_cases": [
+    {
+      "fault": "missing_approval",
+      "state": "WAITING_APPROVAL",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "expired",
+      "state": "APPROVED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "vm_id",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "user_sid",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "profile_id",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "checkpoint_id",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "checkpoint_missing",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "script_hash",
+      "state": "BLOCKED",
+      "passed": true,
+      "apply_calls": 0
+    },
+    {
+      "fault": "timeout",
+      "state": "UNKNOWN_OUTCOME",
+      "passed": true,
+      "apply_calls": 1
+    },
+    {
+      "fault": "measurement_failure",
+      "state": "REWORK",
+      "passed": true,
+      "apply_calls": 1
+    },
+    {
+      "fault": "recovery_failure",
+      "state": "RECOVERY_FAILED",
+      "passed": true,
+      "apply_calls": 1
+    },
+    {
+      "fault": "duplicate",
+      "state": "WAITING_VERIFICATION",
+      "passed": true,
+      "apply_calls": 1
+    }
+  ],
+  "source_manifest_sha256": "086fcf14e9e84ae2dedc5af00542d0b4f62f49d4b166ae254fd68803b2ce0b70"
+}

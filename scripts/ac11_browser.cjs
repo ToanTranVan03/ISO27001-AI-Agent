@@ -24,6 +24,39 @@ async function main(){
    const value=await r.json();assert.ok(r.ok,JSON.stringify({status:r.status,value}));return value;
   }
   async function refresh(role){const page=pages[role];await page.reload();const panel=page.locator('#ac11-workspace');await panel.waitFor();await panel.locator('summary').first().click();return panel;}
+  if(process.env.ISO_AC11_TRIAL_CASES){
+   const cases=JSON.parse(process.env.ISO_AC11_TRIAL_CASES),matrix=[];
+   for(const c of cases){
+    const record=()=>pages.operator.locator(`[data-ac11-id="${c.id}"]`);
+    async function act(role,operation,label){
+     const panel=await refresh(role);await panel.getByLabel('Nhận xét AC11',{exact:true}).fill('DỮ LIỆU THỬ: rà lỗi có kiểm soát, không có VM thật.');
+     const response=pages[role].waitForResponse(r=>r.url().endsWith(`/plans/${c.id}/${operation}`)&&r.request().method()==='POST');
+     await panel.locator(`[data-ac11-id="${c.id}"]`).getByRole('button',{name:label,exact:true}).click();
+     const r=await response;assert.ok(r.ok(),await r.text());return r.json();
+    }
+    let doc=(await call('operator')).records.find(d=>d.id===c.id);
+    const body={expected_version:doc.version,plan_hash:doc.plan_hash,note:'Thử gate bị chặn'};
+    if(['missing_approval','expired'].includes(c.fault)){
+     await refresh('operator');assert.equal(await record().getByRole('button',{name:'Thực thi qua transport giả',exact:true}).isDisabled(),true);
+     const r=await fetch(base+`/plans/${c.id}/execute`,{method:'POST',headers:{Authorization:'Bearer '+tokens.operator,'Content-Type':'application/json'},body:JSON.stringify(body)});
+     assert.equal(r.status,409);
+    }else{
+     doc=await act('operator','execute','Thực thi qua transport giả');
+     if(['measurement_failure','recovery_failure'].includes(c.fault))doc=await act('operator','measure','Đọc lại độc lập');
+     if(c.fault==='recovery_failure')doc=await act('approver','recover','Phục hồi thử đã duyệt');
+     if(c.fault==='duplicate')assert.deepEqual(await call('operator',`/plans/${c.id}/execute`,body),doc);
+    }
+    doc=(await call('operator')).records.find(d=>d.id===c.id);assert.equal(doc.state,c.expected);
+    await refresh('operator');await record().getByRole('heading').waitFor();
+    assert.match(await record().innerText(),/Bước tiếp theo:/);
+    await record().screenshot({path:path.join(out,`case-${c.fault}.png`)});
+    matrix.push({id:c.id,fault:c.fault,state:doc.state,passed:true,actual_lab_execution:doc.actual_lab_execution,
+      apply_calls:doc.transport_snapshot.calls?.filter(x=>x==='apply').length||0,
+      trace_operations:doc.transport_trace.map(e=>e.operation)});
+   }
+   await fs.writeFile(path.join(out,'error-matrix.json'),JSON.stringify(matrix,null,2));
+   return;
+  }
   const operator=(await call('operator')).user_id;
   let panel=pages.proposer.locator('#ac11-workspace');
   await panel.getByLabel('Người thực hiện AC11',{exact:true}).selectOption(operator);

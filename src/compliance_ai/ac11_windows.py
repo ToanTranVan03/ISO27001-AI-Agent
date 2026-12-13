@@ -34,7 +34,7 @@ class WindowsPort(Protocol):
 
 
 class WindowsTransport:
-    """Only fixed typed operations; API currently does not construct this adapter."""
+    """Fixed typed operations; registry may inject a test port, never a default real port."""
 
     def __init__(
         self,
@@ -49,6 +49,7 @@ class WindowsTransport:
         self.port = port
         self.enabled = enabled
         self.provenance = port.provenance if port else "UNAVAILABLE"
+        self.events: list[dict[str, object]] = []
 
     def _port(self, binding: Binding) -> WindowsPort:
         if not self.enabled or self.port is None:
@@ -59,7 +60,16 @@ class WindowsTransport:
 
     def read(self, binding: Binding) -> Observation:
         port = self._port(binding)
-        observation = port.read_screen_lock(binding)
+        observation = Observation.model_validate(port.read_screen_lock(binding).model_dump())
+        self.events.append(
+            {
+                "operation": "read_screen_lock",
+                "binding_matches": observation.binding == self.binding,
+                "checkpoint_valid": observation.checkpoint_valid,
+                "source": observation.source,
+                "observed_at": observation.observed_at.isoformat(),
+            }
+        )
         if (
             observation.binding != self.binding
             or not observation.checkpoint_valid
@@ -82,7 +92,23 @@ class WindowsTransport:
         before = self.read(plan.binding)
         if before.seconds != plan.before.seconds or before.revision != plan.before.revision:
             raise ValueError("Baseline thay đổi trước WhatIf; không thực thi.")
-        preview = port.what_if(plan)
+        preview = DryRun.model_validate(port.what_if(plan).model_dump())
+        self.events.append(
+            {
+                "operation": "what_if",
+                "plan_hash": preview.plan_hash,
+                "script_sha256": preview.script_sha256,
+                "target_seconds": preview.target_seconds,
+                "what_if": preview.what_if,
+                "changes_only_timeout": preview.changes_only_timeout,
+                "accepted": (
+                    preview.binding == plan.binding
+                    and preview.plan_hash == digest(plan)
+                    and preview.script_sha256 == self.script_sha256
+                    and preview.target_seconds == plan.target_seconds
+                ),
+            }
+        )
         if (
             preview.binding != plan.binding
             or preview.plan_hash != digest(plan)
@@ -94,9 +120,18 @@ class WindowsTransport:
         current = self.read(plan.binding)
         if current.seconds != before.seconds or current.revision != before.revision:
             raise ValueError("Baseline đổi trong lúc WhatIf; cần kế hoạch mới.")
+        self._plan(plan)  # Recheck expiry after WhatIf, immediately before dispatch.
+        self.events.append({"operation": "set_timeout", "plan_hash": digest(plan)})
         return port.set_timeout(plan)
 
     def recover(self, plan: Plan) -> bool:
         port = self._plan(plan)
         self.read(plan.binding)  # The VM/checkpoint/user still must match.
+        self.events.append(
+            {
+                "operation": "restore_checkpoint",
+                "vm_id": str(plan.binding.vm_id),
+                "checkpoint_id": str(plan.binding.checkpoint_id),
+            }
+        )
         return port.restore_checkpoint(plan.binding)

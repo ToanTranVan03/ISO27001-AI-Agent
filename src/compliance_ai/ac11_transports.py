@@ -1,0 +1,84 @@
+"""Server-owned transport registry. No request-selected drivers or dynamic imports."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
+
+from compliance_ai.ac11 import Binding, MockTransport, Observation, Transport, digest
+from compliance_ai.ac11_windows import WindowsTransport
+
+
+@dataclass
+class Session:
+    transport: Transport
+    snapshot: Callable[[], dict[str, Any]]
+    audit: Callable[[], list[dict[str, Any]]]
+
+
+Factory = Callable[[Binding, Observation, str, dict[str, Any]], Session]
+
+
+def mock_factory(
+    binding: Binding, initial: Observation, script_hash: str, snapshot: dict[str, Any]
+) -> Session:
+    current = Observation.model_validate(snapshot.get("current", initial.model_dump(mode="json")))
+    transport = MockTransport(current)
+    return Session(
+        transport,
+        lambda: {"current": transport.current.model_dump(mode="json")},
+        lambda: [{"operation": op, "adapter": "MockTransport"} for op in transport.calls],
+    )
+
+
+class Registry:
+    def __init__(self) -> None:
+        self._factories: dict[str, Factory] = {"MOCK_TEST_ONLY": mock_factory}
+
+    def register_windows_test_port(self, factory: Factory, *, isolated: bool = False) -> None:
+        if not isolated:
+            raise ValueError("Chỉ được tiêm WindowsPort thử trong môi trường kiểm thử cô lập.")
+        if "WINDOWS_PORT_TEST" in self._factories:
+            raise ValueError("Transport đã đăng ký; không thay factory đang dùng.")
+        self._factories["WINDOWS_PORT_TEST"] = factory
+
+    def available(self, name: str) -> bool:
+        return name in self._factories
+
+    def resolve(
+        self,
+        name: str,
+        binding: Binding,
+        initial: Observation,
+        script_hash: str,
+        snapshot: dict[str, Any] | None = None,
+    ) -> Session:
+        factory = self._factories.get(name)
+        if factory is None:
+            raise ValueError("BLOCKED: transport chưa đăng ký; không fallback sang mock.")
+        if name == "WINDOWS_PORT_TEST" and not binding.profile_id:
+            raise ValueError("Thiếu profile được allowlist cùng user SID.")
+        session = factory(binding, initial, script_hash, snapshot or {})
+        if name == "WINDOWS_PORT_TEST" and (
+            not isinstance(session.transport, WindowsTransport)
+            or not session.transport.enabled
+            or session.transport.port is None
+        ):
+            raise ValueError(
+                "Chưa có WindowsTransport/port được tiêm hợp lệ; không dùng Mock thay thế."
+            )
+        if session.transport.provenance != "MOCK_TEST_ONLY":
+            raise ValueError("Port kiểm thử không được khai nguồn WINRM hoặc thực thi VM thật.")
+        return session
+
+    @staticmethod
+    def config_hash(name: str, binding: Binding, script_hash: str) -> str:
+        return digest(
+            {
+                "transport_id": name,
+                "binding": binding.model_dump(mode="json"),
+                "script_sha256": script_hash,
+                "policy_version": "research-screen-lock-v1",
+            }
+        )

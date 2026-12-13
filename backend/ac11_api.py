@@ -1,4 +1,4 @@
-"""Campaign-scoped AC11 workbench in the main application; mock transport only."""
+"""Campaign-scoped AC11 registry integration; no real Windows driver is registered."""
 from datetime import UTC, datetime
 import hashlib
 from pathlib import Path
@@ -15,23 +15,38 @@ from backend.database import get_connection
 from backend.team_api import require_user, require_campaign
 from backend.remediation_api import membership
 from compliance_ai import ac11 as engine
+from compliance_ai.ac11_transports import Registry
 
 router = APIRouter(prefix='/api/assessments/{assessment_id}/ac11', tags=['AC11 controlled lab'])
 SCRIPT = Path(__file__).resolve().parents[1] / 'lab/Set-ScreenLockTimeout.ps1'
+TRANSPORTS = Registry()
+
+
+def get_registry():
+    return TRANSPORTS
 
 
 def script_hash():
     return hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
 
 
-def mock_enabled(aid):
-    return os.getenv('ISO_AC11_TRANSPORT') == 'MOCK_TEST_ONLY' and str(aid) in {
-        item.strip() for item in os.getenv('ISO_AC11_MOCK_ASSESSMENTS', '').split(',') if item.strip()}
+def transport_status(aid, registry):
+    name = os.getenv('ISO_AC11_TRANSPORT', 'BLOCKED')
+    allowed = {item.strip() for item in os.getenv('ISO_AC11_TEST_ASSESSMENTS',
+        os.getenv('ISO_AC11_MOCK_ASSESSMENTS', '')).split(',') if item.strip()}
+    reasons = []
+    if str(aid) not in allowed: reasons.append('Đợt chưa có trong allowlist transport thử phía server.')
+    if not registry.available(name): reasons.append('Transport chưa đăng ký; không có kết nối Windows thật, không fallback.')
+    if name == 'WINDOWS_PORT_TEST' and not (os.getenv('ISO_AC11_DISPOSABLE') == '1'
+            and os.getenv('ISO_ISOLATED_TEST') == '1'):
+        reasons.append('WindowsPort thử chỉ chạy trên DB cô lập qua runner AC11.')
+    return name, reasons
 
 
-def require_mock(aid):
-    if not mock_enabled(aid):
-        raise HTTPException(409, 'BLOCKED: chưa bật transport thử và allowlist đợt riêng; không có thực thi VM thật.')
+def require_transport(aid, registry):
+    name, reasons = transport_status(aid, registry)
+    if reasons: raise HTTPException(409, 'BLOCKED: '+' '.join(reasons))
+    return name
 
 
 def initialize():
@@ -46,7 +61,8 @@ def initialize():
 def fixture(aid):
     binding = engine.Binding(company_id=aid, assessment_id=aid,
         asset_id=uuid5(aid, 'mock-windows-client'), vm_id=uuid5(aid, 'mock-vm'),
-        checkpoint_id=uuid5(aid, 'mock-checkpoint'), user_sid='S-1-5-21-10-20-30-1001')
+        checkpoint_id=uuid5(aid, 'mock-checkpoint'), user_sid='S-1-5-21-10-20-30-1001',
+        profile_id='lab-profile-1001')
     return engine.Observation(binding=binding, observed_at=datetime.now(UTC), seconds=900,
                               checkpoint_valid=True, source='MOCK_TEST_ONLY', revision=1)
 
@@ -68,11 +84,19 @@ class Command(Input):
 
 
 @router.get('')
-def board(assessment_id: UUID, user=Depends(require_user)):
+def board(assessment_id: UUID, user=Depends(require_user), registry=Depends(get_registry)):
     require_campaign(assessment_id, user)
     role = membership(assessment_id, user)
-    if not mock_enabled(assessment_id):
-        return {**engine.unavailable(), 'records': [], 'role': role, 'user_id': str(user['user_id'])}
+    name, reasons = transport_status(assessment_id, registry)
+    if reasons:
+        with get_connection() as con:
+            table = con.execute("SELECT to_regclass('public.ac11_trials')").fetchone()
+            rows = con.execute('SELECT document FROM ac11_trials WHERE assessment_id=%s',
+                               (assessment_id,)).fetchall() if table and table[0] else []
+        return {**engine.unavailable(), 'records': [row[0] for row in rows if role!='operator'
+                or row[0]['plan']['operator']==str(user['user_id'])], 'role': role, 'user_id': str(user['user_id']),
+                'transport_id': name, 'reasons': reasons,
+                'next_step': 'Dùng runner AC11 với DB thử; VM thật cần chủ lab cấp đích/quyền/phê duyệt và port được nghiệm thu.'}
     with get_connection() as con:
         rows = con.execute('SELECT document FROM ac11_trials WHERE assessment_id=%s ORDER BY id',
                            (assessment_id,)).fetchall()
@@ -81,7 +105,9 @@ def board(assessment_id: UUID, user=Depends(require_user)):
             FROM assessment_members m JOIN team_users u ON u.user_id=m.user_id
             LEFT JOIN remediation_roles r ON r.assessment_id=m.assessment_id AND r.user_id=m.user_id
             WHERE m.assessment_id=%s''', (assessment_id,)).fetchall()
-    return {'state': 'MOCK_TEST_ONLY', 'actual_lab_execution': False, 'ac11_status': 'BLOCKED',
+    return {'state': 'MOCK_TEST_ONLY', 'transport_id': name,
+            'transport_config_sha256': registry.config_hash(name,fixture(assessment_id).binding,script_hash()),
+            'actual_lab_execution': False, 'ac11_status': 'BLOCKED',
             'records': [row[0] for row in rows if role != 'operator'
                         or row[0]['plan']['operator'] == str(user['user_id'])],
             'role': role, 'user_id': str(user['user_id']),
@@ -90,9 +116,9 @@ def board(assessment_id: UUID, user=Depends(require_user)):
 
 
 @router.post('/plans', status_code=201)
-def proposal(assessment_id: UUID, req: Proposal, user=Depends(require_user)):
+def proposal(assessment_id: UUID, req: Proposal, user=Depends(require_user), registry=Depends(get_registry)):
     require_campaign(assessment_id, user)
-    require_mock(assessment_id)
+    name = require_transport(assessment_id, registry)
     if membership(assessment_id, user) != 'consultant':
         raise HTTPException(403, 'Chỉ tư vấn đề xuất kế hoạch.')
     with get_connection() as con:
@@ -110,18 +136,23 @@ def proposal(assessment_id: UUID, req: Proposal, user=Depends(require_user)):
             raise HTTPException(422, 'Chọn người thực hiện thuộc đúng đợt và vai trò operator.')
         before = fixture(assessment_id)
         try:
+            session = registry.resolve(name, before.binding, before, script_hash())
             doc = engine.propose(before.binding, UUID(str(user['user_id'])), req.operator,
                                  req.target_seconds, 'research-screen-lock-v1', script_hash(),
-                                 engine.MockTransport(before))
+                                 session.transport)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        doc['mock_current'] = before.model_dump(mode='json')
+        doc['transport_id'] = name
+        doc['transport_config_sha256'] = registry.config_hash(name, before.binding, script_hash())
+        capture_session(doc, session)
         con.execute('INSERT INTO ac11_trials VALUES(%s,%s,%s,%s)',
                     (assessment_id, doc['id'], req.request_key, Jsonb(doc)))
     return doc
 
 
 def load(con, aid, identifier):
+    table=con.execute("SELECT to_regclass('public.ac11_trials')").fetchone()
+    if not table or not table[0]:raise HTTPException(404,'Chưa có hồ sơ AC11 trong đợt.')
     row = con.execute('SELECT document FROM ac11_trials WHERE assessment_id=%s AND id=%s FOR UPDATE',
                       (aid, identifier)).fetchone()
     if not row:
@@ -134,12 +165,32 @@ def save(con, aid, doc):
                 (Jsonb(doc), aid, doc['id']))
 
 
+def capture_session(doc, session):
+    doc['transport_snapshot'] = session.snapshot()
+    doc['mock_current'] = doc['transport_snapshot']['current']  # Readable legacy test artifact.
+    doc.setdefault('transport_trace', []).extend(session.audit())
+
+
+def resolve_session(registry, name, assessment_id, doc, plan):
+    binding = fixture(assessment_id).binding
+    registered = doc.get('transport_id', 'MOCK_TEST_ONLY')
+    if registered == 'MOCK_TEST_ONLY' and not doc.get('transport_id'):
+        binding = binding.model_copy(update={'profile_id': None}) if not plan.binding.profile_id else binding
+    if plan.binding != binding or registered != name:
+        raise ValueError('Định danh hoặc transport phía server đã đổi; không đổi adapter của kế hoạch cũ.')
+    config_hash = registry.config_hash(name, binding, script_hash())
+    if doc.get('transport_config_sha256', config_hash if not doc.get('transport_id') else None) != config_hash:
+        raise ValueError('Cấu hình transport đã đổi; phải rà kế hoạch mới.')
+    return registry.resolve(name, binding, plan.before, script_hash(),
+        doc.get('transport_snapshot') or {'current': doc['mock_current']})
+
+
 @router.post('/plans/{identifier}/{command}')
 def transition(assessment_id: UUID, identifier: UUID,
                command: Literal['approve','execute','measure','verify','recover'],
-               req: Command, user=Depends(require_user)):
+               req: Command, user=Depends(require_user), registry=Depends(get_registry)):
     require_campaign(assessment_id, user)
-    require_mock(assessment_id)
+    name = require_transport(assessment_id, registry)
     role = membership(assessment_id, user)
     actor = UUID(str(user['user_id']))
     with get_connection() as con:
@@ -162,7 +213,8 @@ def transition(assessment_id: UUID, identifier: UUID,
                     return doc
                 if req.expected_version != doc['version']:
                     raise ValueError('Hồ sơ đã đổi; tải lại trước khi thao tác.')
-                transport = engine.MockTransport(engine.Observation.model_validate(doc['mock_current']))
+                session = resolve_session(registry, name, assessment_id, doc, plan)
+                transport = session.transport
                 if command in ('execute','recover'):
                     claim = command + '_claimed'
                     if doc.get(claim):
@@ -186,7 +238,7 @@ def transition(assessment_id: UUID, identifier: UUID,
                 elif command == 'measure': engine.measure(doc, actor, transport)
                 elif command == 'verify': engine.verify(doc, actor, role, req.note)
                 else: engine.recover(doc, actor, transport)
-                doc['mock_current'] = transport.current.model_dump(mode='json')
+                capture_session(doc, session)
                 save(con, assessment_id, doc)
             except ValueError as exc:
                 raise HTTPException(409, str(exc)) from exc
@@ -197,9 +249,9 @@ def transition(assessment_id: UUID, identifier: UUID,
 
 @router.get('/plans/{identifier}/report.{extension}')
 def export(assessment_id: UUID, identifier: UUID, extension: Literal['json','pdf','xlsx'],
-           user=Depends(require_user)):
+           user=Depends(require_user), registry=Depends(get_registry)):
     require_campaign(assessment_id, user)
-    require_mock(assessment_id)
+    # Historical exports remain readable even when a driver is disabled/unregistered.
     with get_connection() as con:
         doc = load(con, assessment_id, identifier)
     if membership(assessment_id, user) == 'operator' and doc['plan']['operator'] != str(user['user_id']):

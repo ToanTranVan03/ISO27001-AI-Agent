@@ -22,6 +22,10 @@ class Binding(Contract):
     vm_id: UUID
     checkpoint_id: UUID
     user_sid: str = Field(pattern=r"^S-1-5-21-\d+-\d+-\d+-\d+$")
+    # Omit absent legacy fields so pre-existing plan/source hashes remain unchanged.
+    profile_id: str | None = Field(
+        default=None, pattern=r"^[A-Za-z0-9_.-]{3,80}$", exclude_if=lambda value: value is None
+    )
 
 
 class Observation(Contract):
@@ -329,6 +333,12 @@ def execute(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
     except (TimeoutError, ConnectionError):
         doc["state"] = "UNKNOWN_OUTCOME"
         doc["execution"]["status"] = "UNKNOWN_OUTCOME"
+    except (ValueError, PermissionError):
+        doc["state"] = "BLOCKED"
+        doc["execution"].update(
+            status="PRECONDITION_FAILED",
+            reason="Port từ chối định danh/profile/checkpoint, WhatIf hoặc script; không áp dụng.",
+        )
     doc["execution"]["finished_at"] = datetime.now(UTC).isoformat()
     _event(
         doc,
@@ -368,6 +378,12 @@ def measure(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
             "reason": "Không đọc được nguồn sau; chưa đủ bằng chứng.",
         }
         doc["state"] = "UNKNOWN_OUTCOME"
+    except (ValueError, PermissionError):
+        doc["measurement"] = {
+            "met": False,
+            "reason": "Nguồn sau bị từ chối: sai định danh/profile/checkpoint hoặc không hợp lệ.",
+        }
+        doc["state"] = "REWORK"
     _event(doc, actor, "INDEPENDENT_READ", doc["measurement"]["reason"])
 
 

@@ -4,6 +4,12 @@ Tài liệu chuẩn bị; **chưa có ca Windows VM thật được nghiệm thu
 hiện lệnh thay đổi trên host, không dùng Docker làm bằng chứng VM/AD/GPO.
 [Kết quả phần mềm trước VM](AC11_KIEM_THU_TRUOC_VM_1213.md).
 
+**Cập nhật phần mềm v2:** API đã dùng registry phía server và đi xuyên suốt qua
+WindowsTransport với WindowsPort giả được tiêm trên DB thử. Đã kiểm12 ca lỗi
+trên Edge. Chưa có concrete WinRM/Hyper-V port thật được đăng ký; phải hoàn
+thiện bridge hệ điều hành và kiểm trên đúng VM/SID/profile trước khi thực thi.
+Không coi thay biến transport sang WINRM là đã có provider; driver lạ bị chặn.
+
 ## Điều kiện môi trường
 
 - Một Windows client thử riêng được cấp quyền sử dụng; ưu tiên hypervisor đã

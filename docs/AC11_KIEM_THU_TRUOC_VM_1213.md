@@ -1,5 +1,61 @@
 # AC11 · bàn giao kỹ thuật trước VM · 13/12/2026
 
+## Cập nhật registry và WindowsPort thử · bản v2
+
+Nền `bf805fa`. Đã bỏ phụ thuộc trực tiếp vào MockTransport trong API. Registry
+[ac11_transports.py](../src/compliance_ai/ac11_transports.py) chọn factory từ cấu
+hình phía server, không nhận tên driver/lệnh/VM/profile từ request. Hai đăng ký
+thử: `MOCK_TEST_ONLY` giữ tương thích cũ; `WINDOWS_PORT_TEST` bắt buộc có
+WindowsTransport thật trong code, có port giả được tiêm và namespace DB cô lập.
+Driver không đăng ký, port thiếu/tắt hoặc provenance khai WINRM trong phép thử
+đều BLOCKED; không fallback. Không đăng ký concrete port Windows thật ở bản này.
+
+`transport_id` và hash cấu hình được khóa vào hồ sơ cùng binding/script/policy.
+Khi cấu hình phía server đổi, backend từ chối thao tác và React khóa nút có lý do.
+Hồ sơ cũ vẫn đọc/xuất được khi driver tắt; không sửa hash/lịch sử. `profile_id`
+mới được kiểm cùng asset/VM GUID/SID/checkpoint; trường vắng trong bản cũ không
+bị thêm vào canonical hash. Trạng thái lỗi có hướng dẫn bước tiếp theo bằng tiếng Việt.
+
+Đường đã kiểm: **React → API → LangGraph → registry → WindowsTransport →
+WindowsPort giả → ledger PostgreSQL → đọc lại/xác minh/phục hồi → PDF/Excel/JSON**.
+Port giả dùng cùng nguồn MOCK_TEST_ONLY; WhatIf là thao tác thử qua port, không
+phải chạy PowerShell trên Windows. Không có lời gọi Qwen mới ở luồng AC11.
+
+| Nhóm kiểm mới | Kết quả và phạm vi |
+| --- | --- |
+| Chu trình hợp lệ |900→300→900 giây; có WhatIf, đúng một apply, nguồn mới và xác minh theo vai trò thử |
+| Thiếu duyệt/hết hạn | Nút bị khóa; request cưỡng bức vẫn409, apply0; hồ sơ giữ trạng thái lịch sử |
+| VM GUID/SID/profile/checkpoint sai | BLOCKED trước apply; lưu trace lý do kiểm định danh |
+| Thiếu checkpoint/WhatIf sai hash script | BLOCKED, apply0 |
+| Timeout | UNKNOWN_OUTCOME; không chạy lại mù |
+| Đo lại chưa đạt | REWORK; không suy công cụ thành công thành tuân thủ |
+| Phục hồi thất bại | RECOVERY_FAILED, không ghi đã phục hồi |
+| Gửi trùng/đồng thời | Một apply, cùng kết quả; UI khóa thao tác lặp |
+| Edge/PostgreSQL |12/12 ca lỗi kiểm qua API và UI, reload và so trạng thái DB; ca hợp lệ tải ba định dạng |
+| Unit/API/port và xuất |66/66 đạt; gồm tương thích hash bản cũ, driver không đăng ký, cấu hình đổi và xuất lịch sử khi bị chặn |
+| Hồi quy |1.971 Python đạt/8 PGskip mặc định; PostgreSQL riêng8/8, JavaScript44/44; lint/build/Ruff/mypy và archive hợp lệ |
+
+Ca hết hạn và các fault do runner chuẩn bị **trong DB dùng một lần**, không có
+endpoint cho người dùng truyền fault hay thay hash/timestamp. Đây là fixture
+kiểm thử, không phải bằng chứng VM hoặc phê duyệt của người thật. Các report,
+ảnh và manifest source của từng lần chạy giữ trong `work/ac11-registry-*/trial`.
+[Tóm tắt v2 đã lọc](a8-results/ac11-registry-1213-summary.json).
+
+Cách chạy từ root vẫn là lệnh `check_disposable.py ac11` bên dưới; runner hiện
+đăng ký port thử trong factory có kiểm DB loopback `compliance_ai_test`, với
+`ISO_AC11_DISPOSABLE=1`, `ISO_ISOLATED_TEST=1`, transport `WINDOWS_PORT_TEST` và
+allowlist `ISO_AC11_TEST_ASSESSMENTS`. Chỉ sửa biến môi trường trên đợt vận hành
+không tự tạo port hoặc cho phép Windows thực thi. Không dùng credentials Windows thật.
+
+**Còn thiếu trong source để chạy thật:** concrete WindowsPort liên kết các thao
+tác cố định với WinRM/Hyper-V, đọc đúng SID/profile/effective policy, xác minh
+checkpoint và phục hồi thực tế; đăng ký nó theo allowlist/capability/phê duyệt
+thật. Registry, luồng API/React, gate và reports đã đi xuyên suốt với fake port,
+nhưng điều này không chứng minh provider hệ điều hành hoặc hành vi VM thật.
+AC11 vẫn BLOCKED, checklist11/15 và bảy công việc tuần9 không đổi.
+
+Các mục1–5 dưới đây giữ kết quả **bàn giao trước registry v2 tại bf805fa**.
+
 **AC11 vẫn BLOCKED; checklist 11/15 PASS.** Đã triển khai và nghiệm thu đường
 ứng dụng với transport giả, không kết nối WinRM/Hyper-V hoặc thay đổi Windows.
 Đây là bước chuẩn bị cho §11/Phase12/AC11 của [đặc tả](../CODEX_BUILD_SPEC.md),

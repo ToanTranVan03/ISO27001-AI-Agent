@@ -9,6 +9,8 @@ def remediation_view(doc):
     evidence = [dict(evidence_id=e['evidence_id'], sha256_hash=e['sha256']) for e in doc['evidence']]
     detail = '\n'.join([
         'DỮ LIỆU THỬ · transport MOCK_TEST_ONLY · không kết nối hoặc thay đổi VM thật.',
+        'Đăng ký transport phía server: '+doc.get('transport_id','MOCK_TEST_ONLY (hồ sơ cũ)'),
+        'Hash cấu hình transport: '+doc.get('transport_config_sha256','Hồ sơ cũ chưa ghi'),
         'Baseline nghiên cứu: '+plan['policy_version']+'; không phải ngưỡng ISO.',
         f"Trước: {plan['before']['seconds']} giây; mục tiêu đã duyệt: {plan['target_seconds']} giây.",
         'Hết hạn phê duyệt: '+plan['expires_at'],
@@ -22,6 +24,8 @@ def remediation_view(doc):
           f" | revision {e['payload']['revision']} | SHA-256 {e['sha256']}" for e in doc['evidence']],
         '\nLịch sử (vai trò thử, không phải quyết định cá nhân thật):',
         *[f"{e['at']} | {e['event']} | {e['actor']} | {e['reason']}" for e in doc['history']],
+        '\nDấu vết adapter (WhatIf trong port giả, không chạy PowerShell thật):',
+        *[json.dumps(e,ensure_ascii=False) for e in doc.get('transport_trace',[])],
     ])
     action = dict(action_id=doc['id'],title='AC11 · DỮ LIỆU THỬ · không thực thi VM thật',
         state=doc['state'],steps=detail,acceptance='Đọc mới cùng VM/user/checkpoint; không tính mock là AC11 PASS.',

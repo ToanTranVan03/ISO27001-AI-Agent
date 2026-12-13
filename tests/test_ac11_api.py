@@ -56,7 +56,9 @@ def test_default_blocked_and_wrong_campaign(trial,monkeypatch):
     assert client.get(f'/api/assessments/{uuid4()}/ac11').status_code==403
 
 
-def test_api_complete_workflow_and_tenant_guards(trial):
+@pytest.mark.parametrize('driver',['MOCK_TEST_ONLY','WINDOWS_PORT_TEST'])
+def test_api_complete_workflow_and_tenant_guards(trial,monkeypatch,driver):
+    if driver=='WINDOWS_PORT_TEST': enable_windows(trial,monkeypatch)
     client,aid,actor,documents,proposer,operator,approver,verifier=trial
     base=f'/api/assessments/{aid}/ac11'
     response=client.post(base+'/plans',json={'operator':str(operator),'request_key':'trial-key-123'})
@@ -84,6 +86,9 @@ def test_api_complete_workflow_and_tenant_guards(trial):
     assert client.get(base.replace(str(aid),str(uuid4()))+f'/plans/{identifier}/report.json').status_code==403
     assert client.get(base+f'/plans/{uuid4()}/report.json').status_code==404
     assert len([e for e in raw['history'] if e['event']=='EXECUTE'])==1
+    if driver=='WINDOWS_PORT_TEST':
+        assert raw['transport_id']==driver
+        assert {'what_if','set_timeout','restore_checkpoint'} <= {e['operation'] for e in raw['transport_trace']}
 
 
 def test_interrupted_intent_never_redispatches(trial):
@@ -100,8 +105,93 @@ def test_interrupted_intent_never_redispatches(trial):
     assert not any(e['event']=='EXECUTE' for e in response.json()['history'])
 
 
-@pytest.mark.parametrize('field,value',[('command','powershell'),('target_seconds',600),('vm_id',str(uuid4()))])
+@pytest.mark.parametrize('field,value',[('command','powershell'),('target_seconds',600),('vm_id',str(uuid4())),('transport_id','WINRM')])
 def test_request_cannot_inject_tool_target_or_policy(trial,field,value):
     client,aid,_,_,_,operator,_,_=trial
     body={'operator':str(operator),'request_key':'trial-key-123',field:value}
     assert client.post(f'/api/assessments/{aid}/ac11/plans',json=body).status_code==422
+
+
+def enable_windows(trial,monkeypatch):
+    from compliance_ai.ac11_transports import Registry
+    from scripts.ac11_trial import trial_factory
+    client=trial[0]
+    registry=Registry();registry.register_windows_test_port(trial_factory,isolated=True)
+    client.app.dependency_overrides[api.get_registry]=lambda:registry
+    monkeypatch.setenv('ISO_AC11_TRANSPORT','WINDOWS_PORT_TEST')
+    monkeypatch.setenv('ISO_AC11_DISPOSABLE','1');monkeypatch.setenv('ISO_ISOLATED_TEST','1')
+    return registry
+
+
+def approved_windows(trial,monkeypatch):
+    enable_windows(trial,monkeypatch)
+    client,aid,actor,documents,_,operator,approver,_=trial
+    base=f'/api/assessments/{aid}/ac11'
+    r=client.post(base+'/plans',json={'operator':str(operator),'request_key':'windows-key-123'})
+    assert r.status_code==201,r.text
+    identifier=r.json()['id']
+    def command(name,who,role):
+        actor.update(user_id=str(who),role=role)
+        doc=documents[identifier]
+        return client.post(base+f'/plans/{identifier}/{name}',json={'expected_version':doc['version'],
+            'plan_hash':doc['plan_hash'],'note':'Dữ liệu thử, đúng phạm vi và nguồn'})
+    assert command('approve',approver,'consultant').status_code==200
+    return identifier,command
+
+
+@pytest.mark.parametrize('fault,expected',[
+    ('vm_id','BLOCKED'),('checkpoint_id','BLOCKED'),('user_sid','BLOCKED'),
+    ('profile_id','BLOCKED'),('checkpoint_missing','BLOCKED'),('script_hash','BLOCKED'),
+    ('timeout','UNKNOWN_OUTCOME'),('measurement_failure','REWORK'),
+    ('recovery_failure','RECOVERY_FAILED')])
+def test_windows_port_errors_through_api(trial,monkeypatch,fault,expected):
+    identifier,command=approved_windows(trial,monkeypatch)
+    _,_,_,documents,_,operator,approver,_=trial
+    documents[identifier]['transport_snapshot']['fault']=fault
+    result=command('execute',operator,'operator')
+    assert result.status_code==200,result.text
+    if fault in ('measurement_failure','recovery_failure'):
+        assert command('measure',operator,'operator').status_code==200
+    if fault=='recovery_failure':assert command('recover',approver,'consultant').status_code==200
+    doc=documents[identifier]
+    assert doc['state']==expected and doc['actual_lab_execution'] is False
+    calls=doc['transport_snapshot']['calls'].count('apply')
+    assert command('execute',operator,'operator').status_code==200
+    assert documents[identifier]['transport_snapshot']['calls'].count('apply')==calls
+    if fault in ('vm_id','checkpoint_id','user_sid','profile_id','checkpoint_missing','script_hash'):
+        assert calls==0
+
+
+def test_registry_change_expiry_and_config_hash_fail_closed(trial,monkeypatch):
+    from datetime import datetime
+    identifier,command=approved_windows(trial,monkeypatch)
+    _,_,_,documents,_,operator,_,_=trial
+    old=deepcopy(documents[identifier])
+    monkeypatch.setenv('ISO_AC11_TRANSPORT','MOCK_TEST_ONLY')
+    assert command('execute',operator,'operator').status_code==409
+    monkeypatch.setenv('ISO_AC11_TRANSPORT','WINDOWS_PORT_TEST')
+    class Expired:
+        @staticmethod
+        def now(tz):return datetime.fromisoformat(old['plan']['expires_at'])
+    monkeypatch.setattr(core,'datetime',Expired)
+    assert command('execute',operator,'operator').status_code==409
+    assert documents[identifier]==old
+
+
+def test_unregistered_windows_never_falls_back(trial,monkeypatch):
+    client,aid,_,_,_,operator,_,_=trial
+    monkeypatch.setenv('ISO_AC11_TRANSPORT','WINDOWS_PORT_TEST')
+    r=client.get(f'/api/assessments/{aid}/ac11')
+    assert r.json()['state']=='BLOCKED'
+    assert client.post(f'/api/assessments/{aid}/ac11/plans',json={
+        'operator':str(operator),'request_key':'unknown-1234'}).status_code==409
+
+
+def test_disabled_transport_keeps_historical_export(trial,monkeypatch):
+    identifier,command=approved_windows(trial,monkeypatch)
+    client,aid,_,documents,_,operator,_,_=trial
+    before=deepcopy(documents[identifier])
+    monkeypatch.setenv('ISO_AC11_TRANSPORT','BLOCKED')
+    assert client.get(f'/api/assessments/{aid}/ac11/plans/{identifier}/report.json').json()==before
+    assert command('execute',operator,'operator').status_code==409
+    assert documents[identifier]==before

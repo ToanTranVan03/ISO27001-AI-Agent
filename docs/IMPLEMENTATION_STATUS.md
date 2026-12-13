@@ -1,5 +1,18 @@
 # Trạng thái triển khai
 
+## Phase 12/15 · registry AC11 và WindowsTransport trong ứng dụng · 13/12/2026 · IN_PROGRESS
+
+Nền bf805fa. API dùng registry/factory phía server; khóa loại và hash cấu hình
+transport vào plan. WINDOWS_PORT_TEST bắt WindowsTransport với port giả trong
+DB cô lập, không giả bằng MockTransport hoặc khai nguồn WINRM. Thêm profile_id
+và giữ canonical hash của hồ sơ cũ; driver tắt vẫn đọc/xuất lịch sử, khóa thao tác.
+React hiện định danh, WhatIf/trace, nguyên nhân khóa và bước xử lý từng lỗi.
+Đã kiểm ca900→300→900 và12/12 lỗi qua Edge/PostgreSQL;66/66 AC11+export,
+1.971 Python/8 PGskip, PostgreSQL riêng8/8, JavaScript44/44, lint/build/Ruff/mypy
+và archive đạt. [Chi tiết và giới hạn](AC11_KIEM_THU_TRUOC_VM_1213.md).
+AC11 BLOCKED: concrete WindowsPort thực tế và VM/quyền/phê duyệt chưa nghiệm thu.
+Không ghi đè hồ sơ zlib1g, SoA hoặc các kết quả lịch sử ở dưới.
+
 ## Phase 15 · giữ đúng nguồn tại thời điểm xác minh AC11 · 13/12/2026 · PASS trong phạm vi mock
 
 Sửa phép chiếu PDF/Excel không lấy nguồn phục hồi về gắn hồi tố lúc xác minh.
