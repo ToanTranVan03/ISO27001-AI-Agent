@@ -1,5 +1,7 @@
 # A.8.8 · Đối chiếu bản kiểm kê ngày 01/12 và 04/12 với Debian Security Tracker
 
+**Cập nhật hiện hành 13/12, 17:46:** [kế nhiệm zlib1g đã CLOSED](ZLIB1G_CLOSED_1213.md), accepted lúc17:45:58, đóng17:46:44, chỉ một gói trên container lab. Tiền nhiệm giữ NEEDS_INFORMATION và liên kết; không sửa biên nhận/nguồn/hash lịch sử. Không đóng toàn A.8.8, REWORK hoặc SoA. Đoạn rà bản ghi14 dưới đây là snapshot trước khi lập kế nhiệm.
+
 **Rà quy trình ngày 13/12:** hồ sơ gốc vẫn Chờ xác minh, phiên bản bản ghi 14.
 Rubric/snapshot gửi đã cũ và phạm vi phát hiện là toàn A.8.8; không lưu xác minh
 một gói bằng cách sửa token hoặc chọn kết luận toàn control. Đã bổ sung

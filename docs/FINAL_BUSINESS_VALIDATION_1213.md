@@ -1,5 +1,7 @@
 # Kiểm định nghiệp vụ cuối · 13/12/2026
 
+**Bổ sung trạng thái 13/12, 17:46:** [zlib1g kế nhiệm đã CLOSED](ZLIB1G_CLOSED_1213.md); bước này được kiểm riêng sau đợt nghiệp vụ, không sửa số liệu hay trạng thái lịch sử của biên bản. Tám việc tuần9 đã hoàn tất mục zlib1g, còn bảy; AC vẫn11/15. [AC11: code, tài nguyên và điều kiện thực thi](AC11_LO_TRINH_SAU_ZLIB_1213.md).
+
 Nền `main c4fe394`, nghiệm thu trên `fix/final-business-validation`. Sau khi người dùng duyệt, đã fast-forward đủ mười commit vào main tại `9aaf6be` ngày 13/12/2026; giữ nguyên nhánh sửa.
 
 **Xác minh sau tích hợp:** chạy lại script độc lập nguyên gốc **8/8**, luật hồ sơ

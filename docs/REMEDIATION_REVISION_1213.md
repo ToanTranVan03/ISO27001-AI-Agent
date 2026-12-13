@@ -1,5 +1,7 @@
 # Rà soát hồ sơ khắc phục cũ và xác minh đúng phạm vi
 
+**Trạng thái hiện hành 13/12, 17:46:** [đã nghiệm thu kế nhiệm zlib1g CLOSED](ZLIB1G_CLOSED_1213.md), chỉ hành động một gói. Kiểm readonly khớp API/DB/Edge, hai nguồn/sáu tham chiếu và tệp xuất; không gửi lại verify/close. Những trạng thái trước đó ở tài liệu này là lịch sử. AC06/AC13/AC03/AC11 và A.8.8 REWORK không tự đổi.
+
 ## Bổ sung 13/12: giải thích nút bị khóa
 
 Đã kiểm DOM và state React của một kế nhiệm hiện hành: `busy=false`,

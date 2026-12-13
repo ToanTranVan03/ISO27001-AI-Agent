@@ -1,5 +1,9 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+## Mở thêm: zlib1g CLOSED · cập nhật 13/12, 17:46
+
+[Chu trình và đường bấm](ZLIB1G_CLOSED_1213.md): ở cổng8001 mở A.8.8 → Tư vấn & khắc phục → kế nhiệm → Đã đóng → Lịch sử xác minh → hai nguồn; mở tiền nhiệm xem sáu tham chiếu. Tài khoản Tú lưu accepted/CLOSED, không phải chấm mù chuyên gia. Dùng đoạn nói30giây trong tài liệu này khi được hỏi; không kéo dài kịch bản5phút hoặc thay video cũ. Ca ứng dụng1.0.0→1.1.0 vẫn REWORK riêng. Các mô tả zlib chờ xác minh bên dưới là snapshot lịch sử.
+
 **Mở thêm khi hỏi nghiệp vụ ·13/12:** [biên bản sửa HR/phỏng vấn](FINAL_BUSINESS_VALIDATION_1213.md).
 Ca phỏng vấn mới giữ ý của turn-1 khi nhân viên bổ sung turn-2; hiển thị câu gốc,
 trích dẫn từng lượt và Qwen HUMAN_REVIEW. A.6.1 thiếu ngày bắt đầu/A.6.5 biên nhận

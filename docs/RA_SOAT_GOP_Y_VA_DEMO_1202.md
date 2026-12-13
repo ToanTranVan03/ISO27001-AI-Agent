@@ -1,5 +1,9 @@
 # Rà soát góp ý giảng viên và kịch bản demo · 02/12/2026
 
+## Cập nhật zlib1g riêng một gói · 13/12, 17:46
+
+[Kế nhiệm đã CLOSED](ZLIB1G_CLOSED_1213.md), truy được tài khoản phê duyệt/thực hiện/verifier, hai nguồn và sáu tham chiếu; reload và PDF/Excel/JSON khớp DB. Đây là minh chứng xử lý có phân vai và đo lại, không gỡ thiếu lịch sử quét/VM của toàn A.8.8 hoặc phiếu chuyên gia. Checklist vẫn11/15; [AC11 còn cả phần code và điều kiện VM](AC11_LO_TRINH_SAU_ZLIB_1213.md). Giữ nguyên các bản chép, góp ý và snapshot cũ dưới đây.
+
 **Rà nguồn và bàn giao lần cuối ngày 11/12:** [Nhận định kỹ thuật Codex, hai phiếu, trạng thái hồ sơ và từng mục AC](RA_SOAT_KY_THUAT_CODEX_1211.md). Đã sửa lệnh nhận phiếu lệ thuộc `work/` bằng runner trong Git; bản sao sạch/Python mới/Edge đã chạy. Codex chấm 27/27 và 2/2; phiếu thử A.8.8 đồng ý 1/2; chuyên gia 0/27 và 0/2. Checklist 11/15, zlib1g Chờ xác minh, SoA dự thảo theo API. Không gửi tài liệu, không diễn tập hay ghi thời lượng Toàn trong lượt này.
 
 ## Chốt khả năng bàn giao · 11/12/2026

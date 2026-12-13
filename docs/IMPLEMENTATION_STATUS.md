@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## Phase 11/15 · chốt riêng hành động zlib1g · 13/12/2026 · PASS trong phạm vi một gói
+
+Đã kiểm chỉ đọc API/PostgreSQL/Edge sau reload: kế nhiệm CLOSED, tài khoản verifier lưu accepted lúc17:45:58 và đóng17:46:44; tách tài khoản thực hiện. Hai nguồn + sáu tham chiếu khớp8/8 hash, PDF/Excel/JSON và scope/thời gian khớp DB. [Kết quả và giới hạn](ZLIB1G_CLOSED_1213.md). Không đồng nhất với chuyên gia0/27,0/2; AC vẫn11/15. [AC11 còn thiếu executor LAB/đo lại/phục hồi và VM/quyền](AC11_LO_TRINH_SAU_ZLIB_1213.md). Các trạng thái zlib1g phía dưới là snapshot lịch sử, không phải trạng thái hiện hành.
+
 ## Phase 15 · giải thích điều kiện khóa nút khắc phục · 13/12/2026 · PASS
 
 Nền `e383c4a`. Bổ sung lý do tiếng Việt tại các nút disabled của workspace khắc

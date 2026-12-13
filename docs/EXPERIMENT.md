@@ -1,5 +1,17 @@
 # Báo cáo kết quả thực nghiệm · ISO27001-AI-Agent
 
+## Chốt riêng chu trình zlib1g · 13/12/2026
+
+[Kết quả kiểm và phạm vi](ZLIB1G_CLOSED_1213.md) · [Tóm tắt đã lược dữ liệu riêng](a8-results/zlib-closure-1213-summary.json).
+Kế nhiệm được tài khoản verifier lưu accepted lúc **17:45:58** và CLOSED lúc
+**17:46:44 UTC+7**, sau phê duyệt và nộp lại nguồn theo hợp đồng một gói. Kiểm
+**2 nguồn + 6 tham chiếu = 8/8 hash**, API/PostgreSQL/Edge sau reload và tệp xuất
+đều khớp. Bản trước–thực hiện là lịch sử01/12; bản đo độc lập13/12 không phải
+nâng lại gói. Đây là tài khoản ghi nhận trong hệ thống, không phải nhãn chuyên gia.
+A.8.8 ứng dụng mẫu vẫn REWORK, chuyên gia AC06 **0/27**, A.8.8 **0/2**, checklist
+**11/15 PASS**; các ca benchmark, ReAct và số đo cũ giữ nguyên. Những dòng zlib1g
+Chờ xác minh ở phần dưới là snapshot ngày11/12, không phải trạng thái hiện hành.
+
 ## Chốt độ tin cậy thu nguồn sau a26bee9 · 12/12/2026
 
 Đã đóng băng mở rộng sản phẩm. Chỉ sửa planner/VERIFY, logging và runner thực

@@ -1,5 +1,7 @@
 # Nghiệm thu bản mô phỏng
 
+**Trạng thái hiện hành 13/12, 17:46:** [zlib1g kế nhiệm CLOSED trong phạm vi riêng một gói](ZLIB1G_CLOSED_1213.md). Quyết định ghi dưới tài khoản verifier không phải phiếu chấm mù chuyên gia. Checklist giữ **11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED; chuyên gia vẫn **0/27 và 0/2**. [Khoảng trống AC11](AC11_LO_TRINH_SAU_ZLIB_1213.md). Các mốc cũ dưới đây giữ nguyên theo thời điểm.
+
 **13/12 · kiểm định nghiệp vụ:** [kết quả và AC01–AC15](FINAL_BUSINESS_VALIDATION_1213.md#ac01ac15).
 Script độc lập3/8→8/8 sau sửa A.6.1/A.6.5/phỏng vấn cùng phiên; đủ56 mã qua
 448 ca chặn, không thay đánh giá ISO toàn diện. Source tách riêng đạt1.886 Python,
