@@ -80,6 +80,33 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  record=await call('POST',base+`/findings/${rid}/actions`,{...proposal,title:'MÔ PHỎNG — rà soát một cập nhật đã có',steps:'Revalidate historical approval and current independently read state; do not perform another update.',tasks:['Inspect historical receipt and stored independent recheck; submit for review'],expected_version:record.version});act=record.document.actions[0].action_id;
  const contract={kind:'package',asset_id:'lab-revision-1',subject:'sample-app',before_value:'1.0.0',expected_value:'1.1.0',time_evidence_id:freshId,executed_at_pointer:'/executed_at',measured_at_pointer:'/measured_at',max_age_seconds:86400,checks:['asset','subject','before','after','measurement'].map(f=>({fact:f,evidence_id:freshId,pointer:'/'+f}))};
  record=await call('PUT',base+`/findings/${rid}/actions/${act}/verification-scope`,{expected_version:record.version,scope:contract,note:'MÔ PHỎNG — approve exact asset, package and independent read fields'});
+ // A fresh successor must not inherit the predecessor's stale/blocked flag.
+ const freshBoard=await call('GET',base),freshRecord=freshBoard.records.find(r=>r.record_id===rid);
+ expect(freshRecord.revision_status.rubric_changed).toBe(false);
+ expect(freshRecord.revision_status.context_changed).toBe(false);
+ expect(freshRecord.revision_status.baseline_changed).toBe(false);
+ expect(freshRecord.document.successor_id).toBeFalsy();
+ await page.goto(`/#view=scope56&control=A.8.8&assessment=${aid}&finding=${rid}`);
+ await page.reload(); // Reload API-written test setup before inspecting the rendered board.
+ await page.getByText('Tư vấn & khắc phục',{exact:false}).first().click();
+ const approval=page.getByRole('button',{name:'Duyệt và giao thực hiện',exact:true});
+ await expect(approval).toBeDisabled();
+ await expect(approval).toHaveAccessibleDescription(/Chọn người thực hiện.*Chọn hạn hoàn thành.*10 ký tự/);
+ await page.getByRole('combobox',{name:'Người thực hiện',exact:true}).selectOption(person.user_id);
+ await page.getByRole('listbox',{name:'Người phối hợp (tùy chọn)',exact:true}).selectOption([]);
+ await page.getByLabel('Hạn hoàn thành',{exact:true}).fill('2099-12-31');
+ const operationNote=page.getByLabel('Ghi chú thao tác / căn cứ xác minh (ít nhất 10 ký tự)');
+ await operationNote.fill('MÔ PHỎNG — rà phạm vi trước khi người có quyền duyệt');
+ await expect(approval).toBeEnabled();
+ await page.getByLabel('Hạn hoàn thành',{exact:true}).fill('');
+ await expect(approval).toBeDisabled();await expect(approval).toHaveAccessibleDescription(/hạn hoàn thành/);
+ await page.getByLabel('Hạn hoàn thành',{exact:true}).fill('2099-12-31');
+ await operationNote.fill('   ngắn   ');
+ await expect(approval).toBeDisabled();await expect(approval).toHaveAccessibleDescription(/10 ký tự/);
+ await operationNote.fill('MÔ PHỎNG — đủ dữ kiện hiển thị, chưa bấm duyệt trong phép kiểm nút');
+ await expect(approval).toBeEnabled();
+ await page.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,'approval-button-ready.png'),fullPage:true});
+ // Only the disposable scenario below records its simulated approval.
  await event('approve',{assignee:person.user_id,due_date:'2099-12-31'});
  await event('reaccept',{evidence_id:freshId},operator);const v=record.version;
  expect(record.document.history.at(-1).reuse_origin).toBe('APPROVED_SCOPED_BASELINE_OBSERVATION');

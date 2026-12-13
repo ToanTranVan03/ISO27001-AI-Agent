@@ -1,3 +1,5 @@
+import RemediationButton from './RemediationButton';
+import {busyReason,noteReason} from './remediationGuards';
 const executionOutcomes = {SUCCEEDED: 'Thao tác hoàn tất', FAILED: 'Thao tác thất bại'};
 const observations = {
   AWAITING_APPROVAL: 'Chờ duyệt, chưa đo lại',
@@ -30,9 +32,9 @@ export function EvidenceReferences({references, current = [], onDownload}) {
         {ref.evidence_id} · SHA-256 {ref.sha256_hash}<br/>
         {match ? `${sourceLabel(match)} · ${match.source}` : 'Nguồn hiện hành chưa khớp bản đã lưu.'}
         {onDownload && match?.source?.startsWith('upload-source://') &&
-          <button type="button" className="ml-2 text-teal-200 underline" onClick={() => onDownload(match)}>
+          <RemediationButton type="button" className="ml-2 text-teal-200 underline" onClick={() => onDownload(match)}>
             Tải bản gốc {match.source.split('/').at(-1)}
-          </button>}
+          </RemediationButton>}
       </li>;
     })}
   </ul>;
@@ -60,8 +62,8 @@ export function ReferenceFiles({files, canAdd, busy, onAdd, onDownload}) {
     <summary className="font-semibold">Tài liệu tham chiếu · {files.length}</summary>
     <p className="text-xs text-slate-400">Dùng để đối chiếu bên cạnh bộ bằng chứng đã gửi xác minh.</p>
     <ul className="space-y-2">{files.map(ref => <li key={ref.sha256}>
-      <button type="button" disabled={busy} className="break-all text-teal-200 underline"
-        onClick={() => onDownload(ref)}>Tải {ref.filename}</button>
+      <RemediationButton type="button" disabled={busy} reason={[busy&&busyReason].filter(Boolean)} className="break-all text-teal-200 underline"
+        onClick={() => onDownload(ref)}>Tải {ref.filename}</RemediationButton>
       <p className="whitespace-pre-wrap">{ref.note}</p>
       <small className="break-all text-slate-400">SHA-256 {ref.sha256}</small>
     </li>)}</ul>
@@ -70,8 +72,8 @@ export function ReferenceFiles({files, canAdd, busy, onAdd, onDownload}) {
         onChange={event => setFile(event.target.files?.[0] || null)}/></label>
       <label>Mô tả tài liệu tham chiếu<textarea value={note} onChange={event => setNote(event.target.value)}
         required minLength={10} maxLength={2000} className="block w-full rounded border border-slate-600 bg-slate-950 p-2"/></label>
-      <button className="justify-self-start rounded border border-slate-600 px-3 py-2 disabled:opacity-40"
-        disabled={busy || !file || note.trim().length < 10}>Lưu tài liệu tham chiếu</button>
+      <RemediationButton className="justify-self-start rounded border border-slate-600 px-3 py-2 disabled:opacity-40"
+        disabled={busy || !file || note.trim().length < 10} reason={[busy&&busyReason,note.trim().length<10&&noteReason,!file&&'Chọn tệp tham chiếu JSON trước khi lưu.'].filter(Boolean)}>Lưu tài liệu tham chiếu</RemediationButton>
     </form>}
   </details>;
 }

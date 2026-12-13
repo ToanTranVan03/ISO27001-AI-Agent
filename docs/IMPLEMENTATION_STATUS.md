@@ -1,5 +1,17 @@
 # Trạng thái triển khai
 
+## Phase 15 · giải thích điều kiện khóa nút khắc phục · 13/12/2026 · PASS
+
+Nền `e383c4a`. Bổ sung lý do tiếng Việt tại các nút disabled của workspace khắc
+phục, kế nhiệm/phạm vi và tham chiếu; giữ nguyên guard và phân quyền backend.
+Đọc DOM/state không tái hiện kế nhiệm hiện hành bị stale. Không suy diễn nguyên
+nhân nhập liệu của tab cũ không truy cập được. [Kết quả, phạm vi và lệnh chạy lại](REMEDIATION_REVISION_1213.md#bổ-sung-1312-giải-thích-nút-bị-khóa).
+JavaScript40/40 gồm 128 tổ hợp guard, Edge1/1 trên DB cô lập; Python1915/8 skip
+mặc định, PostgreSQL riêng8/8, lint/build/Ruff/mypy đạt. Không nâng checklist,
+không duyệt/xác minh hồ sơ thật trong kiểm thử. Dữ liệu chẩn đoán ở `work/`,
+không đưa vào Git. Các mục IN_PROGRESS/BLOCKED và snapshot lịch sử bên dưới giữ
+nguyên phạm vi; đây là PASS phần phản hồi giao diện, không phải PASS toàn Phase15.
+
 ## Hồ sơ khắc phục cũ và phạm vi xác minh · 13/12/2026 · IN_PROGRESS
 
 Phase 11/13/15: đã bổ sung yêu cầu rà soát có lịch sử, kế nhiệm chống gửi trùng,

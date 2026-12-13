@@ -1,5 +1,40 @@
 # Rà soát hồ sơ khắc phục cũ và xác minh đúng phạm vi
 
+## Bổ sung 13/12: giải thích nút bị khóa
+
+Đã kiểm DOM và state React của một kế nhiệm hiện hành: `busy=false`,
+`blocked=false`, không có `successor_id`, `rubric_changed=false`,
+`context_changed=false`, baseline/review token khớp. Khi chọn người thực hiện,
+nhập ngày hợp lệ và ghi chú từ 10 ký tự sau trim, nút duyệt được bật. Không tái
+hiện lỗi kế nhiệm tự hết hiệu lực. Không suy đoán trạng thái nhập liệu trong tab
+cũ chưa truy cập được, và không tạo lại kế nhiệm hoặc sửa hash để mở khóa.
+
+Thiếu sót giao diện đã xử lý: các nút bị vô hiệu hóa trong phần khắc phục, kế
+nhiệm/phạm vi và tài liệu tham chiếu có lý do tiếng Việt cạnh nút, tooltip và
+`aria-describedby`. Nêu rõ thiếu người/ngày/ghi chú, đang xử lý, hồ sơ đã có kế
+nhiệm, rubric/context/snapshot cũ, thiếu nguồn/công việc/phép đo hoặc cản trở xác
+minh từ server. Hai ô chọn người thực hiện/phối hợp có tên truy cập riêng để
+không lẫn với tên thành viên trong các danh sách khác. Không đổi quyền hay điều
+kiện bảo vệ backend; kiểm đủ 128 tổ hợp guard duyệt cho cùng kết quả trước/sau.
+
+Hồi quy Edge trên DB cô lập: kế nhiệm mới không stale; nút khóa có mô tả khi
+thiếu hạn/ghi chú, bật khi đủ trường; tiếp tục kiểm nộp lại nguồn, người thực hiện
+không tự xác minh, bản gốc sai hash và snapshot đổi chặn đóng. Giữ log hai lần
+test setup chưa đồng bộ trang/locator trùng tên; đã sửa kiểm thử và chạy lại đạt.
+Không bấm duyệt hồ sơ thật trong phép kiểm nút.
+
+Kiểm mới: Python **1.915 đạt / 8 PostgreSQL skip mặc định**; DB thử riêng
+**8/8**, JavaScript **40/40**, lint/build/Ruff/mypy đạt; Edge **1/1**.
+Các kết quả này không thay checklist, nhãn chuyên gia hay kết luận control.
+
+Tái lập từ gốc: `npm --prefix frontend-react run test:unit`,
+`npm --prefix frontend-react run build`, rồi
+`python scripts/check_disposable.py remediation-revisions --output work/kiem-nut-duyet-moi`.
+Trên Windows muốn quan sát Edge, đặt `ISO_PLAYWRIGHT_CHANNEL=msedge` và thêm
+`--headed`. Dùng thư mục output mới; DB thử được dọn, không sửa DB dự án.
+Các ghi nhận hồ sơ ở phần dưới là snapshot của lượt nghiệm thu trước, không phải
+trạng thái vận hành trực tiếp; luôn đọc lại API trước khi thao tác.
+
 Ngày nghiệm thu: 13/12/2026. Nền `2af3393`, thực hiện trên `main`.
 Đây là nghiệm thu phần mềm trên dữ liệu thử cô lập; không phải quyết định của
 người xác minh đối với hồ sơ vận hành. Checklist giữ 11/15 PASS.
