@@ -44,6 +44,7 @@ class Event(Input):
     command:Literal['respond','answer_followup','observe','review','reopen','assign_training','complete_training']
     note:str=Field(min_length=10,max_length=2000)
     answer:str=Field(default='',max_length=3000)
+    corrects_response_id:str|None=Field(default=None,pattern=r'^turn-[1-9][0-9]*$')
     document_sha256:str|None=None
     acknowledged:StrictBool|None=None
     enrolled:StrictBool|None=None

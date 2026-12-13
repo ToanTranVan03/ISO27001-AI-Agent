@@ -70,3 +70,32 @@ CI của bản A.6.1 phát hiện runner `check_control_record_matrix` còn tạ
 sàng lọc tương lai trong hai ca vi phạm. Sửa generator mới thành sàng lọc
 11/12 sau bắt đầu 10/12, đều trước phép đo; không đổi nhãn hay artifact lịch sử.
 Chạy lại ma trận 56 control / 392 ca và test xuất manifest sau sửa đạt.
+
+## AC06 · câu trả lời bổ sung trong cùng phiên
+
+Đã sửa tổng hợp gợi ý từ khóa theo phiên, giữ `turn_feedback` của từng câu,
+`response_id`, `session_id`, trích nguyên văn và vị trí. Hai tín hiệu đối lập
+không được OR thành Đạt. Nhân viên có thể đính chính đúng lượt qua
+`corrects_response_id`; câu cũ vẫn lưu. Giới hạn ba lần hỏi bổ sung giữ nguyên.
+Kiểm tra lại sau đào tạo bắt đầu phiên riêng, không kế thừa câu phỏng vấn.
+Qwen vẫn nhận xét từng câu riêng; tổng hợp từ khóa không được gọi là kết luận
+ngữ nghĩa của Qwen. Mọi nhận xét giữ HUMAN_REVIEW và người thẩm định quyết định.
+
+Script gốc đính kèm không sửa: **3/8 → 8/8**. Nhóm interview 46/46 đạt,
+bao gồm cả mười tình huống, mâu thuẫn, đính chính và tách kiểm tra lại.
+Edge/Qwen thật: hồ sơ thử `4a986717-f831-4857-8620-0b6ec9dcdf53`, hai lượt
+`0f0be823-ea9c-4be7-8f05-53dfc5d9260f` và
+`ed9cc076-61cc-4ee6-93f5-ef801fedc841` có sự kiện `ollama_chat_returned`.
+Sau reload, câu thứ hai giữ ý nhận diện từ turn-1, bổ sung thao tác/báo cáo từ
+turn-2; không còn câu hỏi từ khóa thiếu nhưng hồ sơ vẫn AWAITING_REVIEW.
+Runner đã lưu thêm artifact phiên thay vì làm mất khi dọn DB dùng một lần.
+
+Minh chứng riêng trong `work/final-business-validation/edge-training-qwen-retained/`:
+`acceptance.json`, `browser/session-report.json`, `browser/session-after-reload.png`
+và `browser/training-report.json`. DB thử đã dọn; không quảng cáo URL của DB đã
+dọn là hồ sơ còn hoạt động. Lượt Qwen trước cũng đạt nhưng thiếu artifact phiên
+ở đầu ra; giữ kết quả đó, lượt tiếp chỉ kiểm phần lưu artifact vừa sửa.
+
+Kiểm tổng giữa lượt: 1.426 Python đạt/8 PostgreSQL skip mặc định; PostgreSQL
+riêng 8/8; JavaScript 36/36, lint/build, Ruff và mypy đạt. Đây là kiểm mã cục bộ,
+không phải nhãn chuyên gia hoặc chứng minh mười nhóm đã được kiểm nghĩa đầy đủ.

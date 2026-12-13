@@ -946,6 +946,7 @@ def main():
                          'record-matrix-56.json','training-source-proof.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
                          'collection-steps.png','collection-steps.txt',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
+                         'session-report.json','session-after-reload.png',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
                          'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',
                          'application-control.log','receiver-search-control.json',

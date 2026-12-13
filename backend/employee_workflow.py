@@ -53,6 +53,10 @@ def apply_event(doc,command,payload,actor,role,at):
             response.update(phase='followup' if followup else 'interview' if first else 'retest',
                             prompt=doc['responses'][-1]['feedback']['followup'][0] if followup else doc['content'] if first else training['retest_prompt'])
             if followup:result['followup_count']=doc.get('followup_count',0)+1
+            response['corrects_response_id']=payload.get('corrects_response_id')
+            from backend.interview_session import attach
+            from backend.interview_scenarios import scenario
+            attach(doc,response,followup,doc.get('scenario_rubric') or scenario('phishing'))
         result.setdefault('responses',[]).append(response)
         result['state']='WAITING_SOURCE' if kind in ('mfa','asset_return') else 'AWAITING_REVIEW'
     elif command=='assign_training':

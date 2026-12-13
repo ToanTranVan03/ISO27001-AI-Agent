@@ -152,6 +152,32 @@ test('React interview, gated completion, independent retest and review share one
       user_id:languageParticipant.user_id,employee_id:'EMP-002',note:'Gán nhân viên tổng hợp để kiểm cách diễn đạt.',
     });
     const languagePage=await open('ac06_language_participant',participantPassword);
+    if(process.env.ISO_TRAINING_SESSION_TRIAL==='1'){
+      const bank=await api('GET',path+'/scenarios');
+      const s=bank.scenarios.find(item=>item.id==='phishing');
+      const session=await api('POST',path,{kind:'training',employee_id:'EMP-002',
+        title:'Phỏng vấn nhiều lượt · dữ liệu thử',content:s.question,
+        policy_version:s.version,scenario_id:s.id,guided_training:true},admin,201);
+      await languagePage.goto(entry+'&employeeRequest='+session.request_id);
+      const article=languagePage.getByRole('article').filter({has:languagePage.getByRole('heading',{name:'Phỏng vấn nhiều lượt · dữ liệu thử',exact:true})});
+      for(const [index,answer] of ['Tôi nhận ra đây là thư giả mạo.','Tôi không bấm liên kết và báo IT qua kênh nội bộ.'].entries()){
+        await article.getByLabel('Phản hồi của chính nhân viên').fill(answer);
+        await article.getByLabel(/Căn cứ thao tác/).fill('Nhân viên tổng hợp bổ sung trong cùng phiên.');
+        const pending=languagePage.waitForResponse(r=>r.url().endsWith(`/${session.request_id}/events`)&&r.request().method()==='POST');
+        await article.getByRole('button',{name:index?'Trả lời câu hỏi bổ sung':/Nộp phản hồi/}).click();
+        expect((await pending).ok()).toBe(true);
+      }
+      await languagePage.reload();
+      const saved=(await api('GET',path)).requests.find(r=>r.request_id===session.request_id);
+      const final=saved.document.responses.at(-1);
+      expect(Object.values(final.feedback.checks)).toEqual([true,true,true]);
+      expect(final.feedback.followup).toEqual([]);
+      expect(saved.document.state).toBe('AWAITING_REVIEW');
+      await article.getByText('Căn cứ từng ý trong cùng phiên · chưa phải kết luận ngữ nghĩa').last().click();
+      await expect(article.getByText(/turn-1 · “giả mạo”/).last()).toBeVisible();
+      await article.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,'session-after-reload.png')});
+      await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'session-report.json'),JSON.stringify(saved,null,2));
+    }
     const rows=[];
     const meaningProbe=process.env.ISO_AC06_MEANING_PROBE?JSON.parse(await readFile(process.env.ISO_AC06_MEANING_PROBE,'utf8')):null;
     const scenarioBytes=process.env.ISO_TRAINING_SCENARIO_BANK==='1'?await readFile(process.env.ISO_TRAINING_CASES||new URL('./training-scenario-cases.json',import.meta.url)):null;

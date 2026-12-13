@@ -8,8 +8,10 @@ Nền `c4fe394`, nhánh `fix/final-business-validation`.
 A.6.5 đã sửa phân xử biên nhận, 44/44 hồi quy people/receipt đạt; CI `e8ae257`
 đạt cả ba job. A.6.1 dùng chung quy tắc ngày bắt đầu/sàng lọc, đối chiếu bốn
 định dạng và ngoại lệ có liên kết: 141/141 bài liên quan đạt. Script ngoài
-tăng 3/8 → 7/8, còn lỗi hỏi bổ sung nhiều lượt. API/UI và
-các nhóm khác tiếp tục kiểm trong DB thử riêng. Không đổi dữ liệu vận hành,
+tăng 3/8 → 8/8 sau sửa tổng hợp cùng phiên. 46 bài interview đạt; Edge/Qwen thật
+đã kiểm hai câu bổ sung, reload, căn cứ từng lượt và trạng thái chờ thẩm định.
+Ma trận luật hồ sơ 56 control đạt392/392; 1.426 Python đạt/8 skip mặc định,
+PostgreSQL riêng8/8, JavaScript36/36, lint/build/Ruff/mypy đạt. Không đổi dữ liệu vận hành,
 phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Chưa merge main.
 
 ## QA trước bảo vệ · qa/pre-defense-final · 12/12/2026
