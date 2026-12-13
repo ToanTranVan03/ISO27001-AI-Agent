@@ -5,7 +5,7 @@ Script độc lập3/8→8/8 sau sửa A.6.1/A.6.5/phỏng vấn cùng phiên; �
 448 ca chặn, không thay đánh giá ISO toàn diện. Source tách riêng đạt1.886 Python,
 8 PostgreSQL skip mặc định và riêng8/8,36 JavaScript; Edge/Qwen/SoA lab đạt trong
 phạm vi biên bản. Checklist vẫn11/15, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED.
-Các kết quả phía dưới giữ mốc lịch sử; chưa merge bản sửa vào main.
+Bản sửa đã tích hợp fast-forward vào main tại `9aaf6be` ngày 13/12; các kết quả phía dưới giữ mốc lịch sử.
 
 **AC06 ngày 12/12:** đã kiểm ngân hàng 10 nhóm qua React/Qwen, 30 câu cơ bản và 21 câu sai/mâu thuẫn; trả lời bổ sung tối đa ba lượt. [Bảng kết quả và giới hạn](AC06_10_NHOM_TINH_HUONG.md). Giữ IN_PROGRESS vì số nhãn chuyên gia không đổi; không lấy 33/33 ý được hỗ trợ để gọi là đúng toàn bộ.
 

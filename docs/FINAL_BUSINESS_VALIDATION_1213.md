@@ -1,6 +1,14 @@
 # Kiểm định nghiệp vụ cuối · 13/12/2026
 
-Nền `main c4fe394`, nhánh duy nhất `fix/final-business-validation`. Không merge main.
+Nền `main c4fe394`, nghiệm thu trên `fix/final-business-validation`. Sau khi người dùng duyệt, đã fast-forward đủ mười commit vào main tại `9aaf6be` ngày 13/12/2026; giữ nguyên nhánh sửa.
+
+**Xác minh sau tích hợp:** chạy lại script độc lập nguyên gốc **8/8**, luật hồ sơ
+**392/392**, ràng buộc **448/448**, toàn bộ Python **1.886 đạt/8 PostgreSQL skip
+mặc định** và DB thử riêng **8/8**. JavaScript **36/36**, lint/build/Ruff/mypy,
+validator QA và hash bản lưu bảo vệ đạt. API trả health OK, DB connected,
+frontend HTTP200; không thay dữ liệu vận hành hoặc trạng thái checklist.
+Log mới nằm riêng tại `work/main-integration-20261213-1797137512350/`, ngoài Git.
+CI trên main được kiểm theo đúng SHA push; không dùng CI nhánh thay kết quả main.
 Nguồn rà: đặc tả v1.0, góp ý đã lưu, nhật ký tuần 1–9, báo cáo PDF Nhóm 11
 ngày 13/12 và script tám ca do người dùng cung cấp. Tệp gốc và log chi tiết
 giữ cục bộ tại `work/final-business-validation/`; không đưa hồ sơ riêng vào Git.
@@ -253,7 +261,7 @@ cảm giác đủ hồ sơ vận hành. Gói AC06/A.8.8 gốc và các phiếu c
 | AC12 | PASS | React HR/training/mapping/SoA và export mới; DB thử riêng |
 | AC13 | IN_PROGRESS | Benchmark kỹ thuật dùng lại; cổng nhóm chuyên gia A.8.8 vẫn0/2 |
 | AC14 | PASS | Phạm vi/nguồn/unknown/hành động giữ riêng; đủ tệp không đồng nghĩa tuân thủ |
-| AC15 | PASS | Source/validator/README và CI nhánh; main chưa nhận bản sửa |
+| AC15 | PASS | Source/validator/README và CI nhánh; main đã nhận bản sửa tại9aaf6be |
 
 Tổng **11/15 PASS =73,3% checklist**, hai IN_PROGRESS, hai BLOCKED. Điều kiện
 gốc AC06/AC13 §16 khác cổng nhóm mở rộng; xem [nguồn AC06](AC06_NGUON_NGHIEM_THU_1211.md)

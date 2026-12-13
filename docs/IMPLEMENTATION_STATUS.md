@@ -14,7 +14,7 @@ Ma trận luật hồ sơ56 control đạt392/392 và448/448 ca chặn. Source r
 1.886 Python/8 skip mặc định, PostgreSQL riêng8/8, JavaScript36/36,
 lint/build/Ruff/mypy đạt. Hyper-V kiểm checkpoint mock17 bài đạt; Excel trống
 và biểu mẫu AC03 đã sẵn, không tính thành chuyên gia/quyền/VM thật. Không đổi dữ liệu vận hành,
-phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Chưa merge main.
+phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Đã tích hợp fast-forward vào main tại `9aaf6be` ngày 13/12/2026; giữ nhánh sửa.
 
 ## QA trước bảo vệ · qa/pre-defense-final · 12/12/2026
 

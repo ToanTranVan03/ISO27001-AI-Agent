@@ -6,7 +6,7 @@
 
 [Kiểm định nghiệp vụ 13/12](docs/FINAL_BUSINESS_VALIDATION_1213.md) ·
 [Ma trận đủ56 control và giới hạn](docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md).
-Bản sửa ở nhánh `fix/final-business-validation`, chưa merge main; checklist giữ11/15 PASS.
+Đã tích hợp fast-forward bản sửa `9aaf6be` vào `main` ngày 13/12/2026; checklist giữ **11/15 PASS**.
 
 ## Video demo
 
