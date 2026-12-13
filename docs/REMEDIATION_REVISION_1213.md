@@ -47,8 +47,12 @@ Biên nhận nâng gói không chứng minh lịch sử quét hoặc hồ sơ v�
    Phê duyệt đóng dấu hash hợp đồng; không đổi phạm vi hồi tố cho hành động đã duyệt.
 6. Nguồn cũ chỉ là tham khảo cho tới khi người chính được giao chủ động nộp lại.
    Server kiểm đúng tiền nhiệm, đợt, evidence ID, chất lượng và bản gốc/hash.
-   Thao tác lặp không nhân nguồn; lịch sử ghi rõ đó là bản đo lịch sử, không phải
-   phép đo mới. Tài liệu tham chiếu vẫn tách khỏi evidence được chấp nhận.
+   Nguồn đã có trong baseline kế nhiệm chỉ được nộp lại khi được chọn tường minh
+   trong hợp đồng xác minh riêng **đã phê duyệt đúng hash**. Không đổi ID/hash để
+   giả làm nguồn phát sinh sau. Tài liệu tham chiếu đơn thuần không đủ điều kiện.
+   Thao tác lặp không nhân nguồn; lịch sử giữ thời điểm thật của nguồn đã có.
+   Tái chấp nhận không tự tạo phép đo hoặc lần thực hiện mới. Tài liệu tham chiếu
+   vẫn tách khỏi evidence được chấp nhận.
 7. Người xác minh tự quyết định. Với `accepted` theo phạm vi riêng, server đọc lại
    JSON nguyên gốc, đối chiếu năm giá trị, thứ tự/thời hạn đo và biên nhận trái nhau.
    Mã thành công trong `/execution` không được dùng thay phép đo độc lập.
@@ -95,8 +99,11 @@ có hash thư viện và SHA-256 JSON. Chỉ lưu trong `work/`, **chưa nộp v
 Bản trước/giờ thực hiện được viện dẫn từ biên nhận 01/12, chỉ phần sau là phép đọc mới;
 không có lần nâng gói hoặc xác minh mới.
 
-Nếu người phụ trách chủ động nộp bản đọc này qua luồng nguồn hiện có, cần kiểm
-nguồn mới và chọn đúng evidence ID khi lập hợp đồng. Các trường để rà là:
+Nếu người phụ trách chủ động nộp bản đọc này qua luồng nguồn hiện có, nên kiểm
+nguồn và hoàn tất thay đổi nguồn/phạm vi trước khi lập kế nhiệm, để baseline mới
+đúng hiện trạng. Sau đó chọn đúng evidence ID trong hợp đồng, duyệt lại rồi
+người chính chủ động tái chấp nhận nguồn baseline có trong phạm vi đã duyệt.
+Thời điểm nâng gói vẫn là lịch sử, không tạo thêm một lần nâng gói. Các trường để rà là:
 
 | Căn cứ | JSON Pointer |
 | --- | --- |
@@ -131,10 +138,10 @@ không dùng link cổng tạm như một hồ sơ còn hoạt động.
 
 ## Kết quả thực chạy và giới hạn
 
-- Python **1.908 đạt**, **8 skip** PostgreSQL ở lượt mặc định; PostgreSQL riêng
+- Python **1.915 đạt**, **8 skip** PostgreSQL ở lượt mặc định; PostgreSQL riêng
   **8/8**, không skip. Bộ luật hồ sơ **392/392**; ràng buộc nghiệp vụ **448/448**.
 - Script độc lập tám ca gốc **8/8**; JavaScript **36/36**, lint/build/Ruff/mypy đạt.
-- Edge cuối `remediation-revisions-20261213-06`: **1/1**, có thao tác React trả hồ sơ,
+- Edge cuối `remediation-revisions-20261213-10-final`: **1/1**, có thao tác React trả hồ sơ,
   lập kế nhiệm và xác minh; API/DB thật cô lập. Đọc file ứng dụng mẫu thực tế
   từ 1.0.0 → 1.1.0, đọc lại riêng; không gọi đây là nâng gói Debian hoặc vá VM.
 - Kiểm gửi lặp/đồng thời chỉ một kế nhiệm, nộp nguồn lặp thêm 0, người thực hiện
@@ -142,6 +149,11 @@ không dùng link cổng tạm như một hồ sơ còn hoạt động.
   Đổi context được phát hiện; người thực hiện không được lập kế nhiệm. Sau khi
   xác minh, cố ý thêm nguồn khác: đóng hành động bị chặn 409. Bản báo cáo/ảnh lưu
   đúng thời điểm xác minh, trước phép thử thêm nguồn có chủ đích này.
+  Nguồn baseline đã chọn được tái chấp nhận đúng phạm vi/hợp đồng; nguồn trùng
+  không nhân bản, nguồn chỉ tham khảo hoặc chưa có phê duyệt bị từ chối.
+- Đã tái hiện riêng lỗi UI: bản gốc sai SHA, server đã chặn nhưng nút đóng vẫn
+  bật. Giữ log `07-before-close-guard`; sửa nút đóng/hiển thị cùng readiness,
+  chạy lại ca hỏng hash có phục hồi đúng byte trong kho thử. Không tác động kho gốc.
 - Unit kiểm sai tài sản/đối tượng/phiên bản, measurement false hoặc sai kiểu,
   thiếu/trùng căn cứ, pointer không tồn tại, nguồn không dùng được, mâu thuẫn,
   thời gian thiếu múi giờ/quá hạn/tương lai/trước thực hiện.

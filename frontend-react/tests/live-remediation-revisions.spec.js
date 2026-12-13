@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {writeFile,readFile,mkdir} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,basename} from 'node:path';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
@@ -39,7 +40,7 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  await event('attach',{evidence_id:eid},operator);await event('submit',{},operator);
  const oldSubmission=record.document.actions[0].submitted_token;
  // Fixture an old catalogue hash only in the disposable DB. Never alter repository rubrics or operational DB.
- execFileSync(process.env.PYTHON_EXECUTABLE||'python',['-X','utf8','-c',`import os,json,sys,psycopg\nfrom psycopg.types.json import Jsonb\naid,rid=json.load(sys.stdin)\nassert os.environ['ISO_ISOLATED_DBNAME'].startswith('iso_acceptance_')\nwith psycopg.connect(os.environ['DATABASE_URL']) as c:\n d=c.execute('select document from remediation_records where assessment_id=%s and record_id=%s',(aid,rid)).fetchone()[0]\n d['rubric_sha256']='a'*64\n d.pop('control_rubric_sha256',None)\n c.execute('update remediation_records set document=%s where assessment_id=%s and record_id=%s',(Jsonb(d),aid,rid))`],{input:JSON.stringify([aid,rid]),env:process.env});
+ execFileSync(process.env.PYTHON_EXECUTABLE||'python',['-X','utf8','-c',`import os,json,sys,psycopg\nfrom psycopg.types.json import Jsonb\naid,rid=json.load(sys.stdin)\nassert os.environ['ISO_ISOLATED_DBNAME'].startswith('iso_acceptance_')\nwith psycopg.connect(os.environ['DATABASE_URL']) as c:\n assert c.info.dbname==os.environ['ISO_ISOLATED_DBNAME']\n d=c.execute('select document from remediation_records where assessment_id=%s and record_id=%s',(aid,rid)).fetchone()[0]\n d['rubric_sha256']='a'*64\n d.pop('control_rubric_sha256',None)\n c.execute('update remediation_records set document=%s where assessment_id=%s and record_id=%s',(Jsonb(d),aid,rid))`],{input:JSON.stringify([aid,rid]),env:process.env});
  let board=await call('GET',base);record=board.records.find(r=>r.record_id===rid);
  await call('PUT',base+'/context',{...context,isms_scope:context.isms_scope+'; revised test policy scope',expected_version:1});
  board=await call('GET',base);record=board.records.find(r=>r.record_id===rid);
@@ -59,6 +60,11 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  await page.getByRole('button',{name:'Trả hồ sơ để cập nhật snapshot',exact:true}).click();
  record=await (await returned).json();expect(record.document.actions[0].state).toBe('NEEDS_INFORMATION');
  expect(record.document.baseline).toEqual(oldBaseline);expect(record.document.actions[0].submitted_token).toBe(oldSubmission);
+ const reread=await readFile(target,'utf8');
+ const freshReceipt={...receipt,after:reread,measurement:reread==='1.1.0',measured_at:new Date().toISOString(),historical_receipt_evidence_id:eid,no_new_upgrade:true,scope:'Independent reread before successor; execution and before are historical, no new update'};
+ const freshUpload=await request.post(scopePath+'/controls/A.8.8/sources/upload',{headers:{Authorization:`Bearer ${operator}`},multipart:{evidence_type:c.expected_evidence_types[0],origin:'MÔ PHỎNG — read-only recheck before successor',file:{name:'fresh-read-before-successor.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(freshReceipt))}}});
+ expect(freshUpload.status()).toBe(201);const freshId=(await freshUpload.json()).evidence_id;
+ await page.reload();await page.getByText('Tư vấn & khắc phục',{exact:false}).first().click();
  c=await current();const req={expected_version:record.version,expected_review_token:c.review_token,note:'MÔ PHỎNG — preserve history and explicitly review current scope',criterion_index:null};
  await call('POST',base+`/findings/${oldId}/successor`,req,operator,403);
  await page.getByLabel('Lý do lập hồ sơ kế nhiệm').fill(req.note);
@@ -71,12 +77,13 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  expect(attempts[0].record_id).toBe(createdId);
  expect(attempts[0].record_id).toBe(attempts[1].record_id);rid=attempts[0].record_id;
  board=await call('GET',base);record=board.records.find(r=>r.record_id===rid);expect(record.document.actions).toEqual([]);
- record=await call('POST',base+`/findings/${rid}/actions`,{...proposal,expected_version:record.version});act=record.document.actions[0].action_id;
- const contract={kind:'package',asset_id:'lab-revision-1',subject:'sample-app',before_value:'1.0.0',expected_value:'1.1.0',time_evidence_id:eid,executed_at_pointer:'/executed_at',measured_at_pointer:'/measured_at',max_age_seconds:86400,checks:['asset','subject','before','after','measurement'].map(f=>({fact:f,evidence_id:eid,pointer:'/'+f}))};
+ record=await call('POST',base+`/findings/${rid}/actions`,{...proposal,title:'MÔ PHỎNG — rà soát một cập nhật đã có',steps:'Revalidate historical approval and current independently read state; do not perform another update.',tasks:['Inspect historical receipt and stored independent recheck; submit for review'],expected_version:record.version});act=record.document.actions[0].action_id;
+ const contract={kind:'package',asset_id:'lab-revision-1',subject:'sample-app',before_value:'1.0.0',expected_value:'1.1.0',time_evidence_id:freshId,executed_at_pointer:'/executed_at',measured_at_pointer:'/measured_at',max_age_seconds:86400,checks:['asset','subject','before','after','measurement'].map(f=>({fact:f,evidence_id:freshId,pointer:'/'+f}))};
  record=await call('PUT',base+`/findings/${rid}/actions/${act}/verification-scope`,{expected_version:record.version,scope:contract,note:'MÔ PHỎNG — approve exact asset, package and independent read fields'});
  await event('approve',{assignee:person.user_id,due_date:'2099-12-31'});
- await event('reaccept',{evidence_id:eid},operator);const v=record.version;
- await event('reaccept',{evidence_id:eid},operator);expect(record.version).toBe(v);
+ await event('reaccept',{evidence_id:freshId},operator);const v=record.version;
+ expect(record.document.history.at(-1).reuse_origin).toBe('APPROVED_SCOPED_BASELINE_OBSERVATION');
+ await event('reaccept',{evidence_id:freshId},operator);expect(record.version).toBe(v);
  await event('task',{task_id:record.document.actions[0].tasks[0].task_id,done:true},operator);await event('submit',{},operator);
  await event('verify',{outcome:'accepted'},operator,403);
  await page.goto(`/#view=scope56&control=A.8.8&assessment=${aid}&finding=${rid}`);await page.reload();
@@ -94,8 +101,23 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  await page.getByText('Lịch sử xác minh',{exact:true}).click();
  await expect(page.getByText('Chỉ xác minh hành động theo phạm vi đã duyệt; kết luận control giữ riêng.')).toBeVisible();
  await page.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,'scoped-after.png'),fullPage:true});
+ // A corrupt original can invalidate readiness without changing its registered hash/token.
+ expect(basename(process.env.ISO_ARTIFACT_DIRECTORY)).toBe(process.env.ISO_ISOLATED_DBNAME);
+ const sourceHash=record.document.actions[0].evidence[0].sha256_hash;
+ const originalPath=join(process.env.ISO_ARTIFACT_DIRECTORY,'evidence-originals',aid,sourceHash+'.bin');
+ const originalBytes=await readFile(originalPath);expect(createHash('sha256').update(originalBytes).digest('hex')).toBe(sourceHash);
+ try{
+  await writeFile(originalPath,Buffer.from('CORRUPTED DISPOSABLE TEST SOURCE ONLY'));
+  await page.reload();await page.getByText('Tư vấn & khắc phục',{exact:false}).first().click();
+  await page.getByLabel('Ghi chú thao tác / căn cứ xác minh (ít nhất 10 ký tự)').fill('MÔ PHỎNG — không đóng khi bản gốc sai hash');
+  const checked=(await call('GET',base)).records.find(r=>r.record_id===rid);
+  expect(checked.action_readiness[act].accepted_blockers.length).toBeGreaterThan(0);
+  await expect(page.getByRole('button',{name:'Đóng hành động đã xác minh',exact:true})).toBeDisabled();
+  await expect(page.getByText(checked.action_readiness[act].accepted_blockers[0],{exact:true})).toBeVisible();
+  await event('close',{},admin,409);
+ }finally{await writeFile(originalPath,originalBytes);}
  const changed=await request.post(scopePath+'/controls/A.8.8/sources/upload',{headers:{Authorization:`Bearer ${operator}`},multipart:{evidence_type:c.expected_evidence_types[0],origin:'MÔ PHỎNG — changed source after verification',file:{name:'extra-source.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({synthetic:true,note:'New evidence changes the snapshot after verification; do not close automatically.'}))}}});
  expect(changed.status()).toBe(201);await event('close',{},admin,409);
- const proof={assessment_id:aid,predecessor_id:oldId,successor_id:rid,action_id:act,evidence_id:eid,receipt,original_submission:oldSubmission,original_baseline:oldBaseline,report,synthetic:true,operational_records_modified:false,source_changed_after_verification_blocks_close:true,report_scope:'Snapshot at verification, before the intentional extra-source regression'};
+ const proof={assessment_id:aid,predecessor_id:oldId,successor_id:rid,action_id:act,evidence_id:freshId,historical_evidence_id:eid,receipt:freshReceipt,original_submission:oldSubmission,original_baseline:oldBaseline,report,synthetic:true,operational_records_modified:false,source_changed_after_verification_blocks_close:true,corrupt_original_blocks_close:true,baseline_source_explicitly_reaccepted:true,report_scope:'Snapshot at verification, before the intentional extra-source regression'};
  await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'revision-proof.json'),JSON.stringify(proof,null,2));
 });

@@ -9,8 +9,10 @@ lập kế nhiệm, duyệt lại, tái kiểm hash nguồn và xác minh bằng
 Hồ sơ zlib1g gốc giữ phiên bản 14, AWAITING_VERIFICATION, không có quyết định mới.
 Mã đã push tại `edec94e`; [CI đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49072955225)
 đạt Ubuntu, Windows và integration, gồm ca hồ sơ cũ mới bổ sung. Bản hoàn thiện định danh
-snapshot đã chạy 1.908 Python/8 skip mặc định, 8/8 PostgreSQL riêng, 36/36 JavaScript;
-Edge cuối `remediation-revisions-20261213-06` đạt, gồm đổi context và chặn đóng khi nguồn đổi.
+snapshot đạt [CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49073668356).
+Đã chốt thêm tái chấp nhận nguồn baseline theo hợp đồng đã duyệt và chặn nút đóng
+khi bản gốc sai hash; 1.915 Python/8 skip mặc định, PostgreSQL riêng8/8,
+JavaScript36/36. Edge cuối kiểm context, nguồn baseline, hash hỏng và nguồn đổi sau xác minh.
 Không đổi 11/15 PASS hoặc số nhãn chuyên gia. Không chạy benchmark/model mới.
 
 ## Kiểm định nghiệp vụ cuối · 13/12/2026 · IN_PROGRESS

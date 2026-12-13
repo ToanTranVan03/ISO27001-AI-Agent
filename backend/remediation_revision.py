@@ -70,6 +70,19 @@ def pointer(data, path):
     return data
 
 
+def reuse_origin(document, predecessor, source, action):
+    """Explicitly reaccept a historical receipt or a scoped baseline observation."""
+    def matches(ref):return ref['evidence_id']==source['evidence_id'] and ref['sha256_hash']==source['sha256_hash']
+    if any(matches(ref) for item in predecessor['actions'] for ref in item.get('evidence',[])):
+        return 'PREDECESSOR_ACTION_EVIDENCE'
+    scope=action.get('verification_scope')
+    if scope and action.get('approved_scope_hash')==fingerprint(scope):
+        selected={check['evidence_id'] for check in scope['checks']}|{scope['time_evidence_id']}
+        if source['evidence_id'] in selected and any(matches(ref) for ref in document['baseline'].get('evidence',[])):
+            return 'APPROVED_SCOPED_BASELINE_OBSERVATION'
+    raise ValueError('Nguồn không thuộc bằng chứng tiền nhiệm hoặc baseline được chọn rõ trong phạm vi đã duyệt.')
+
+
 def check_action_scope(contract, evidence, originals):
     """Compare only human-approved fixed facts; never assert control compliance."""
     required = dict(asset=contract['asset_id'], subject=contract['subject'], before=contract['before_value'],

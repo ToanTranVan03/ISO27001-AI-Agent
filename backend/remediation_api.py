@@ -706,6 +706,7 @@ def successor(assessment_id:UUID,finding_id:UUID,req:Successor,user=Depends(requ
 
 def reaccept_source(cur,aid,fid,action_id,req,user,role,version,doc,control):
     from evidence_collectors.source_intake import verified_original
+    from backend.remediation_revision import reuse_origin
     if not doc.get('predecessor_id'):raise HTTPException(409,'Chỉ tái chấp nhận nguồn qua hồ sơ kế nhiệm.')
     item=next((a for a in doc['actions'] if a['action_id']==str(action_id)),None)
     if not item:raise HTTPException(404,'Không có hành động.')
@@ -715,9 +716,15 @@ def reaccept_source(cur,aid,fid,action_id,req,user,role,version,doc,control):
         raise HTTPException(409,'Cần kế hoạch đã duyệt và đang thực hiện.')
     source=next((e for e in control['evidence'] if e['evidence_id']==req.evidence_id),None)
     _,prior=read(cur,aid,doc['predecessor_id'])
-    references=[r for a in prior['actions'] for r in a.get('evidence',[])]
-    if not source or source.get('source_quality',{}).get('usable') is False or not any(r['evidence_id']==req.evidence_id and r['sha256_hash']==source['sha256_hash'] for r in references):
-        raise HTTPException(409,'Nguồn không phải bằng chứng lịch sử còn nguyên của hồ sơ tiền nhiệm.')
+    if not source or source.get('source_quality',{}).get('usable') is False:
+        raise HTTPException(409,'Nguồn thiếu hoặc không dùng được.')
+    try:origin=reuse_origin(doc,prior,source,item)
+    except ValueError as exc:raise HTTPException(409,str(exc)) from exc
+    cur.execute('SELECT metadata FROM enterprise_company WHERE assessment_id=%s',(aid,))
+    campaign=cur.fetchone()
+    synthetic_upload=bool(campaign and campaign[0].get('synthetic_dataset') is True and source.get('is_synthetic') is True and source.get('source','').startswith('upload-source://'))
+    if not (source.get('is_synthetic') is False or source.get('source','').startswith('a8-capture://') or synthetic_upload):
+        raise HTTPException(409,'Preset mô phỏng không thay bằng chứng thực hiện.')
     try:verified_original(aid,source['sha256_hash'])
     except (ValueError,OSError) as exc:raise HTTPException(409,'Bản gốc thiếu hoặc sai hash; không được tái sử dụng.') from exc
     ref=dict(evidence_id=source['evidence_id'],sha256_hash=source['sha256_hash'])
@@ -725,7 +732,8 @@ def reaccept_source(cur,aid,fid,action_id,req,user,role,version,doc,control):
     item['evidence'].append(ref)
     doc['history'].append(dict(command='reaccept_evidence',actor=str(user['user_id']),at=engine.now(),note=req.note,
                                action_id=str(action_id),evidence=ref,predecessor_id=doc['predecessor_id'],
-                               limitation='Bản đo lịch sử được kiểm lại hash; không phải phép đo mới. Người xác minh rà thời điểm/phạm vi.'))
+                               reuse_origin=origin,
+                               limitation='Nộp lại nguồn đã có trước kế hoạch mới; kiểm hash không tạo lần thực hiện/đo mới. Thời điểm đo theo nguồn gốc, người xác minh rà thời hạn/phạm vi.'))
     return save(cur,aid,fid,version,doc)
 
 

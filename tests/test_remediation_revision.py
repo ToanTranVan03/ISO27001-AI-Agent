@@ -110,3 +110,21 @@ def test_finding_keeps_snapshot_identifiers_without_rewriting_on_review():
     assert result['old_snapshot_identity']['latest_evaluation_id']==17
     assert result['current_snapshot_identity']['latest_evaluation_id']==18
     assert d['baseline']['snapshot_identity']['company_snapshot_hash']=='snapshot-before'
+
+
+@pytest.mark.parametrize('mode,allowed',[('ancestor',True),('baseline',True),('no_scope',False),('not_approved',False),('changed_hash',False),('other_source',False),('reference_only',False)])
+def test_baseline_reaccept_is_explicitly_scoped_and_never_promotes_references(mode,allowed):
+    from backend.remediation_revision import reuse_origin,fingerprint
+    source=dict(evidence_id='receipt',sha256_hash='hash')
+    doc={'baseline':{'evidence':[dict(source)]}}
+    previous={'actions':[{'evidence':[],'reference_files':[dict(source)]}]}
+    item={'verification_scope':contract(),'approved_scope_hash':fingerprint(contract())}
+    if mode=='ancestor':previous['actions'][0]['evidence']=[dict(source)]
+    if mode=='no_scope':item.pop('verification_scope')
+    if mode=='not_approved':item['approved_scope_hash']='old'
+    if mode=='changed_hash':source['sha256_hash']='different'
+    if mode=='other_source':source['evidence_id']='outside'
+    if mode=='reference_only':doc['baseline']['evidence']=[]
+    if allowed:assert reuse_origin(doc,previous,source,item) in ('PREDECESSOR_ACTION_EVIDENCE','APPROVED_SCOPED_BASELINE_OBSERVATION')
+    else:
+        with pytest.raises(ValueError):reuse_origin(doc,previous,source,item)

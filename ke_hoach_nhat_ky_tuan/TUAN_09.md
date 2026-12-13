@@ -23,7 +23,7 @@
 | Đã làm | Kết quả và giới hạn |
 | --- | --- |
 | Truy vết rubric/snapshot và phạm vi zlib1g; bổ sung quy trình rà soát, kế nhiệm và xác minh riêng hành động. | Giữ nguyên baseline/token, liên kết hai hồ sơ, duyệt lại, kiểm hash khi nộp lại nguồn; một gói có thể xác minh riêng mà không đổi kết luận A.8.8/SoA. [Hướng dẫn](../docs/REMEDIATION_REVISION_1213.md) |
-| Kiểm thử trên DB cô lập và Edge bằng vai trò thử. | Đã bấm trả hồ sơ, tạo kế nhiệm và xác minh; yêu cầu lặp/đồng thời không nhân hồ sơ, xuất PDF/Excel có phạm vi và nguồn. Đổi phạm vi được phát hiện; nguồn đổi sau xác minh chặn đóng. Python **1.908 đạt/8 skip mặc định**, script gốc **8/8**, luật hồ sơ **392/392**, ràng buộc **448/448**, PostgreSQL riêng **8/8**, JavaScript **36/36**, lint/build/Ruff/mypy đạt. Giữ log lỗi đầu và log kiểm lại. Không phải xác minh của Tú. |
+| Kiểm thử trên DB cô lập và Edge bằng vai trò thử. | Đã bấm trả hồ sơ, tạo kế nhiệm và xác minh; yêu cầu lặp/đồng thời không nhân hồ sơ, xuất PDF/Excel có phạm vi và nguồn. Nguồn baseline chỉ nhận lại theo hợp đồng đã duyệt; bản gốc sai hash khóa nút đóng và hiện lý do, nguồn đổi sau xác minh chặn đóng. Python **1.915 đạt/8 skip mặc định**, script gốc **8/8**, luật hồ sơ **392/392**, ràng buộc **448/448**, PostgreSQL riêng **8/8**, JavaScript **36/36**, lint/build/Ruff/mypy đạt. Giữ log lỗi đầu và log kiểm lại. Không phải xác minh của Tú. |
 | Đối chiếu hồ sơ gốc sau thử. | Nội dung và phiên bản **14** không đổi, vẫn **AWAITING_VERIFICATION**; biên nhận và sáu tài liệu giữ nguyên. AC06 **0/27**, A.8.8 **0/2**, checklist **11/15 PASS**; không đánh dấu các ô tồn đọng. |
 
 ## Theo dõi công việc tuần 9
