@@ -3,7 +3,7 @@
 - **Thời gian:** 07–13/12/2026. **Cập nhật:** 13/12/2026, giờ Việt Nam.
 - **Trạng thái:** đã bàn giao nguyên mẫu lab trên main; còn đầu vào chuyên gia, nguồn ISO, VM và quyết định nghiệp vụ.
 - **Checklist:** **11/15 PASS (73,3%)**, không đổi. Chuyên gia AC06 **0/27**, A.8.8 **0/2**; không tính phiếu Codex/model/vai trò thử thành nhãn chuyên gia.
-- **Mốc kỹ thuật mới nhất:** `2be4099`; **1.915 Python đạt**, 8 PostgreSQL skip mặc định nhưng chạy riêng **8/8**; JavaScript **40/40**, Edge khắc phục **1/1**, lint/build/Ruff/mypy đạt. CI Ubuntu, Windows và integration đều đạt.
+- **Mốc kỹ thuật mới nhất:** `7579d32`; **1.976 Python đạt**, 8 PostgreSQL skip mặc định nhưng chạy riêng **8/8**; JavaScript **44/44**, Edge/Qwen và đa vai trò thử đạt, lint/build/Ruff/mypy đạt. [CI đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49115549305): Ubuntu, Windows và integration đều đạt.
 
 ## Việc đã làm và kết quả
 
@@ -62,6 +62,7 @@
 ### 13/12 — Bàn giao chính thức và xử lý zlib1g
 
 - **Sau tổng kiểm định:** tìm đúng DB thử của demo cũ (dữ liệu còn, server57631 đã tắt); sửa đường khởi động8002 và tạo lượt lab mới, giữ8001/DB chính. Sửa planner không ẩn nguồn ứng dụng chưa đọc; runner dùng bản lưu/hash trong repo, giữ nhãn mô phỏng và log thất bại. Edge/Qwen `9fbc6952…`: **3 HTTP200,3,547 giây**; duyệt/giao bằng vai trò thử, cập nhật **1.0.0→1.1.0**, đo lại, nộp nguồn và xác minh **REWORK**. JSON/PDF4 trang/Excel11 sheet khớp; reload và tải bản gốc đúng hash. Kiểm **1.976 Python, PG riêng8/8, JavaScript44/44**, lint/build/Ruff/mypy và manifest đạt. Bổ sung hướng dẫn5/10 phút, dự phòng và giới hạn học thuật; chưa bấm giờ Toàn, không đổi11/15 hoặc hồ sơ zlib1g CLOSED. [Bàn giao và bằng chứng](../docs/BAN_GIAO_BAO_VE_1213.md).
+- **Chốt bàn giao buổi tối:** 5 commit riêng từ `53a83bc` đến `7579d32`, CI từng SHA đều đạt. Giữ nhãn nguồn đầu mô phỏng, log lần lỗi và biên nhận lịch sử; chỉ công bố con trỏ demo khi lượt thử đạt. Hướng dẫn ghi rõ container/image được phép, phân biệt AI với luật và giới hạn đối chứng; không tuyên bố ReAct hơn tuyến tính hoặc 56 control đã được kiểm toán đầy đủ. [Trace/hash kết quả](../docs/a8-results/a88-defense-recovery-1213.json). Chuẩn bị [nhật ký tuần 10](TUAN_10.md), chưa ghi kết quả tương lai.
 
 - **QA/source:** chốt `511f9c4` với 21 tệp, manifest và CI đạt; **53 nhóm: 49 PASS, 1 PARTIAL, 3 BLOCKED**. Mốc kiểm 1.378 Python, PostgreSQL riêng 8/8, JavaScript 36/36. Fast-forward main, giữ nhánh QA, không đổi checklist.
 - **Sửa nghiệp vụ:** xử lý biên nhận mâu thuẫn A.6.5, thời điểm sàng lọc A.6.1 và ngữ cảnh phỏng vấn nhiều lượt; sửa kiểm checkpoint đúng VM/GUID, chuẩn bị Excel trống từ ZIP khóa. Script ngoài **3/8 → 8/8**, luật hồ sơ **392/392**, ràng buộc **448/448**; sáu ca HR, 18 báo cáo và 18 HTTP 200. Kiểm mốc sửa **1.886 Python**, PostgreSQL **8/8**, JavaScript **36/36**; tích hợp đủ 10 commit đến `9aaf6be`, chốt main `2af3393`.
@@ -88,6 +89,9 @@
 - [x] Sửa nghiệp vụ HR/phỏng vấn, chuẩn bị phiếu Excel và kiểm hồi quy.
 - [x] Quy trình kế nhiệm/phạm vi riêng; nghiệm thu đa vai trò và hiển thị lý do khóa nút.
 - [x] Khảo sát backup/AC11 chỉ đọc; chưa xóa dữ liệu hoặc thực thi VM.
+- [x] **AC11 trước VM:** registry/WindowsTransport qua port giả, kiểm lỗi và xuất báo cáo; hoàn thành phần thử đã nêu, không thay mục nghiệm thu VM thật bên dưới. [Minh chứng](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
+- [x] **Demo A.8.8 sau kiểm định:** khôi phục đường mở ổn định, sửa lựa chọn công cụ đọc nguồn, nghiệm thu Qwen và duyệt–đo lại–xác minh thử trên DB cô lập. [Kết quả](../docs/a8-results/a88-defense-recovery-1213.json).
+- [x] **Bàn giao bảo vệ:** hướng dẫn khởi động, vai trò, kịch bản5/10 phút, dự phòng và bộ xuất kiểm hash; commit/push và CI đạt. Không tính là Toàn đã diễn tập. [Hướng dẫn](../docs/BAN_GIAO_BAO_VE_1213.md).
 
 - [x] **Zlib1g:** đã đối chiếu tài khoản verifier ghi nhận accepted/CLOSED và xuất bộ minh chứng riêng; chỉ một gói lab, không phải nhãn chuyên gia. [Nghiệm thu](../docs/ZLIB1G_CLOSED_1213.md).
 
@@ -112,4 +116,4 @@ Mỗi ngày một dòng, giờ Việt Nam; khung buổi tóm tắt nhiều lư�
 | 10/12 | Trong ngày | main | Phỏng vấn Qwen, gói AC06 v2 và nhận phiếu; chưa đủ căn cứ chốt giờ push. |
 | 11/12 | Sáng–trưa; chiều–tối | main; KhoaTuan9 | Main: kiểm nghĩa/nhận phiếu, A.8.13, tích hợp chọn lọc nhánh Khoa, ReAct và đối chứng. Lượt Khoa ghi theo thông tin Toàn, chưa xác minh giờ/tài khoản. [Mã main](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/2d94963...19b9415) · [CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48800922996) |
 | 12/12 | 08h–22h; Khoa 12h58 | main; KhoaTuan9 | Main: nguồn 56 mã, OCR/mapping, ba chu trình, cài sạch và guard. Event ghi `Gera-YCYC` push KhoaTuan9 `42aad77` lúc 12h58; không đồng nghĩa toàn nhánh đã merge. [Mã main](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/9f12b9f...4dafa36) · [CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48990975827) · [Mã Khoa](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/42aad773246cf60b68c9a9cbcf04c5965e020a76) |
-| 13/12 | Trong ngày | main; qa/pre-defense-final; fix/final-business-validation | Gộp QA/nghiệp vụ; chốt zlib1g CLOSED; tích hợp AC11 trước VM; phục hồi demo A.8.8, sửa thu nguồn và chốt hướng dẫn bảo vệ. Giữ nhánh cũ; dữ liệu/nhận xét riêng không lên Git. [Mã trước](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/4dafa36...bf805fa) · [CI trước đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49105199182) · [Lịch sử main](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commits/main) |
+| 13/12 | Trong ngày; bổ sung buổi tối | main; qa/pre-defense-final; fix/final-business-validation | Gộp QA/nghiệp vụ, chốt zlib1g CLOSED, AC11 trước VM và demo Qwen; bổ sung bàn giao, nhật ký9/10. Giữ nhánh cũ; dữ liệu riêng không lên Git. [Mã demo](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/00d7213...7579d32) · [CI demo đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49115549305) · [Lịch sử main](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commits/main) |

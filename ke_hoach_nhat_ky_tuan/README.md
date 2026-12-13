@@ -5,7 +5,7 @@
 **Thời gian thực hiện đồ án: 12/10/2026–20/12/2026 (10 tuần).**
 Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 
-**Cập nhật ngày 06/12/2026.** Đã ghi kết quả tuần 8 và chuẩn bị nhật ký tuần 9.
+**Cập nhật ngày 13/12/2026.** Đã tổng hợp kết quả tuần9 và chuẩn bị tuần10; không ghi trước kết quả tương lai.
 
 | Tuần | Thời gian (thứ Hai–Chủ nhật) | Nội dung / trạng thái |
 |---|---|---|
@@ -17,7 +17,8 @@ Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 | [Tuần 6](TUAN_06.md) | 16/11/2026–22/11/2026 | Đã tổng hợp, có việc chuyển tiếp |
 | [Tuần 7](TUAN_07.md) | 23/11/2026–29/11/2026 | Đã tổng kết ReAct, đối chiếu kỹ thuật và hồ sơ bảo vệ |
 | [Tuần 8](TUAN_08.md) | 30/11/2026–06/12/2026 | Đã ghi kết quả kiểm kê và nghiệm thu demo |
-| [Tuần 9](TUAN_09.md) | 07/12/2026–13/12/2026 | Đã chuẩn bị nhật ký và các việc chuyển tiếp |
+| [Tuần 9](TUAN_09.md) | 07/12/2026–13/12/2026 | Đã tổng hợp kết quả, đánh dấu việc đủ minh chứng; còn7 việc chuyển tiếp |
+| [Tuần 10](TUAN_10.md) | 14/12/2026–20/12/2026 | Đã tạo trước kế hoạch; chưa có kết quả thực hiện trong tuần |
 
 ## Cách sử dụng
 
@@ -30,4 +31,4 @@ Mỗi tuần tính từ **thứ Hai đến Chủ nhật**.
 - Các mục tuần 1–3 được tổng hợp từ tài liệu/mã hiện có, không thay thế nhật ký gốc của nhóm.
 - Phân biệt kết quả mô phỏng, số liệu benchmark lịch sử và kiểm tra thực tế mới chạy.
 
-Tạo nhật ký tuần 10 khi gần đến tuần thực hiện.
+Tuần10 được chuẩn bị ngày13/12; kết quả thực hiện ghi đúng ngày phát sinh.
