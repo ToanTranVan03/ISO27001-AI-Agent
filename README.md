@@ -24,7 +24,10 @@ Video trình bày cách Agent chọn công cụ, thu thêm bằng chứng và đ
 Start-Process msedge.exe (Resolve-Path 'docs/defense/start.html').Path
 ```
 
-Liên kết ứng dụng trên trang dùng DB lab đã giữ ở máy trình bày. Để chạy đánh giá mới, dùng lệnh demo tổng hợp bên dưới; bản lưu không tạo lượt mới hoặc quyết định thay con người.
+Demo A.8.8 hiện hành: `powershell -NoProfile -File scripts/Start-Defense.ps1 -Create` lần đầu;
+không `-Create` để mở lại DB thử cổng8002. [Hướng dẫn 5/10 phút và dự phòng](docs/BAN_GIAO_BAO_VE_1213.md).
+Không dùng cổng tạm57631 hoặc chép hồ sơ cũ vào DB vận hành. Các bản ngoại tuyến không tạo quyết định mới.
+
 
 ## Mục tiêu và phạm vi
 

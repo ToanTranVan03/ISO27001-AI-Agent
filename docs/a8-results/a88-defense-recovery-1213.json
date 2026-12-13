@@ -1,0 +1,280 @@
+{
+  "base_head": "00d72130370093c9227aa2b8d74522a4b9fb6b0a",
+  "scope": "Synthetic roles; real local Ollama; disposable Linux sample application, not OS patching or expert approval",
+  "job_id": "9fbc6952-3b73-4ce8-af19-9642268de393",
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "finding_id": "925f9713-960c-4dce-9f5b-fd9cacecbc70",
+  "action_id": "a26d7b31-08b0-44a5-ade0-6a71543da3db",
+  "started_at": "2026-12-13T13:21:06.674472+00:00",
+  "finished_at": "2026-12-13T13:21:10.281713+00:00",
+  "graph_seconds": 3.547,
+  "react_reads": [
+    {
+      "tool": "read_inventory",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-12-13T13:21:07.662504+00:00",
+      "source_kind": "stored_dossier",
+      "status": "no_new_sources",
+      "evidence_ids": [],
+      "evidence_types": [],
+      "elapsed_seconds": 0.047
+    },
+    {
+      "tool": "read_probe_receipts",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-12-13T13:21:08.877835+00:00",
+      "source_kind": "stored_dossier",
+      "status": "new_sources",
+      "evidence_ids": [
+        "WEB-641bc3250eaff9c91e63080f2971dc1b",
+        "WEB-3a9a3c3b90d24c37188fb3d5a2fc5d8f"
+      ],
+      "evidence_types": [
+        "EVID_TECH_VULN_CONFIG"
+      ],
+      "elapsed_seconds": 0.046
+    },
+    {
+      "tool": "live_package_versions",
+      "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+      "control_id": "A.8.8",
+      "observed_at": "2026-12-13T13:21:10.113289+00:00",
+      "source_kind": "live_container",
+      "sources": [
+        {
+          "evidence_id": "LIVE-A88-96e938b621476b75a8ed",
+          "sha256_hash": "96e938b621476b75a8edb5d64af181b826d514a8f1d8050f6e1a63296b777bea",
+          "evidence_type": "LAB_READONLY",
+          "source": "a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_package_versions",
+          "content": "{\"assessment_id\": \"781f9732-aab8-46ec-9399-d2f51d201d9e\", \"asset_id\": \"08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03\", \"image_digest\": \"sha256:a3dd6dab7ee049312b2721cd6c350cf9b98b34543a11f50788586751048cc3db\", \"observed_at\": \"2026-12-13T13:21:10.244725+00:00\", \"output\": \"base-files\\t12.4+deb12u15\\ndpkg\\t1.21.23\\n\", \"scope\": \"Disposable Debian container only. No host OS patch or vulnerability history.\", \"tool\": \"live_package_versions\"}"
+        }
+      ],
+      "status": "new_sources",
+      "evidence_ids": [
+        "LIVE-A88-96e938b621476b75a8ed"
+      ],
+      "evidence_types": [
+        "LAB_READONLY"
+      ],
+      "elapsed_seconds": 0.141
+    }
+  ],
+  "ollama": [
+    {
+      "recorded_at": "2026-12-13T13:21:07.661458+00:00",
+      "status_code": 200,
+      "requested_model": "qwen2.5:7b",
+      "returned_model": "qwen2.5:7b",
+      "request_sha256": "813eb2e6044eaf82d619dadb4080f97ce69edd489c605386f196fa955633a27f",
+      "response_sha256": "4cbf1facdbd09ed43b13169d94b39b4d5db861129785b28152f7a38c70886eb2"
+    },
+    {
+      "recorded_at": "2026-12-13T13:21:08.876697+00:00",
+      "status_code": 200,
+      "requested_model": "qwen2.5:7b",
+      "returned_model": "qwen2.5:7b",
+      "request_sha256": "16ef77c78c258f3c0ecbaaa08193a6f6ff02ab3c558af02c25e608a24989ee22",
+      "response_sha256": "e22144cb067af5823408a32b7616d745e4ab58cd616f06f162a3b3c6e40ef932"
+    },
+    {
+      "recorded_at": "2026-12-13T13:21:10.112287+00:00",
+      "status_code": 200,
+      "requested_model": "qwen2.5:7b",
+      "returned_model": "qwen2.5:7b",
+      "request_sha256": "41be12a385c4b2df8cc65a3e77d06f7833bd585030dcb6b8a443cd39805a2e91",
+      "response_sha256": "580843c7f80f28c4cd34948ee432454f0a0bafb4fb6b43d34cee39dcdaec38b6"
+    }
+  ],
+  "conclusion": "Insufficient Evidence",
+  "criterion_report": {
+    "rubric_version": "a88-collab-rubric-v1",
+    "asset_id": "08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03",
+    "criteria": [
+      {
+        "criterion_id": "periodic_vulnerability_scan",
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Chỉ có bản kiểm kê container dùng nguồn cảnh báo mô phỏng.",
+        "evidence_ids": [
+          "WEB-641bc3250eaff9c91e63080f2971dc1b"
+        ],
+        "missing_evidence": [
+          "Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp."
+        ],
+        "sources": [
+          {
+            "evidence_id": "WEB-641bc3250eaff9c91e63080f2971dc1b",
+            "observed_at": "2026-11-29T12:16:49.520398+00:00",
+            "source": "upload-source://A.8.8/historical-container-baseline.json",
+            "sha256": "8137fcba28698b1261019a05f8edbd1e7c1bcdb41955b22e7ef5cdf73c580eb3"
+          }
+        ],
+        "gate": "rubric_direct",
+        "decision_source": "a88_scan_evidence_validation"
+      },
+      {
+        "criterion_id": "os_patch_verification",
+        "conclusion": "Insufficient Evidence",
+        "rationale": "Phép đọc cho biết hiện trạng container Debian.",
+        "evidence_ids": [
+          "LIVE-A88-96e938b621476b75a8ed"
+        ],
+        "missing_evidence": [
+          "Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan."
+        ],
+        "sources": [
+          {
+            "evidence_id": "LIVE-A88-96e938b621476b75a8ed",
+            "observed_at": "2026-12-13T13:21:10.244725+00:00",
+            "source": "a8-capture://08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03/live_package_versions",
+            "sha256": "96e938b621476b75a8edb5d64af181b826d514a8f1d8050f6e1a63296b777bea"
+          }
+        ],
+        "patch_evidence": {
+          "execution_receipt": null,
+          "after_measurement": null,
+          "measurement_validity": {
+            "status": "unverified",
+            "target_vm": "08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03"
+          }
+        },
+        "gate": "rubric_direct",
+        "decision_source": "a88_patch_evidence_validation"
+      }
+    ]
+  },
+  "final_action_state": "REWORK",
+  "application_receipt": {
+    "control_reference": "A.8.8",
+    "criterion": "sample_application_meets_lab_version",
+    "environment": "synthetic application in a disposable local directory",
+    "platform_inventory": {
+      "system": "Linux",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "python_version": "3.12.16",
+      "source": "Linux os-release and Python runtime",
+      "distribution": "debian",
+      "distribution_version": "12"
+    },
+    "before": {
+      "application": "iso-demo-inventory",
+      "version": "1.0.0",
+      "health": "ok",
+      "platform": "Linux",
+      "source": "lab://a8.8/disposable-python-application",
+      "observed_at": "2026-12-13T13:21:18.319099+00:00",
+      "sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b",
+      "met": false
+    },
+    "plan": {
+      "id": "376e0f561ab4fc39",
+      "target": "iso-demo-inventory",
+      "operation": "replace_disposable_application",
+      "from_version": "1.0.0",
+      "to_version": "1.1.0",
+      "candidate_sha256": "c2939c9e434fa154afdd3c7a492dd70bf6b5c539eb3c07f13b67e192b46a3ad2",
+      "verification": "Launch the installed application and compare version, health and artifact hash"
+    },
+    "approval": {
+      "operator_declared": "f58238c6-9660-4038-b464-af6e26ac2c42",
+      "plan_id": "376e0f561ab4fc39",
+      "at": "2026-12-13T13:21:18.319658+00:00"
+    },
+    "execution": {
+      "tool": "lab_a8.software_update_demo.install",
+      "started_at": "2026-12-13T13:21:18.319664+00:00",
+      "status": "SUCCEEDED",
+      "finished_at": "2026-12-13T13:21:18.319712+00:00"
+    },
+    "after": {
+      "application": "iso-demo-inventory",
+      "version": "1.1.0",
+      "health": "ok",
+      "platform": "Linux",
+      "source": "lab://a8.8/disposable-python-application",
+      "observed_at": "2026-12-13T13:21:18.378581+00:00",
+      "sha256": "c2939c9e434fa154afdd3c7a492dd70bf6b5c539eb3c07f13b67e192b46a3ad2",
+      "met": true
+    },
+    "status": "VERIFIED_MET",
+    "platform_target": "linux_lab",
+    "binding": {
+      "system": "Linux",
+      "application": "iso-demo-inventory",
+      "environment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e:linux_lab",
+      "platform_target": "linux_lab",
+      "baseline_version": "1.0.0",
+      "baseline_evidence_id": "WEB-3a9a3c3b90d24c37188fb3d5a2fc5d8f",
+      "baseline_artifact_sha256": "dd13e2fdecf392c04e55f4ed7b2f074ff3bb2d3e260effa8d823f069383b532b"
+    },
+    "workflow_approval": {
+      "actor": "f58238c6-9660-4038-b464-af6e26ac2c42",
+      "at": "2026-12-13T13:21:17.184630+00:00"
+    }
+  },
+  "export_validation": {
+    "pdf_pages": 4,
+    "xlsx_sheets": [
+      "Summary",
+      "Findings",
+      "Actions",
+      "Tasks",
+      "Cập nhật lab",
+      "Verification",
+      "Phiên bản và phạm vi",
+      "Control worklist",
+      "Risk register",
+      "Requirements",
+      "Dấu vết Agent"
+    ],
+    "same_finding_and_REWORK": true,
+    "json_same_job_and_trace_after_reload": true,
+    "original_download_sha256": "8e7481759c8ccb021e0974b7ae59c3d3d44c1a34c667d9b93515771f7eaf90d9",
+    "original_matches_database": true
+  },
+  "artifacts_sha256": {
+    "a88-react-ui-report.json": "d7787c57ef49eee9c48499267da9242d6d737f6043f2f6b8ba5776cd38a999fb",
+    "a88-ollama.jsonl": "d3e0fddb7d67e84e2b04e05c27b7e54bc7ef0cf7913a9692add3f7bd7a9b2a5f",
+    "a88-defense-proof.json": "d2d14a1e78bc1f7d416f8d80b2be24f3dc08cd8b6b77914df6d6153cdfd2614e",
+    "a88-defense-final.json": "afefbf1bd8004b2bd398b4046f31c2d87b2ea7d43aa6180945c1a1b20d5fbfdf",
+    "a88-defense-final.pdf": "51a61f80d55c8e8a206c57ce8c513fa4c4c7034ec3cc900cbc7cf5042c94a4d4",
+    "a88-defense-final.xlsx": "5e1e74cae54d19703dcd13d710690043bcbf36cf245c85947889fe62919af819"
+  },
+  "expert_labels": {
+    "AC06": 0,
+    "A88": 0
+  },
+  "checklist_pass": 11,
+  "code_state": {
+    "head": "53a83bc8f01e7fea30daa92c30ac88d0829bd469",
+    "sha256": {
+      "run_isolated_acceptance.py": "51eb699b2f4c167c8ee618dbeaff079bbff18427125c3007497225638b037aaf",
+      "agent_core/react_collection.py": "9a77c6b3e85d47a53ffe3afbfc65cf1e898b6af4b69040729fd21eb96d0af466",
+      "frontend-react/tests/live-a88-react.spec.js": "d7d859e1d6032e5ff6cede9b54ec74adc2072aa1ccfa3fc49239dca03a4ba916",
+      "frontend-react/tests/support/a88-defense-flow.js": "60d75dc4719c53057b7365cef1302a70662b74c243ae4ceeaeb4f7dd2d2cc990"
+    },
+    "scope": "Local source hashes; historical input is synthetic and current Linux reads are recorded separately"
+  },
+  "source_label": "Frozen input is CONTROL_RECORD_SYNTHETIC/is_synthetic=true; current container readings and sample update receipts are recorded separately.",
+  "verification": {
+    "python": {
+      "passed": 1976,
+      "skipped": 8,
+      "failed": 0,
+      "command": "python -m pytest -q"
+    },
+    "postgres": {
+      "passed": 8,
+      "skipped": 0,
+      "command": "python scripts/check_disposable.py postgres --output work/new-postgres-check"
+    },
+    "javascript": {
+      "passed": 44,
+      "command": "npm --prefix frontend-react run test:unit"
+    },
+    "lint_build_ruff_mypy": "passed",
+    "archive_and_qa_integrity": "passed; not a replay of historical QA",
+    "edge": "Real Qwen and synthetic roles on disposable DB; same job after JSON download/reload; original file SHA matches DB"
+  }
+}

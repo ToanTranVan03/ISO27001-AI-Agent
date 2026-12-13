@@ -1,5 +1,12 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+## Demo hiện hành sau tổng kiểm định · 13/12/2026
+
+[Khởi động ổn định, vai trò, 5/10 phút và dự phòng](BAN_GIAO_BAO_VE_1213.md).
+Mở `work/defense-current/index.html` sau launcher; mã lượt lấy từ biên nhận DB thử tại máy.
+Các cổng/ID trong mục lịch sử dưới đây không phải đường khởi động hiện hành.
+Không đổi số liệu cũ hoặc trạng thái AC.
+
 ## Mở thêm: zlib1g CLOSED · cập nhật 13/12, 17:46
 
 [Chu trình và đường bấm](ZLIB1G_CLOSED_1213.md): ở cổng8001 mở A.8.8 → Tư vấn & khắc phục → kế nhiệm → Đã đóng → Lịch sử xác minh → hai nguồn; mở tiền nhiệm xem sáu tham chiếu. Tài khoản Tú lưu accepted/CLOSED, không phải chấm mù chuyên gia. Dùng đoạn nói30giây trong tài liệu này khi được hỏi; không kéo dài kịch bản5phút hoặc thay video cũ. Ca ứng dụng1.0.0→1.1.0 vẫn REWORK riêng. Các mô tả zlib chờ xác minh bên dưới là snapshot lịch sử.

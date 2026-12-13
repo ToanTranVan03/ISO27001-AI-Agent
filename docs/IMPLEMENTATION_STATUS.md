@@ -1,5 +1,19 @@
 # Trạng thái triển khai
 
+## Phase 09/15 · phục hồi đường demo và bàn giao sau kiểm định · 13/12/2026 · IN_PROGRESS
+
+Đã khôi phục đường trình bày trong DB thử8002, giữ nguyên API8001/DB vận hành.
+Sửa planner không ẩn công cụ hồ sơ chưa đọc; runner không cần row/tệpwork cũ,
+giữ nhãn nguồn mô phỏng và biên nhận thất bại. Edge/Qwen lượt9fbc6952… đi tới
+duyệt thử,1.0.0→1.1.0, đo lại, REQUEST_REVIEW và verifier thử giữ REWORK.
+Kiểm1.976 Python/8 PGskip, PostgreSQL riêng8/8, JavaScript44/44,
+lint/build/Ruff/mypy và archive/QA manifest đạt. Lệnh:
+`powershell -NoProfile -File scripts/Start-Defense.ps1 -Create` lần đầu;
+không `-Create` để mở lại. [Hướng dẫn và phạm vi](BAN_GIAO_BAO_VE_1213.md).
+Code53a83bc/1e50296; SHA/hash thực chạy nằm trong biên bản. Giữ11/15 PASS;
+AC06/AC13 thiếu nhãn độc lập, AC03 thiếu quyền/rà chuẩn, AC11 thiếu port/VM thật.
+Không tính bộ manifest thành QA chức năng mới hoặc demo thành phép vá OS.
+
 ## Phase 12/15 · registry AC11 và WindowsTransport trong ứng dụng · 13/12/2026 · IN_PROGRESS
 
 Nền bf805fa. API dùng registry/factory phía server; khóa loại và hash cấu hình

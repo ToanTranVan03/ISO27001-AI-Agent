@@ -1,5 +1,14 @@
 # Báo cáo kết quả thực nghiệm · ISO27001-AI-Agent
 
+## Demo hiện hành sau tổng kiểm định · 13/12/2026
+
+[Khởi động ổn định, vai trò, 5/10 phút và dự phòng](BAN_GIAO_BAO_VE_1213.md).
+Mở `work/defense-current/index.html` sau launcher; mã lượt lấy từ biên nhận DB thử tại máy.
+Các cổng/ID trong mục lịch sử dưới đây không phải đường khởi động hiện hành.
+Không đổi số liệu cũ hoặc trạng thái AC.
+Lượt mới9fbc6952…: [biên bản, mã nguồn và hash](a8-results/a88-defense-recovery-1213.json);
+Qwen3 HTTP200,3,547 giây, phép cập nhật ứng dụng đạt ngưỡng thử và xác minh giữREWORK.
+
 ## Chốt riêng chu trình zlib1g · 13/12/2026
 
 [Kết quả kiểm và phạm vi](ZLIB1G_CLOSED_1213.md) · [Tóm tắt đã lược dữ liệu riêng](a8-results/zlib-closure-1213-summary.json).

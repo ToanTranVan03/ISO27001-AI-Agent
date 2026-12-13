@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Demo A.8.8 hiện hành</title>
+<style>body{font:20px/1.6 Arial;max-width:1000px;margin:40px auto}button{font-size:20px;padding:12px}code{white-space:pre-wrap}</style>
+<h1>Demo A.8.8 trên DB thử tại máy</h1>
+<p>Trang này có trong bản clone sạch. Mã lượt được tạo riêng tại máy, không chép ID cũ vào DB chính.</p>
+<p>Lần đầu, chạy từ gốc repo:</p><pre>powershell -NoProfile -File scripts/Start-Defense.ps1 -Create</pre>
+<p>Lần sau, khi API thử đã tắt:</p><pre>powershell -NoProfile -File scripts/Start-Defense.ps1</pre>
+<button onclick="location.href='../../work/defense-current/index.html'">Mở bộ demo đã chuẩn bị tại máy</button>
+<p>Nếu chưa chạy lệnh tạo, chưa có biên nhận hoặc DB thử tại máy thì nút trên chưa có đích.
+Không đổi DB vận hành. Cần PostgreSQL, Docker/image lab, Ollama qwen2.5:7b và frontend đã build.</p>
+<p><a href="../BAN_GIAO_BAO_VE_1213.md">Vai trò, kịch bản 5/10 phút và xử lý sự cố</a> ·
+<a href="start.html">Mở minh chứng ngoại tuyến không cần dịch vụ</a></p></html>
