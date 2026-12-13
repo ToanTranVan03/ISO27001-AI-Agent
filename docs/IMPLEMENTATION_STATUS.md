@@ -1,27 +1,37 @@
 # Trạng thái triển khai
 
-## Phase 12/15 ? AC11 t?ch h?p mock trong ?ng d?ng ? 13/12/2026 ? IN_PROGRESS
+## Phase 12 · adapter Windows và bàn giao trước VM · 13/12/2026 · IN_PROGRESS
 
-?? n?i React ch?nh ? API `/api/assessments/{id}/ac11` ? LangGraph ??c/lu?t/?? xu?t
-? k? ho?ch b?t bi?n ? duy?t kh?c ng??i ? intent b?n v?ng ? th?c thi mock m?t l?n
-? ??c ??c l?p ? verifier th? ? ph?c h?i/??c l?i. Kh?ng g?i Qwen ? lu?ng AC11 n?y.
-M?c ??nh BLOCKED, ch? allowlist ??t th? + `MOCK_TEST_ONLY` m?i d?ng ???c.
-DB th?/Edge:900?300?900 gi?y, hai y?u c?u ??ng th?i c?ng tr? m?t k?t qu? v?
-ch? m?t EXECUTE; b?n route ch?n ch?a ??ng nh?p, sai ??t403; PDF/Excel/JSON kh?p DB.
-32 b?i AC11/API,43 JavaScript ??t; b? Python1.947 ??t/8 PGskip m?c ??nh,
-PostgreSQL ri?ng8/8;392 lu?t/448 r?ng bu?c/8 ??c l?p ??t; lint/build/Ruff/mypy ??t.
-?? th?m ca AC11 mock v?o CI integration. AC11 v?n BLOCKED, ch?a c? actual LAB
-transport Windows ???c nghi?m thu ho?c VM/ph? duy?t th?t. Hai h? s? zlib1g gi? nguy?n.
+WindowsTransport typed mặc định tắt, không có network port được đăng ký; kiểm
+WhatIf/hash/identity, re-read chống drift và exact checkpoint bằng6/6 test giả.
+Kiểm cuối:1.953 Python đạt/8 PostgreSQLskip, nhóm AC11/API/port38/38,
+cùng kiểm xuất48/48. Đây là phần bổ sung sau mốc1.947 của nhóm tích hợp.
+[Biên bản tích hợp](AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn quản lý lab](AC11_HUONG_DAN_QUAN_LY_LAB.md).
+AC11 BLOCKED: cần concrete port/VM và các bước thực tế đã duyệt.
 
-## Phase 12 ? AC11 contract/transport th? ? 13/12/2026 ? IN_PROGRESS
+## Phase 12/15 · AC11 tích hợp mock trong ứng dụng · 13/12/2026 · IN_PROGRESS
 
-?? b? sung `compliance_ai.ac11`: schema LAB t?ch SIMULATION, ??nh danh
-doanh nghi?p/??t/t?i s?n/VM/checkpoint/SID, baseline v? hash k? ho?ch/script,
-LangGraph ??c?rubric??? xu?t, ph? duy?t t?ch ng??i, ??c m?i v? ph?c h?i.
-Ch? c? transport `MOCK_TEST_ONLY`, kh?ng c? network/PowerShell executor.
-`python -m pytest -q tests/test_ac11_execution.py`: **23/23 ??t**; Ruff/mypy
-module ??t. ??y l? ph?n contract th?, **AC11 v?n BLOCKED**; ch?a c? VM th?t.
-B??c ti?p: API/PostgreSQL/React v? b?o c?o tr?n DB c? l?p, sau ?? b?n giao ?i?u ki?n VM.
+Nền contract `a58c6eb`, tích hợp `dd1ef4d`. Đã nối React chính → API
+`/api/assessments/{id}/ac11` → LangGraph đọc/luật/đề xuất → kế hoạch bất biến
+→ duyệt khác người → intent bền vững → thực thi mock một lần → đọc độc lập
+→ verifier thử → phục hồi/đọc lại. Không gọi Qwen ở luồng AC11 này.
+Mặc định BLOCKED, chỉ allowlist đợt thử + `MOCK_TEST_ONLY` mới dùng được.
+DB thử/Edge:900→300→900 giây, hai yêu cầu đồng thời cùng trả một kết quả và
+chỉ một EXECUTE; bốn route chặn chưa đăng nhập, sai đợt403; PDF/Excel/JSON khớp DB.
+32 bài AC11/API,43 JavaScript đạt; bộ Python1.947 đạt/8 PGskip mặc định,
+PostgreSQL riêng8/8;392 luật/448 ràng buộc/8 độc lập đạt; lint/build/Ruff/mypy đạt.
+Đã thêm ca AC11 mock vào CI integration. AC11 vẫn BLOCKED, chưa có actual LAB
+port Windows được nghiệm thu hoặc VM/phê duyệt thật. Hai hồ sơ zlib1g giữ nguyên.
+
+## Phase 12 · AC11 contract/transport thử · 13/12/2026 · IN_PROGRESS
+
+Đã bổ sung `compliance_ai.ac11`: schema LAB tách SIMULATION, định danh
+doanh nghiệp/đợt/tài sản/VM/checkpoint/SID, baseline và hash kế hoạch/script,
+LangGraph đọc–rubric–đề xuất, phê duyệt tách người, đọc mới và phục hồi.
+Chỉ có transport `MOCK_TEST_ONLY`, không có network/PowerShell executor.
+`python -m pytest -q tests/test_ac11_execution.py`: **23/23 đạt** ở commit
+contract đầu; Ruff/mypy module đạt. Đây là phần contract thử, **AC11 vẫn BLOCKED**.
+Các bước tích hợp và test bổ sung ghi ở mục mới phía trên.
 
 ## Phase 11/15 · chốt riêng hành động zlib1g · 13/12/2026 · PASS trong phạm vi một gói
 

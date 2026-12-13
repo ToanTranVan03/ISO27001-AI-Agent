@@ -1,8 +1,18 @@
 # AC11 — phần mềm, đầu vào và phương án lab sau 13/12
 
-**Trạng thái: BLOCKED.** Chỉ rà code và chạy kiểm/preflight đọc; không tạo VM,
-không bật WinRM, đổi mạng/Windows hoặc triển khai executor trong lượt này.
+**Trạng thái: BLOCKED.** Bản khảo sát ban đầu chỉ rà code/preflight đọc;
+phần triển khai mock tiếp theo được cập nhật bên dưới. Không tạo VM,
+không bật WinRM, đổi mạng/Windows hoặc chạy executor Windows thật.
 Zlib1g CLOSED trên container không thay ca VM/AD/GPO của AC11.
+
+## Cập nhật sau triển khai mock cùng ngày
+
+Đã hoàn thành contract/ledger/API/React, đo lại–xác minh–phục hồi thử và báo cáo,
+cùng adapter Windows typed tắt mặc định, kiểm WhatIf/delta với fake port.
+[Kết quả mới, lệnh và giới hạn](AC11_KIEM_THU_TRUOC_VM_1213.md) ·
+[Biểu mẫu cho quản lý lab](AC11_HUONG_DAN_QUAN_LY_LAB.md).
+Vẫn thiếu concrete port Windows thật được nối/kiểm và VM/quyền/phê duyệt;
+AC11 BLOCKED. Các bảng khảo sát dưới đây là trạng thái **trước triển khai mock**.
 
 ## Điều kiện nghiệm thu gốc
 

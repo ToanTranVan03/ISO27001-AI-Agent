@@ -1,0 +1,102 @@
+"""Fail-closed adapter boundary for a future operator-supplied Windows port.
+
+No subprocess, network client, credential loading, or real port is registered here.
+Tests inject an explicitly labeled port; enablement alone never supplies a port.
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from typing import Literal, Protocol
+
+from compliance_ai.ac11 import Binding, Contract, Observation, Plan, digest
+
+
+class DryRun(Contract):
+    binding: Binding
+    plan_hash: str
+    script_sha256: str
+    what_if: Literal[True]
+    changes_only_timeout: Literal[True]
+    target_seconds: int
+
+
+class WindowsPort(Protocol):
+    provenance: Literal["MOCK_TEST_ONLY", "WINRM"]
+
+    def read_screen_lock(self, binding: Binding) -> Observation: ...
+
+    def what_if(self, plan: Plan) -> DryRun: ...
+
+    def set_timeout(self, plan: Plan) -> bool: ...
+
+    def restore_checkpoint(self, binding: Binding) -> bool: ...
+
+
+class WindowsTransport:
+    """Only fixed typed operations; API currently does not construct this adapter."""
+
+    def __init__(
+        self,
+        binding: Binding,
+        script_sha256: str,
+        *,
+        port: WindowsPort | None = None,
+        enabled: bool = False,
+    ):
+        self.binding = binding
+        self.script_sha256 = script_sha256
+        self.port = port
+        self.enabled = enabled
+        self.provenance = port.provenance if port else "UNAVAILABLE"
+
+    def _port(self, binding: Binding) -> WindowsPort:
+        if not self.enabled or self.port is None:
+            raise PermissionError("BLOCKED: chưa có port Windows được duyệt; không fallback mock.")
+        if binding != self.binding:
+            raise ValueError("Sai allowlist doanh nghiệp/đợt/VM/checkpoint/user SID.")
+        return self.port
+
+    def read(self, binding: Binding) -> Observation:
+        port = self._port(binding)
+        observation = port.read_screen_lock(binding)
+        if (
+            observation.binding != self.binding
+            or not observation.checkpoint_valid
+            or observation.source != self.provenance
+            or not timedelta(0)
+            <= datetime.now(UTC) - observation.observed_at
+            <= timedelta(minutes=5)
+        ):
+            raise ValueError("Nguồn Windows/checkpoint/identity/provenance/giờ không hợp lệ.")
+        return observation
+
+    def _plan(self, plan: Plan) -> WindowsPort:
+        port = self._port(plan.binding)
+        if plan.script_sha256 != self.script_sha256 or datetime.now(UTC) >= plan.expires_at:
+            raise ValueError("Script hoặc thời hạn kế hoạch không khớp registry.")
+        return port
+
+    def apply(self, plan: Plan) -> bool:
+        port = self._plan(plan)
+        before = self.read(plan.binding)
+        if before.seconds != plan.before.seconds or before.revision != plan.before.revision:
+            raise ValueError("Baseline thay đổi trước WhatIf; không thực thi.")
+        preview = port.what_if(plan)
+        if (
+            preview.binding != plan.binding
+            or preview.plan_hash != digest(plan)
+            or preview.script_sha256 != self.script_sha256
+            or preview.target_seconds != plan.target_seconds
+        ):
+            raise ValueError("WhatIf không khớp đúng delta/hash/đích đã duyệt.")
+        # Re-read after dry-run: do not overwrite a concurrent administrator change.
+        current = self.read(plan.binding)
+        if current.seconds != before.seconds or current.revision != before.revision:
+            raise ValueError("Baseline đổi trong lúc WhatIf; cần kế hoạch mới.")
+        return port.set_timeout(plan)
+
+    def recover(self, plan: Plan) -> bool:
+        port = self._plan(plan)
+        self.read(plan.binding)  # The VM/checkpoint/user still must match.
+        return port.restore_checkpoint(plan.binding)
