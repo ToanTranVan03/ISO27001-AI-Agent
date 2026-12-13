@@ -7,7 +7,7 @@ from docx import Document
 from agent_core.people_sources import ROLES
 
 
-def create(cid,aid,output,case='complete',seed=42):
+def create(cid,aid,output,case='complete',seed=42,employment_started_at=None):
     folder=Path(output);folder.mkdir(parents=True,exist_ok=False);rng=random.Random(seed)
     people=[f'TEST-{n}' for n in rng.sample(range(1000,9999),3)];rng.shuffle(people)
     common=dict(system_id='ABC',period='2026-Q4');rows=[dict(employee_id=p,**common) for p in people]
@@ -24,6 +24,8 @@ def create(cid,aid,output,case='complete',seed=42):
     def record(index,**extra):return dict(employee_id=people[index],**common,**extra)
     data={}
     if cid=='A.6.1':
+        if employment_started_at:
+            for row in rows:row['employment_started_at']=employment_started_at
         data['screenings']=[record(i,screening_reference='SCREEN-'+str(i),screened_at=old) for i in range(3)]
         data['hr_reviews']=[record(i,screening_reference='SCREEN-'+str(i),reviewer_id='TRIAL-HR',reviewed_at=old) for i in range(3)]
         if case=='bad':data['hr_reviews'][0]['screening_reference']='OTHER-RECORD'
@@ -69,4 +71,4 @@ def create(cid,aid,output,case='complete',seed=42):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--control',choices=ROLES,required=True);p.add_argument('--assessment',required=True);p.add_argument('--output',required=True);p.add_argument('--case',choices=['complete','bad','missing'],default='complete');p.add_argument('--seed',type=int,default=42);a=p.parse_args();create(a.control,a.assessment,a.output,a.case,a.seed)
+    p=argparse.ArgumentParser();p.add_argument('--control',choices=ROLES,required=True);p.add_argument('--assessment',required=True);p.add_argument('--output',required=True);p.add_argument('--case',choices=['complete','bad','missing'],default='complete');p.add_argument('--seed',type=int,default=42);p.add_argument('--employment-start',default='2026-12-05T00:00:00+07:00');a=p.parse_args();create(a.control,a.assessment,a.output,a.case,a.seed,a.employment_start)

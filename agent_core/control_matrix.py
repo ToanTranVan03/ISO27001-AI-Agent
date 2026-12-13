@@ -15,9 +15,8 @@ def profiles() -> dict[str,dict[str,Any]]:
 
 
 def date(value: str) -> datetime:
-    result=datetime.fromisoformat(value)
-    if result.tzinfo is None:raise ValueError('Thời gian phải có múi giờ')
-    return result
+    from agent_core.training_sources import instant
+    return instant(value)
 
 
 def compare(rule: dict[str,Any], facts: dict[str,Any], policy: dict[str,Any], now: datetime | None=None) -> bool:
@@ -41,7 +40,13 @@ def compare(rule: dict[str,Any], facts: dict[str,Any], policy: dict[str,Any], no
             import re
             if not all(re.fullmatch('[0-9a-f]{64}',x) for x in (left,right)):raise ValueError('SHA-256 sai định dạng')
         return left==right
-    if op=='before':return date(left)<=date(right)
+    if op=='before':
+        if rule['left']=='screened_at' and rule['right']=='employment_started_at':
+            from agent_core.screening_time import screening_before_start
+            return screening_before_start(left,right,now or datetime.now(timezone.utc),
+                exception=facts.get('screening_exception'),employee_id=facts.get('employee_id'),
+                screening_reference=facts.get('screening_reference'))
+        return date(left)<=date(right)
     if op=='fresh':return date(left)<=(now or datetime.now(timezone.utc))<date(right)
     raise ValueError('Phép so không được đăng ký')
 

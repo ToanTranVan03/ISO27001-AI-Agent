@@ -29,6 +29,9 @@ ALIASES = {
     "ma_tai_san": "asset_id",
     "ma_thiet_bi": "asset_id",
     "asset_code": "asset_id",
+    "ngay_bat_dau_lam_viec": "employment_started_at",
+    "ngay_sang_loc": "screened_at",
+    "screening_date": "screened_at",
     "ma_su_kien": "event_id",
     "ma_ban_sao": "backup_id",
     "phien_ban": "version",
@@ -168,6 +171,26 @@ def validate(spec: dict, wrapper: dict) -> list[dict]:
 
 
 def read_rows(wrapper: dict) -> list:
+    if str(wrapper.get('file','')).lower().endswith('.json'):
+        import json
+        raw=json.loads(wrapper.get('content',''))
+        prefix='/records' if isinstance(raw,dict) and isinstance(raw.get('records'),list) else ''
+        records=raw['records'] if prefix else raw
+        if isinstance(records,list):
+            entries={e['location'].get('json_pointer'):e for e in wrapper.get('source_locations',{}).get('entries',[])}
+            result=[]
+            for index,row in enumerate(records):
+                if not isinstance(row,dict) or any(isinstance(v,(dict,list)) for v in row.values()):
+                    raise ValueError('JSON bảng chỉ nhận danh sách bản ghi phẳng có tọa độ nguồn')
+                values={};locations={}
+                for key,value in row.items():
+                    field=normalize(key);pointer=prefix+'/'+str(index)+'/'+key.replace('~','~0').replace('/','~1')
+                    if field in values:raise ValueError('JSON có tên trường trùng sau chuẩn hóa')
+                    entry=entries.get(pointer)
+                    if entry is None or entry['value']!=value:raise ValueError('JSON không khớp tọa độ/giá trị bản gốc')
+                    values[field]=value;locations[field]=entry['location']
+                result.append((values,locations))
+            return result
     annotations = wrapper.get("field_mappings") or {}
     reviewed = annotations.get("tables", [])
     if reviewed:

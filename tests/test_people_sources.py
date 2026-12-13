@@ -18,7 +18,7 @@ def sources(folder,cid):
 @pytest.mark.parametrize('cid',ROLES)
 @pytest.mark.parametrize('case,expected',[('complete','Compliant'),('bad','Partially Compliant'),('missing','Insufficient Evidence')])
 def test_hr_domain_records_are_read_joined_and_scoped(tmp_path,cid,case,expected):
-    folder=tmp_path/'input';create(cid,AID,folder,case,seed=63)
+    folder=tmp_path/'input';create(cid,AID,folder,case,seed=63,employment_started_at='2026-12-05T00:00:00+07:00')
     report=evaluate(cid,sources(folder,cid),AID)
     assert report['conclusion']==expected and report['total_subjects']==3
     assert all(s['reasons'] and s['evidence'] for s in report['subjects'])
@@ -36,7 +36,7 @@ def test_security_clause_list_cannot_be_empty_to_pass_contract(tmp_path):
 @pytest.mark.parametrize('cid',ROLES)
 def test_native_people_mapper_is_used_by_main_graph(tmp_path,cid):
     from agent_core.graph_builder import node_evaluate,node_verify
-    folder=tmp_path/'input';create(cid,AID,folder)
+    folder=tmp_path/'input';create(cid,AID,folder,employment_started_at='2026-12-05T00:00:00+07:00')
     outcome=node_verify(node_evaluate(dict(control_id=cid,assessment_id=AID,collected_evidences=sources(folder,cid),audit_trail=[])))
     assert outcome['compliance_status']=='Compliant'
     assert outcome['control_record_report']['protocol']=='people-source-join-v1'

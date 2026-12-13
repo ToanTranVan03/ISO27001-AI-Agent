@@ -76,10 +76,17 @@ def evaluate(control_id: str,sources: list[dict],assessment_id: str) -> dict | N
                 checks[index].append(states[-1])
             if control_id=='A.6.1':
                 def screening():
+                    from agent_core.screening_time import screening_before_start
                     r=record('screenings');ref=r['screening_reference']
-                    if instant(r['screened_at'])>at:raise ValueError('Hồ sơ sàng lọc sau thời điểm đo')
                     if not ref:raise ValueError('Thiếu tham chiếu hồ sơ kiểm tra lý lịch')
-                    return True,'Đã đọc hồ sơ sàng lọc được tham chiếu, không đánh giá tuyển dụng con người.'
+                    started=person.get('employment_started_at')
+                    if not started:raise ValueError('Thiếu ngày bắt đầu làm việc để đối chiếu H01')
+                    review=record('hr_reviews')
+                    exception={k:review.get('exception_'+k,'') for k in ('reference','approved_by','approved_at',
+                        'effective_at','expires_at','deadline','employee_id','screening_reference','status')} if any(k.startswith('exception_') and v for k,v in review.items()) else None
+                    met=screening_before_start(r['screened_at'],started,at,exception=exception,
+                        employee_id=pid,screening_reference=ref)
+                    return met,'Đối chiếu ngày sàng lọc/ngày bắt đầu và ngoại lệ HR nếu có; không đánh giá tuyển dụng hoặc tự xác thực thẩm quyền của nguồn.'
                 def hr_review():
                     r=record('hr_reviews');original=record('screenings')
                     if not r['reviewer_id'] or not instant(original['screened_at'])<=instant(r['reviewed_at'])<=at:raise ValueError('Chưa có xác nhận HR hợp lệ tại thời điểm đo')

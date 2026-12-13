@@ -32,6 +32,7 @@ def fail(p,rule):
     elif op=='max':p['facts'][left]=999
     elif op=='min':p['facts'][left]=0
     elif op=='equal':p['facts'][left]='b'*64 if 'sha256' in left or 'sha256' in rule['right'] else 'wrong-version'
+    elif left=='screened_at':p['facts'][rule['right']]='2026-12-10T00:00:00+00:00'
     else:p['facts'][left]='2026-12-14T00:00:00+00:00'
 
 

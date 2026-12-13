@@ -5,7 +5,10 @@
 Nền `c4fe394`, nhánh `fix/final-business-validation`.
 [Ma trận và kết quả](FINAL_BUSINESS_VALIDATION_1213.md): script độc lập gốc có
 3/8 ca đạt và 5/8 lỗi thuộc A.6.5, A.6.1 và phỏng vấn nhiều lượt. Giữ log trước.
-A.6.5 đã sửa phân xử biên nhận, 44/44 hồi quy people/receipt đạt; API/UI và
+A.6.5 đã sửa phân xử biên nhận, 44/44 hồi quy people/receipt đạt; CI `e8ae257`
+đạt cả ba job. A.6.1 dùng chung quy tắc ngày bắt đầu/sàng lọc, đối chiếu bốn
+định dạng và ngoại lệ có liên kết: 141/141 bài liên quan đạt. Script ngoài
+tăng 3/8 → 7/8, còn lỗi hỏi bổ sung nhiều lượt. API/UI và
 các nhóm khác tiếp tục kiểm trong DB thử riêng. Không đổi dữ liệu vận hành,
 phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Chưa merge main.
 

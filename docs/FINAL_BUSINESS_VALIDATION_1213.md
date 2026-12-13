@@ -41,3 +41,27 @@ Kiểm API/React và số tổng cuối được bổ sung sau lượt nghiệm 
 
 Các mục chuyên gia/nguồn ISO/VM/SoA chính chưa đổi trạng thái. Không coi số test
 hoặc ba lỗi phần mềm sửa xong là đủ để tự nâng checklist 11/15 PASS.
+
+## A.6.1 · thống nhất mốc thời gian H01
+
+CSV cũ chỉ kiểm `screened_at <= measured_at`, không so ngày bắt đầu. Nay native
+people-source và structured record dùng chung `screening_before_start`:
+ngày bắt đầu thiếu/rỗng/không có múi giờ giữ Unknown; sàng lọc sau ngày bắt đầu
+không có ngoại lệ là vi phạm kiểm tra thời gian; hồ sơ sàng lọc ở tương lai
+không phải bằng chứng hợp lệ. Vẫn tách kiểm tham chiếu và xác nhận HR.
+
+Ngoại lệ được đọc từ nguồn HR đã liên kết hash, không từ cờ do model đề xuất.
+Cần đúng người/hồ sơ, mã tham chiếu, người duyệt, trạng thái, thời điểm duyệt
+trước bắt đầu, hiệu lực và hạn hoàn tất. Đối chiếu các trường này không tự
+xác thực chữ ký/thẩm quyền ngoài nguồn nộp; người thẩm định vẫn chịu trách nhiệm.
+
+Reader hỗ trợ JSON mảng bản ghi phẳng hoặc `{records: [...]}`, giữ JSON pointer
+và kiểm mỗi giá trị so bản tọa độ gốc. Không diễn giải dict tổng hợp bất kỳ thành
+danh sách nhân sự. Bổ sung alias ngày bắt đầu/ngày sàng lọc; không đoán múi giờ.
+
+28 ca cùng nghiệp vụ qua CSV/XLSX/JSON/DOCX, hai test thời gian/ngoại lệ và nhóm
+people/control-matrix: **141/141 đạt**. Script độc lập nguyên vẹn sau hai sửa HR:
+**7/8 đạt**, chỉ còn phỏng vấn nhiều lượt. Fixture hợp lệ được cấp ngày bắt đầu
+tường minh; fixture cố ý thiếu ngày của script ngoài vẫn giữ thiếu. Ca vi phạm
+structured dùng hai ngày quá khứ đúng thứ tự sai thay vì một ngày sàng lọc chưa
+xảy ra; nhãn kỳ vọng vi phạm không đổi. Không sửa input/kết quả thực nghiệm cũ.
