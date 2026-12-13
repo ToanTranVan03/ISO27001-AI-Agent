@@ -187,3 +187,103 @@ Thêm phiếu rà trống56 control và20 họ tại `docs/templates/ac03-*-revi
 kiểm đủ mã duy nhất, các trường quyền/nguồn/người rà/nhận định đều trống.
 Nguồn đầy đủ cần nhà trường/chủ tài liệu xác nhận quyền và chuyên gia lưu
 bản rà có phiên bản. **AC03 BLOCKED**, không biến metadata thành toàn văn ISO.
+
+## Kiểm bàn giao từ source tách riêng
+
+Archive HEAD `f74df35` cộng diff mã được chốt tại `66360f2`, không sao `.env`,
+work, nguồn riêng hay DB cũ. Python dùng lại dependency venv hiện có, PYTHONPATH
+trỏ source mới; frontend `npm ci --offline` và build riêng. Không gọi đây là
+cài lại Python từ đầu. Lượt trước build có một lỗi trang chủ503 vì chưa có dist;
+giữ log, làm đúng bước build README rồi kiểm lại: **1.886 Python đạt/8 skip**.
+PostgreSQL riêng phiên này **8/8 không skip**; JavaScript36/36, lint/build,
+Ruff correctness và Ruff/mypy phần typed đạt. Vite còn cảnh báo bundle lớn.
+
+Source mới đã đi Edge login → A.6.1 → nguồn → tải JSON: job
+`8068fa4a-c4da-4dd6-a26d-35015477984f`, Non-Compliant. Runner LOCAL_OLLAMA dùng
+qwen2.5:7b/không mock. JSON vẫn ghi provider chưa được lớp hiển thị xác nhận;
+không suy chỉ từ trace thành xác nhận provider. Hai nhận xét phỏng vấn ở trên
+có sự kiện `ollama_chat_returned` của chính lượt. Lượt sạch cũng chạy được
+portable intake và validator QA, không cần `work/intake-e2e-1211/run_trials.py`.
+Các log/overlay trong `work/final-business-validation/clean-source-result.json`
+và `clean-after-build.log`; giữ lỗi trước build trong `clean-0.log`.
+
+Đã đi lại ba hồ sơ A.8.13/A.8.15/A.8.19 tới SoA trên Edge, DB riêng. Bản xuất
+`work/final-business-validation/soa-retained/soa-three-controls.json` truy được
+nguồn/thẩm định/quyết định vai trò thử, vẫn DRAFT_NOT_APPROVED. UUID preset trong
+DB thử không phải bản ghi DB chính cùng UUID. Các DB thử đã dọn; kiểm bảng chính
+không đổi. Gói bảo vệ kiểm6 trang/hash đạt. Manifest53 nhóm QA cũ vẫn hợp lệ,
+không gọi đó là chạy mới toàn53 nhóm hoặc mọi nút×vai trò.
+
+Mở nhanh cục bộ: `work/final-business-validation/index.html`,25 liên kết đã kiểm
+Edge đúng mã hồ sơ và reload; hash ở `artifact-manifest.json`. Không đưa log,
+source copy, phiếu, workbook riêng hoặc báo cáo chi tiết vào Git.
+
+## Tám đầu việc nhật ký
+
+| Mục | Đã làm/kiểm trong phiên | Còn thiếu để chốt |
+| --- | --- | --- |
+| AC03 | Audit snapshot đúng hash; mẫu rà56 mã/20 họ; kiểm cổng quyền RAG | Chủ nguồn/nhà trường cấp quyền nội dung và chuyên gia lưu bản rà có phiên bản |
+| AC11 | Checkpoint Hyper-V đúng VM/GUID;17 test mock/optional; cấu hình mặc định tắt | Chủ lab cấp VM/snapshot/quyền/phiếu đúng thao tác; executor LAB/recovery thật chưa nghiệm thu |
+| AC06 | Cùng phiên/đính chính/retest; React/Qwen; Excel trống; intake thử27 nhãn, nhập lại thêm0 | Nhận CSV chuyên gia tại work/ac06-1210/phieu-da-dien; hiện trống,0/27 |
+| A.8.8 độc lập | ZIP giữ hash, Excel trống; intake thử2 nhãn, cố ý đồng ý1/2 | Hai CSV cũ khai đã xem Agent, chỉ tham khảo; chuyên gia0/2, tỷ lệ/thời lượng trống |
+| zlib1g | Transaction read-only: AWAITING_VERIFICATION,6 tài liệu, chưa có xác minh | Tú/người phân quyền tự lưu nhận định đầu việc gốc; không xác minh thay |
+| A.8.8 REWORK | Hồi quy intake vá: đúng VM/thời gian/hash/đọc sau; giữ lịch sử app/container | IT/ATTT cung cấp chính sách/lịch quét đúng phạm vi và bộ vá trước–áp dụng–sau trên VM được duyệt |
+| SoA chính |56 manifest chưa có tệp mới;0 thẩm định/0 quyết định; ba ca SoA lab chạy lại | A.6.2 hợp đồng hợp lệ; A.8.13 backup/restore cùng hệ thống/kỳ/mã; A.8.15 log hai phía; A.8.19 danh mục/quyền/thay đổi |
+| Bảo vệ | Mở hai luồng người/kỹ thuật, bản lưu/hash; video/kịch bản giữ nguyên | Hoãn diễn tập và thời lượng Toàn; không tạo số đo thay |
+
+Nhận định kỹ thuật tác giả **Codex**. Không thay quyết định, quyền nguồn, chữ ký
+hoặc nhãn của người có trách nhiệm. Không nộp lại nguồn lab vào đợt chính để tạo
+cảm giác đủ hồ sơ vận hành. Gói AC06/A.8.8 gốc và các phiếu cũ giữ nguyên.
+
+## AC01–AC15
+
+| AC | Trạng thái | Căn cứ/giới hạn |
+| --- | --- | --- |
+| AC01 | PASS | Source tách riêng/npm mới/Edge/JSON; dependency Python dùng lại |
+| AC02 | PASS | Manifest ABC50/generator đa doanh nghiệp đã nghiệm thu, không sinh benchmark mới |
+| AC03 | BLOCKED | Chỉ metadata/rubric và mẫu rà; thiếu quyền chuẩn/rà ngữ nghĩa |
+| AC04 | PASS |8/8 PostgreSQL mới; tenant/role/oracle âm tính trong full suite |
+| AC05 | PASS | Sửa thời gian HR/biên nhận;840 ca luật/boundary đúng phạm vi |
+| AC06 | IN_PROGRESS | Phỏng vấn/retest/Qwen có căn cứ; chuyên gia0/27 |
+| AC07 | PASS | Biên nhận mâu thuẫn/nhiều tài sản được hồi quy; không xác thực bàn giao vật lý |
+| AC08 | PASS | Baseline/lab đại diện và hồi quy; không phải mọi thiết bị/OS |
+| AC09 | PASS | Gate/phê duyệt/idempotency/âm tính mô phỏng trong suite; không tự bật LAB |
+| AC10 | PASS | Đọc sau/ca báo thành công nhưng chưa đạt trong hồi quy; không ép closed |
+| AC11 | BLOCKED | Checkpoint mock tốt hơn; chưa thực thi/phục hồi VM thật |
+| AC12 | PASS | React HR/training/mapping/SoA và export mới; DB thử riêng |
+| AC13 | IN_PROGRESS | Benchmark kỹ thuật dùng lại; cổng nhóm chuyên gia A.8.8 vẫn0/2 |
+| AC14 | PASS | Phạm vi/nguồn/unknown/hành động giữ riêng; đủ tệp không đồng nghĩa tuân thủ |
+| AC15 | PASS | Source/validator/README và CI nhánh; main chưa nhận bản sửa |
+
+Tổng **11/15 PASS =73,3% checklist**, hai IN_PROGRESS, hai BLOCKED. Điều kiện
+gốc AC06/AC13 §16 khác cổng nhóm mở rộng; xem [nguồn AC06](AC06_NGUON_NGHIEM_THU_1211.md)
+và [nguồn AC13](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md), không sửa ngược lịch sử.
+
+## Góp ý thầy và câu hỏi nghiên cứu
+
+| Góp ý | Minh chứng mở được | Giới hạn |
+| --- | --- | --- |
+| Agent chọn công cụ/đọc thêm khi nào? | [Hai trace ReAct](defense/start.html), cùng SHA d907ca3 | Lượt sau VERIFY có hướng dẫn dừng sớm, không gọi là mặc định |
+| Phát hiện rồi xử lý/đo lại? | Biên nhận1.0.0→1.1.0 và REWORK tại trang bắt đầu | Người duyệt/kết luận riêng; app/container không thay vá VM |
+| Biết Agent đúng/sai? | A.8.19 hiệu lực/GNU Find2/2, C06 sai nghĩa, benchmark/model chấm mù | Lab/AI không thay chuyên gia0/27 và0/2 |
+| Cùng đối tượng, vai trò và nguồn? | Sáu job HR, hồ sơ training/SoA/export mới | Chỉ tài sản/tiêu chí/nguồn đã nêu |
+| Demo5 phút | Video4:54,36 và kịch bản đã lưu | Không phải thời lượng Toàn; tên thiết bị/model đối chứng cụ thể chưa rõ |
+
+Căn cứ: [bảng trích góp ý](RA_SOAT_GOP_Y_VA_DEMO_1202.md), chieu281126
+02:09–03:06 về kiểm định ngoài; Thoại045 04:23–06:23 dùng PCCC làm ví dụ chu trình,
+không yêu cầu chức năng PCCC; Nhóm11 yêu cầu ReAct trong graph/cùng đối tượng/demo.
+Phiên này dùng bản chép đã rà, không khẳng định nghe lại âm thanh hoặc tên chưa rõ.
+
+| RQ (§2 đặc tả) | Kết luận đúng phạm vi |
+| --- | --- |
+| RQ1 · hơn baseline? | Chưa chứng minh ưu thế tổng quát; giữ M1 120/120, M4 gốc100/120→hồi quy120/120, held-out27/36→35/36 riêng |
+| RQ2 · ngữ nghĩa nhất quán? | Có10 nhóm và sửa cùng phiên; ý chưa viện dẫn/sai nghĩa giữ review; thiếu nhãn chuyên gia |
+| RQ3 · hành động/xác minh? | App lab có duyệt/đọc sau/ca chưa đạt; VM thật vẫn thiếu |
+| RQ4 · nhiều doanh nghiệp? | Có benchmark/nguồn tổng hợp đa tenant; chưa suy thành vận hành thực tế |
+| RQ5 · đóng góp RAG/Rules/VERIFY? | Có trace lỗi và sửa quyết định, chưa cô lập mọi thành phần trong ablation; không tuyên bố nhân quả |
+
+Không phát hiện thêm lỗi sản phẩm có căn cứ trong phần vừa chạy. Còn công việc
+kỹ thuật nối executor LAB/recovery trên đích được cấp quyền và ngữ nghĩa nghiệp
+vụ ngoài các trường đã hỗ trợ; không coi số test đã hoàn thành những việc đó.
+Không dùng source này để chứng nhận ISO/đóng hồ sơ vận hành. Chỉ merge khi người
+dùng cho phép. Chưa gửi hồ sơ, chưa chạy benchmark AI lớn, chưa dọn backup/volume.

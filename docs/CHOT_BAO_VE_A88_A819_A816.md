@@ -1,5 +1,12 @@
 # Nhóm 11 · Trang kết quả bảo vệ
 
+**Mở thêm khi hỏi nghiệp vụ ·13/12:** [biên bản sửa HR/phỏng vấn](FINAL_BUSINESS_VALIDATION_1213.md).
+Ca phỏng vấn mới giữ ý của turn-1 khi nhân viên bổ sung turn-2; hiển thị câu gốc,
+trích dẫn từng lượt và Qwen HUMAN_REVIEW. A.6.1 thiếu ngày bắt đầu/A.6.5 biên nhận
+mâu thuẫn giữ Chưa đủ bằng chứng. Bản lưu tại `work/final-business-validation/index.html`
+chỉ có trên máy nghiệm thu, không giả định clone có dữ liệu này. Không thay video,
+mã các hồ sơ bảo vệ cũ hoặc thời lượng diễn tập Toàn đang hoãn.
+
 [Báo cáo kết quả thực nghiệm để mở trên Edge](defense/experiment-results.html) · [Markdown gốc](EXPERIMENT.md). Trang này giữ vai trò kịch bản và hồ sơ bảo vệ; số liệu tổng hợp, mẫu số và bốn tiêu chí còn mở được chốt ở báo cáo.
 
 ## Hai ca chứng minh vòng ReAct · chốt 11/12

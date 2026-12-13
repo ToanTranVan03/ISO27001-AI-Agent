@@ -1,5 +1,12 @@
 # Nghiệm thu bản mô phỏng
 
+**13/12 · kiểm định nghiệp vụ:** [kết quả và AC01–AC15](FINAL_BUSINESS_VALIDATION_1213.md#ac01ac15).
+Script độc lập3/8→8/8 sau sửa A.6.1/A.6.5/phỏng vấn cùng phiên; đủ56 mã qua
+448 ca chặn, không thay đánh giá ISO toàn diện. Source tách riêng đạt1.886 Python,
+8 PostgreSQL skip mặc định và riêng8/8,36 JavaScript; Edge/Qwen/SoA lab đạt trong
+phạm vi biên bản. Checklist vẫn11/15, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED.
+Các kết quả phía dưới giữ mốc lịch sử; chưa merge bản sửa vào main.
+
 **AC06 ngày 12/12:** đã kiểm ngân hàng 10 nhóm qua React/Qwen, 30 câu cơ bản và 21 câu sai/mâu thuẫn; trả lời bổ sung tối đa ba lượt. [Bảng kết quả và giới hạn](AC06_10_NHOM_TINH_HUONG.md). Giữ IN_PROGRESS vì số nhãn chuyên gia không đổi; không lấy 33/33 ý được hỗ trợ để gọi là đúng toàn bộ.
 
 [Bổ sung hai phiên chấm mù bằng model thứ hai](DOI_CHIEU_MODEL_CHAM_MU_1211.md): gpt-6.2-astra chấm 27/27 ý AC06 và 2/2 tiêu chí A.8.8 từ hai ZIP khóa, không nhận kết quả cũ. AC06 khớp từ khóa 27/27, Qwen 18/19; A.8.8 khớp Qwen lần đầu 1/2 và sau VERIFY 2/2. Đây là đánh giá model kỹ thuật, chưa chứng minh model cao cấp hơn hẳn hoặc thay nhãn chuyên gia; giữ 0/27, 0/2 và **11/15 PASS**. Các trạng thái và lịch sử bên dưới không được nâng bằng nhãn AI.

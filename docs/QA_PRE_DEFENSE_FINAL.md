@@ -1,5 +1,12 @@
 # Nghiệm thu QA trước bảo vệ ·12/12/2026
 
+**Bổ sung13/12:** báo cáo ngoài phát hiện ba lỗi nghiệp vụ mà ma trận UI trước
+chưa phát hiện: biên nhận bàn giao trái nhau, ngày bắt đầu/sàng lọc và hỏi bổ
+sung mất ý cũ. [Biên bản sửa và phạm vi tái kiểm](FINAL_BUSINESS_VALIDATION_1213.md)
+giữ lỗi đầu, đạt8/8 script ngoài, Edge/Qwen và source riêng. 49/1/3 bên dưới
+là53 nhóm QA lịch sử, không được dùng để phủ nhận lỗi hoặc coi mọi nghiệp vụ
+đã đúng. Không thay artifact, ngày chạy, mẫu số hoặc trạng thái AC còn thiếu.
+
 **Nhánh:** `qa/pre-defense-final`. **Nền:** `4dafa36113378c21a5b86f5789934d6e0abcea92`. Main giữ nguyên. Lượt nghiệm thu ngày 12/12 chưa commit; lượt chốt ngày 13/12 được phép commit/push riêng nhánh QA, không merge. Không đổi đáp án, kết quả thực nghiệm cũ, DB chính, nhật ký riêng hoặc phiếu gốc.
 
 **Mở trên máy nghiệm thu:** `work/qa-pre-defense-final/index.html`. Đường này và các đường `work/` trong ma trận là minh chứng cục bộ, cố ý không đưa lên Git; chúng không có sẵn khi clone. [Danh mục source và hướng dẫn bàn giao](qa-pre-defense-final/README.md) cùng các ma trận công khai được đưa vào nhánh QA. Các DB thử đã được dọn; báo cáo ngoại tuyến không giả định cổng thử vẫn đang chạy.

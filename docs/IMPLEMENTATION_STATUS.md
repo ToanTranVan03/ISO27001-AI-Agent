@@ -10,8 +10,10 @@ A.6.5 đã sửa phân xử biên nhận, 44/44 hồi quy people/receipt đạt;
 định dạng và ngoại lệ có liên kết: 141/141 bài liên quan đạt. Script ngoài
 tăng 3/8 → 8/8 sau sửa tổng hợp cùng phiên. 46 bài interview đạt; Edge/Qwen thật
 đã kiểm hai câu bổ sung, reload, căn cứ từng lượt và trạng thái chờ thẩm định.
-Ma trận luật hồ sơ 56 control đạt392/392; 1.426 Python đạt/8 skip mặc định,
-PostgreSQL riêng8/8, JavaScript36/36, lint/build/Ruff/mypy đạt. Không đổi dữ liệu vận hành,
+Ma trận luật hồ sơ56 control đạt392/392 và448/448 ca chặn. Source riêng đạt
+1.886 Python/8 skip mặc định, PostgreSQL riêng8/8, JavaScript36/36,
+lint/build/Ruff/mypy đạt. Hyper-V kiểm checkpoint mock17 bài đạt; Excel trống
+và biểu mẫu AC03 đã sẵn, không tính thành chuyên gia/quyền/VM thật. Không đổi dữ liệu vận hành,
 phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Chưa merge main.
 
 ## QA trước bảo vệ · qa/pre-defense-final · 12/12/2026

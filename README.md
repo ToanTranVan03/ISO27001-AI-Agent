@@ -4,6 +4,10 @@
 
 **Nhóm thực hiện** — Nhóm 11.
 
+[Kiểm định nghiệp vụ 13/12](docs/FINAL_BUSINESS_VALIDATION_1213.md) ·
+[Ma trận đủ56 control và giới hạn](docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md).
+Bản sửa ở nhánh `fix/final-business-validation`, chưa merge main; checklist giữ11/15 PASS.
+
 ## Video demo
 
 **4 phút 54 giây, có thuyết minh.** [Xem trên YouTube](https://youtu.be/jIyFGoDJbEg) · [Bản dự phòng trên Google Drive](https://drive.google.com/file/d/18v1c_B6pmHSr5DdQAtPMwNYQdbphmwf3/view?usp=sharing) · [Kịch bản 5 phút và hồ sơ bảo vệ](docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút)
