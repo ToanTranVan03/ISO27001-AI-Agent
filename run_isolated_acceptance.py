@@ -23,6 +23,18 @@ import requests
 ROOT=Path(__file__).resolve().parent
 
 
+def qa_provider_failure_host(mode):
+    """An opt-in connection failure for the disposable app, never the main provider."""
+    if not mode:
+        return None
+    if mode != 'connection':
+        raise ValueError('Unknown disposable provider fault')
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', 0))
+        port = probe.getsockname()[1]
+    return f'http://127.0.0.1:{port}'
+
+
 def validate_database(name,source):
     import re
     if not re.fullmatch(r'iso_acceptance_[a-f0-9]{12}',name) or name==source:
@@ -62,7 +74,10 @@ def isolated_app():
     control_packages.ROOT=directory/'evidence-packages'
     if os.environ.get('ISO_CLEAN_DEMO') == '1':
         model = os.environ.get('ISO_CLEAN_DEMO_MODEL')
-        os.environ.update(OLLAMA_HOST='http://127.0.0.1:11434', OLLAMA_MODEL=model or 'test-only')
+        fault_host=qa_provider_failure_host(os.environ.get('ISO_QA_PROVIDER_FAILURE'))
+        if fault_host:
+            model=model or 'qwen2.5:7b'
+        os.environ.update(OLLAMA_HOST=fault_host or 'http://127.0.0.1:11434', OLLAMA_MODEL=model or 'test-only')
         if not model:
             from agent_core import graph_builder
             graph_builder.ollama.Client = SmokeModel
@@ -79,6 +94,9 @@ def isolated_app():
         from lab_a8 import software_update_demo
         software_update_demo.run_linux_demo=partial(software_update_demo.run_linux_demo,fixture_noop=True)
     from backend.main import app
+    if os.environ.get('ISO_QA_OBSERVE')=='1':
+        from scripts.qa_observation import install_observer
+        install_observer(app,directory)
     return app
 
 
@@ -155,6 +173,16 @@ def verify_job_retry(env, restart, directory):
         restart()
         old = call('POST', f'{campaign}/controls/{control}/run?evidence_only=true')['job_id']
         assert call('GET', f'/api/jobs/{old}')['status'] == 'RUNNING'
+        running_reload_verified=False
+        if env.get('ISO_QA_RELOAD_RUNNING')=='1':
+            runner=ROOT/'frontend-react/node_modules/@playwright/test/cli.js'
+            with (directory/'running-reload-browser.log').open('w',encoding='utf-8') as log:
+                subprocess.run(['node',str(runner),'test','tests/live-running-reload.spec.js',
+                    '--workers=1','--reporter=list','--output',str(directory/'running-reload-browser')],
+                    cwd=ROOT/'frontend-react',check=True,timeout=60,stdout=log,stderr=subprocess.STDOUT,
+                    env=env|{'ISO_RETRY_OLD_JOB':old,'ISO_RETRY_ASSESSMENT':aid})
+            assert call('GET',f'/api/jobs/{old}')['status']=='RUNNING'
+            running_reload_verified=True
         env.pop('ISO_TEST_PAUSE_AGENT')
         restart()
         previous = call('GET', f'/api/jobs/{old}')
@@ -203,7 +231,8 @@ def verify_job_retry(env, restart, directory):
             )
         return {'interrupted': previous, 'retry_report': report, 'added_source': source_after,
                 'duplicate_requests_same_job': True, 'one_persisted_evaluation': True,
-                'control_unlocked': True, 'browser_history_verified': True}
+                'control_unlocked': True, 'browser_history_verified': True,
+                'running_reload_verified':running_reload_verified}
 
 
 def verify_handover_database(env, directory):
@@ -658,6 +687,10 @@ def main():
         env['ISO_CLEAN_DEMO']='1'
         if args.record_matrix:env['ISO_RECORD_MATRIX']='1'
         report['model_mode']='LOCAL_OLLAMA' if env.get('ISO_CLEAN_DEMO_MODEL') else 'MOCK_TEST_ONLY'
+        if env.get('ISO_QA_PROVIDER_FAILURE'):
+            if env['ISO_QA_PROVIDER_FAILURE']!='connection':
+                parser.error('Unknown disposable provider fault')
+            report['model_mode']='FAULT_INJECTION_LOCAL_PROVIDER_UNAVAILABLE'
     if args.artifact_dir:
         env['ISO_ARTIFACT_DIRECTORY'] = str(directory)
     if args.a88_react_remediation:
@@ -722,6 +755,8 @@ def main():
                 if args.record_matrix and env.get('ISO_OCR_SOURCE_TRIAL')=='1':specs=['tests/live-ocr-source.spec.js']
                 if args.record_matrix and env.get('ISO_MAPPING_SOURCE_TRIAL')=='1':specs=['tests/live-table-mapping.spec.js']
                 if args.clean_demo and env.get('ISO_WEBSITE_SURFACE_TRIAL')=='1':specs=['tests/live-website-surface.spec.js']
+                if args.clean_demo and env.get('ISO_QA_PERMISSION_SWEEP')=='1':specs=['tests/live-pre-defense-permissions.spec.js']
+                if args.clean_demo and env.get('ISO_QA_PROVIDER_FAILURE')=='connection':specs=['tests/live-provider-disconnect.spec.js']
                 if args.three_control_soa:specs=['tests/live-three-control-soa.spec.js']
                 if args.a813_soa_revalidation:specs=['tests/live-a813-soa-revalidation.spec.js']
                 if args.a815_soa_report:specs=['tests/live-a815-soa.spec.js']

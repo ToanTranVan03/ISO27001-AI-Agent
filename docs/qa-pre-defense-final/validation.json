@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-13T08:41:17.119366+07:00",
+  "base_sha": "4dafa36113378c21a5b86f5789934d6e0abcea92",
+  "branch": "qa/pre-defense-final",
+  "python_new": {
+    "tests": 1386,
+    "passed": 1378,
+    "skipped": 8,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 38.095
+  },
+  "postgres_new": {
+    "tests": 8,
+    "passed": 8,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 10.542
+  },
+  "javascript_new": {
+    "passed": 36,
+    "failed": 0
+  },
+  "checks_new": {
+    "ruff_correctness": "PASS",
+    "ruff_typed_style": "PASS",
+    "mypy": "PASS, 38 source files",
+    "frontend_lint": "PASS",
+    "frontend_build": "PASS, large chunk warning retained",
+    "public_matrix_integrity": "PASS, 53 groups/56 controls/125 routes"
+  },
+  "edge_reused": "Receipts 12 December: 56 controls/112 evaluations, role flows, provider disconnect, running reload/retry and profile/bulk; product source unchanged. See QA report for the first 56-control runner hash limitation.",
+  "initial_close_test_failure": "New duplicate-control test initially read the UTF-8 BOM as part of its header; fixed test decoding, seven targeted tests pass and full suite rerun passes. Original failure log kept locally.",
+  "ci_at_commit": "Pending first QA branch push; workflow on push and pull_request. Final result supplied with commit URL after completion.",
+  "private_artifacts": "work/qa-pre-defense-final is local only, excluded from Git. No expert labels or operational records published.",
+  "qa_group_counts": {
+    "PASS": 49,
+    "PARTIAL": 1,
+    "BLOCKED": 3
+  },
+  "checklist_pass": 11,
+  "source_sha256": {
+    "run_isolated_acceptance.py": "77ce9cc1522a94162a2dc2ec78ac141e5f3a5bf6de042ed856bd2c2b94e7916d",
+    "scripts/audit_website_surface.py": "6d15168e14df450b3ebded055ced83dc16c82417ff0db69daf4b7e9026ffc0ee",
+    "scripts/qa_observation.py": "2326713200d2971e31716db8a171b81900dd8439e4fcedbcc6397509a114cd12",
+    "scripts/verify_qa_handover.py": "051c40ddd4acf3a6becf3ed5da773da05b96548e449e62ef9cb2880ace1c56e1",
+    "tests/test_qa_observation.py": "f9086061a0a18ec1c283a46158da1265c8ee9d3b93f656b37bcd72c1ef5f47a9",
+    "tests/test_qa_provider_failure.py": "c85d365ba151a5e7f46ee085465d6e022c94c4fee630d369c5476e0d0935a908",
+    "tests/test_qa_handover.py": "ecef03699ed050cfbd35e6a85fef3e198f0a3a8aaf290b6c11163b95b072a776",
+    "frontend-react/tests/live-control-matrix.spec.js": "9cd754271ad65ef9a28f07273c10d5fad9ed4341240612ed63d52073cca19180",
+    "frontend-react/tests/live-provider-disconnect.spec.js": "45f4e405fec8d2e4003266af936836c781c04a0a09fffa5a336eabf21450c055",
+    "frontend-react/tests/live-pre-defense-permissions.spec.js": "82c9fc330c07de9af1fffbed84e0c7a19e93ff2aaec3b204ffdbcdd077015d8a",
+    "frontend-react/tests/live-running-reload.spec.js": "d2982ab5a72cc883e502183ac0b3763a4270affe642890224cfd66b10c06a9b6"
+  },
+  "matrix_sha256": {
+    "docs/qa-pre-defense-final/56-control-matrix.csv": "4eff24b9224d7a30a1a58cc5a814cb3b3e96b48b849306cb2bc96f1c63d1819d",
+    "docs/qa-pre-defense-final/api-route-matrix.csv": "c4b429ae84db70a410bcc734b4df138bfff6fc2c74e2169f666c61d35ab2789c",
+    "docs/qa-pre-defense-final/business-function-matrix.csv": "b13f3c64affa167c00e272e69cf29a45b5cd49ee4d388d9fa3125b9b02379e05",
+    "docs/qa-pre-defense-final/role-route-matrix.csv": "aff851e1f488852d5ecca1ceb1dd59039c0f25d9f724bbb92a07a89eeae8ab01",
+    "docs/qa-pre-defense-final/ui-element-inventory.csv": "b923f3f6e5b626395ea1a22f83766f72fe1c97dbba0558cafd777590847fa07f",
+    "docs/qa-pre-defense-final/summary.json": "3ab98f493439d3d3581dab0312afc01f7fd6cfa80f5591ed21647074ad7fdcae"
+  },
+  "hash_scope": "SHA-256 of UTF-8 file bytes with CRLF normalized to LF, preserving any BOM; excludes private artifacts and self-referential validation.json."
+}

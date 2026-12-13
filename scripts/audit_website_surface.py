@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+INTERACTIVE_TAGS = ('button', 'form', 'input', 'select', 'textarea', 'summary', 'a', 'nav')
 
 
 def inventory() -> dict:
@@ -28,11 +29,20 @@ def inventory() -> dict:
     components = []
     for path in sorted((ROOT / 'frontend-react/src').glob('*.jsx')):
         text = path.read_text(encoding='utf8')
+        declarations = []
+        for match in re.finditer(r'<(' + '|'.join(INTERACTIVE_TAGS) + r')\b', text):
+            declarations.append({
+                'tag': match.group(1),
+                'line': text.count('\n', 0, match.start()) + 1,
+            })
         components.append({'file': path.relative_to(ROOT).as_posix(),
                            'button_declarations': len(re.findall(r'<button\b', text)),
-                           'form_declarations': len(re.findall(r'<form\b', text))})
+                           'form_declarations': len(re.findall(r'<form\b', text)),
+                           'interactive_declarations': declarations})
     return {'scope': ('Static inventory only: router prefixes, dynamic buttons and permissions '
-                      'require runtime checks'),
+                      'require runtime checks. JSX tag locations are lexical declarations, '
+                      'not unique business features or proof that each element was clicked.'),
+            'interactive_tags': list(INTERACTIVE_TAGS),
             'routes': routes, 'components': components}
 
 

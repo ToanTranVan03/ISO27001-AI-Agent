@@ -1,0 +1,54 @@
+﻿id,group,status,provenance,evidence,scope
+F01,Đăng nhập/kiểm phiên,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F02,Thành viên và vai trò theo đợt,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F03,Tạo doanh nghiệp/đợt tổng hợp,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F04,Chọn đợt và cách ly khách hàng,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F05,Khai báo nhân viên,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F06,Khai báo/liên kết tài sản,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F07,Timeline và snapshot,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F08,Yêu cầu đánh giá có lịch sử,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F09,Phỏng vấn/đào tạo/retest actor,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F10,NDA theo phiên bản,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F11,MFA theo bằng chứng,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F12,Bàn giao laptop có người nhận,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F13,Risk register/requirements,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F14,Thông báo riêng theo người nhận,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F15,Qwen đề xuất kế hoạch,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F16,Duyệt/giao việc/cộng tác,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F17,Nộp biên nhận/gửi xác minh/trả lại,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F18,Xuất PDF có nội dung,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F19,Xuất Excel có nội dung,PASS,NEW,work/qa-pre-defense-final/roles-observed.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F20,Nộp nguồn UI56 mã,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F21,Chạy/đánh giá lại UI56 mã,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F22,Báo cáo từng phép so,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F23,Tải bản gốc kiểm SHA,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F24,Reload và giữ báo cáo cũ,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F25,Thẩm định3 mã với verifier thử,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F26,Quyết định nháp và SoA56 dòng,PASS,NEW,work/qa-pre-defense-final/controls-ui-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F27,Đăng xuất và thu hồi token,PASS,NEW,work/qa-pre-defense-final/permissions-profile-bulk-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F28,Sửa/mở lại thông tin tài khoản,PASS,NEW,work/qa-pre-defense-final/permissions-profile-bulk-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F29,Nộp lô tiếp tục khi một file lỗi,PASS,NEW,work/qa-pre-defense-final/permissions-profile-bulk-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F30,Trùng trong lô và nộp lại,PASS,NEW,work/qa-pre-defense-final/permissions-profile-bulk-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F31,Chính sách đường vào125 route,PASS,NEW,work/qa-pre-defense-final/permissions-profile-bulk-r3/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F32,Khởi động lại API giữa lượt,PASS,NEW,work/qa-pre-defense-final/retry-final/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F33,Hai retry đồng thời trả cùng job,PASS,NEW,work/qa-pre-defense-final/retry-final/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F34,Reload khi job còn RUNNING,PASS,NEW,work/qa-pre-defense-final/retry-final/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F35,Tìm/lọc và bộ đếm hiện hành,PASS,NEW,work/qa-pre-defense-final/website/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F36,Responsive390/768/1366,PASS,NEW,work/qa-pre-defense-final/website/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F37,Mở đủ56 nút control,PASS,NEW,work/qa-pre-defense-final/website/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F38,Agent Qwen thật đến JSON,PASS,NEW,work/qa-pre-defense-final/qwen-demo/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F39,Mất model giữ degraded/Unknown,PASS,NEW,work/qa-pre-defense-final/provider-down/acceptance.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F40,Nguồn đổi làm stale/chặn409,PASS,NEW,work/qa-pre-defense-final/roles.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F41,Batch/candidate transport nhỏ có model,PASS,NEW,work/qa-pre-defense-final/roles.json,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F42,Nhận phiếu thử/đối chiếu/mở căn cứ,PASS,NEW,work/qa-pre-defense-final/intake/index.html,HTTP/React/DB thử thật; dữ liệu tổng hợp. Model chỉ thật ở lượt ghi LOCAL_OLLAMA; vai trò thử không thay chuyên gia.
+F43,OCR/scan chất lượng thấp,PASS,REUSED_OR_UNIT,docs/OCR_LOCAL_1212.md,Dùng lại9 tệp/Edge; unit parser/guard mới
+F44,Excel nhiều sheet/mapping ngoài mẫu,PASS,REUSED_OR_UNIT,docs/TABLE_MAPPING_1212.md,"Dùng lại3 ca NOVA, unit mới"
+F45,Thiếu/hết hạn/mâu thuẫn/sai kỳ,PASS,REUSED_OR_UNIT,tests/test_control_matrix.py,Full Python mới; không benchmark model lớn
+F46,Tài liệu tham chiếu và bộ nguồn xác minh,PASS,REUSED_OR_UNIT,tests/test_remediation_reference_files.py,Full Python mới; Edge lịch sử dùng lại
+F47,Hai trace ReAct sau VERIFY,PASS,REUSED_OR_UNIT,docs/defense/a88-react-archive.html,Cùngd907ca3; lượt thứ hai có hướng dẫn dừng sớm
+F48,Linux1.0.0 lên1.1.0 và false success,PASS,REUSED_OR_UNIT,docs/defense/a88-false-success-receipt.json,Biên nhận lịch sử riêng; không cập nhật lại
+F49,A.8.13/A.8.15/A.8.19 SoA lab,PASS,REUSED_OR_UNIT,docs/defense/a813-restore-archive.html,"Hash/archive kiểm mới, thực nghiệm Docker cũ giữ nguyên"
+F50,Chất lượng ngữ nghĩa độc lập,PARTIAL,EXTERNAL_GATE,docs/ACCEPTANCE.md,Có Codex/model2; chuyên giaAC06 0/27
+F51,Nguồn ISO có quyền/rà ánh xạ,BLOCKED,EXTERNAL_GATE,docs/ACCEPTANCE.md,Metadata không thay quyền nội dung chuẩn
+F52,Thao tác VM/AD/GPO thật,BLOCKED,PREFLIGHT,work/qa-pre-defense-final/ac11-preflight.json,Configdisabled/no vmrun; chưa thực thi
+F53,Quyết định SoA đợt chính,BLOCKED,EXTERNAL_GATE,docs/ACCEPTANCE.md,Chờ hồ sơ vận hành và người có thẩm quyền

@@ -1,0 +1,39 @@
+{
+  "base_sha": "4dafa36113378c21a5b86f5789934d6e0abcea92",
+  "branch": "qa/pre-defense-final",
+  "business_groups": 53,
+  "business_statuses": {
+    "PASS": 49,
+    "PARTIAL": 1,
+    "BLOCKED": 3
+  },
+  "static_routes": 125,
+  "components": 51,
+  "ui_declarations": {
+    "button": 219,
+    "summary": 100,
+    "textarea": 31,
+    "select": 69,
+    "input": 53,
+    "form": 19,
+    "nav": 2,
+    "a": 3
+  },
+  "api_protected_denied": 116,
+  "public_declared_routes": 9,
+  "observed_requests": 933,
+  "observed_handler_methods": 122,
+  "controls_ui": 56,
+  "evaluations": 112,
+  "catalog_criteria": 113,
+  "structured_checks": 112,
+  "python_passed": 1375,
+  "python_skipped": 8,
+  "postgres_passed": 8,
+  "javascript_passed": 36,
+  "product_bugs_confirmed": 0,
+  "checklist_pass": 11,
+  "expert_ac06": 0,
+  "expert_a88": 0,
+  "main_pushed_or_merged": false
+}

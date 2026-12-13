@@ -1,5 +1,33 @@
 # Trạng thái triển khai
 
+## QA trước bảo vệ · qa/pre-defense-final · 12/12/2026
+
+[Biên bản và các ma trận](QA_PRE_DEFENSE_FINAL.md). Nền `4dafa36`, main giữ nguyên.
+QA chức năng lab PASS **trong phạm vi đã nêu**, chưa coi mọi nút × vai trò hoặc toàn
+đề tài đã nghiệm thu. 53 nhóm QA gồm 49 PASS, 1 PARTIAL và 3 BLOCKED. Checklist AC
+vẫn **11/15 PASS**, chuyên gia AC06 **0/27** và A.8.8 **0/2**; không thay bằng phiếu thử/model.
+
+Mới: **1.375 Python đạt**, 8 PostgreSQL bỏ qua ở lượt mặc định; PostgreSQL riêng
+**8/8**, JavaScript **36/36**; lint/build/Ruff/mypy đạt. Edge kiểm 56/56 đường hồ sơ,
+112 lượt đánh giá; 116/116 thao tác API được bảo vệ trả 401 khi danh tính sai và
+9 đường công khai đúng thiết kế. Mất kết nối model, tải lại khi RUNNING, chạy lại
+đồng thời, hồ sơ người dùng và nộp lô có biên nhận riêng. DB thử được dọn;
+`main_table_counts_unchanged=true`. Không chạy benchmark lớn.
+
+Chỉ bổ sung QA harness/observer/test/tài liệu, không sửa logic ứng dụng hay đáp án.
+Giữ log lỗi locator/đồng bộ test; không nhận đó là lỗi sản phẩm.
+Đã kiểm kê 125 route, 51 component, 219 khai báo button và 19 form; chưa đo độ phủ mọi nút.
+Mỗi lệnh và giới hạn nằm trong biên bản; hash mã theo từng lượt, không hồi tố.
+AC03 thiếu quyền nội dung chuẩn/bản rà ánh xạ; AC11 thiếu VM/snapshot/quyền/phê duyệt;
+AC06/AC13 thiếu kiểm định độc lập theo cổng nhóm.
+
+**Chốt 13/12:** bổ sung phân tích F50–F53, phạm vi chưa kiểm, hướng dẫn clone và
+validator ma trận không phụ thuộc `work/`. [Manifest lượt chốt](qa-pre-defense-final/validation.json)
+ghi riêng kết quả mới/dùng lại. Cho phép commit/push đúng nhánh QA; không merge hoặc
+push main. [CI nhánh QA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions?query=branch%3Aqa%2Fpre-defense-final)
+chạy theo workflow push/PR hiện có, không thay workflow để né kiểm thử.
+
+
 ## Chốt hồi quy và bộ mới của guard · 12/12/2026
 
 [Báo cáo và JSON trước–sau](EXPERIMENT.md) đã đồng bộ HTML/hash. V2 giữ nguyên
