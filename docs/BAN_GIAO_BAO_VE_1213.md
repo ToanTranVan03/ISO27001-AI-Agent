@@ -47,6 +47,15 @@ PostgreSQL cục bộ, Docker Desktop và Ollama có `qwen2.5:7b`. Không cần 
 cho phép đánh giá sau khi đã có dependency, image và model. `.env` chỉ chứa DSN
 cục bộ, không đưa lên Git. Có thể kiểm trước bằng `scripts/check_local_services.py`.
 
+Bản live A.8.8 này còn cần image **`iso-a8-live-lab:v2`** và container đã
+allowlist **`iso-a8-lab`**, ID bắt đầu **`08b11382ce92`**, đúng image digest
+trong `evidence_collectors/a88_live_reads.py`, đang chạy. Kiểm chỉ đọc:
+`docker inspect iso-a8-lab --format '{{.Id}} {{.Image}} {{.State.Running}}'`.
+Runner không tự thay allowlist hoặc tạo container mang danh tính cũ. Vì vậy
+không khẳng định clone sang máy khác sẽ chạy ngay bộ live này; cần chuẩn bị
+lab được phép tương ứng. Demo tổng hợp cài sạch trong README là đường riêng,
+còn các trang ngoại tuyến vẫn mở được khi chưa có lab.
+
 ```powershell
 # Lần đầu: tạo DB thử mới, mở Edge, gọi Qwen thật, cập nhật ứng dụng mẫu có duyệt thử.
 powershell -NoProfile -File scripts/Start-Defense.ps1 -Create
