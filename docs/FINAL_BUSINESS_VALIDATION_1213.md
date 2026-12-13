@@ -139,3 +139,39 @@ Lệnh tạo bản Excel mới: `python scripts/review_workbook.py create --pack
 về: thay `create` bằng `csv`, thêm `--workbook <phiếu-đã-điền.xlsx>` và chọn
 `--output <CSV-mới>`. Không ghi đè bản người chấm. Sau đó sàng lọc CSV, không dùng
 `--confirm-reviewer` nếu chưa có căn cứ độc lập. Không gửi gói hoặc liên hệ ai.
+
+## Ma trận 56 và kiểm qua ứng dụng
+
+[Đủ 56 dòng, trường đo và giới hạn](FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md):
+registry có 56 mã/112 phép so trường, catalog UI có113 mô tả tiêu chí; hai số
+khác mẫu số. Không đổi tên 112 phép so thành 113 kiểm chứng độc lập.
+Ma trận7 trạng thái ×56 đạt392/392; tám ràng buộc fail-closed ×56 đạt448/448.
+496/496 bài gồm matrix, nguồn mở, hồ sơ vá, intake và SoA readiness đạt.
+
+Edge/Qwen qua nguồn gốc CSV, LangGraph và VERIFY, sáu ca mới đều khớp:
+
+| Ca | Kết luận | Job |
+| --- | --- | --- |
+| A.6.1 đủ ngày/HR | Compliant | df0b5a83-8fd3-4aa4-b00a-88416076a1e9 |
+| A.6.1 sàng lọc sau bắt đầu | Partially Compliant | c42fccb0-dcbe-4ee7-aca1-d21dfb80b6e8 |
+| A.6.1 thiếu ngày bắt đầu | Insufficient Evidence | a7165f04-e94d-4958-a403-2c197c2b7769 |
+| A.6.5 biên nhận nhất quán | Compliant | 60102c02-9819-4ca7-b1a8-d7104b87e0fb |
+| A.6.5 hai biên nhận trái nhau | Insufficient Evidence | 5cddc0fb-165d-41f8-9877-40edc9e60114 |
+| A.6.5 thiếu biên nhận | Insufficient Evidence | 00ac58a7-5318-47fb-b494-0c65cb453c15 |
+
+18 phản hồi Ollama HTTP200, không phải 18 kết luận chuyên gia. Tải được18 bản
+JSON/PDF/Excel và kiểm export từng đối tượng; reload báo cáo được. Hồ sơ thử
+ba người/ca, không phải nhân viên thật. Artifact tại
+`work/final-business-validation/edge-hr-business/browser/`; DB thử đã dọn.
+Runner nay giữ báo cáo HR và bản xuất SoA, không bỏ chúng theo thư mục tạm.
+Test trình duyệt cũng assert từng nhãn sau khi lưu kết quả, không chỉ ghi
+`matched=false` nhưng vẫn báo thành công. Fixture/đáp án thử không đưa vào Qwen.
+
+Tái lập: đặt `ISO_PEOPLE_SOURCE_TRIAL=1`, `ISO_PEOPLE_CONTROLS=A.6.1,A.6.5`,
+`ISO_HR_BUSINESS_TRIAL=1`, `ISO_PLAYWRIGHT_CHANNEL=msedge`, rồi
+`python scripts/check_disposable.py records --headed --real-model qwen2.5:7b
+--output work/hr-business-new`. Chọn thư mục mới để giữ các lượt trước.
+
+Mapping ba ca trên Edge/Qwen cũng đạt, có10 HTTP200 và PostgreSQL viện dẫn khớp;
+nguồn OCR/role rộng dùng lại QA trước ở phần mã không đổi. Không gọi kết quả
+sáu ca HR là đã chạy lại 56 control bằng model hoặc mọi nút × vai trò.

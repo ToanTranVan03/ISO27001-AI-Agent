@@ -946,7 +946,8 @@ def main():
                          'record-matrix-56.json','training-source-proof.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
                          'collection-steps.png','collection-steps.txt',
                          'action-benchmark.log','training-proof.json','training-report.json','training-source.txt','ac06-answers-result.json',
-                         'session-report.json','session-after-reload.png',
+                         'session-report.json','session-after-reload.png','soa-three-controls.json',
+                         'domain-locked-expected.json','people-source-proof.json',
                          'a813-review-revalidation-proof.json','a813-soa-final.json','a813-current-review.png',
                          'a815-soa-proof.json','a815-soa-final.json','application-positive.log','receiver-receipt.json',
                          'application-control.log','receiver-search-control.json',
@@ -959,6 +960,10 @@ def main():
             file = next(directory.glob(f'browser-results/*/{filename}'), None)
             if file:
                 shutil.copyfile(file, args.artifact_dir / filename)
+        if env.get('ISO_HR_BUSINESS_TRIAL')=='1':
+            for cid in ('A.6.1','A.6.5'):
+                for file in directory.glob(cid+'-*-report.*'):
+                    shutil.copyfile(file,args.artifact_dir/file.name)
     report['note']='Synthetic integration test only. Real requests on a disposable database; no member grades, source validation or professional SoA approval.'
     output.parent.mkdir(parents=True,exist_ok=True)
     with output.open('x',encoding='utf-8') as stream:json.dump(report,stream,ensure_ascii=False,indent=2)
