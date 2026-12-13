@@ -333,6 +333,7 @@ def archived_a88_baseline():
     source = prepare(ASSESSMENT, 'A.8.8', 'historical-container-baseline.json', raw,
                      'EVID_TECH_VULN_CONFIG', 'Historical lab input; simulated advisory; not a new measurement')
     source['is_synthetic'] = True
+    source['evidence_origin'] = 'CONTROL_RECORD_SYNTHETIC'
     return source, raw
 
 
@@ -347,10 +348,10 @@ def seed_a88_react(source_connection, isolated_url, directory):
         cur.execute("""INSERT INTO control_progress(assessment_id,control_id)
                        SELECT %s,control_id FROM controls""",(ASSESSMENT,))
         cur.execute("""INSERT INTO evidence(evidence_id,assessment_id,control_id,evidence_type,
-                       source,extracted_text,sha256_hash,is_sample,is_synthetic)
-                       VALUES (%s,%s,'A.8.8',%s,%s,%s,%s,false,%s)""",
+                       source,extracted_text,sha256_hash,is_sample,is_synthetic,evidence_origin)
+                       VALUES (%s,%s,'A.8.8',%s,%s,%s,%s,false,%s,%s)""",
                     (source['evidence_id'],ASSESSMENT,source['evidence_type'],source['source'],
-                     source['extracted_text'],source['sha256_hash'],source['is_synthetic']))
+                     source['extracted_text'],source['sha256_hash'],source['is_synthetic'],source['evidence_origin']))
     archive=directory/'evidence-originals'/ASSESSMENT
     archive.mkdir(parents=True,exist_ok=True)
     (archive/(source['sha256_hash']+'.bin')).write_bytes(raw)
@@ -484,6 +485,7 @@ def resume_a88_handoff(path, port_override=None):
             raise ValueError('Retained draft identity does not match the receipt')
     os.environ.update(DATABASE_URL=database_url, ISO_SOURCE_DBNAME=source['dbname'],
         ISO_ISOLATED_DIRECTORY=str(directory), ISO_ISOLATED_PORT=str(port),
+        ISO_ISOLATED_TEST='1', ISO_CLEAN_DEMO='0', ISO_DEFENSE_ACCEPTANCE='0',
         ISO_MFA_DEMO_ENABLED='1', ISO_A88_REACT_LIVE_READS='1', ISO_A819_REACT_LIVE_READS='0',
         ISO_TEST_A88_NOOP='0', OLLAMA_MODEL='qwen2.5:7b', OLLAMA_HOST='http://127.0.0.1:11434')
     serve()

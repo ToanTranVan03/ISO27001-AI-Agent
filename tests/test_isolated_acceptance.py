@@ -19,6 +19,7 @@ def test_a88_baseline_is_shipped_with_source_and_hashes_match():
     assert source['sha256_hash'] == sha256(raw).hexdigest()
     assert source['evidence_type'] == 'EVID_TECH_VULN_CONFIG'
     assert source['is_synthetic'] is True
+    assert source['evidence_origin'] == 'CONTROL_RECORD_SYNTHETIC'
     assert b'INITIAL_CONTAINER_INVENTORY_SYNTHETIC_ADVISORY' in raw
     assert 'Historical lab input' in source['extracted_text']
 
