@@ -208,3 +208,19 @@ def test_invalid_checkpoint_and_expired_before_are_not_plannable(sample):
             lab.propose(
                 current.binding, proposer, operator, 300, "research-v1", "a" * 64, transport
             )
+
+
+def test_export_keeps_verification_sources_before_recovery(sample):
+    from backend.ac11_export import remediation_view
+
+    doc, transport, _, operator, approver, verifier = approved(sample)
+    lab.execute(doc, operator, transport)
+    lab.measure(doc, operator, transport)
+    lab.verify(doc, verifier, "verifier", "Đã đọc đúng nguồn tại lúc xác minh")
+    verified_sources = [e["evidence_id"] for e in doc["evidence"]]
+    lab.recover(doc, approver, transport)
+    report = remediation_view(doc)
+    verification = report["records"][0]["document"]["actions"][0]["verifications"][0]
+    assert len(doc["evidence"]) == 3
+    assert [e["evidence_id"] for e in verification["evidence_at_verification"]] == verified_sources
+    assert doc["evidence"][-1]["evidence_id"] not in verified_sources

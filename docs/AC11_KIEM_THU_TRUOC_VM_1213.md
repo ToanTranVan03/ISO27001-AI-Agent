@@ -72,8 +72,8 @@ manifest hash **kể cả tệp chưa tracked**, sau đó đóng tại `dd1ef4d`
 | Edge/API/PostgreSQL mock |900s →300s →900s; VERIFIED thử rồi ROLLED_BACK; JSON khớp DB, PDF/Excel mở lại đúng ID và trạng thái |
 | Đồng thời/lặp | Hai request cùng hash/version trả cùng record, chỉ một sự kiện EXECUTE; không tăng số lần apply khi gửi lại |
 | Quyền API |4 route bảo vệ trả401 khi không đăng nhập; sai đợt403; người thực hiện chỉ mở hồ sơ được giao |
-| Unit/API AC11 |32/32; cộng bộ xuất hiện có thành42/42. Kiểm nguồn sai asset/checkpoint/userbinding/hash, stale, missing, drift, self-approval, expiry, raw command, timeout, unknown, false success, sai mục tiêu, recovery failure/unknown |
-| Python mặc định |1.953 đạt,8 PostgreSQL skip ở bản cuối có Windows port boundary; nhóm AC11/API/port38/38 và cùng bộ xuất48/48 |
+| Unit/API AC11 |33/33; cùng port6/6 và bộ xuất hiện có thành49/49. Kiểm nguồn sai asset/checkpoint/userbinding/hash, stale, missing, drift, self-approval, expiry, raw command, timeout, unknown, false success, sai mục tiêu, recovery failure/unknown |
+| Python mặc định |1.954 đạt,8 PostgreSQL skip ở bản cuối sau sửa snapshot nguồn xác minh; không có benchmark AI mới |
 | PostgreSQL cũ |8/8 trên DB riêng, không skip |
 | JavaScript |43/43; lint/build đạt |
 | Nghiệp vụ cũ |392/392 luật hồ sơ,448/448 ràng buộc,8/8 script độc lập trong Downloads |
@@ -84,6 +84,15 @@ Một lần runner đầu dừng vì không có package Python Playwright; đã 
 để dùng Node Playwright sẵn trong lockfile. Giữ log lỗi đầu trong work, không
 coi đó là lỗi VM. Các lần chạy mới tương ứng thay đổi source/format/auth checks,
 không chạy benchmark AI để chọn kết quả tốt.
+
+Khi xem PDF sau phục hồi, phát hiện phần xuất ban đầu lấy cả nguồn phục hồi
+tạo sau thời điểm xác minh. Đã sửa phép chiếu báo cáo để chỉ lấy nguồn đến ID
+được verifier viện dẫn; regression mới kiểm đúng hai nguồn trước/sau, loại nguồn
+phục hồi khỏi snapshot xác minh. Edge xuất lại PDF/Excel/JSON đạt; không sửa JSON
+nguồn/hồ sơ cũ để làm khớp. Bản lưu lượt trước vẫn giữ riêng trong work.
+
+[CI contract đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49103651714) ·
+[CI tích hợp có bước AC11 đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49104270360).
 
 CI thêm bước `check_disposable.py ac11` vào job integration, giữ toàn bộ test cũ.
 [Workflow](../.github/workflows/ci.yml). Các số QA lịch sử không được sửa thành

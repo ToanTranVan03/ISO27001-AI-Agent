@@ -30,8 +30,11 @@ def remediation_view(doc):
         verifications=[],resources='MOCK_TEST_ONLY; Windows transport chưa được kích hoạt')
     if doc.get('verification'):
         v=doc['verification']
+        # Preserve sources at verification, excluding later recovery observations.
+        verified_index=next(i for i,e in enumerate(evidence) if e['evidence_id']==v['evidence_id'])
         action['verifications']=[dict(at=v['at'],reviewer_id=v['actor'],outcome='accepted_test_only',
-            note=v['note'],evidence_at_verification=evidence,cited_evidence_ids=[v['evidence_id']])]
+            note=v['note'],evidence_at_verification=evidence[:verified_index+1],
+            cited_evidence_ids=[v['evidence_id']])]
     finding = dict(finding_id=doc['id'],control_id=plan['control'],description='Baseline khóa màn hình nghiên cứu',
         location=json.dumps(plan['binding'],ensure_ascii=False),root_cause='Timeout nguồn thử vượt mục tiêu.',
         risk='medium',baseline=dict(conclusion='NON_COMPLIANT',review_token=doc['plan_hash'],

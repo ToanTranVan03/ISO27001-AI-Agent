@@ -103,8 +103,14 @@ def main():
         assert identifier in pdf and 'MOCK_TEST_ONLY' in pdf and 'ROLLED_BACK' in pdf
         book=load_workbook(BytesIO((output/'report.xlsx').read_bytes()))
         assert book['Actions']['E2'].value=='ROLLED_BACK'
+        verification_sources=book['Verification']['K2'].value
+        assert exported['evidence'][-1]['evidence_id'] not in verification_sources
+        assert all(e['evidence_id'] in verification_sources for e in exported['evidence'][:2])
+        snapshot=pdf.split('Nguồn đính lúc xác minh: ',1)[1].split('Nguồn viện dẫn khi xác minh đạt:',1)[0]
+        assert exported['evidence'][-1]['evidence_id'] not in snapshot
         results.update(observed,passed=True,api_db_json_match=True,pdf_excel_readable=True,
-                       source_hashes_valid=True,assessment_id=str(aid))
+                       source_hashes_valid=True,verification_snapshot_excludes_recovery=True,
+                       assessment_id=str(aid))
         from html import escape
         links=''.join(f'<li><a href="{name}">{label}</a></li>' for name,label in (
             ('report.json','JSON gốc đã đối chiếu DB'),('report.pdf','Báo cáo PDF'),

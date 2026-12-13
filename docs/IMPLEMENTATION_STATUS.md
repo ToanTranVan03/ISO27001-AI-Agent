@@ -1,5 +1,12 @@
 # Trạng thái triển khai
 
+## Phase 15 · giữ đúng nguồn tại thời điểm xác minh AC11 · 13/12/2026 · PASS trong phạm vi mock
+
+Sửa phép chiếu PDF/Excel không lấy nguồn phục hồi về gắn hồi tố lúc xác minh.
+Nguồn và lịch sử gốc không đổi; regression mới và Edge xuất lại đạt.
+Kiểm cuối1.954 Python đạt/8 PGskip, nhóm AC11/API/port39/39 và cùng kiểm xuất49/49.
+AC11 vẫn BLOCKED cho VM thật. [Biên bản](AC11_KIEM_THU_TRUOC_VM_1213.md).
+
 ## Phase 12 · adapter Windows và bàn giao trước VM · 13/12/2026 · IN_PROGRESS
 
 WindowsTransport typed mặc định tắt, không có network port được đăng ký; kiểm
