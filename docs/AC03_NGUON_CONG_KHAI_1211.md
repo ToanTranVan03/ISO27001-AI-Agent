@@ -1,5 +1,15 @@
 # AC03 · đối chiếu nguồn mở và ánh xạ ngày 11/12/2026
 
+**Rà lại 13/12:** hai snapshot khóa vẫn khớp hash; validator trả26 mã/26 tiêu
+chí/20 họ, metadata công khai đủ26 mã. Registry mở rộng có56 mã/112 phép so,
+catalog UI có113 mô tả; không coi các mẫu số này là xác nhận nội dung chuẩn.
+Đã chuẩn bị [phiếu rà56 mã trống](templates/ac03-control-review.csv) và
+[phiếu20 họ trống](templates/ac03-scenario-review.csv). Người rà ghi phiên bản,
+căn cứ quyền sử dụng, vị trí nguồn, danh tính/giờ và nhận định thực tế; không
+điền sẵn PASS. Đây chưa phải bản chuyên gia rà hoặc giấy phép ISO.
+Luồng `knowledge-ingest --confirm-rights` vẫn cần metadata quyền, phiên bản và
+tenant; chỉ hỗ trợ26 mã catalog RAG, không tự nhận mở rộng toàn văn56 mã.
+
 Tác giả tự rà: **Codex**, phiên bản **ac03-public-reference-audit-v1**. [Kết quả máy đọc được theo từng control/tiêu chí/kịch bản](standards/ac03-public-reference-audit-1211.json). Đây là rà mã tham chiếu và metadata phiên bản; **không phải bản thẩm định chuyên gia hoặc xác nhận tiêu chí tương đương toàn bộ chuẩn ISO**.
 
 ## Nguồn điều kiện nghiệm thu

@@ -175,3 +175,15 @@ Tái lập: đặt `ISO_PEOPLE_SOURCE_TRIAL=1`, `ISO_PEOPLE_CONTROLS=A.6.1,A.6.5
 Mapping ba ca trên Edge/Qwen cũng đạt, có10 HTTP200 và PostgreSQL viện dẫn khớp;
 nguồn OCR/role rộng dùng lại QA trước ở phần mã không đổi. Không gọi kết quả
 sáu ca HR là đã chạy lại 56 control bằng model hoặc mọi nút × vai trò.
+
+## AC03 · phần tiếp nhận và mẫu rà đã sẵn
+
+Chạy lại audit hai snapshot nguồn mở đúng hash và validate-catalog:26/26 mã
+có metadata,26 tiêu chí/20 họ; chưa đáp ứng quyền nội dung chuẩn/rà ngữ nghĩa.
+`rag.ingest` đã chặn thiếu permit, mã ngoài catalog, metadata quyền thiếu và
+tệp ngoài giới hạn; test RAG/nguồn mở nằm trong bộ kiểm hiện tại. Chưa có
+tài liệu được cấp quyền mới, không tự bật permit hoặc gọi ingest lên DB chính.
+Thêm phiếu rà trống56 control và20 họ tại `docs/templates/ac03-*-review.csv`;
+kiểm đủ mã duy nhất, các trường quyền/nguồn/người rà/nhận định đều trống.
+Nguồn đầy đủ cần nhà trường/chủ tài liệu xác nhận quyền và chuyên gia lưu
+bản rà có phiên bản. **AC03 BLOCKED**, không biến metadata thành toàn văn ISO.
