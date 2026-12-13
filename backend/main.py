@@ -16,6 +16,7 @@ from backend.enterprise_api import router as enterprise_router
 from backend.a8_api import router as a8_router, recover_interrupted
 from backend.development_lab_api import router as development_lab_router
 from backend import remediation_api
+from backend.ac11_api import router as ac11_router
 from backend import governance_api,remediation_notifications
 from backend import source_search
 from backend import employee_workflow_api
@@ -60,6 +61,7 @@ app.include_router(enterprise_router)
 app.include_router(a8_router)
 app.include_router(development_lab_router)
 app.include_router(remediation_api.router)
+app.include_router(ac11_router)
 app.include_router(governance_api.router)
 app.include_router(remediation_notifications.router)
 app.include_router(source_search.router)

@@ -27,7 +27,7 @@ def temporary_environment(output: Path) -> dict[str, str]:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("postgres", "demo", "records", "handover", "training", "retry", "benchmark", "a88-actions", "remediation-revisions"))
+    parser.add_argument("check", choices=("postgres", "demo", "records", "handover", "training", "retry", "benchmark", "a88-actions", "remediation-revisions", "ac11"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
@@ -129,6 +129,13 @@ def main():
                 run(*command)
             else:
                 env["DATABASE_URL"] = connection
+                if args.check == 'ac11':
+                    env.update(ISO_AC11_DISPOSABLE='1', ISO_ISOLATED_TEST='1',
+                               INITIAL_ADMIN_USERNAME='ac11_proposer',
+                               INITIAL_ADMIN_PASSWORD=secrets.token_urlsafe(26))
+                    run('scripts/ac11_trial.py', '--output', str(output / 'trial'),
+                        *(['--headed'] if args.headed else []))
+                    return
                 env["ISO_CLEAN_DEMO_MODEL"] = args.real_model or ""
                 if args.check == 'remediation-revisions':env['ISO_REMEDIATION_REVISIONS']='1'
                 if args.check == "a88-actions":

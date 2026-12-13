@@ -58,6 +58,7 @@ jobs:
       - run: python scripts/check_disposable.py training --output work/ci-training
       - run: python scripts/check_disposable.py remediation-revisions --output work/ci-remediation-revisions
       - run: python scripts/check_disposable.py records --output work/ci-records
+      - run: python scripts/check_disposable.py ac11 --output work/ci-ac11
       - uses: actions/upload-artifact@v4
         if: always()
         with:

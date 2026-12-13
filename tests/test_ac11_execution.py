@@ -165,3 +165,46 @@ def test_typed_contract_rejects_raw_command(sample):
         with pytest.raises(ValidationError):
             lab.Plan.model_validate(doc["plan"] | extra)
     assert lab.unavailable()["state"] == "BLOCKED"
+
+
+def test_verifier_rejects_missing_tampered_or_stale_source(sample):
+    doc, transport, _, operator, _, verifier = approved(sample)
+    lab.execute(doc, operator, transport)
+    lab.measure(doc, operator, transport)
+    for variant in ("missing", "tampered", "stale"):
+        other = deepcopy(doc)
+        if variant == "missing":
+            other["evidence"] = other["evidence"][:1]
+        elif variant == "tampered":
+            other["evidence"][-1]["payload"]["seconds"] = 900
+        else:
+            source = other["evidence"][-1]
+            source["payload"]["observed_at"] = (
+                datetime.now(UTC) - timedelta(minutes=10)
+            ).isoformat()
+            source["sha256"] = lab.digest(source["payload"])
+        with pytest.raises(ValueError):
+            lab.verify(other, verifier, "verifier", "Đã xem kỹ nguồn đo này")
+
+
+def test_recovery_never_overwrites_external_drift(sample):
+    doc, transport, _, operator, approver, _ = approved(sample)
+    lab.execute(doc, operator, transport)
+    lab.measure(doc, operator, transport)
+    transport.current = transport.current.model_copy(update={"seconds": 600, "revision": 50})
+    lab.recover(doc, approver, transport)
+    assert doc["state"] == "BLOCKED" and "recover" not in transport.calls
+
+
+def test_invalid_checkpoint_and_expired_before_are_not_plannable(sample):
+    _, transport, proposer, operator, _, _ = sample
+    for changes in (
+        {"checkpoint_valid": False},
+        {"observed_at": datetime.now(UTC) - timedelta(minutes=10)},
+    ):
+        current = transport.current.model_copy(update=changes)
+        transport.read = lambda _: current
+        with pytest.raises(ValueError):
+            lab.propose(
+                current.binding, proposer, operator, 300, "research-v1", "a" * 64, transport
+            )

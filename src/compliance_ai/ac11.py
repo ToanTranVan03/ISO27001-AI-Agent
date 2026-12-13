@@ -199,6 +199,12 @@ def propose(
         "is_synthetic": transport.provenance == "MOCK_TEST_ONLY",
         "compliance_status": "NON_COMPLIANT",
         "approval": None,
+        "dry_run": {
+            "passed": True,
+            "plan_hash": digest(plan),
+            "kind": "typed_delta_validation_only",
+            "remote_script_executed": False,
+        },
         "evidence": [envelope(plan.before)],
         "history": [
             {
@@ -289,6 +295,8 @@ def execute(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
     approval = doc.get("approval") or {}
     if (
         doc["state"] != "APPROVED"
+        or not doc.get("dry_run", {}).get("passed")
+        or doc.get("dry_run", {}).get("plan_hash") != doc["plan_hash"]
         or approval.get("plan_hash") != doc["plan_hash"]
         or approval.get("actor") in (str(plan.operator), str(plan.requested_by))
         or approval.get("expires_at") != plan.expires_at.isoformat()
