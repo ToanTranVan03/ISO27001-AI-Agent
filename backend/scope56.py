@@ -51,6 +51,7 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
             workflow_status=current.get('workflow_status','NOT_STARTED'),assigned_to=current.get('assigned_to'),
             evidence=current.get('evidence',[]),history=current.get('evaluation_history',[]),
             latest_evaluation_id=current.get('latest_evaluation_id'),
+            company_snapshot_hash=dossier.get('company_snapshot_hash'),
             experiment_results=(studies or {}).get(cid,[]),applicability=decision)
         row['evidence_package_supported']=True
         row['record_evaluation_profile']=record_profiles[cid]

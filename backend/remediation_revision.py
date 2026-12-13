@@ -31,6 +31,8 @@ def status(document, control, scope, context_version):
                 old_rubric=document.get('rubric_sha256'), current_rubric=scope['rubric_sha256'],
                 old_control_rubric=recorded, current_control_rubric=current,
                 old_rubric_snapshot=document.get('rubric_snapshot'),current_rubric_snapshot=control.get('control_rubric_snapshot'),
+                old_snapshot_identity=document['baseline'].get('snapshot_identity'),
+                current_snapshot_identity={k:control.get(k) for k in ('latest_evaluation_id','assessment_state','company_snapshot_hash','control_rubric_sha256')},
                 old_criteria=document['baseline']['criteria'], current_criteria=control['pass_criteria'],
                 changed_evidence_ids=changed, baseline_changed=baseline_changed,
                 submitted_changed=bool(submitted), legacy_global_hash=not bool(recorded))

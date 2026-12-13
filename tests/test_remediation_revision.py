@@ -98,3 +98,15 @@ def test_conflicting_attached_receipts_cannot_be_cherry_picked():
         if source['evidence_id']=='conflict':raw['after']='1.0.0'
         return raw
     with pytest.raises(ValueError,match='mâu thuẫn'):check_action_scope(contract(),evidence,read)
+
+
+def test_finding_keeps_snapshot_identifiers_without_rewriting_on_review():
+    from backend.remediation import finding
+    c,_,_=case();c.update(latest_evaluation_id=17,assessment_state='evaluated',company_snapshot_hash='snapshot-before')
+    d=finding(c,'Snapshot provenance test','Synthetic lab','Not confirmed','unconfirmed')
+    d.update(rubric_sha256='current',context_snapshot={'version':1})
+    c.update(latest_evaluation_id=18,company_snapshot_hash='snapshot-after')
+    result=status(d,c,{'rubric_sha256':'current'},1)
+    assert result['old_snapshot_identity']['latest_evaluation_id']==17
+    assert result['current_snapshot_identity']['latest_evaluation_id']==18
+    assert d['baseline']['snapshot_identity']['company_snapshot_hash']=='snapshot-before'

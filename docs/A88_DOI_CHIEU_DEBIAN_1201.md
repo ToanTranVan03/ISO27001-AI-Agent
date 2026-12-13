@@ -1,5 +1,11 @@
 # A.8.8 · Đối chiếu bản kiểm kê ngày 01/12 và 04/12 với Debian Security Tracker
 
+**Rà quy trình ngày 13/12:** hồ sơ gốc vẫn Chờ xác minh, phiên bản bản ghi 14.
+Rubric/snapshot gửi đã cũ và phạm vi phát hiện là toàn A.8.8; không lưu xác minh
+một gói bằng cách sửa token hoặc chọn kết luận toàn control. Đã bổ sung
+[quy trình trả hồ sơ, kế nhiệm và xác minh riêng hành động](REMEDIATION_REVISION_1213.md).
+Chỉ nghiệm thu bằng vai trò thử trên DB riêng; chưa ghi quyết định của Tú vào hồ sơ này.
+
 Tài sản Docker Debian 12 **Bookworm** `08b11382ce92`, đợt ABC Linux Lab – ReAct A88 acceptance 2911. Bản kiểm kê đầu thu lúc **12:25:37 ngày 01/12/2026 (UTC+7)**, mục đích `smoke`. Lượt đối chiếu đầu chạy lúc **12:41:12** cùng ngày. [Kết quả trước–sau ngày 04/12](#đối-chiếu-kỳ-0412-trên-cùng-snapshot-tracker) · [Hồ sơ A.8.8 và lịch thu](A88_THU_LAP_VA_CHUAN_BI_VA_VM.md)
 
 ## Dữ liệu và kết quả

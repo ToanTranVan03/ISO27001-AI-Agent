@@ -1,5 +1,18 @@
 # Trạng thái triển khai
 
+## Hồ sơ khắc phục cũ và phạm vi xác minh · 13/12/2026 · IN_PROGRESS
+
+Phase 11/13/15: đã bổ sung yêu cầu rà soát có lịch sử, kế nhiệm chống gửi trùng,
+rubric theo control/bản chụp và hợp đồng xác minh một gói/tài sản tách khỏi kết luận control.
+[Hướng dẫn và giới hạn](REMEDIATION_REVISION_1213.md). Edge/DB cô lập đã đi qua trả hồ sơ,
+lập kế nhiệm, duyệt lại, tái kiểm hash nguồn và xác minh bằng vai trò thử; PDF/Excel mở được.
+Hồ sơ zlib1g gốc giữ phiên bản 14, AWAITING_VERIFICATION, không có quyết định mới.
+Mã đã push tại `edec94e`; [CI đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49072955225)
+đạt Ubuntu, Windows và integration, gồm ca hồ sơ cũ mới bổ sung. Bản hoàn thiện định danh
+snapshot đã chạy 1.908 Python/8 skip mặc định, 8/8 PostgreSQL riêng, 36/36 JavaScript;
+Edge cuối `remediation-revisions-20261213-06` đạt, gồm đổi context và chặn đóng khi nguồn đổi.
+Không đổi 11/15 PASS hoặc số nhãn chuyên gia. Không chạy benchmark/model mới.
+
 ## Kiểm định nghiệp vụ cuối · 13/12/2026 · IN_PROGRESS
 
 Nền `c4fe394`, nhánh `fix/final-business-validation`.

@@ -22,6 +22,7 @@ def finding(control,description,location,cause,risk,criterion_index=None):
     return dict(finding_id=str(uuid4()),control_id=control['control_id'],description=description,
         criterion_index=criterion_index,location=location,root_cause=cause,risk=risk,root_cause_confirmed=False,
         baseline=dict(review_token=control['review_token'],conclusion=control['conclusion'],
+            snapshot_identity={k:control.get(k) for k in ('latest_evaluation_id','assessment_state','company_snapshot_hash','control_rubric_sha256')},
             human_review=deepcopy(control['human_review']) if control['human_review_current'] else None,
             evidence=[{k:e.get(k) for k in ('evidence_id','sha256_hash','source','evidence_type')} for e in control['evidence']],
             criteria=deepcopy(control['pass_criteria'])),

@@ -27,13 +27,13 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  let rid=oldId,act=record.document.actions[0].action_id;
  const event=async(command,payload={},token=admin,status=200)=>{const r=await call('POST',base+`/findings/${rid}/actions/${act}/events`,{expected_version:record.version,command,note:'MÔ PHỎNG — authorized isolated regression only',...payload},token,status);if(status===200)record=r;return r;};
  await event('approve',{assignee:person.user_id,due_date:'2099-12-31'});
- await event('task',{task_id:record.document.actions[0].tasks[0].task_id,done:true},operator);
  // Fixed local test application; the independent read is not the copy command return value.
  const dir=info.outputPath('application');await mkdir(dir,{recursive:true});
  const target=join(dir,'version.txt');await writeFile(target,'1.0.0');const before=await readFile(target,'utf8');
  await writeFile(join(dir,'approved.txt'),'1.1.0');await writeFile(target,await readFile(join(dir,'approved.txt')));
  const after=await readFile(target,'utf8');expect(before).toBe('1.0.0');expect(after).toBe('1.1.0');
  const receipt={synthetic:true,asset:'lab-revision-1',subject:'sample-app',before,after,measurement:after==='1.1.0',executed_at:new Date().toISOString(),measured_at:new Date().toISOString(),scope:'Disposable local application only'};
+ await event('task',{task_id:record.document.actions[0].tasks[0].task_id,done:true},operator);
  const uploaded=await request.post(scopePath+'/controls/A.8.8/sources/upload',{headers:{Authorization:`Bearer ${operator}`},multipart:{evidence_type:c.expected_evidence_types[0],origin:'MÔ PHỎNG — independent disposable file read',file:{name:'revision-receipt.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(receipt))}}});
  expect(uploaded.status(),await uploaded.text()).toBe(201);const eid=(await uploaded.json()).evidence_id;
  await event('attach',{evidence_id:eid},operator);await event('submit',{},operator);
@@ -41,7 +41,10 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  // Fixture an old catalogue hash only in the disposable DB. Never alter repository rubrics or operational DB.
  execFileSync(process.env.PYTHON_EXECUTABLE||'python',['-X','utf8','-c',`import os,json,sys,psycopg\nfrom psycopg.types.json import Jsonb\naid,rid=json.load(sys.stdin)\nassert os.environ['ISO_ISOLATED_DBNAME'].startswith('iso_acceptance_')\nwith psycopg.connect(os.environ['DATABASE_URL']) as c:\n d=c.execute('select document from remediation_records where assessment_id=%s and record_id=%s',(aid,rid)).fetchone()[0]\n d['rubric_sha256']='a'*64\n d.pop('control_rubric_sha256',None)\n c.execute('update remediation_records set document=%s where assessment_id=%s and record_id=%s',(Jsonb(d),aid,rid))`],{input:JSON.stringify([aid,rid]),env:process.env});
  let board=await call('GET',base);record=board.records.find(r=>r.record_id===rid);
+ await call('PUT',base+'/context',{...context,isms_scope:context.isms_scope+'; revised test policy scope',expected_version:1});
+ board=await call('GET',base);record=board.records.find(r=>r.record_id===rid);
  expect(record.revision_status.rubric_changed).toBe(true);
+ expect(record.revision_status.context_changed).toBe(true);
  await event('verify',{outcome:'accepted'},admin,409);
  await event('return',{},operator,403);
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);await page.getByLabel('Mật khẩu',{exact:true}).fill(process.env.INITIAL_ADMIN_PASSWORD);await page.getByRole('button',{name:'ĐĂNG NHẬP HỆ THỐNG'}).click();
@@ -57,6 +60,7 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  record=await (await returned).json();expect(record.document.actions[0].state).toBe('NEEDS_INFORMATION');
  expect(record.document.baseline).toEqual(oldBaseline);expect(record.document.actions[0].submitted_token).toBe(oldSubmission);
  c=await current();const req={expected_version:record.version,expected_review_token:c.review_token,note:'MÔ PHỎNG — preserve history and explicitly review current scope',criterion_index:null};
+ await call('POST',base+`/findings/${oldId}/successor`,req,operator,403);
  await page.getByLabel('Lý do lập hồ sơ kế nhiệm').fill(req.note);
  await page.getByLabel('Chọn lại phạm vi trên tiêu chí hiện hành').selectOption('control');
  const created=page.waitForResponse(r=>r.url().endsWith(`/findings/${oldId}/successor`)&&r.request().method()==='POST');
@@ -90,6 +94,8 @@ test('stale dossier: independent return, linked successor, scoped reapproval and
  await page.getByText('Lịch sử xác minh',{exact:true}).click();
  await expect(page.getByText('Chỉ xác minh hành động theo phạm vi đã duyệt; kết luận control giữ riêng.')).toBeVisible();
  await page.screenshot({path:join(process.env.ISO_ARTIFACT_DIRECTORY,'scoped-after.png'),fullPage:true});
- const proof={assessment_id:aid,predecessor_id:oldId,successor_id:rid,action_id:act,evidence_id:eid,receipt,original_submission:oldSubmission,original_baseline:oldBaseline,report,synthetic:true,operational_records_modified:false};
+ const changed=await request.post(scopePath+'/controls/A.8.8/sources/upload',{headers:{Authorization:`Bearer ${operator}`},multipart:{evidence_type:c.expected_evidence_types[0],origin:'MÔ PHỎNG — changed source after verification',file:{name:'extra-source.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({synthetic:true,note:'New evidence changes the snapshot after verification; do not close automatically.'}))}}});
+ expect(changed.status()).toBe(201);await event('close',{},admin,409);
+ const proof={assessment_id:aid,predecessor_id:oldId,successor_id:rid,action_id:act,evidence_id:eid,receipt,original_submission:oldSubmission,original_baseline:oldBaseline,report,synthetic:true,operational_records_modified:false,source_changed_after_verification_blocks_close:true,report_scope:'Snapshot at verification, before the intentional extra-source regression'};
  await writeFile(join(process.env.ISO_ARTIFACT_DIRECTORY,'revision-proof.json'),JSON.stringify(proof,null,2));
 });
