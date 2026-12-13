@@ -1,0 +1,43 @@
+# Kiểm định nghiệp vụ cuối · 13/12/2026
+
+Nền `main c4fe394`, nhánh duy nhất `fix/final-business-validation`. Không merge main.
+Nguồn rà: đặc tả v1.0, góp ý đã lưu, nhật ký tuần 1–9, báo cáo PDF Nhóm 11
+ngày 13/12 và script tám ca do người dùng cung cấp. Tệp gốc và log chi tiết
+giữ cục bộ tại `work/final-business-validation/`; không đưa hồ sơ riêng vào Git.
+
+## Mốc trước sửa
+
+Đã đọc script trước khi chạy: chỉ gọi hàm với dữ liệu tổng hợp, không cần DB,
+VM hoặc model. Chạy nguyên tệp từ gốc bằng Python dev: **3/8 đạt, 5/8 lỗi**.
+Giữ nguyên kết quả đầu, không thay đáp án của script để làm xanh.
+
+| Yêu cầu | Căn cứ/mã | Lỗi đã xác nhận | Xử lý và tiêu chí chốt |
+| --- | --- | --- | --- |
+| A.6.5: không chọn biên nhận thuận lợi | H12; `agent_core/people_sources.py` | returned và not_returned cùng tài sản vẫn Đạt ở cả hai thứ tự | Nhóm theo người/tài sản/phạm vi; mâu thuẫn chưa phân xử giữ Unknown; chỉ nhận thay thế có liên kết và căn cứ; giữ mọi vị trí nguồn |
+| A.6.1: sàng lọc trước làm việc | H01; CSV people-source và structured record | Thiếu hoặc trễ ngày bắt đầu vẫn Đạt ở CSV | Đồng bộ thứ tự thời gian, hồ sơ HR, thiếu ngày/ngoại lệ và viện dẫn; so các định dạng |
+| AC06: phỏng vấn cùng phiên | §9.2; employee workflow/scenario/semantic/React | Lượt hai chỉ xét câu mới, hỏi lại hai ý đã trả lời | Tổng hợp cùng phiên, phân biệt retest, mâu thuẫn/sửa lời, giữ trích dẫn và human review |
+| AC03 | §5/8, AC03 | Thiếu nguồn chuẩn có quyền và rà chuyên gia | Kiểm phần tiếp nhận/ánh xạ/biểu mẫu; không tạo quyền hoặc nhãn giả |
+| AC11 | §11, Phase 12, AC11 | Hyper-V không xác minh checkpoint; chưa có VM được duyệt | Hoàn thiện phần offline, gate/dry-run/receipt/recovery và mock; không thực thi host/VM |
+| AC13/A.8.8 | AC13, cổng kiểm định của nhóm | Chuyên gia 0/2 | Giữ ZIP, kiểm nhận/đối chiếu; nhãn Codex/model/thử tách riêng |
+| Zlib/REWORK/SoA | Lịch sử nguồn và quyền của từng đợt | Chờ người xác minh hoặc nguồn vận hành | Chỉ đọc đợt chính; thử kỹ thuật trên DB cô lập; không đóng thay người có quyền |
+
+## A.6.5 · sửa phân xử biên nhận
+
+Nguyên nhân: bộ cũ chỉ so tập tài sản có dòng `returned`, bỏ qua dòng phủ định.
+`asset_receipts.resolve_returns` nay giữ mọi dòng đã join đúng người/hệ thống/kỳ,
+kiểm tài sản, thời điểm quan sát và khoảng hiệu lực. Bản trùng hoàn toàn không
+tăng số tài sản; cùng mã khác nội dung hoặc hai trạng thái trái nhau giữ
+`Insufficient Evidence`. Không tự chọn dòng mới nhất hoặc dòng thuận lợi.
+
+Thay thế chỉ được xét khi cùng người/tài sản, thời gian tăng, có mã biên nhận
+bị thay, tham chiếu và người duyệt thay thế. Đây là đối chiếu trường nguồn,
+không xác thực chữ ký hoặc khẳng định bàn giao vật lý. Các dòng cũ vẫn giữ
+trong nguồn và viện dẫn; bản hết hạn không tự thành bằng chứng Đạt.
+
+Fixture bàn giao mới bổ sung thời điểm/hiệu lực rõ ràng; không chỉnh biên nhận
+lịch sử. Hồi quy đầu: **44/44 bài** people/receipt đạt, gồm đảo thứ tự, trùng,
+thiếu tài sản, sai tài sản, mốc tương lai/hết hạn, thay thế và nhiều tài sản.
+Kiểm API/React và số tổng cuối được bổ sung sau lượt nghiệm thu tích hợp.
+
+Các mục chuyên gia/nguồn ISO/VM/SoA chính chưa đổi trạng thái. Không coi số test
+hoặc ba lỗi phần mềm sửa xong là đủ để tự nâng checklist 11/15 PASS.

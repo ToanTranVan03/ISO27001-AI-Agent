@@ -37,7 +37,7 @@ def create(cid,aid,output,case='complete',seed=42):
         if case=='bad':data['acknowledgements'][0]['procedure_version']='OLD-VERSION'
     elif cid=='A.6.5':
         for i,row in enumerate(rows):row.update(assigned_asset_ids='LAPTOP-'+str(i),account_id='ACCOUNT-'+str(i))
-        data['returns']=[record(i,asset_id=rows[i]['assigned_asset_ids'],receipt_id='RETURN-'+str(i),return_status='returned') for i in range(3)]
+        data['returns']=[record(i,asset_id=rows[i]['assigned_asset_ids'],receipt_id='RETURN-'+str(i),return_status='returned',observed_at=old,effective_at=old,expires_at=end) for i in range(3)]
         data['disabled_accounts']=[record(i,account_id=rows[i]['account_id'],status='disabled',disabled_at=old) for i in range(3)]
         if case=='bad':data['disabled_accounts'][0]['status']='active'
     elif cid=='A.6.6':

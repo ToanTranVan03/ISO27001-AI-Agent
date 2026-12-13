@@ -1,5 +1,14 @@
 # Trạng thái triển khai
 
+## Kiểm định nghiệp vụ cuối · 13/12/2026 · IN_PROGRESS
+
+Nền `c4fe394`, nhánh `fix/final-business-validation`.
+[Ma trận và kết quả](FINAL_BUSINESS_VALIDATION_1213.md): script độc lập gốc có
+3/8 ca đạt và 5/8 lỗi thuộc A.6.5, A.6.1 và phỏng vấn nhiều lượt. Giữ log trước.
+A.6.5 đã sửa phân xử biên nhận, 44/44 hồi quy people/receipt đạt; API/UI và
+các nhóm khác tiếp tục kiểm trong DB thử riêng. Không đổi dữ liệu vận hành,
+phiếu chuyên gia hoặc trạng thái bốn AC còn mở. Chưa merge main.
+
 ## QA trước bảo vệ · qa/pre-defense-final · 12/12/2026
 
 [Biên bản và các ma trận](QA_PRE_DEFENSE_FINAL.md). Nền `4dafa36`, main giữ nguyên.

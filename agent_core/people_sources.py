@@ -106,10 +106,11 @@ def evaluate(control_id: str,sources: list[dict],assessment_id: str) -> dict | N
                 check(0,procedure);check(1,acknowledgement)
             elif control_id=='A.6.5':
                 def returned():
+                    from agent_core.asset_receipts import resolve_returns
                     rows=record('returns',True);required=set(str(person['assigned_asset_ids']).split(';'))
-                    if '' in required or any(r['return_status'] not in ('returned','not_returned') for r in rows):raise ValueError('Chưa rõ danh sách tài sản/trạng thái bàn giao')
-                    if any(not r['receipt_id'] for r in rows):raise ValueError('Thiếu biên nhận bàn giao')
-                    return required=={r['asset_id'] for r in rows if r['return_status']=='returned'},'Đối chiếu từng tài sản phải bàn giao với biên nhận; chưa xác nhận bàn giao vật lý.'
+                    if '' in required:raise ValueError('Chưa rõ danh sách tài sản phải bàn giao')
+                    met,decisions=resolve_returns(rows,required,at)
+                    return met,'Đối chiếu từng tài sản và toàn bộ biên nhận hiệu lực: '+str(decisions)+'; chưa xác nhận bàn giao vật lý.'
                 def disabled():
                     r=record('disabled_accounts')
                     if r['account_id']!=person['account_id']:raise ValueError('Bản ghi cắt quyền sai tài khoản')
