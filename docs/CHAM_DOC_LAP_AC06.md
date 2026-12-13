@@ -1,5 +1,9 @@
 # Chấm độc lập AC06 — câu trả lời A.6.3/A.6.8
 
+**Bổ sung 13/12:** tạo Excel trống từ ZIP đã khóa và chuyển lại CSV bằng
+`scripts/review_workbook.py`; xem [cách dùng và giới hạn](FINAL_BUSINESS_VALIDATION_1213.md#phiếu-excel--không-sửa-hai-zip-đã-khóa).
+ZIP v2 giữ nguyên; converter không nhập phiếu hoặc xác nhận độc lập thay người chấm.
+
 **Bản clone mới:** dùng `python -X utf8 scripts/check_intake.py --output work/intake-portable` rồi mở `work/intake-portable/ac06-result.html`. Runner đã nằm trong Git và tự tạo toàn bộ dữ liệu mô phỏng; lệnh `work/intake-e2e-1211/run_trials.py` của lần thử trước chỉ có trên máy điều phối. [Nghiệm thu bản sạch và giới hạn](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Không dùng snapshot mô phỏng này để tính đồng ý chuyên gia hoặc thay kết quả Qwen đã lưu.
 
 ## Nghiệm thu nhận phiếu → đối chiếu → mở bằng chứng · 11/12/2026

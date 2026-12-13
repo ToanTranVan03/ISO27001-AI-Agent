@@ -1,5 +1,10 @@
 # Giao chấm độc lập hai tiêu chí A.8.8
 
+**Bổ sung 13/12:** có bản Excel trống tạo từ ZIP khóa bằng
+`scripts/review_workbook.py`, chuyển lại CSV trước sàng lọc;
+[cách dùng và giới hạn](FINAL_BUSINESS_VALIDATION_1213.md#phiếu-excel--không-sửa-hai-zip-đã-khóa).
+Không sửa ZIP hoặc tính bản Excel trống thành nhãn chuyên gia.
+
 **Bản clone mới:** dùng `python -X utf8 scripts/check_intake.py --output work/intake-portable` rồi mở `work/intake-portable/a88-result.html`. Đây là bộ thử riêng có mã lượt/nguồn mô phỏng, nhận đủ 2 nhãn và cố ý đồng ý 1/2; không thay gói hoặc kết luận của lượt `a8cb2edc…`. [Nghiệm thu bản sạch](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Những lệnh dùng ZIP/snapshot trong `work/` ở phần lịch sử bên dưới cần các tệp gốc của máy điều phối.
 
 ## Nghiệm thu nhận phiếu và mở nguồn bất đồng · 11/12/2026

@@ -121,3 +121,21 @@ không đồng nghĩa phê duyệt có xác thực. Script screen-lock cố đ�
 đã có, nhưng chưa nối thành executor LAB/khôi phục checkpoint đã nghiệm thu.
 Phần này vẫn cần triển khai/kiểm qua đích VM được duyệt trước mọi thao tác thật;
 không bật execution_mode khác hoặc quảng cáo mock thành LAB. **AC11 BLOCKED**.
+
+## Phiếu Excel · không sửa hai ZIP đã khóa
+
+Thêm `scripts/review_workbook.py`: đọc phiếu trống trực tiếp từ ZIP khi SHA-256
+khớp, tạo workbook có cột văn bản, danh sách nhãn và chống sửa nhầm cột định danh.
+Không chứa đáp án thiết kế/kết quả Agent, không tự chọn nhãn. Bảo vệ sheet chỉ
+chống sửa nhầm, không phải bảo mật. Chuyển lại CSV kiểm đủ dòng/cột/mã và chặn
+công thức; nhận phiếu chuyên gia vẫn qua công cụ hiện có, không tự xác nhận
+reviewer độc lập. Năm kiểm thử roundtrip, sửa ID, sai hash và công thức đạt.
+Hai bản Excel trống đã tạo cục bộ dưới `work/final-business-validation/`:
+`phieu-ac06-trong.xlsx`, `phieu-a88-trong.xlsx`. ZIP gốc không đổi:
+AC06 `b300b5bd…`, A.8.8 `9869df1d…`; không thêm vào Git.
+
+Lệnh tạo bản Excel mới: `python scripts/review_workbook.py create --packet <ZIP>
+--expected-sha256 <SHA-256 đã khóa> --output <tệp-mới.xlsx>`. Chuyển phiếu trả
+về: thay `create` bằng `csv`, thêm `--workbook <phiếu-đã-điền.xlsx>` và chọn
+`--output <CSV-mới>`. Không ghi đè bản người chấm. Sau đó sàng lọc CSV, không dùng
+`--confirm-reviewer` nếu chưa có căn cứ độc lập. Không gửi gói hoặc liên hệ ai.
