@@ -743,6 +743,7 @@ def main():
                 if args.handover_only:specs=['tests/live-zzz-employee-workflows.spec.js']
                 if args.training:specs=['tests/live-training.spec.js']
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
+                if args.clean_demo and env.get('ISO_REMEDIATION_REVISIONS')=='1':specs=['tests/live-remediation-revisions.spec.js']
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']

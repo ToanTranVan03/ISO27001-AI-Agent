@@ -50,7 +50,10 @@ def print_report(report):
             '<small>Baseline: '+e(doc['baseline']['review_token'])+'</small>',
             '<p>Nguồn ban đầu: '+e(', '.join(s['evidence_id'] for s in doc['baseline']['evidence']))+'</p>']
         if row['verification_stale']:parts+=['<p><strong>Xác minh đã cũ — cần rà trên nguồn hiện hành.</strong></p>']
+        parts+=['<p>Hồ sơ tiền nhiệm: '+e(doc.get('predecessor_id'))+' · Kế nhiệm: '+e(doc.get('successor_id'))+'</p>']
+        parts+=['<p>Cần rà: '+e(reason)+'</p>' for reason in row.get('revision_status',{}).get('reasons',[])]
         for a in doc['actions']:
+            if a.get('verification_scope'):parts+=['<p>Phạm vi hành động riêng, không đổi kết luận control: '+e(json.dumps(a['verification_scope'],ensure_ascii=False))+'</p>']
             parts+=['<h3>'+e(a['title'])+' — '+e(a['state'])+'</h3>',
                 '<p>Phụ trách: '+e(a.get('assignee') or 'Chưa giao')+' · Hạn: '+e(a.get('due_date') or 'Chưa ghi')+' · Ưu tiên: '+e(a.get('priority') or 'medium')+'</p>',
                 ('<p>Người phối hợp: '+e(', '.join(a['collaborator_ids']))+'</p>' if a.get('collaborator_ids') else ''),

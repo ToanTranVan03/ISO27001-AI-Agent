@@ -121,6 +121,39 @@ class Proposal(Input):
         if any(not 5<=len(t.strip())<=500 for t in values):raise ValueError('Tên công việc cần 5–500 ký tự.')
         return [t.strip() for t in values]
 class ActionInput(Proposal):expected_version:int=Field(ge=1)
+
+
+class ScopeCheck(Input):
+    fact:Literal['asset','subject','before','after','measurement']
+    evidence_id:str=Field(min_length=1,max_length=200)
+    pointer:str=Field(pattern=r'^/',max_length=500)
+
+
+class ActionScope(Input):
+    kind:Literal['package','asset']
+    asset_id:str=Field(min_length=2,max_length=300)
+    subject:str=Field(min_length=2,max_length=300)
+    before_value:str=Field(min_length=1,max_length=300)
+    expected_value:str=Field(min_length=1,max_length=300)
+    checks:list[ScopeCheck]=Field(min_length=5,max_length=5)
+    time_evidence_id:str=Field(min_length=1,max_length=200)
+    executed_at_pointer:str=Field(pattern=r'^/',max_length=500)
+    measured_at_pointer:str=Field(pattern=r'^/',max_length=500)
+    max_age_seconds:int=Field(ge=60,le=2592000,strict=True)
+    measurement_mode:Literal['boolean_true','exit_zero']='boolean_true'
+
+
+class Successor(Input):
+    expected_version:int=Field(ge=1)
+    expected_review_token:str=Field(pattern=r'^[a-f0-9]{64}$')
+    note:str=Field(min_length=10,max_length=2000)
+    criterion_index:int|None=Field(default=None,ge=0)
+
+
+class ScopedPlan(Input):
+    expected_version:int=Field(ge=1)
+    scope:ActionScope
+    note:str=Field(min_length=10,max_length=2000)
 class Advice(Proposal):
     problem:str=Field(min_length=10,max_length=2000)
     possible_causes:str=Field(min_length=10,max_length=2000)
@@ -140,7 +173,7 @@ class FindingEdit(Input):
     note:str=Field(min_length=10,max_length=2000)
 class Event(Input):
     expected_version:int=Field(ge=1)
-    command:Literal['approve','edit','assign_task','start','task','attach','submit','verify','return','close']
+    command:Literal['approve','edit','assign_task','start','task','attach','submit','verify','return','close','request_revision','reaccept']
     note:str=Field(min_length=10,max_length=2000)
     assignee:UUID|None=None
     collaborator_ids:list[UUID]=Field(default_factory=list,max_length=20)
@@ -214,6 +247,21 @@ def board(assessment_id:UUID,user=Depends(require_user)):
     if role=='operator':
         for record in records:
             if record['kind']=='finding':record['document']['actions']=[a for a in record['document']['actions'] if str(a.get('assignee'))==str(user['user_id']) or str(user['user_id']) in a.get('collaborator_ids',[])]
+    from backend.remediation_revision import status
+    from backend.enterprise_api import scope56
+    scope=scope56(assessment_id,user)
+    controls={c['control_id']:c for c in scope['controls']}
+    context_version=next((r['version'] for r in records if r['kind']=='context'),None)
+    for record in records:
+        if record['kind']=='finding' and record['document'].get('control_id') in controls:
+            doc=record['document'];control=controls[doc['control_id']]
+            record['revision_status']=status(doc,control,scope,context_version)
+            record['action_readiness']={}
+            for item in doc['actions']:
+                if item.get('verification_scope') and item['state'] in ('AWAITING_VERIFICATION','VERIFIED'):
+                    try:validate_action_scope(assessment_id,item,control)
+                    except (ValueError,OSError) as exc:record['action_readiness'][item['action_id']]={'accepted_blockers':[str(exc)]}
+                    else:record['action_readiness'][item['action_id']]={'accepted_blockers':[]}
     return dict(lab_playbooks=LAB_PLAYBOOKS,mfa_lab_criterion=MFA_LAB_CRITERION,mfa_lab_enabled=os.getenv('ISO_MFA_DEMO_ENABLED')=='1',records=records,members=members,role=role,user_id=user['user_id'],can_manage_roles=user['role']=='admin',
         standard_references=[dict(name='ISO/IEC 27001:2022',url='https://www.iso.org/standard/27001'),
             dict(name='Amd 1:2024 — Climate action changes',url='https://www.iso.org/standard/88435.html')],
@@ -270,6 +318,8 @@ def create_finding_record(assessment_id,req,user,react_run=None):
     try:doc=engine.finding(control,req.description,req.location,req.root_cause,req.risk,req.criterion_index)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
     doc.update(created_by=user['user_id'],rubric_sha256=scope['rubric_sha256'])
+    doc['control_rubric_sha256']=control.get('control_rubric_sha256')
+    doc['rubric_snapshot']=control.get('control_rubric_snapshot')
     if req.a8_capture_id:
         capture=next((e.get('a8_capture') for e in control['evidence'] if e['evidence_id']==req.a8_capture_id and e.get('source_quality',{}).get('usable') is not False),None)
         if not capture:
@@ -414,6 +464,8 @@ def discover(assessment_id:UUID,user=Depends(require_user)):
                 'Cần người tư vấn xác định vị trí/tài sản','Chưa xác định; cần khảo sát và xác nhận','unconfirmed')
             doc.update(origin='CURRENT_SOURCE_GAP_CANDIDATE',created_by=user['user_id'],rubric_sha256=scope['rubric_sha256'],
                 context_snapshot=dict(version=context[0],document=context[1]),finding_confirmed=False)
+            doc['control_rubric_sha256']=control.get('control_rubric_sha256')
+            doc['rubric_snapshot']=control.get('control_rubric_snapshot')
             cur.execute('INSERT INTO remediation_records VALUES(%s,%s,%s,1,%s)',(assessment_id,doc['finding_id'],'finding',Jsonb(doc)))
             inserted.append(doc['finding_id'])
     return dict(inserted=inserted,reused_controls=reused,
@@ -426,6 +478,7 @@ def propose(assessment_id:UUID,finding_id:UUID,req:ActionInput,user=Depends(requ
     if any(not 5<=len(t.strip())<=500 for t in req.tasks):raise HTTPException(422,'Tên công việc cần 5–500 ký tự.')
     with get_connection() as con,con.cursor() as cur:
         version,doc=read(cur,assessment_id,finding_id,req.expected_version)
+        if doc.get('successor_id'):raise HTTPException(409,'Hồ sơ đã có kế nhiệm; giữ bản cũ để truy vết.')
         doc['actions'].append(engine.action(req.model_dump(exclude={'expected_version'}),'CONSULTANT_DRAFT'))
         doc['history'].append(dict(at=engine.now(),actor=user['user_id'],command='propose'))
         return save(cur,assessment_id,finding_id,version,doc)
@@ -540,13 +593,34 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
             cur.execute('SELECT metadata FROM enterprise_company WHERE assessment_id=%s',(assessment_id,))
             campaign=cur.fetchone()
             control['_synthetic_campaign']=bool(campaign and campaign[0].get('synthetic_dataset') is True)
-        if scope['rubric_sha256']!=doc['rubric_sha256']:raise HTTPException(409,'Rubric đã đổi; cần rà phát hiện trên phiên bản mới.')
+        from backend.remediation_revision import status,request_review
+        cur.execute('SELECT version FROM remediation_records WHERE assessment_id=%s AND kind=%s',(assessment_id,'context'))
+        context_row=cur.fetchone()
+        revision=status(doc,control,scope,context_row[0] if context_row else None)
+        if req.command in ('return','request_revision') and revision['stale']:
+            try:updated=request_review(doc,str(action_id),user['user_id'],role,req.note,revision)
+            except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
+            except ValueError as exc:raise HTTPException(409,str(exc)) from exc
+            return dict(record_id=str(finding_id),version=version,document=doc) if updated==doc else save(cur,assessment_id,finding_id,version,updated)
+        if revision['rubric_changed'] or revision['criteria_changed']:
+            raise HTTPException(409,'Rubric đã đổi; yêu cầu rà soát và lập hồ sơ kế nhiệm, không sửa token cũ.')
+        if revision['context_changed']:raise HTTPException(409,'Phạm vi doanh nghiệp đã đổi; cần hồ sơ kế nhiệm và phê duyệt mới.')
+        if doc.get('successor_id'):
+            raise HTTPException(409,'Hồ sơ đã có kế nhiệm; chỉ đọc lịch sử hoặc mở hồ sơ kế nhiệm.')
+        if req.command=='reaccept':
+            return reaccept_source(cur,assessment_id,finding_id,action_id,req,user,role,version,doc,control)
         if doc.get('software_target') and req.command=='attach':
             observed=read_software_evidence(cur,assessment_id,req.evidence_id,'after')
             if observed['binding']!=doc['software_target'] or observed.get('action_id')!=str(action_id):
                 raise HTTPException(409,'Biên nhận không thuộc đầu việc và môi trường đã duyệt.')
         payload=req.model_dump(mode='json',exclude={'expected_version','command'})
         if req.proposal:payload.update(req.proposal.model_dump())
+        item=next((a for a in doc['actions'] if a['action_id']==str(action_id)),None)
+        if item and item.get('verification_scope') and (req.command=='close' or req.command=='verify' and req.outcome=='accepted'):
+            if role not in ('consultant','verifier') or str(user['user_id']) in [str(item.get('assignee')),*map(str,item.get('collaborator_ids',[]))]:
+                raise HTTPException(403,'Cần người xác minh độc lập trong đợt.')
+            try:payload['_scope_observations']=validate_action_scope(assessment_id,item,control)
+            except (ValueError,OSError) as exc:raise HTTPException(409,str(exc)) from exc
         try:updated=engine.transition(doc,str(action_id),req.command,payload,user['user_id'],role,control)
         except PermissionError as exc:raise HTTPException(403,str(exc)) from exc
         except ValueError as exc:raise HTTPException(409,str(exc)) from exc
@@ -558,6 +632,101 @@ def event(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:Event,user=Depen
         from backend.remediation_notifications import notify_event
         notify_event(cur,assessment_id,updated,str(action_id),req.command,user['user_id'],version+1)
         return save(cur,assessment_id,finding_id,version,updated)
+
+
+def validate_action_scope(aid,item,control):
+    from backend.remediation_revision import check_action_scope,fingerprint
+    from evidence_collectors.source_intake import verified_original
+    contract=item['verification_scope']
+    if item.get('approved_scope_hash')!=fingerprint(contract):
+        raise ValueError('Phạm vi hành động chưa được phê duyệt hoặc đã đổi.')
+    refs={r['evidence_id']:r['sha256_hash'] for r in item['evidence']}
+    sources=[e for e in control['evidence'] if refs.get(e['evidence_id'])==e['sha256_hash']]
+    def original(source):
+        try:return json.loads(verified_original(aid,source['sha256_hash']).read_text(encoding='utf-8-sig'))
+        except (ValueError,OSError) as exc:raise ValueError('Cần bản gốc JSON khớp hash cho phép đo hành động.') from exc
+    return check_action_scope(contract,sources,original)
+
+
+@router.put('/findings/{finding_id}/actions/{action_id}/verification-scope')
+def set_action_scope(assessment_id:UUID,finding_id:UUID,action_id:UUID,req:ScopedPlan,user=Depends(require_user)):
+    require_consultant(membership(assessment_id,user))
+    from backend.remediation_revision import status
+    with get_connection() as con,con.cursor() as cur:
+        version,doc=read(cur,assessment_id,finding_id,req.expected_version)
+        control,scope=scope_control(assessment_id,doc['control_id'],user)
+        cur.execute('SELECT version FROM remediation_records WHERE assessment_id=%s AND kind=%s',(assessment_id,'context'))
+        context_row=cur.fetchone()
+        revision=status(doc,control,scope,context_row[0] if context_row else None)
+        if revision['rubric_changed'] or revision['context_changed'] or doc.get('successor_id'):raise HTTPException(409,'Mở hồ sơ kế nhiệm hiện hành trước.')
+        if {c.fact for c in req.scope.checks}!={'asset','subject','before','after','measurement'}:
+            raise HTTPException(422,'Cần năm căn cứ riêng biệt cho hợp đồng hành động.')
+        item=next((a for a in doc['actions'] if a['action_id']==str(action_id)),None)
+        if not item:raise HTTPException(404,'Không có hành động.')
+        if item['state']!='PENDING_APPROVAL':raise HTTPException(409,'Chỉ chốt phạm vi trước khi phê duyệt; không đổi phạm vi hồi tố.')
+        item['verification_scope']=req.scope.model_dump()
+        doc['history'].append(dict(command='set_action_scope',actor=str(user['user_id']),action_id=str(action_id),at=engine.now(),note=req.note,scope=item['verification_scope']))
+        return save(cur,assessment_id,finding_id,version,doc)
+
+
+@router.post('/findings/{finding_id}/successor')
+def successor(assessment_id:UUID,finding_id:UUID,req:Successor,user=Depends(require_user)):
+    require_consultant(membership(assessment_id,user))
+    from backend.remediation_revision import status
+    with get_connection() as con,con.cursor() as cur:
+        # Lock the predecessor: concurrent or repeated requests cannot create two successors.
+        version,old=read(cur,assessment_id,finding_id)
+        if old.get('successor_id'):
+            return dict(record_id=old['successor_id'],reused=True)
+        if version!=req.expected_version:raise HTTPException(409,'Hồ sơ đã đổi; tải lại.')
+        control,scope=scope_control(assessment_id,old['control_id'],user)
+        if control['review_token']!=req.expected_review_token:raise HTTPException(409,'Snapshot hiện hành đã đổi.')
+        cur.execute('SELECT version,document FROM remediation_records WHERE assessment_id=%s AND kind=%s',(assessment_id,'context'))
+        context_row=cur.fetchone()
+        if not context_row:raise HTTPException(409,'Cần hồ sơ phạm vi doanh nghiệp.')
+        revision=status(old,control,scope,context_row[0])
+        if not revision['stale']:raise HTTPException(409,'Không cần kế nhiệm khi hồ sơ còn hiện hành.')
+        try:new=engine.finding(control,old['description'],old['location'],old['root_cause'],old['risk'],req.criterion_index)
+        except ValueError as exc:raise HTTPException(422,str(exc)) from exc
+        context_doc={k:v for k,v in context_row[1].items() if k!='history'}
+        new.update(created_by=str(user['user_id']),rubric_sha256=scope['rubric_sha256'],
+                   control_rubric_sha256=control.get('control_rubric_sha256'),
+                   rubric_snapshot=control.get('control_rubric_snapshot'),
+                   predecessor_id=str(finding_id),context_snapshot=dict(version=context_row[0],document=context_doc))
+        # Historical receipts/reference metadata stay historical, not accepted as new evidence.
+        new['historical_action_ids']=[a['action_id'] for a in old['actions']]
+        event=dict(command='create_successor',actor=str(user['user_id']),at=engine.now(),note=req.note,
+                   predecessor_id=str(finding_id),successor_id=new['finding_id'],revision=revision)
+        new['history'].append(event)
+        old['successor_id']=new['finding_id'];old['history'].append(event)
+        cur.execute('INSERT INTO remediation_records VALUES(%s,%s,%s,1,%s)',(assessment_id,new['finding_id'],'finding',Jsonb(new)))
+        save(cur,assessment_id,finding_id,version,old)
+        return dict(record_id=new['finding_id'],version=1,document=new,reused=False)
+
+
+def reaccept_source(cur,aid,fid,action_id,req,user,role,version,doc,control):
+    from evidence_collectors.source_intake import verified_original
+    if not doc.get('predecessor_id'):raise HTTPException(409,'Chỉ tái chấp nhận nguồn qua hồ sơ kế nhiệm.')
+    item=next((a for a in doc['actions'] if a['action_id']==str(action_id)),None)
+    if not item:raise HTTPException(404,'Không có hành động.')
+    if str(item.get('assignee'))!=str(user['user_id']) or role not in ('operator','consultant'):
+        raise HTTPException(403,'Người chính được giao phải kiểm tra và nộp lại nguồn.')
+    if item['state'] not in ('NOT_STARTED','IN_PROGRESS','NEEDS_INFORMATION','REWORK'):
+        raise HTTPException(409,'Cần kế hoạch đã duyệt và đang thực hiện.')
+    source=next((e for e in control['evidence'] if e['evidence_id']==req.evidence_id),None)
+    _,prior=read(cur,aid,doc['predecessor_id'])
+    references=[r for a in prior['actions'] for r in a.get('evidence',[])]
+    if not source or source.get('source_quality',{}).get('usable') is False or not any(r['evidence_id']==req.evidence_id and r['sha256_hash']==source['sha256_hash'] for r in references):
+        raise HTTPException(409,'Nguồn không phải bằng chứng lịch sử còn nguyên của hồ sơ tiền nhiệm.')
+    try:verified_original(aid,source['sha256_hash'])
+    except (ValueError,OSError) as exc:raise HTTPException(409,'Bản gốc thiếu hoặc sai hash; không được tái sử dụng.') from exc
+    ref=dict(evidence_id=source['evidence_id'],sha256_hash=source['sha256_hash'])
+    if ref in item['evidence']:return dict(record_id=str(fid),version=version,document=doc)
+    item['evidence'].append(ref)
+    doc['history'].append(dict(command='reaccept_evidence',actor=str(user['user_id']),at=engine.now(),note=req.note,
+                               action_id=str(action_id),evidence=ref,predecessor_id=doc['predecessor_id'],
+                               limitation='Bản đo lịch sử được kiểm lại hash; không phải phép đo mới. Người xác minh rà thời điểm/phạm vi.'))
+    return save(cur,aid,fid,version,doc)
 
 
 def store_lab_observation(aid,user,filename,payload,observed_at,control_id="A.8.5"):
@@ -810,7 +979,7 @@ def report(assessment_id:UUID,user=Depends(require_user)):
             current_human_conclusion=control['human_review']['conclusion'] if control['human_review_current'] else None,
             current_review_token=control['review_token'],
             verification_stale=any(a['verifications'] and (a['verifications'][-1]['review_token']!=control['review_token'] or
-                (a['verifications'][-1]['outcome']=='accepted' and (not control['human_review_current'] or
+                (not a.get('verification_scope') and a['verifications'][-1]['outcome']=='accepted' and (not control['human_review_current'] or
                  a['verifications'][-1].get('human_review_signature')!=engine.review_signature(control)))) for a in doc['actions'])))
     actions=[a for r in rows for a in r['document']['actions']]
     summary=engine.dashboard(data['records'],scope['controls'],today)

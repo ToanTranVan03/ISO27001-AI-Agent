@@ -27,7 +27,7 @@ def temporary_environment(output: Path) -> dict[str, str]:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("postgres", "demo", "records", "handover", "training", "retry", "benchmark", "a88-actions"))
+    parser.add_argument("check", choices=("postgres", "demo", "records", "handover", "training", "retry", "benchmark", "a88-actions", "remediation-revisions"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
@@ -130,6 +130,7 @@ def main():
             else:
                 env["DATABASE_URL"] = connection
                 env["ISO_CLEAN_DEMO_MODEL"] = args.real_model or ""
+                if args.check == 'remediation-revisions':env['ISO_REMEDIATION_REVISIONS']='1'
                 if args.check == "a88-actions":
                     env["ISO_A88_BENCHMARK_MODEL"] = args.real_model or "qwen2.5:7b"
                 flags = {
@@ -140,6 +141,7 @@ def main():
                     "training": ["--training"],
                     "retry": ["--clean-demo", "--verify-job-retry"],
                     "a88-actions": ["--a88-action-benchmark"],
+                    "remediation-revisions": ["--clean-demo"],
                 }
                 run("run_isolated_acceptance.py", "--execute", *flags[args.check],
                     "--output", str(output / "acceptance.json"),

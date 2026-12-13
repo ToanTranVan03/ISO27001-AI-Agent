@@ -107,6 +107,9 @@ def transition(document,action_id,command,payload,actor,role,control):
         if due<datetime.now(ZoneInfo('Asia/Bangkok')).date():raise ValueError('Hạn giao mới không được ở quá khứ.')
         if not item['tasks']:raise ValueError('Cần ít nhất một công việc.')
         item.update(state='NOT_STARTED',assignee=payload['assignee'],collaborator_ids=payload.get('collaborator_ids',[]),due_date=due.isoformat(),approved_by=actor)
+        if item.get('verification_scope'):
+            from backend.remediation_revision import fingerprint
+            item['approved_scope_hash']=fingerprint(item['verification_scope'])
         if item.get('agent_proposal'):
             item['approved_plan']={key:deepcopy(item[key]) for key in ('title','steps','acceptance','tasks','approved_by','assignee','due_date')}
     elif command=='edit':
@@ -162,7 +165,14 @@ def transition(document,action_id,command,payload,actor,role,control):
             if not e or e['sha256_hash']!=ref['sha256_hash'] or e.get('source_quality',{}).get('usable') is False:
                 raise ValueError('Bằng chứng sau khắc phục thiếu, đổi hoặc không dùng được.')
         cited_ids = None
-        if outcome=='accepted':
+        scoped=item.get('verification_scope')
+        if outcome=='accepted' and scoped:
+            from backend.remediation_revision import fingerprint
+            if item.get('approved_scope_hash')!=fingerprint(scoped):raise ValueError('Phạm vi chưa được duyệt hoặc đã thay đổi.')
+            if not payload.get('_scope_observations'):
+                raise ValueError('Cần phép đo đối chiếu bản gốc đúng hợp đồng hành động đã duyệt.')
+            cited_ids=sorted({o['evidence_id'] for o in payload['_scope_observations']})
+        elif outcome=='accepted':
             review=control['human_review']
             if not control['human_review_current']:
                 raise ValueError('Cần thẩm định hiện hành trước khi xác minh.')
@@ -188,12 +198,18 @@ def transition(document,action_id,command,payload,actor,role,control):
             human_review_signature=review_signature(control),
             human_reviewed_at=control['human_review'].get('reviewed_at') if control['human_review_current'] else None,
             review_token=control['review_token'],conclusion=control['human_review']['conclusion'] if control['human_review_current'] else None))
+        if scoped:
+            item['verifications'][-1].update(scope=deepcopy(scoped),scope_observations=deepcopy(payload.get('_scope_observations',[])),
+                                             scope_only=True,control_compliance_unchanged=True)
     elif command=='return':
         if not consultant or operator or before!='AWAITING_VERIFICATION':raise PermissionError('Chỉ người xác minh trả hồ sơ đang chờ.')
         item['state']='NEEDS_INFORMATION'
     elif command=='close':
         if not consultant or operator or before!='VERIFIED':raise PermissionError('Chỉ đóng hành động đã xác minh đạt.')
-        if (not control['human_review_current'] or control['review_token']!=item['verifications'][-1]['review_token'] or
+        scoped=item.get('verification_scope')
+        if scoped and control['review_token']!=item['verifications'][-1]['review_token']:
+            raise ValueError('Nguồn đã đổi sau xác minh hành động; cần rà lại.')
+        if not scoped and (not control['human_review_current'] or control['review_token']!=item['verifications'][-1]['review_token'] or
             review_signature(control)!=item['verifications'][-1]['human_review_signature']):
             raise ValueError('Thẩm định đã cũ, không đóng hành động trên nguồn khác.')
         item['state']='CLOSED'

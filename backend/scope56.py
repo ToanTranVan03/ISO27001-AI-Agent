@@ -17,6 +17,17 @@ def scope_rubric_hash(controls):
     return digest({'controls':controls,'rubrics':json.loads(rubric_file.read_text(encoding='utf-8')),'record_rules':profiles()})
 
 
+def control_rubric_material(control):
+    from agent_core.control_matrix import profiles
+    cid=control['control_id']
+    rubrics=json.loads((CATALOG.parent/'compliance_rubrics.json').read_text(encoding='utf-8'))
+    return {'control':control,'rubric':rubrics.get(cid),'record_rules':profiles().get(cid)}
+
+
+def control_rubric_hash(control):
+    return digest(control_rubric_material(control))
+
+
 def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,approvals=None,rubric_approvals=None):
     from agent_core.control_matrix import profiles
     record_profiles=profiles()
@@ -67,8 +78,10 @@ def build_scope(assessment_id,dossier,studies=None,decisions=None,reviews=None,a
         row['explicit_source_count']+=len(lab_records)
         row['source_quality_issues']=[dict(evidence_id=e['evidence_id'],**e['source_quality']) for e in explicit if e.get('source_quality',{}).get('usable') is False]
         row['usable_source_count']=sum(e.get('source_quality',{}).get('usable') is not False for e in explicit)
+        row['control_rubric_sha256']=control_rubric_hash(c)
+        row['control_rubric_snapshot']=control_rubric_material(c)
         row['review_token']=digest({'control_id':cid,'latest_evaluation_id':row['latest_evaluation_id'],
-            'assessment_state':row['assessment_state'],'rubric_sha256':rubric_hash,'snapshot':dossier.get('company_snapshot_hash'),
+            'assessment_state':row['assessment_state'],'rubric_sha256':row['control_rubric_sha256'],'snapshot':dossier.get('company_snapshot_hash'),
             'evidence':sorted((e['evidence_id'],e['sha256_hash']) for e in row['evidence'])})
         review=reviews.get(cid)
         row['human_review']=review

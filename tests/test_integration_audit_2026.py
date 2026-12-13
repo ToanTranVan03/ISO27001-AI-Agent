@@ -289,6 +289,8 @@ def test_flow3_multi_tenant_and_role_isolation(monkeypatch):
 
     monkeypatch.setattr(remediation_api, 'get_connection', fake_conn)
     monkeypatch.setattr(remediation_api, 'membership', lambda *_: 'operator')
+    from backend import enterprise_api
+    monkeypatch.setattr(enterprise_api, 'scope56', lambda *_: {'controls': []})
     board = remediation_api.board(aid_a, user_a)
     assert len(board['records']) == 1
     assert [a['action_id'] for a in board['records'][0]['document']['actions']] == ['a1']

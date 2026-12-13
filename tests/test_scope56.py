@@ -46,7 +46,10 @@ def test_record_rule_change_invalidates_current_rubric_fingerprint(monkeypatch):
     monkeypatch.setattr(control_matrix,'profiles',lambda:changed)
     after=build_scope('a',{'controls':[]})
     assert before['rubric_sha256']!=after['rubric_sha256']
-    assert before['controls'][0]['review_token']!=after['controls'][0]['review_token']
+    old={c['control_id']:c for c in before['controls']}
+    new={c['control_id']:c for c in after['controls']}
+    assert old['A.8.6']['review_token']!=new['A.8.6']['review_token']
+    assert old['A.6.1']['review_token']==new['A.6.1']['review_token']
 
 
 def test_acceptance_counts_do_not_turn_synthetic_sources_into_submitted_evidence():

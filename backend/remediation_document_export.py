@@ -157,6 +157,13 @@ def xlsx_report(report):
     if lab_rows:
         sheet('MFA lab',['Mã hành động','Kết quả kỹ thuật','Biên nhận trước–sau'],lab_rows)
     sheet('Verification',['Finding ID','Action ID','Time','Reviewer ID','Outcome','Rationale','Review token','Human conclusion','Review signature','Tiêu chí xác minh','Nguồn đính lúc xác minh (ID | SHA-256)','Mã nguồn viện dẫn khi xác minh đạt'],verifications)
+    if any(r.get('revision_status') or r['document'].get('predecessor_id') or any(a.get('verification_scope') for a in r['document']['actions']) for r in report['records']):
+        sheet('Phiên bản và phạm vi',['Finding ID','Hồ sơ trước','Hồ sơ kế nhiệm','Lý do cần rà','Action ID','Phạm vi đã duyệt','Hash phạm vi','Xác minh phạm vi riêng'],
+            [[r['record_id'],r['document'].get('predecessor_id'),r['document'].get('successor_id'),
+              '\n'.join(r.get('revision_status',{}).get('reasons',[])),a.get('action_id'),
+              json.dumps(a.get('verification_scope'),ensure_ascii=False),a.get('approved_scope_hash'),
+              json.dumps([v for v in a.get('verifications',[]) if v.get('scope_only')],ensure_ascii=False)]
+             for r in report['records'] for a in r['document']['actions'] or [{}]])
     if dashboard:
         sheet('Control worklist',['Control','Name','Current machine result','Required work','Findings','Actions','Usable sources'],
             [[c['control_id'],c['name'],c['conclusion'],'; '.join(c['flags']),c['findings'],c['actions'],c['usable_sources']] for c in dashboard['worklist']])
@@ -260,6 +267,11 @@ def pdf_report(report):
         if row.get('verification_stale'):paragraph('CẢNH BÁO: xác minh đã cũ, cần rà trên nguồn và thẩm định hiện hành.')
         for a in doc['actions']:
             paragraph(a['title']+' — '+a['state'],'heading')
+            if a.get('verification_scope'):
+                paragraph('Phạm vi hành động riêng, không đổi kết luận control: '+json.dumps(a['verification_scope'],ensure_ascii=False),'small')
+            if doc.get('predecessor_id') or doc.get('successor_id'):
+                paragraph('Hồ sơ tiền nhiệm: '+text(doc.get('predecessor_id'))+' | Kế nhiệm: '+text(doc.get('successor_id')),'small')
+            for reason in row.get('revision_status',{}).get('reasons',[]):paragraph('Cần rà: '+reason,'small')
             paragraph('Mã đầu việc: '+text(a['action_id']),'small')
             paragraph('Bộ phận: '+text(a.get('department'))+' | Người thực hiện: '+text(a.get('assignee') or 'Chưa giao')+
                 ' | Hạn: '+text(a.get('due_date') or 'Chưa ghi')+' | Ưu tiên: '+text(a.get('priority')))
@@ -290,6 +302,9 @@ def pdf_report(report):
             for e in a['evidence']:paragraph('Nguồn sau: '+text(e.get('evidence_id'))+' | '+text(e.get('sha256_hash')),'small')
             for v in a['verifications']:
                 paragraph('Xác minh: '+text(v.get('at'))+' | '+text(v.get('reviewer_id'))+' | '+text(v['outcome']))
+                if v.get('scope_only'):
+                    paragraph('Chỉ xác minh phạm vi hành động; kết luận control giữ riêng.')
+                    paragraph(json.dumps(v.get('scope_observations',[]),ensure_ascii=False),'small')
                 paragraph(v['note']);paragraph('Token xác minh: '+text(v.get('review_token')),'small')
                 refs = verification_sources(v)
                 if refs:
