@@ -65,3 +65,8 @@ people/control-matrix: **141/141 đạt**. Script độc lập nguyên vẹn sau
 tường minh; fixture cố ý thiếu ngày của script ngoài vẫn giữ thiếu. Ca vi phạm
 structured dùng hai ngày quá khứ đúng thứ tự sai thay vì một ngày sàng lọc chưa
 xảy ra; nhãn kỳ vọng vi phạm không đổi. Không sửa input/kết quả thực nghiệm cũ.
+
+CI của bản A.6.1 phát hiện runner `check_control_record_matrix` còn tạo ngày
+sàng lọc tương lai trong hai ca vi phạm. Sửa generator mới thành sàng lọc
+11/12 sau bắt đầu 10/12, đều trước phép đo; không đổi nhãn hay artifact lịch sử.
+Chạy lại ma trận 56 control / 392 ca và test xuất manifest sau sửa đạt.
