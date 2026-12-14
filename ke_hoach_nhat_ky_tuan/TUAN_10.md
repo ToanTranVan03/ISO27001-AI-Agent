@@ -43,6 +43,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 | Kiểm định độc lập AC06 và AC13 | Kiểm hash hai ZIP, Excel trống khớp CSV 27/27 và 2/2 dòng. [AC06](../receive_ac06.py) bổ sung macro-F1, thời gian và tách thiếu snapshot với chưa viện dẫn. [A.8.8](../prepare_a88_criterion_handoff.py) loại dòng ghi giờ nộp tương lai. 43 kiểm thử liên quan đạt, toàn bộ Python 1.993 đạt và 8 bỏ qua. Phiếu thử A.8.8 khớp 1/2. Chuyên gia vẫn 0/27 và 0/2. |
 | [Demo A.8.8 và đối chứng](../docs/EXPERIMENT.md) | Khởi động lại 8002, kiểm Edge, PDF/Excel/JSON. Linux 1.0.0 → 1.1.0, vẫn REWORK. VERIFY kiểm cả nguồn đọc lỗi hoặc thiếu. Hai bản có chỉ mục cùng khớp 45/45, bộ mới 18/24 → 24/24 theo đáp án thiết kế. Python 1.997 đạt, 8 bỏ qua chạy riêng PostgreSQL 8/8, JavaScript 46/46. |
 | Truy nguồn sau tải lại | Edge kiểm riêng ba ca A.8.8 tổng hợp (Đạt, Không đạt, Chưa đủ bằng chứng). Khi cả hai trường đo đều thiếu, báo cáo nay cho mở nguồn đã đọc mà không biến thành viện dẫn xác nhận. Kiểm lại hash bản gốc và viện dẫn PostgreSQL 3/3 trên DB tạm. |
+| Hồi quy bàn giao | Đồng bộ HTML và hash sau khi cập nhật báo cáo. Tách hai mốc thời gian của bộ thử A.7.2, kiểm thêm trường hợp trùng giờ phải giữ Chưa đủ bằng chứng. Không đổi luật. |
 
 Chưa kiểm mọi nút theo mọi vai trò. Không đổi trạng thái chuyên gia, SoA, REWORK hay AC11.
 

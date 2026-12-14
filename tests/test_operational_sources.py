@@ -82,14 +82,34 @@ def test_matching_backup_bytes_do_not_substitute_for_missing_restored_file():
     assert backup_restore(data[:3],AID)['conclusion']=='Insufficient Evidence'
 
 
-def test_physical_repair_links_new_snapshot_and_retains_old_sources(tmp_path):
-    from scripts.physical_entry_fixtures import create
-    create(tmp_path,AID,'before');create(tmp_path,AID,'after')
+def test_physical_repair_links_new_snapshot_and_retains_old_sources(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from scripts import physical_entry_fixtures as fixture
+
+    # The host clock can return the same instant for two consecutive fixture writes.
+    # Keep the strict ordering rule, including rejection of tied snapshots.
+    start = datetime.now(timezone.utc) - timedelta(seconds=5)
+    class FixtureClock:
+        value = start
+
+        @classmethod
+        def now(cls, tz):
+            return cls.value.astimezone(tz)
+
+    monkeypatch.setattr(fixture, 'datetime', FixtureClock)
+    fixture.create(tmp_path,AID,'before')
+    FixtureClock.value = start + timedelta(seconds=2)
+    fixture.create(tmp_path,AID,'after')
     def load(phase):return [source('A.7.2',p.name,p.read_bytes()) for p in (tmp_path/phase).iterdir()]
     before=load('before');after=load('after')
     assert physical_entry(before,AID)['conclusion']=='Partially Compliant'
     result=physical_entry(before+after,AID)
     assert result['conclusion']=='Compliant' and result['total_subjects']==2
+    FixtureClock.value = start
+    fixture.create(tmp_path/'tie',AID,'before')
+    fixture.create(tmp_path/'tie',AID,'after')
+    tied = load('tie/before') + load('tie/after')
+    assert physical_entry(tied,AID)['conclusion']=='Insufficient Evidence'
 
 
 def test_docker_source_driver_requires_explicit_isolated_flag(tmp_path,monkeypatch):
