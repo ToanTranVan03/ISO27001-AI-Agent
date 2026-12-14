@@ -35,7 +35,7 @@ class Observation(Contract):
     active: Literal[True] = True
     secure: Literal[True] = True
     checkpoint_valid: bool
-    source: Literal["MOCK_TEST_ONLY", "WINRM"]
+    source: Literal["MOCK_TEST_ONLY", "WINRM", "HYPERV_DIRECT"]
     revision: int = Field(ge=1)
 
 
@@ -302,6 +302,7 @@ def execute(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
         or not doc.get("dry_run", {}).get("passed")
         or doc.get("dry_run", {}).get("plan_hash") != doc["plan_hash"]
         or approval.get("plan_hash") != doc["plan_hash"]
+        or not approval.get("actor")
         or approval.get("actor") in (str(plan.operator), str(plan.requested_by))
         or approval.get("expires_at") != plan.expires_at.isoformat()
         or approval.get("scope") != "apply_and_restore_exact_checkpoint"
@@ -328,6 +329,8 @@ def execute(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
             doc["execution"]["status"] = "PRECONDITION_FAILED"
         else:
             ok = transport.apply(plan)
+            if ok and transport.provenance == "HYPERV_DIRECT":
+                doc["actual_lab_execution"] = True
             doc["execution"]["status"] = "SUCCEEDED" if ok else "FAILED"
             doc["state"] = "WAITING_VERIFICATION" if ok else "FAILED"
     except (TimeoutError, ConnectionError):
@@ -421,6 +424,14 @@ def recover(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
     plan = Plan.model_validate(doc["plan"])
     if str(actor) != (doc.get("approval") or {}).get("actor"):
         raise ValueError("Chỉ người duyệt phạm vi phục hồi được yêu cầu phục hồi.")
+    approval = doc["approval"]
+    if (
+        approval.get("plan_hash") != digest(plan)
+        or approval.get("scope") != "apply_and_restore_exact_checkpoint"
+        or approval.get("expires_at") != plan.expires_at.isoformat()
+        or actor in (plan.operator, plan.requested_by)
+    ):
+        raise ValueError("Sai phê duyệt phục hồi.")
     if doc.get("recovery_result"):
         return
     if doc["state"] not in (
@@ -435,6 +446,8 @@ def recover(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
     started = datetime.now(UTC)
     try:
         previous = transport.read(plan.binding)
+        if digest(doc["evidence"][-1]["payload"]) != doc["evidence"][-1]["sha256"]:
+            raise ValueError("Nguồn phục hồi sai hash.")
         last = Observation.model_validate(doc["evidence"][-1]["payload"])
         if (
             previous.binding != plan.binding

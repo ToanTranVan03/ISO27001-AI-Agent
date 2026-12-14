@@ -1,4 +1,4 @@
-"""Fail-closed adapter boundary for a future operator-supplied Windows port.
+"""Fail-closed adapter boundary for a server-supplied Windows port.
 
 No subprocess, network client, credential loading, or real port is registered here.
 Tests inject an explicitly labeled port; enablement alone never supplies a port.
@@ -22,7 +22,8 @@ class DryRun(Contract):
 
 
 class WindowsPort(Protocol):
-    provenance: Literal["MOCK_TEST_ONLY", "WINRM"]
+    @property
+    def provenance(self) -> Literal["MOCK_TEST_ONLY", "WINRM", "HYPERV_DIRECT"]: ...
 
     def read_screen_lock(self, binding: Binding) -> Observation: ...
 
@@ -34,7 +35,7 @@ class WindowsPort(Protocol):
 
 
 class WindowsTransport:
-    """Fixed typed operations; registry may inject a test port, never a default real port."""
+    """Fixed typed operations; no default real port."""
 
     def __init__(
         self,
@@ -48,7 +49,7 @@ class WindowsTransport:
         self.script_sha256 = script_sha256
         self.port = port
         self.enabled = enabled
-        self.provenance = port.provenance if port else "UNAVAILABLE"
+        self.provenance: str = port.provenance if port else "UNAVAILABLE"
         self.events: list[dict[str, object]] = []
 
     def _port(self, binding: Binding) -> WindowsPort:
@@ -134,4 +135,10 @@ class WindowsTransport:
                 "checkpoint_id": str(plan.binding.checkpoint_id),
             }
         )
+        if port.provenance == "HYPERV_DIRECT":
+            from compliance_ai.ac11_direct import DirectPort
+
+            if not isinstance(port, DirectPort):
+                raise ValueError("Sai port.")
+            port.authorize_restore(plan)
         return port.restore_checkpoint(plan.binding)

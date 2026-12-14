@@ -4,11 +4,15 @@ Tài liệu chuẩn bị; **chưa có ca Windows VM thật được nghiệm thu
 hiện lệnh thay đổi trên host, không dùng Docker làm bằng chứng VM/AD/GPO.
 [Kết quả phần mềm trước VM](AC11_KIEM_THU_TRUOC_VM_1213.md).
 
-**Cập nhật phần mềm v2:** API đã dùng registry phía server và đi xuyên suốt qua
-WindowsTransport với WindowsPort giả được tiêm trên DB thử. Đã kiểm12 ca lỗi
-trên Edge. Chưa có concrete WinRM/Hyper-V port thật được đăng ký; phải hoàn
-thiện bridge hệ điều hành và kiểm trên đúng VM/SID/profile trước khi thực thi.
-Không coi thay biến transport sang WINRM là đã có provider; driver lạ bị chặn.
+## Cập nhật 14/12/2026 · AC11 vẫn BLOCKED
+
+Đã nối [DirectPort](../src/compliance_ai/ac11_direct.py) với [API](../backend/ac11_api.py) và [script cố định](../lab/Invoke-Ac11Direct.ps1). Đây là phương án Hyper-V cục bộ qua PowerShell Direct. Các mục WinRM dưới đây chỉ áp dụng khi khảo sát phương án khác. Chưa thử lệnh với máy khách thật.
+
+- Giữ mặc định tắt. Chỉ quản lý lab mới cấu hình tiến trình riêng trên host Hyper-V có quyền được cấp. DB riêng có tiền tố `ac11lab`, schema ứng dụng và bảng `ac11_trials` do `backend.ac11_api.initialize()` tạo trên DB thử. Đăng ký đúng thành viên tư vấn, người thi hành và quyền của đợt. Không dùng DB đang vận hành.
+- Điều kiện đăng ký đồng thời gồm `EXECUTION_MODE=LAB`, `LAB_ENABLED=true`, `ISO_AC11_TRANSPORT=HYPERV_DIRECT`, không ở chế độ test cô lập. `ISO_AC11_GUEST_CREDENTIAL` trỏ tới tệp PSCredential mã hóa cục bộ ngoài repo, chỉ tài khoản dịch vụ được đọc. Không đưa bí mật vào JSON hoặc React.
+- `ISO_AC11_DIRECT_TARGET` là JSON theo lớp Target. Khóa công ty, đợt, tài sản, GUID máy và checkpoint, SID và profile trong binding. Đối chiếu vm_name (AC11-…), computer, user thường cục bộ (ac11_…), valid_until có múi giờ, script_sha256 tính trên đúng byte triển khai. Chỉ khai disposable và recovery_authorized khi đã có quyền phục hồi toàn VM. VM riêng đang chạy, không nối switch, checkpoint Standard của đúng VM đang chạy.
+- Người tư vấn lập kế hoạch. Người được phân quyền duyệt phải kiểm tra phạm vi hoàn nguyên. Người được giao thực hiện sau khi duyệt. Kiểm tra WhatIf, đọc lại độc lập rồi người đã duyệt mới yêu cầu phục hồi. Phép thử đổi ScreenSaveTimeOut của HKCU về 300 giây khi trình bảo vệ màn hình đã bật và yêu cầu đăng nhập lại. Kiểm tra giá trị registry chưa chứng minh hiệu lực chính sách trên desktop. Khi timeout hoặc sai định danh, dừng và rà trạng thái VM với quản lý lab trước mọi thao tác khác.
+- Kiểm bằng `python -m pytest -q tests/test_ac11_direct.py` (thay tiến trình bằng phản hồi thử) và `python scripts/check_disposable.py ac11 --output work/ac11-w10` (WindowsPort giả, thư mục mới). Trên VM cần xác nhận PowerShell Direct hoạt động với tài khoản thường, đúng profile, checkpoint có thể phục hồi, biên nhận và phép đo sau phục hồi trùng baseline. Không nâng quyền để vượt lỗi.
 
 ## Điều kiện môi trường
 

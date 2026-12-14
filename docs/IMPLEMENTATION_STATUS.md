@@ -1,5 +1,9 @@
 # Trạng thái triển khai
 
+## AC11 · 14/12/2026 · BLOCKED
+
+Trên nền `c41a01e`, đã nối [Hyper-V Direct](AC11_HUONG_DAN_QUAN_LY_LAB.md) theo cấu hình server. `python -m pytest -q tests/test_ac11_direct.py` kiểm giao thức bằng tiến trình giả. `python scripts/check_disposable.py ac11 --output work/ac11-w10` dùng WindowsPort thử qua Edge và DB riêng, 900 → 300 → 900 giây, 12 ca bất thường. Chưa kết nối máy khách, cần kiểm trên VM có quyền và checkpoint. Các ghi nhận cũ bên dưới giữ theo thời điểm.
+
 ## Phase 09/15 · phục hồi đường demo và bàn giao sau kiểm định · 13/12/2026 · IN_PROGRESS
 
 Đã khôi phục đường trình bày trong DB thử8002, giữ nguyên API8001/DB vận hành.

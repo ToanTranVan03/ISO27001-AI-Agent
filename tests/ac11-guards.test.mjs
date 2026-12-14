@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {ac11Reason,ac11NextStep} from '../frontend-react/src/ac11Guards.js';
 
 const doc={state:'WAITING_APPROVAL',plan:{requested_by:'proposer',operator:'operator',expires_at:'2099-01-01T00:00:00Z'}};
+test('VM lab requires a confirmed measurement before checkpoint restore',()=>{
+ const saved={...doc,transport:'HYPERV_DIRECT',state:'REWORK',approval:{actor:'reviewer'}};
+ const board={state:'HYPERV_DIRECT',role:'consultant',user_id:'reviewer'};
+ assert.match(ac11Reason('recover',saved,board,'',false),/phép đo mới/);
+ assert.match(ac11NextStep(saved),/toàn bộ VM/);
+ assert.equal(ac11Reason('recover',{...saved,state:'VERIFIED',measurement:{met:true}},board,'',false),'');
+});
 test('AC11 abnormal outcomes explain next steps without claiming real execution',()=>{
  assert.match(ac11NextStep({state:'UNKNOWN_OUTCOME'}),/Không thực thi lặp/);
  assert.match(ac11NextStep({state:'BLOCKED'}),/SID\/profile/);

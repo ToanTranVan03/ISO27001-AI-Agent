@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from compliance_ai.ac11 import Binding, MockTransport, Observation, Transport, digest
+from compliance_ai.ac11_direct import DRIVER, DirectPort, Target
 from compliance_ai.ac11_windows import WindowsTransport
 
 
@@ -33,7 +34,8 @@ def mock_factory(
 
 
 class Registry:
-    def __init__(self) -> None:
+    def __init__(self, target: Target | None = None) -> None:
+        self.target = target
         self._factories: dict[str, Factory] = {"MOCK_TEST_ONLY": mock_factory}
 
     def register_windows_test_port(self, factory: Factory, *, isolated: bool = False) -> None:
@@ -44,16 +46,25 @@ class Registry:
         self._factories["WINDOWS_PORT_TEST"] = factory
 
     def available(self, name: str) -> bool:
-        return name in self._factories
+        return name in self._factories or (name == DRIVER and self.target is not None)
 
     def resolve(
         self,
         name: str,
         binding: Binding,
-        initial: Observation,
+        initial: Observation | None,
         script_hash: str,
         snapshot: dict[str, Any] | None = None,
     ) -> Session:
+        if name == DRIVER and self.target:
+            self.target.check()
+            if binding != self.target.binding or script_hash != self.target.script_sha256:
+                raise ValueError("Sai đích hoặc hash Hyper-V.")
+            port = DirectPort(self.target, snapshot or {})
+            driver = WindowsTransport(binding, script_hash, port=port, enabled=True)
+            return Session(driver, port.snapshot, lambda: list(driver.events))
+        if initial is None:
+            raise ValueError("Thiếu nguồn thử.")
         factory = self._factories.get(name)
         if factory is None:
             raise ValueError("BLOCKED: transport chưa đăng ký; không fallback sang mock.")
@@ -72,10 +83,10 @@ class Registry:
             raise ValueError("Port kiểm thử không được khai nguồn WINRM hoặc thực thi VM thật.")
         return session
 
-    @staticmethod
-    def config_hash(name: str, binding: Binding, script_hash: str) -> str:
+    def config_hash(self, name: str, binding: Binding, script_hash: str) -> str:
         return digest(
             {
+                **({"target": digest(self.target)} if name == DRIVER else {}),
                 "transport_id": name,
                 "binding": binding.model_dump(mode="json"),
                 "script_sha256": script_hash,
