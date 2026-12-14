@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {unobservedSources} from './unobservedSources.js';
 import {buildStructuredTrace,classifyExecutionMode,describeToolSelection,TOOL_LABELS} from './toolSelection.js';
 
 const CRITERIA_LABELS={
@@ -268,6 +269,10 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
             {s.criterion_results?.map((item,index)=><details key={index}><summary>Tiêu chí {item.criterion_index+1} · {VERDICT_LABELS[item.conclusion]}</summary><p>{report.control_record_report.criteria?.[item.criterion_index]?.description}</p><p>{s.reasons[item.criterion_index]}</p><pre>{JSON.stringify(item.source_fields,null,2)}</pre>{item.omitted_field_references>0&&<p>Còn {item.omitted_field_references} trường; mở nguồn gốc để đọc đủ.</p>}</details>)}
             <details><summary>Nguồn và vị trí dữ liệu</summary><pre>{JSON.stringify(s.evidence,null,2)}</pre>{[...new Set(s.evidence.map(e=>e.evidence_id))].map(id=><button key={id} type="button" disabled={busy} onClick={()=>recordOriginal(id)}>Mở nguồn viện dẫn {id}</button>)}</details></article>)}
         </details>}
+        {unobservedSources(report.control_record_report).map(id=><div key={id} className="rounded border border-slate-600 p-2">
+          <p>Đã đọc hồ sơ nhưng chưa có quan sát từ nguồn này để kết luận theo tiêu chí. Hãy kiểm tra các trường còn thiếu bên dưới.</p>
+          <button type="button" disabled={busy} onClick={()=>recordOriginal(id)} className="rounded border p-2">Mở nguồn đã đọc {id}</button>
+        </div>)}
         {report.control_record_report.criteria.map(row=><article key={row.criterion_id} className="rounded border border-slate-600 p-2">
           <h5>{row.description} · {VERDICT_LABELS[row.conclusion]}</h5>
           <p>{row.rationale}</p><p>Còn thiếu: {row.missing_evidence.join(' · ')||'Không thiếu trường theo hợp đồng hồ sơ'}</p>
