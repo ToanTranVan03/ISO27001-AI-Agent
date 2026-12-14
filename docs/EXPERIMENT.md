@@ -1,5 +1,50 @@
 # Báo cáo kết quả thực nghiệm · ISO27001-AI-Agent
 
+## Đối chứng có cùng chỉ mục và thử lại demo · 14/12/2026
+
+[Mở bảng số liệu và hash](a8-results/doi-chung-1214.json) · [Bộ 8 ca tổng hợp đã khóa](a8-results/ho-so-thu-1214.json) · [Mở demo Windows](BAN_GIAO_BAO_VE_1213.md).
+
+**Kết luận.** Không chứng minh ReAct chính xác hơn hoặc nhanh hơn tuyến tính. Qwen chọn nhóm nguồn để đọc. Luật hồ sơ quyết định nhãn. VERIFY kiểm căn cứ và có thể đưa hồ sơ về Chưa đủ bằng chứng. Việc có chỉ mục và việc thực sự đọc đủ nguồn là hai điều khác nhau.
+
+- Phát lại ngoại tuyến phản hồi cũ với đầu vào không có chỉ mục tái hiện cả hai lỗi ở lần thứ hai (`repeat=1`). Qwen chọn dừng, sau VERIFY chỉ đọc biên nhận. R07 không thấy cấu hình nên báo thiếu nhầm. R09 chỉ thấy biên nhận bất lợi và bỏ qua cấu hình mâu thuẫn nên báo Không đạt. Lịch sử 43/45 giữ nguyên.
+- Lần đo lại, cả hai bản có chỉ mục đều xử lý đúng R07 và R09 ở cả ba vòng. Trên bản hiện hành, R07 đọc `read_configuration` sau VERIFY rồi đánh giá lại Đạt. R09 thu hai nguồn trái chiều và một nguồn ngoài đợt, dừng ở giới hạn ba lần đọc và giữ Chưa đủ bằng chứng.
+- Nền `895bd36` đã nhắc mô hình cân nhắc lại khi chọn dừng sớm. Trước thay đổi lần này, nhóm công cụ đã thử nhưng lỗi hoặc chỉ trả một phần bị loại khỏi kiểm tra độ phủ. [Hồi quy](../tests/test_react_collection_reliability.py) kiểm cả trường hợp đã có đủ nguồn từ đầu. Bản mới so số ID thu được với chỉ mục trong VERIFY, không tự chọn thay Qwen hoặc tăng ngân sách. Chỉ mục thiếu hay sai vẫn là giới hạn.
+
+### Phép đo ghép cặp
+
+Mỗi tình huống lặp ba lần. Trước = riêng hai mô-đun `agent_core/graph_builder.py` và `agent_core/react_collection.py` ở `a26bee9` ghép vào cùng runner. Sau = mã `3adebfe`. Không quy chênh lệch cho riêng bản sửa ngày 14/12. Cả hai dùng cùng chỉ mục số nguồn theo công cụ, cùng rubric, Ollama `qwen2.5:7b`, nhiệt độ 0, tối đa ba lần đọc trong 35 giây. Không đưa đáp án vào prompt. Mốc hồ sơ là 00:00 UTC ngày 12/12 theo fixture. Lượt chẩn đoán 13 dòng trước khi cố định mốc này đã dừng vì dữ liệu mẫu hết hạn ngày 13/12, được giữ riêng.
+
+| Bộ | Cấu hình | Khớp | Nhận thiếu | Nguồn | Gọi LLM | Đọc sau VERIFY | TB / trung vị (s) |
+|---|---|---|---|---|---|---|---|
+| Gốc | Tuyến tính · Lịch sử | 45/45 | 30/30 | 90 | 0 | 0 | 0.005598 / 0.000831 |
+| Gốc | ReAct · Lịch sử | 43/45 | 29/30 | 80 | 134 | 4 | 10.396019 / 9.752679 |
+| 15 ca | Tuyến tính · Trước | 45/45 | 30/30 | 90 | 0 | 0 | 0.0048 / 0.000891 |
+| 15 ca | ReAct · Trước | 45/45 | 30/30 | 90 | 135 | 0 | 9.296939 / 9.300316 |
+| 15 ca | Tuyến tính · Sau | 45/45 | 30/30 | 90 | 0 | 0 | 0.004713 / 0.000885 |
+| 15 ca | ReAct · Sau | 45/45 | 30/30 | 90 | 111 | 10 | 7.483778 / 8.9761 |
+| 8 ca | Tuyến tính · Trước | 24/24 | 12/12 | 30 | 0 | 0 | 0.007222 / 0.000726 |
+| 8 ca | ReAct · Trước | 18/24 | 6/12 | 24 | 72 | 0 | 9.389099 / 9.38062 |
+| 8 ca | Tuyến tính · Sau | 24/24 | 12/12 | 30 | 0 | 0 | 0.008039 / 0.000758 |
+| 8 ca | ReAct · Sau | 24/24 | 12/12 | 30 | 37 | 1 | 4.700825 / 4.519176 |
+
+Số nguồn đếm ID theo lượt, gồm cả nguồn ngoài đợt. Thời gian tuyến tính gồm nạp hồ sơ trong bộ nhớ, đánh giá, VERIFY và lập báo cáo. ReAct gồm cả dựng đồ thị và gọi Ollama. Không bao gồm I/O Docker, giao diện hoặc phê duyệt. Không quy đổi chi phí tiền. Có tải máy khác trong lúc đo. Từng cặp dùng đối chứng tuyến tính đi kèm riêng.
+
+Trên bộ mới, bản trước lệch 6 lượt của hai ca (3 lần mỗi ca). N04 chỉ đọc s-4-1, thiếu bên kê đủ người ký hợp đồng. N08 chỉ đọc s-8-0, thiếu bên ghi nhận đủ sự kiện và khớp hash. Qwen đề xuất lại read_inventory đã dùng, bị từ chối, dẫn đến Không đạt từ một phía. Bản sau đọc cả hai phía ở cả 6 lượt, trả Chưa đủ bằng chứng. Khớp 18/24 → 24/24, precision lớp Không đạt 0,50 → 1, recall 1 → 1, macro-F1 0,7778 → 1. Tuyến tính cũng khớp 24/24.
+
+Macro-F1 lấy trung bình F1 của các lớp có mặt trong đáp án. Bộ 15 chỉ có Đạt và Chưa đủ bằng chứng, không suy ra recall lớp Không đạt. Bộ 8 gồm hai mã A.6.2 và A.8.15 với tình huống đủ, sai, thiếu và mâu thuẫn. Nhận thiếu bao gồm mâu thuẫn. Nhãn trước VERIFY đầu so với nhãn cuối có thể bao gồm đọc thêm, không phải chạy tắt VERIFY. Lặp lại không làm tăng số ca độc lập. Đáp án thiết kế tách khỏi chấm mù bằng mô hình khác, AC06 chuyên gia 0/27 và A.8.8 chuyên gia 0/2.
+
+### Tái lập từ gốc repo
+
+Sau khi cài theo README, bật Ollama với model trên. Chọn thư mục chưa tồn tại. Câu lệnh đầu dùng bộ 15 do runner sinh, đối chiếu SHA-256 trong bảng số liệu trước khi so. Bộ 8 đã công bố sau phép đo, dùng cho hồi quy về sau.
+
+```powershell
+$env:OLLAMA_MODEL = 'qwen2.5:7b'
+.\.venv\Scripts\python.exe -X utf8 -m scripts.compare_collection_strategies --source-index --repeats 3 --output work/recheck-15
+.\.venv\Scripts\python.exe -X utf8 -m scripts.compare_collection_strategies --source-index --repeats 3 --locked-input docs/a8-results/ho-so-thu-1214.json --output work/recheck-8
+```
+
+**Edge.** Cổng 8002 ban đầu không có tiến trình lắng nghe. Dừng và mở lại riêng dịch vụ demo giữ đúng lượt lưu. Lượt kiểm mới trên DB tạm dùng ba phản hồi Ollama HTTP 200, đọc kiểm kê, biên nhận và phiên bản gói. Dừng 3/3. Vai trò thử phê duyệt, thực hiện trên Linux và xác minh. PDF, Excel, JSON cùng mã hành động, ứng dụng mẫu 1.0.0 → 1.1.0, vẫn REWORK vì thiếu lịch sử quét và hồ sơ vá OS trên VM. Không sửa dữ liệu ở 8001, không đổi checklist.
+
 ## Demo hiện hành sau tổng kiểm định · 13/12/2026
 
 [Khởi động ổn định, vai trò, 5/10 phút và dự phòng](BAN_GIAO_BAO_VE_1213.md).
