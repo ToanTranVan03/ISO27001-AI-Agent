@@ -113,6 +113,8 @@ npm.cmd --prefix frontend-react run build
 
 `requirements.txt` dùng các phiên bản trong `requirements.lock` và bổ sung bộ đọc, xuất bằng chứng cùng client Ollama. `requirements-dev.txt` dùng cùng bộ phiên bản để chạy test và CI.
 
+[Báo cáo tuần 10 và giới hạn nghiệm thu](docs/TONG_KIEM_DINH_TUAN_10.html) · [Nhật ký](ke_hoach_nhat_ky_tuan/TUAN_10.md)
+
 ### Kiểm tra đa vai trò trên DB dùng một lần
 
 Sau khi build, mở Docker Desktop, dùng Edge và chạy từ gốc repo. Luồng tư vấn có bước dùng Ollama cục bộ nên chuẩn bị model theo cấu hình dự án. Chỉ dùng dữ liệu thử.
