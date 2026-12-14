@@ -127,10 +127,13 @@ def resume_trace(state, event, reason, **details):
     }, ensure_ascii=False))
 
 
-def unread_indexed_tools(state):
+def unread_indexed_tools(state, *, verify=False):
     """Use authorized per-control metadata only; never inspect uncollected content."""
     counts = state.get('stored_source_counts', {})
-    return [tool for tool in remaining_tools(state)
+    # A failed or incomplete observation consumes budget but proves no coverage.
+    # Keep selection within remaining_tools. VERIFY must also check attempted buckets.
+    tools = TOOLS if verify else remaining_tools(state)
+    return [tool for tool in tools
             if type(counts.get(tool)) is int and counts[tool] > len({
                 s['evidence_id'] for s in state.get('collected_evidences', [])
                 if source_tool(s) == tool})]

@@ -119,3 +119,32 @@ def test_provider_client_error_is_not_retried(monkeypatch):
     result = react_collection.react_decide(s)
     assert len(calls) == 1 and result["react_tool"] == ""
     assert '"http_status": 400' in result["audit_trail"][0]
+
+
+def test_attempted_bucket_is_not_covered_after_error_or_partial_read():
+    for status, n in (("tool_error", 0), ("no_new_sources", 0), ("new_sources", 1)):
+        s = state()
+        s["stored_source_counts"]["read_configuration"] = 2
+        s.update(
+            react_observations=[dict(tool="read_configuration", status=status)],
+            collected_evidences=[dict(evidence_id="probe", evidence_type="EVID_PROBE",
+                                      content="observed")]
+            + [dict(evidence_id="one", content="first") for _ in range(n)],
+            proposed_evidence_ids=["probe"], compliance_status="Non-Compliant",
+            rationale="adverse", confidence=1.0,
+            control_record_report={"conclusion": "Non-Compliant"},
+        )
+        assert not react_collection.remaining_tools(s)
+        result = graph_builder.node_verify(s)
+        assert result["compliance_status"] == "Insufficient Evidence"
+        assert result["control_record_report"]["conclusion"] == "Insufficient Evidence"
+        assert result["validated_evidence_ids"] == ["probe"]
+        assert "read_configuration" in result["audit_trail"][-3]
+
+
+def test_sufficient_preloaded_sources_need_no_redundant_reads():
+    s = state()
+    s.update(react_observations=[dict(tool="read_configuration", status="no_new_sources")],
+             collected_evidences=[dict(evidence_id="v", content="adverse")],
+             proposed_evidence_ids=["v"], compliance_status="Non-Compliant", confidence=1.0)
+    assert graph_builder.node_verify(s)["compliance_status"] == "Non-Compliant"

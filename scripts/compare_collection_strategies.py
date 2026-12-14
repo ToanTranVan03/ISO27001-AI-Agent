@@ -6,14 +6,15 @@ import os
 import statistics
 import time
 from copy import deepcopy
+from functools import partial
 from hashlib import sha256
 from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
-from agent_core import graph_builder, react_collection
+from agent_core import control_matrix, graph_builder, react_collection
 from backend import database
-from scripts.check_control_record_matrix import cases, packet
+from scripts.check_control_record_matrix import CLOCK, cases, packet
 
 
 def summarize(output):
@@ -77,7 +78,7 @@ def summarize(output):
         "pre{white-space:pre-wrap;overflow-wrap:anywhere}"
         "details{padding:12px;border:1px solid #aaa}</style>"
         "<h1>So sánh workflow và ReAct · dữ liệu tổng hợp</h1>"
-        "<p>15 ca; các lần lặp không phải ca độc lập. Không phải nhãn chuyên gia.</p>"
+        f"<p>{len({r['case_id'] for r in rows})} ca; các lần lặp không phải ca độc lập. Không phải nhãn chuyên gia.</p>"
         "<pre>"
         + escape(json.dumps(report["summary"], ensure_ascii=False, indent=2))
         + "</pre>"
@@ -121,6 +122,7 @@ def run(output, repeats=3, locked_input=None, source_index=False):
     (output / "locked-cases.json").write_bytes(raw)
     (output / "locked-cases.sha256").write_text(sha256(raw).hexdigest())
     rows = []
+    evaluate_at_snapshot = partial(control_matrix.evaluate, now=CLOCK)
     original = react_collection.ollama.Client
     for repeat in range(repeats):
         for case in frozen:
@@ -128,6 +130,16 @@ def run(output, repeats=3, locked_input=None, source_index=False):
             for method in ("linear", "react") if repeat % 2 == 0 else ("react", "linear"):
                 calls = []
                 reads = []
+
+                checks = []
+                verify = graph_builder.node_verify
+
+                def record_verify(state):
+                    before = state["compliance_status"]
+                    verified = verify(state)
+                    checks.append(dict(before=before, after=verified["compliance_status"],
+                                       reason=verified.get("rationale")))
+                    return verified
 
                 class Recorder:
                     def __init__(self, *a, **kw):
@@ -181,6 +193,9 @@ def run(output, repeats=3, locked_input=None, source_index=False):
                 error = None
                 result = {}
                 with (
+                    # Only the research packet clock is frozen. Do not mock elapsed time.
+                    patch.object(control_matrix, "evaluate", evaluate_at_snapshot),
+                    patch.object(graph_builder, "node_verify", record_verify),
                     patch.object(database, "collect_user_evidence", collect),
                     patch.object(react_collection.ollama, "Client", Recorder),
                 ):
@@ -211,6 +226,9 @@ def run(output, repeats=3, locked_input=None, source_index=False):
                         error=error,
                         seconds=time.perf_counter() - started,
                         read_ids=reads,
+                        unread_ids=[s["evidence_id"] for s in case["sources"]
+                                    if s["evidence_id"] not in reads],
+                        verifications=checks,
                         unrelated_read="irrelevant" in reads,
                         tool_calls=len(result.get("react_observations", []))
                         if method == "react"
@@ -251,6 +269,7 @@ def run(output, repeats=3, locked_input=None, source_index=False):
         snapshot_sha256=sha256(raw).hexdigest(),
         repeats=repeats,
         distinct_cases=len(frozen),
+        record_clock=CLOCK.isoformat(),
         source_index_enabled=source_index,
         summary=summary,
     )

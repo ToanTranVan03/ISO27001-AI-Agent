@@ -21,6 +21,14 @@ def test_reference_locked_before_model_and_not_in_prompt(tmp_path, monkeypatch):
     run(output, repeats=1)
     rows = json.loads((output / "results.json").read_text(encoding="utf8"))
     assert len(rows) == 30
+    # Fixed fixtures must not expire as the calendar advances.
+    for row in rows:
+        if row["method"] == "linear":
+            assert row["actual"] == row["expected"]
+            assert row["unread_ids"] == []
+        assert row["verifications"][-1]["after"] == row["actual"]
+        assert set(row["read_ids"]).isdisjoint(row["unread_ids"])
+    assert json.loads((output / "summary.json").read_text(encoding="utf8"))["record_clock"]
     assert all(r["model_calls"] == 0 for r in rows if r["method"] == "linear")
     assert len(json.loads((output / "locked-cases.json").read_text(encoding="utf8"))) == 15
     assert summarize(output)["summary"]["linear"]["total"] == 15

@@ -526,7 +526,7 @@ def node_verify(state: AgentState):
             state['control_record_report'].setdefault('issues',[]).append('OCR cần xác nhận cách đọc: '+', '.join(pending))
         state['audit_trail'].append('VERIFY OCR READING REVIEW REQUIRED '+json.dumps(pending))
     from agent_core.react_collection import unread_indexed_tools
-    unread = unread_indexed_tools(state) if state.get('react_enabled') else []
+    unread = unread_indexed_tools(state, verify=True) if state.get('react_enabled') else []
     if unread and state.get('compliance_status') in ('Compliant','Non-Compliant','Partially Compliant'):
         state['compliance_status'] = 'Insufficient Evidence'
         state['confidence'] = 0.0
