@@ -89,5 +89,43 @@ def main():
         resume_a88_handoff(receipt, PORT)
 
 
+class StartupError(ValueError):
+    """Safe diagnostic for display on the console."""
+
+
+def preflight(create):
+    """Check only dependencies required for this operation. Never seed on resume."""
+    import socket
+    from scripts.check_frontend_build import check
+    try:
+        check(ROOT)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        raise StartupError("Giao diện thiếu hoặc cũ. Chạy npm.cmd --prefix frontend-react run build.") from exc
+    with socket.socket() as probe:
+        try:
+            probe.bind(("127.0.0.1", PORT))
+        except OSError as exc:
+            raise StartupError("Cổng 8002 đang bận. Kiểm tra đúng phiên thử trước khi mở lại, không tắt dịch vụ khác.") from exc
+    if create:
+        from scripts.check_local_services import main as services
+        from evidence_collectors.a88_live_reads import ASSET, IMAGE, docker_read
+        if services():
+            raise StartupError("Kiểm tra PostgreSQL cục bộ và Ollama với qwen2.5:7b trước khi tạo demo.")
+        identity = docker_read(("inspect", "--type", "container", "--format",
+                                "{{.Id}} {{.Image}} {{.State.Running}}", ASSET), 5)
+        if identity.split() != [ASSET, IMAGE, "true"]:
+            raise StartupError("Container Debian lab chưa chạy hoặc không đúng tài sản và image được phép.")
+
+
 if __name__ == '__main__':
-    main()
+    import psycopg
+    try:
+        if '--show-access' not in sys.argv and '--help' not in sys.argv and '-h' not in sys.argv:
+            preflight('--create' in sys.argv)
+        main()
+    except (psycopg.Error, KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
+        if isinstance(exc, StartupError):
+            print(str(exc), file=sys.stderr)
+        print("Không mở được demo. Kiểm tra Docker, PostgreSQL, cổng 8002 và biên nhận DB thử. "
+              "Không sửa DB chính. Mở docs/defense/start.html để xem bản lưu.", file=sys.stderr)
+        sys.exit(2)

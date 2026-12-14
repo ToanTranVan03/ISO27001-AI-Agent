@@ -1,5 +1,11 @@
 # Bàn giao demo sau tổng kiểm định · 13/12/2026
 
+## Mở lại trên Windows · kiểm ngày 14/12
+
+Tại thư mục gốc đã có biên nhận thử, chạy `powershell -NoProfile -File scripts/Start-Defense.ps1` rồi giữ cửa sổ đó mở. Mở [trang vào demo](defense/live.html) → Mở bộ demo đã chuẩn bị tại máy → Báo cáo ReAct → Mở báo cáo lượt này. Đối chiếu mã trong JSON và mở phát hiện, lịch sử xác minh. Cổng 8001 hoạt động không chứng minh API thử 8002 đang chạy.
+
+Lượt kiểm ngày 14/12 không có listener trên 8002. Mở lại đúng DB theo biên nhận, dừng riêng tiến trình demo rồi mở lại bằng lệnh trên. Edge tải JSON đúng lượt `9fbc6952`, đọc biên nhận 1.0.0 → 1.1.0 và “Cải thiện một phần” sau reload. Đây là đọc lại kết quả, không cần Ollama cho bước xem. Launcher kiểm bản build và cổng. Khi tạo lần đầu còn kiểm PostgreSQL, model và danh tính container. Không tự tạo lại nếu thiếu DB cũ. Không đưa thông tin truy cập hay dữ liệu trong work lên Git.
+
 ## Kết quả đã chạy và lỗi đã xử lý
 
 [Biên bản máy đọc được, hash và nguồn quyết định](a8-results/a88-defense-recovery-1213.json).

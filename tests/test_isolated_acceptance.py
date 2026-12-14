@@ -71,3 +71,32 @@ def test_failed_defense_create_keeps_log_without_publishing_current_pointer(tmp_
     assert not (tmp_path/'work/defense-current/receipt.json').exists()
     failures = list((tmp_path/'work/defense-trials').glob('*/receipt.json'))
     assert len(failures) == 1 and 'false' in failures[0].read_text()
+
+
+def test_demo_reopen_requires_build_and_free_port_but_not_live_model(monkeypatch):
+    import socket
+    from scripts import check_frontend_build, check_local_services, defense_demo
+    monkeypatch.setattr(check_local_services, "main", lambda: pytest.fail("offline resume"))
+    monkeypatch.setattr(check_frontend_build, "check", lambda root: {})
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        monkeypatch.setattr(defense_demo, "PORT", sock.getsockname()[1])
+        with pytest.raises(defense_demo.StartupError, match="đang bận"):
+            defense_demo.preflight(False)
+    defense_demo.preflight(False)
+    monkeypatch.setattr(check_frontend_build, "check", lambda root: (_ for _ in ()).throw(FileNotFoundError()))
+    with pytest.raises(defense_demo.StartupError, match="run build"):
+        defense_demo.preflight(False)
+
+
+def test_demo_create_needs_exact_lab_identity(monkeypatch):
+    from scripts import check_frontend_build, check_local_services, defense_demo
+    from evidence_collectors import a88_live_reads as live
+    monkeypatch.setattr(defense_demo, "PORT", 0)
+    monkeypatch.setattr(check_frontend_build, "check", lambda root: {})
+    monkeypatch.setattr(check_local_services, "main", lambda: 0)
+    monkeypatch.setattr(live, "docker_read", lambda *args: "other image true")
+    with pytest.raises(defense_demo.StartupError, match="tài sản"):
+        defense_demo.preflight(True)
+    monkeypatch.setattr(live, "docker_read", lambda *args: f"{live.ASSET} {live.IMAGE} true")
+    defense_demo.preflight(True)
