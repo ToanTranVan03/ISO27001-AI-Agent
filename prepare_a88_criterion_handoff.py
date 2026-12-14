@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from agent_core.a8_assessment import digest
 from agent_core.a88_criteria import CRITERIA, FAIL, MISSING, PASS, REQUIRED, VERSION
+from datetime import datetime, timezone
 from evidence_collectors.os_patch_preflight import instant
 
 RUN_ID = "a8cb2edc-38c2-4595-94d0-6187422a44f5"
@@ -209,6 +210,8 @@ def validate_return(path, manifest, sources):
                 raise ValueError("Thiếu người chấm, kết luận hoặc lý do theo rubric.")
             if instant(row["started_at"]) > instant(row["submitted_at"]):
                 raise ValueError("Thời điểm nộp trước thời điểm mở gói.")
+            if instant(row["submitted_at"]) > datetime.now(timezone.utc):
+                raise ValueError("submitted_at: giờ nộp ở tương lai.")
             check_citations(row["citations"], sources)
         except ValueError as exc:
             issues[criterion] = str(exc)

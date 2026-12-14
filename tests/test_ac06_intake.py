@@ -158,3 +158,27 @@ def test_comparison_requires_matching_explicit_trial_mode(packet,filled,tmp_path
     target=tmp_path/'comparison.json'
     with pytest.raises(ValueError):comparison(p,source,tmp_path/'lab/labels.json',target,sha)
     assert not target.exists()
+
+
+def test_scores_with_unclear_and_no_pairs():
+    from receive_ac06 import paired_scores
+    empty = paired_scores([])
+    assert empty["agreement"] is None and empty["macro_f1"] is None
+    score = paired_scores([("present", "present"), ("absent", "present"), ("unclear", "absent")])
+    assert score["macro_f1"] == pytest.approx(2 / 9)
+    assert score["classes"]["unclear"]["reference"] == 1
+    assert score["mismatches"] == 2
+
+
+def test_time_windows_and_missing_snapshot(packet, filled, tmp_path):
+    p, sha = packet
+    trial = save(tmp_path/"trial.csv", filled)
+    receive(p, trial, tmp_path/"trial", sha, test_data=True)
+    src = tmp_path/"system.json"
+    src.write_text("{}")
+    result = comparison(p, src, tmp_path/"trial/labels.json", tmp_path/"out.json", sha, test_data=True)
+    assert result["unavailable_system_rows"] == 27 and result["uncited"] == 0
+    assert result["expert_seconds"] is None
+    assert list(result["reviewer_window_seconds"].values()) == [180]
+    assert result["paired_metrics"]["qwen_proposed_label"]["n"] == 0
+    assert "Macro-F1" in (tmp_path/"out.html").read_text(encoding="utf8")

@@ -93,6 +93,42 @@ def receive(packet,returned,store,expected_sha=LOCKED_SHA,*,test_data=False,conf
         return result
     finally:lock.unlink(missing_ok=True)
 
+def paired_scores(pairs):
+    """Exact agreement and macro-F1 on the union of observed and predicted labels."""
+    pairs = list(pairs)
+    scores = {}
+    for label in sorted({item for pair in pairs for item in pair}):
+        support = sum(ref == label for ref, _ in pairs)
+        predicted = sum(pred == label for _, pred in pairs)
+        hits = sum(ref == pred == label for ref, pred in pairs)
+        scores[label] = {"reference": support, "predicted": predicted,
+                         "f1": 2 * hits / (support + predicted)}
+    hits = sum(ref == pred for ref, pred in pairs)
+    return {"n": len(pairs), "matches": hits, "mismatches": len(pairs) - hits,
+            "agreement": hits / len(pairs) if pairs else None,
+            "macro_f1": sum(v["f1"] for v in scores.values()) / len(scores) if scores else None,
+            "classes": scores}
+
+
+def intake_metrics(rows, labels, test_data):
+    metrics = {}
+    for key in ("keyword_label", "qwen_proposed_label", "advisory_label"):
+        metrics[key] = paired_scores((r["reviewer_label"], r[key]) for r in rows
+                                     if r["reviewer_label"] and r[key] is not None)
+    spans = {}
+    for entry in labels:
+        row = entry["row"]
+        spans.setdefault(row["reviewer"], []).append(
+            (datetime.fromisoformat(row["started_at"]), datetime.fromisoformat(row["submitted_at"])))
+    elapsed = {name: (max(end for _, end in times) - min(start for start, _ in times)).total_seconds()
+               for name, times in spans.items()}
+    return {"paired_metrics": metrics, "reviewer_window_seconds": elapsed,
+            "expert_seconds": next(iter(elapsed.values())) if len(elapsed) == 1 and not test_data else None,
+            "timing_comparable": False,
+            "uncited": sum(r["system_available"] and r["qwen_evidence_status"] == "NOT_CITED" for r in rows),
+            "unavailable_system_rows": sum(not r["system_available"] for r in rows)}
+
+
 def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA,*,test_data=False):
     _,cases,rubric,_=load_packet(packet,expected_sha)
     system_sha=digest(Path(system).read_bytes())
@@ -119,7 +155,10 @@ def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA,*,test_data=F
             if expert and isinstance(keyword,bool):
                 if expert==('present' if keyword else 'absent'):agree+=1
                 else:disagree+=1
+            keyword_label = ('present' if keyword else 'absent') if isinstance(keyword, bool) else None
+            advisory_label = None
             if expert and model.get('status')=='ADVISORY' and model.get('citations_valid') and quotes and (not inspected or inspected['status']=='SUPPORTED_ADVISORY'):
+                advisory_label = 'present'
                 if expert=='present':model_agree+=1
                 else:model_disagree+=1
             raw_match=(expert=='present') if expert and quotes else None
@@ -128,10 +167,16 @@ def comparison(packet,system,ledger,output,expected_sha=LOCKED_SHA,*,test_data=F
                 'Nhãn phiếu khớp đề xuất thô; vẫn phải kiểm căn cứ.' if raw_match else
                 'Nhãn phiếu khác đề xuất thô Có ý; đọc lý do trên phiếu và câu gốc, không tự thay nhãn.')
             result.append({'case_id':c['case_id'],'criterion':criterion,'question':c['question'],'answer':c['answer'],'keyword':keyword,'qwen_status':model.get('status'),'qwen_run_id':model.get('run_id'),'qwen_review':model.get('raw',{}).get('review'),'qwen_quotes':quotes,'qwen_citations_valid':model.get('citations_valid'),'qwen_quote_literal_valid':literal,'qwen_proposed_label':'present' if quotes else None,'qwen_evidence_status':evidence_status,'qwen_rationale':inspected.get('rationale') if inspected else 'Qwen chưa viện dẫn; chưa kết luận thiếu ý.' if not quotes else 'Hồ sơ cũ chưa có kiểm tra ý nghĩa.','expert':expert if not test_data else None,'reviewer_label':expert,'reviewer':reviewer['reviewer'] if reviewer else None,'reviewer_citation':reviewer['citation'] if reviewer else None,'reviewer_rationale':reviewer['rationale'] if reviewer else None,'qwen_raw':model.get('raw'),'raw_match':raw_match,'comparison_reason':reason})
+            result[-1].update(keyword_label=keyword_label, advisory_label=advisory_label,
+                              system_available=bool(observation))
+            if not observation:
+                result[-1].update(qwen_rationale="Không ghép được snapshot đúng câu hỏi và câu trả lời.",
+                                  comparison_reason="Chưa có dữ liệu hệ thống tương ứng để so.")
     valid=sum(x['reviewer_label'] is not None for x in result)
     raw_pairs=[x for x in result if x['raw_match'] is not None]
     report={'packet_sha256':expected_sha,'system_results_sha256':system_sha,'rows':result,'test_data':test_data,'valid_labels':valid,'valid_test_labels':valid if test_data else 0,'valid_expert_labels':valid if not test_data else 0,'expert_agreement':agree/(agree+disagree) if agree+disagree and not test_data else None,'agreement_target':'keyword hints; Qwen omission is not an absent label','comparable':agree+disagree,'agreed':agree,'disagreed':disagree,'agreement':agree/(agree+disagree) if agree+disagree else None,'qwen_raw_comparable':len(raw_pairs),'qwen_raw_agreed':sum(x['raw_match'] for x in raw_pairs),'qwen_raw_disagreed':sum(not x['raw_match'] for x in raw_pairs)}
     report.update(qwen_comparable=model_agree+model_disagree,qwen_agreed=model_agree,qwen_disagreed=model_disagree,qwen_agreement=model_agree/(model_agree+model_disagree) if model_agree+model_disagree else None)
+    report.update(intake_metrics(result, labels, test_data))
     report.update(rubric_version=rubric['version'],rubric=rubric)
     output=Path(output);output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     write_comparison_html(output.with_suffix('.html'),report)
@@ -149,9 +194,22 @@ def write_comparison_html(output,report):
             f'<p>Mã nhận xét Qwen: {esc(r["qwen_run_id"])}</p><pre>{esc(json.dumps(r["qwen_raw"],ensure_ascii=False,indent=2))}</pre></details>')
         rows.append('<tr>'+''.join('<td>'+esc(r[k])+'</td>' for k in ('case_id','criterion','reviewer_label','keyword','qwen_proposed_label','qwen_status','qwen_evidence_status'))+'<td>'+esc(r['comparison_reason'])+'<br>'+esc(r['qwen_rationale'])+'</td><td>'+evidence+'</td></tr>')
     mode='DỮ LIỆU THỬ — không tính nhãn chuyên gia' if report['test_data'] else 'Đối chiếu phiếu đã tiếp nhận'
+    summaries = []
+    for name, key in (("Từ khóa", "keyword_label"), ("Qwen thô có trích dẫn", "qwen_proposed_label"),
+                      ("Qwen ADVISORY", "advisory_label")):
+        score = report["paired_metrics"][key]
+        rate = f'{score["agreement"]:.2%}' if score["n"] else "—"
+        f1 = f'{score["macro_f1"]:.4f}' if score["n"] else "—"
+        summaries.append(f'<tr><th>{name}</th><td>{score["n"]}</td><td>{score["matches"]}</td>'
+                         f'<td>{score["mismatches"]}</td><td>{rate}</td><td>{f1}</td></tr>')
     text=('<!doctype html><html lang="vi"><meta charset="utf-8"><title>AC06 · Đối chiếu phiếu</title>'
         '<style>body{font:16px/1.5 Arial;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:10px;text-align:left;vertical-align:top}pre{white-space:pre-wrap}blockquote{margin:8px 0;border-left:3px solid #64748b;padding:8px}summary{cursor:pointer;color:#075da8}td:last-child{min-width:280px}</style>'
         f'<h1>AC06 · {mode}</h1><p>Nhãn tham chiếu: {report["valid_labels"]}/27 · Nhãn chuyên gia thật: {report["valid_expert_labels"]}/27.</p>'
+        '<table><tr><th>Phương pháp</th><th>So được</th><th>Khớp</th><th>Khác</th><th>Đồng ý</th><th>Macro-F1</th></tr>'
+        + ''.join(summaries) + '</table>'
+        '<p>Macro-F1 lấy trung bình các lớp xuất hiện ở ít nhất một phía trong các cặp so được. Đề xuất thô chỉ xét ý có trích dẫn, kể cả khi cần rà nghĩa. Mẫu số khác nhau không dùng để xếp hạng.</p>'
+        f'<p>Qwen chưa viện dẫn {report["uncited"]} ý. Không ghép được snapshot {report["unavailable_system_rows"]} ý. '
+        f'Khoảng thời gian chuyên gia (giây) {esc(report["expert_seconds"])}. Tính từ lúc bắt đầu đến lúc nộp của một người, không cộng thời gian lặp trên các dòng hay so tốc độ với AI.</p>'
         f'<p>Từ khóa khớp {report["agreed"]}/{report["comparable"]}; đề xuất thô Qwen khớp {report["qwen_raw_agreed"]}/{report["qwen_raw_comparable"]}; nhận xét Qwen ADVISORY so được {report["qwen_comparable"]}.</p>'
         '<p>Chỉ mở sau khi người chấm khóa phiếu. Qwen chưa viện dẫn không có nghĩa người trả lời thiếu ý. Nhãn khớp vẫn cần kiểm căn cứ; HUMAN_REVIEW chưa phải kết luận của người thẩm định.</p>'
         f'<details><summary>Mở rubric đã khóa</summary><pre>{esc(json.dumps(report["rubric"],ensure_ascii=False,indent=2))}</pre></details>'

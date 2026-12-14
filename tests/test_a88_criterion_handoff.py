@@ -171,3 +171,12 @@ def test_output_keeps_exact_source_bytes_and_openable_disputed_fields(returned,t
     with pytest.raises(ValueError,match='chọn tên đầu ra mới'):
         handoff.write_comparison_output(output,packet,REPORT,manifest,sources,{**result,'returned_sha256':'0'*64})
     assert output.read_bytes()==before
+
+
+def test_future_time_rejects_only_invalid_criterion(returned):
+    _, manifest, sources, path, rows = returned
+    rows[0]["submitted_at"] = "2099-01-01T00:00:00+07:00"
+    save_fixture(path, rows)
+    valid, errors = handoff.validate_return(path, manifest, sources)
+    assert set(valid) == {rows[1]["criterion"]}
+    assert "submitted_at" in errors[rows[0]["criterion"]]

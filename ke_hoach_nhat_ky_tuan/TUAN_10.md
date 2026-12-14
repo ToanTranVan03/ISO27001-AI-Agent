@@ -40,6 +40,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 | [AC11 trước VM](../docs/AC11_HUONG_DAN_QUAN_LY_LAB.md) | Nối PowerShell Direct theo cấu hình server, mặc định khóa. Edge với port thử đo 900 → 300 → 900 giây và kiểm 12 tình huống bất thường. Chưa chạy VM thật. |
 | Nghiệm thu đa vai trò | Khắc phục lỗi kết nối khi bộ kiểm thử đọc danh sách doanh nghiệp sau nhập. Chỉ thử lại GET một lần. Lượt đầu 4/5 nhóm, lượt sau 5/5, dữ liệu khớp sau khởi động lại API. |
 | [Kiểm định và bàn giao](../docs/TONG_KIEM_DINH_TUAN_10.html) | Mở 56/56 control, kiểm 30 ca A.6.3 tổng hợp, OCR, ánh xạ và 122 thao tác API từ chối danh tính sai. Chạy demo từ source sạch. Python 1.990 đạt, 8 bài bỏ qua chạy riêng đạt 8/8 PostgreSQL. JavaScript 45/45, lint, build, Ruff và mypy đạt. |
+| Kiểm định độc lập AC06 và AC13 | Kiểm hash hai ZIP, Excel trống khớp CSV 27/27 và 2/2 dòng. [AC06](../receive_ac06.py) bổ sung macro-F1, thời gian và tách thiếu snapshot với chưa viện dẫn. [A.8.8](../prepare_a88_criterion_handoff.py) loại dòng ghi giờ nộp tương lai. 43 kiểm thử liên quan đạt, toàn bộ Python 1.993 đạt và 8 bỏ qua. Phiếu thử A.8.8 khớp 1/2. Chuyên gia vẫn 0/27 và 0/2. |
 
 Chưa kiểm mọi nút theo mọi vai trò. Không đổi trạng thái chuyên gia, SoA, REWORK hay AC11.
 
@@ -52,4 +53,4 @@ Chưa kiểm mọi nút theo mọi vai trò. Không đổi trạng thái chuyên
 
 ## Đồng bộ GitHub
 
-- **14/12 · main** — [AC11](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/9a36e8f), [kiểm đa vai trò](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/ba02ae1) và báo cáo tuần 10. [Theo dõi CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions?query=branch%3Amain).
+- **14/12 · main** — [AC11](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/9a36e8f), [kiểm đa vai trò](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/ba02ae1), báo cáo tuần 10 và kiểm định độc lập. [Theo dõi CI](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions?query=branch%3Amain).
