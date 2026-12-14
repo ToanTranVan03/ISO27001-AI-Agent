@@ -27,7 +27,7 @@ def temporary_environment(output: Path) -> dict[str, str]:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("check", choices=("postgres", "demo", "records", "handover", "training", "retry", "benchmark", "a88-actions", "remediation-revisions", "ac11"))
+    parser.add_argument("check", choices=("postgres", "demo", "records", "roles", "handover", "training", "retry", "benchmark", "a88-actions", "remediation-revisions", "ac11"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--headed", action="store_true")
     parser.add_argument("--real-model", metavar="LOCAL_OLLAMA_MODEL")
@@ -143,6 +143,7 @@ def main():
                 flags = {
                     "demo": ["--clean-demo"],
                     "records": ["--clean-demo", "--record-matrix"],
+                    "roles": ["--employee-workflows", "--clients", "--governance", "--remediation"],
                     "handover": ["--handover-only", "--employee-workflows", "--clients",
                                  "--governance", "--remediation"],
                     "training": ["--training"],

@@ -8,7 +8,7 @@ test('real client UI and lifecycle: empty inventory, tenant isolation, model adv
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable DB only');
  const login=async username=>{const r=await request.post('/api/auth/login',{data:{username,password:username==='release_admin'?process.env.INITIAL_ADMIN_PASSWORD:process.env.ISO_ASSESSOR_PASSWORD}});expect(r.status()).toBe(200);return (await r.json()).access_token;};
  const admin=await login('release_admin');
- const call=async(method,path,data,token=admin,status=200)=>{const r=await request.fetch(path,{method,headers:{Authorization:`Bearer ${token}`},data,timeout:240000});expect(r.status(),await r.text()).toBe(status);return r.json();};
+ const call=async(method,path,data,token=admin,status=200)=>{const r=await request.fetch(path,{method,headers:{Authorization:`Bearer ${token}`},data,maxRetries:method==='GET'?1:0,timeout:240000});expect(r.status(),await r.text()).toBe(status);return r.json();};
  const create=async name=>call('POST','/api/clients',{name,sector:'SYNTHETIC test sector',contact:'SYNTHETIC fixture owner',locations:'Disposable test only',campaign:{name:name+' assessment',isms_scope:'SYNTHETIC isolated service for software acceptance, not an actual ISMS scope'}},admin,201);
  const a=await create('SYNTHETIC Client A'),b=await create('SYNTHETIC Client B'),aid=a.campaign.assessment_id,bid=b.campaign.assessment_id;
  const base=`/api/assessments/${aid}`,company=base+'/enterprise/company',scopePath=base+'/enterprise/scope56',rem=base+'/remediation';

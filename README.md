@@ -2,7 +2,7 @@
 
 **Cập nhật 13/12, 17:46:** [hành động kế nhiệm zlib1g đã CLOSED](docs/ZLIB1G_CLOSED_1213.md), chỉ một gói Debian lab; không đóng toàn A.8.8, không thay nhãn chuyên gia hoặc checklist **11/15 PASS**. [Phần code và đầu vào còn thiếu của AC11](docs/AC11_LO_TRINH_SAU_ZLIB_1213.md).
 
-**AC11 trước VM:** registry phía server đã nối React/API/PostgreSQL đến WindowsTransport qua WindowsPort giả; kiểm12 ca lỗi, không thực thi Windows. [Kết quả và lệnh chạy lại](docs/AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn/biểu mẫu lab](docs/AC11_HUONG_DAN_QUAN_LY_LAB.md). AC11 vẫn BLOCKED.
+**AC11 trước VM (14/12):** đã nối PowerShell Direct cho Hyper-V, mặc định tắt. Kiểm giao thức bằng phản hồi thử và kiểm 12 ca bất thường trên Edge qua WindowsPort giả. Chưa thực thi trên Windows guest. [Kết quả và lệnh chạy lại](docs/AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn/biểu mẫu lab](docs/AC11_HUONG_DAN_QUAN_LY_LAB.md). AC11 vẫn BLOCKED.
 
 **Tên đề tài** — Xây dựng hệ thống AI Agent đánh giá tuân thủ an toàn thông tin theo tiêu chuẩn ISO/IEC 27001:2022.
 
@@ -112,6 +112,17 @@ npm.cmd --prefix frontend-react run build
 ```
 
 `requirements.txt` dùng các phiên bản trong `requirements.lock` và bổ sung bộ đọc, xuất bằng chứng cùng client Ollama. `requirements-dev.txt` dùng cùng bộ phiên bản để chạy test và CI.
+
+### Kiểm tra đa vai trò trên DB dùng một lần
+
+Sau khi build, mở Docker Desktop, dùng Edge và chạy từ gốc repo. Luồng tư vấn có bước dùng Ollama cục bộ nên chuẩn bị model theo cấu hình dự án. Chỉ dùng dữ liệu thử.
+
+```powershell
+$env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
+.\.venv\Scripts\python.exe scripts/check_disposable.py roles --output "work/roles-$(Get-Date -Format yyyyMMdd-HHmmss)"
+```
+
+Chế độ `roles` kiểm nguồn và SoA, doanh nghiệp, nhân viên, khắc phục và quản trị qua trình duyệt cùng API. Chế độ `handover` vẫn dùng riêng cho bàn giao tài sản. Đọc `acceptance.json` trong thư mục kết quả để xác nhận đúng lượt và phạm vi.
 
 ### Kiểm lại bộ luật hồ sơ 56 control
 
