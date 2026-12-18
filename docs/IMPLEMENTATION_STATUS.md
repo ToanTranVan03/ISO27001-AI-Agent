@@ -1,5 +1,12 @@
 # Trạng thái triển khai
 
+## Tuần 10 · 18/12/2026 · Kiểm thử tích hợp trên nền b28d01b
+
+- **Chạy theo lô** (KhoaTuan9, 42aad77). Khi nhận lượt đánh giá bằng nguồn nộp, hệ thống lưu mã và hash nguồn. Khi API khởi động lại, các lượt và lô chuyển sang gián đoạn có sự kiện hệ thống. `python -m pytest -q tests/test_batch_work.py` đạt 8/8. `python scripts/check_disposable.py retry --output work/retry-khoa` kiểm riêng luồng chạy lại trên DB thử với mô hình giả. Hai yêu cầu cùng trả về một lượt mới, chỉ lưu một kết quả. Chưa kiểm khởi động lại giữa lô đủ 56 control.
+- **PDF và Excel** (ý tưởng từ KhoaTuan9). Báo cáo từng lượt có dữ liệu ma trận hiển thị trường so sánh, mã ngoài tập tham chiếu, đích và thời điểm theo từng nguồn. Sheet “Đối chiếu nguồn” tách phép so khỏi kết luận chung. `python -m pytest -q tests/test_control_matrix.py tests/test_assessment_export.py` đạt 78/78, có mở lại hai định dạng.
+- **Ollama** (KhoaTuan10, 6dcf9da). Khi không đặt `OLLAMA_NUM_CTX`, giữ 4096 cho chọn công cụ, 8192 cho lab phát triển và 16384 cho đánh giá, đề xuất. Xem [cấu hình tùy chọn](../.env.example). Giữ giới hạn ReAct 3 lượt đọc/35 giây. Trên PowerShell đặt `$env:ISO_PLAYWRIGHT_CHANNEL='msedge'` và `$env:OLLAMA_NUM_CTX='16384'`, chạy `python scripts/check_disposable.py demo --real-model qwen2.5:7b --output work/demo-khoa` với thư mục mới. Edge tải JSON A.6.1 trên DB tổng hợp, kết luận Không đạt. Chưa đo lợi ích tốc độ.
+- **Hồi quy cục bộ**. `python -m pytest -q` đạt 2.002 bài, bỏ qua 8 PostgreSQL. `python scripts/check_disposable.py postgres --output work/postgres-khoa` đạt riêng 8/8. Ruff và mypy đạt theo phạm vi CI. Giữ nguyên trạng thái AC và các bộ chấm đã khóa.
+
 ## AC11 · 14/12/2026 · BLOCKED
 
 Trên nền `c41a01e`, đã nối [Hyper-V Direct](AC11_HUONG_DAN_QUAN_LY_LAB.md) theo cấu hình server. `python -m pytest -q tests/test_ac11_direct.py` kiểm giao thức bằng tiến trình giả. `python scripts/check_disposable.py ac11 --output work/ac11-w10` dùng WindowsPort thử qua Edge và DB riêng, 900 → 300 → 900 giây, 12 ca bất thường. Chưa kết nối máy khách, cần kiểm trên VM có quyền và checkpoint. Các ghi nhận cũ bên dưới giữ theo thời điểm.

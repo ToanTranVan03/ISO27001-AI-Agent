@@ -75,11 +75,13 @@ def select_tool(state, remaining, timeout, *, retry=False):
             " Lựa chọn trước bị từ chối. "
             "Chỉ chọn tên nguyên văn trong tools hoặc finish nếu đã đủ nguồn."
         )
+    from agent_core.runtime_config import ollama_num_ctx
+
     response = ollama.Client(
         host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=timeout
     ).chat(
         model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b"), messages=messages,
-        format="json", options={"temperature": 0, "num_predict": 384, "num_ctx": 4096},
+        format="json", options={"temperature": 0, "num_predict": 384, "num_ctx": ollama_num_ctx(4096)},
     )
     return Decision.model_validate_json(response["message"]["content"])
 
