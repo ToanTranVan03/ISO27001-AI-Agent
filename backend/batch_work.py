@@ -18,7 +18,10 @@ def init_schema(cur):
         plan JSONB NOT NULL,results JSONB NOT NULL DEFAULT '[]'::jsonb,
         error TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())''')
     cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_active_batch_per_assessment ON assessment_batches(assessment_id) WHERE status IN ('RUNNING','STOP_REQUESTED')")
-    cur.execute("UPDATE assessment_batches SET status='INTERRUPTED',error='API restarted; review persisted jobs before starting a new batch',updated_at=NOW() WHERE status IN ('RUNNING','STOP_REQUESTED')")
+    cur.execute("UPDATE assessment_batches SET status='INTERRUPTED',error='API restarted; review persisted jobs before starting a new batch',updated_at=NOW() WHERE status IN ('RUNNING','STOP_REQUESTED') RETURNING assessment_id,batch_id")
+    for aid,bid in cur.fetchall():
+        teamwork.log_event(cur,str(aid),None,None,'SOURCE_BATCH_INTERRUPTED',
+                           {'batch_id':str(bid),'reason':'api_restart'})
 
 
 def source_token(control):
@@ -108,7 +111,7 @@ def process(assessment_id,batch_id,execute):
                 if not control or shared_work.execution_mode(control)!='user_evidence_only' or source_token(control)!=item['source_token']:
                     result=dict(control_id=cid,status='SKIPPED_SOURCE_CHANGED')
                 else:
-                    try:job=teamwork.claim_job(assessment_id,cid,batch['created_by'])
+                    try:job=teamwork.claim_job(assessment_id,cid,batch['created_by'],evidence_only=True)
                     except ValueError:
                         results.append(dict(control_id=cid,status='SKIPPED_BUSY'));persist(assessment_id,batch_id,results);seen.add(cid);continue
                     running_job=job['job_id']

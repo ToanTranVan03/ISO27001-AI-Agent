@@ -3,6 +3,24 @@ from contextlib import contextmanager,nullcontext
 from unittest.mock import MagicMock
 import pytest
 from backend import batch_work as batch
+from backend.teamwork import init_teamwork
+
+
+def test_restart_logs_only_affected_jobs_and_batches_as_system(monkeypatch):
+    cur=MagicMock()
+    cur.fetchall.side_effect=[[('a','A.8.13','job')],[('b','batch')],[],[]]
+    cur.fetchone.return_value=(1,)
+    connection=MagicMock()
+    connection.cursor.return_value=nullcontext(cur)
+    monkeypatch.setattr(batch.teamwork,'get_connection',lambda:nullcontext(connection))
+    log=MagicMock()
+    monkeypatch.setattr(batch.teamwork,'log_event',log)
+    init_teamwork()
+    init_teamwork()
+    assert [call.args[1:] for call in log.call_args_list]==[
+        ('a','A.8.13',None,'AGENT_JOB_INTERRUPTED',{'job_id':'job','reason':'api_restart'}),
+        ('b',None,None,'SOURCE_BATCH_INTERRUPTED',{'batch_id':'batch','reason':'api_restart'}),
+    ]
 
 
 def control(cid='A.8.13',state='stale'):
@@ -39,7 +57,10 @@ def worker(monkeypatch):
         if status:state['status']=status
         state['error']=error
     monkeypatch.setattr(batch,'persist',persist)
-    monkeypatch.setattr(batch.teamwork,'claim_job',lambda aid,cid,uid:{'job_id':cid+'-job'})
+    def claim(aid,cid,uid,*,evidence_only):
+        assert evidence_only is True
+        return {'job_id':cid+'-job'}
+    monkeypatch.setattr(batch.teamwork,'claim_job',claim)
     finish=MagicMock();monkeypatch.setattr(batch.teamwork,'finish_job',finish)
     monkeypatch.setattr(batch.teamwork,'get_job',lambda jid:{'status':'SUCCEEDED'})
     return state,rows,finish
@@ -64,7 +85,8 @@ def test_stop_request_survives_progress_update_and_stops_before_next_control(wor
 
 def test_changed_sources_before_or_after_job_claim_never_reach_model(worker,monkeypatch):
     state,rows,finish=worker;rows[0]['evidence'][0]['sha256_hash']='changed'
-    def claim(aid,cid,uid):
+    def claim(aid,cid,uid,*,evidence_only):
+        assert evidence_only is True
         assert uid=='coordinator';rows[1]['evidence'][0]['sha256_hash']='changed-after-claim';return {'job_id':'job'}
     monkeypatch.setattr(batch.teamwork,'claim_job',claim)
     execute=MagicMock();batch.process('assessment','batch',execute)

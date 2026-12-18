@@ -151,7 +151,10 @@ def init_teamwork() -> None:
                            SELECT %s, control_id FROM controls
                            ON CONFLICT DO NOTHING''', (DEMO_ASSESSMENT_ID,))
             # Interrupted thread-based jobs must never leave controls locked after API restart.
-            cur.execute("UPDATE agent_jobs SET status='INTERRUPTED', finished_at=NOW(), error_message='API restarted during evaluation' WHERE status='RUNNING'")
+            cur.execute("UPDATE agent_jobs SET status='INTERRUPTED', finished_at=NOW(), error_message='API restarted during evaluation' WHERE status='RUNNING' RETURNING assessment_id,control_id,job_id")
+            for aid,cid,jid in cur.fetchall():
+                log_event(cur,str(aid),cid,None,'AGENT_JOB_INTERRUPTED',
+                          {'job_id':str(jid),'reason':'api_restart'})
             cur.execute("UPDATE control_progress SET workflow_status='FAILED', active_job_id=NULL, updated_at=NOW() WHERE workflow_status='RUNNING'")
             from backend.batch_work import init_schema as init_batch_schema
             init_batch_schema(cur)
