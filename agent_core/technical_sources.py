@@ -18,6 +18,11 @@ def get(data,path):
     trace=_FIELD_TRACE.get()
     if trace is not None and id(original) in trace['index']:
         eid,prefix=trace['index'][id(original)];pointer=prefix+'/'+path.replace('.','/')
+        if path.startswith('sast.') and 'sarif' in original:
+            pointer=prefix+'/sarif'
+            raw=json.dumps(original['sarif'],ensure_ascii=False,sort_keys=True)
+            trace['used'][(eid,pointer)]=dict(evidence_id=eid,json_pointer=pointer,value_preview=raw[:160],value_sha256=sha256(raw.encode()).hexdigest(),value_characters=len(raw),derived_field=path)
+            return data
         raw=json.dumps(data,ensure_ascii=False,sort_keys=True)
         trace['used'][(eid,pointer)]=dict(evidence_id=eid,json_pointer=pointer,value_preview=raw[:160],value_sha256=sha256(raw.encode()).hexdigest(),value_characters=len(raw))
     return data
@@ -301,6 +306,11 @@ def evaluate(cid: str,sources: list[dict],assessment_id: str) -> dict | None:
                 matching=[(i,r) for i,r in enumerate(exports) if r.get('asset_id')==aid]
                 if len(matching)!=1:raise ValueError('Thiếu/trùng export đúng tài sản')
                 index,observed=matching[0]
+                if cid=='A.8.28' and 'sarif' in observed:
+                    from evidence_collectors.sarif_reader import read_sarif
+                    if 'sast' in observed:
+                        raise ValueError('Có cả SARIF và kết quả SAST tổng hợp; cần giải quyết nguồn mâu thuẫn')
+                    observed={**observed,'sast':read_sarif(observed,aid)}
                 refs.append({**reference(loaded['configuration_export'][0],loaded['configuration_export'][1],{'json_pointer':'/records/'+str(index)}),'observed_values':observed})
                 refs.append(reference(loaded['policy_document'][0],loaded['policy_document'][1],{'reader_locations':[e['location'] for e in loaded['policy_document'][1].get('source_locations',{}).get('entries',[])][:32]}))
                 if observed['system_id']!=policy['system_id'] or observed['period']!=policy['period'] or not instant(policy['effective_at'])<=instant(observed['observed_at'])<=at:raise ValueError('Export sai hệ thống/kỳ hoặc ngoài cửa sổ đo')
