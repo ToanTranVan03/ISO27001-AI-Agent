@@ -294,7 +294,10 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
         )
         state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
         return state
-    state['audit_trail'].append(f'MODEL_INPUT_BYTES {input_size}; CONTEXT 16384; NO SILENT TRUNCATION')
+    from agent_core.runtime_config import ollama_num_ctx
+
+    num_ctx = ollama_num_ctx()
+    state['audit_trail'].append(f'MODEL_INPUT_BYTES {input_size}; CONTEXT {num_ctx}; NO SILENT TRUNCATION')
 
     # Gọi mô hình Ollama (Phần này giữ nguyên như cũ)
     ollama_client = ollama.Client(
@@ -306,7 +309,7 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
         # ollama==0.4.0 accepts JSON mode but not a schema dict. Keep strict
         # Pydantic validation below; invalid model output still fails visibly.
         format="json",
-        options={"temperature": 0.0, "num_predict": 512, "num_ctx": 16384}
+        options={"temperature": 0.0, "num_predict": 512, "num_ctx": num_ctx}
     )
     
     parsed = ControlEvaluationOutput.model_validate_json(resp["message"]["content"])
@@ -377,8 +380,10 @@ def evaluate_a88_criteria(state: AgentState):
 
 
 def evaluation_timeout(state):
+    from agent_core.runtime_config import evaluation_timeout_seconds
+
     if not state.get("react_recheck"):
-        return 45
+        return evaluation_timeout_seconds()
     remaining = state["react_deadline"] - time.monotonic()
     if remaining <= 0:
         raise TimeoutError("ReAct evaluation deadline expired")
@@ -426,14 +431,17 @@ def evaluate_a88_model(state, rubric_version, rows):
         state["audit_trail"].append("EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION")
         return
 
+    from agent_core.runtime_config import ollama_num_ctx
+
     model = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
-    state["audit_trail"].append(f"A88 CRITERIA MODEL {model}; INPUT_BYTES {input_size}")
+    num_ctx = ollama_num_ctx()
+    state["audit_trail"].append(f"A88 CRITERIA MODEL {model}; INPUT_BYTES {input_size}; CONTEXT {num_ctx}")
     for attempt in (1, 2):
         client = ollama.Client(
             host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=evaluation_timeout(state)
         )
         response = client.chat(model=model, messages=messages, format="json",
-                               options={"temperature": 0.0, "num_predict": 512, "num_ctx": 16384})
+                               options={"temperature": 0.0, "num_predict": 512, "num_ctx": num_ctx})
         payload = response["message"]["content"]
         errors = a88_criteria.proposal_errors(rows, payload, schema)
         state["audit_trail"].append("A88 CRITERIA MODEL PROPOSAL " + json.dumps({

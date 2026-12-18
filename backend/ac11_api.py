@@ -17,23 +17,50 @@ from backend.remediation_api import membership
 from compliance_ai import ac11 as engine
 from compliance_ai.ac11_transports import Registry
 from compliance_ai.ac11_direct import DRIVER, SCRIPT as DIRECT_SCRIPT, configured
+from compliance_ai.ac11_vmware_winrm import (
+    DRIVER as VMWARE_WINRM_DRIVER,
+    SCRIPT as VMWARE_SCRIPT,
+    configured_vmware_winrm,
+)
+
+REAL_DRIVERS = (DRIVER, VMWARE_WINRM_DRIVER)
 
 router = APIRouter(prefix='/api/assessments/{assessment_id}/ac11', tags=['AC11 controlled lab'])
 SCRIPT = Path(__file__).resolve().parents[1] / 'lab/Set-ScreenLockTimeout.ps1'
 TRANSPORTS = Registry()
 
 
+def active_target(registry, name):
+    if name == DRIVER:
+        return registry.target
+    if name == VMWARE_WINRM_DRIVER:
+        return registry.vmware_target
+    return None
+
+
 def get_registry():
-    if os.getenv('ISO_AC11_TRANSPORT') == DRIVER:
+    selected = os.getenv('ISO_AC11_TRANSPORT')
+    if selected == DRIVER:
         try:
             return Registry(configured())
+        except (OSError, ValueError, KeyError):
+            return Registry()
+    if selected == VMWARE_WINRM_DRIVER:
+        try:
+            return Registry(vmware_target=configured_vmware_winrm())
         except (OSError, ValueError, KeyError):
             return Registry()
     return TRANSPORTS
 
 
 def script_hash():
-    path = DIRECT_SCRIPT if os.getenv('ISO_AC11_TRANSPORT') == DRIVER else SCRIPT
+    selected = os.getenv('ISO_AC11_TRANSPORT')
+    if selected == DRIVER:
+        path = DIRECT_SCRIPT
+    elif selected == VMWARE_WINRM_DRIVER:
+        path = VMWARE_SCRIPT
+    else:
+        path = SCRIPT
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -42,13 +69,15 @@ def transport_status(aid, registry):
     allowed = {item.strip() for item in os.getenv('ISO_AC11_TEST_ASSESSMENTS',
         os.getenv('ISO_AC11_MOCK_ASSESSMENTS', '')).split(',') if item.strip()}
     reasons = []
-    if name == DRIVER:
-        if not registry.target or registry.target.binding.assessment_id != aid:
-            reasons.append('Thiếu cấu hình đợt Hyper-V, quyền, thời hạn hoặc script hợp lệ.')
+    if name in REAL_DRIVERS:
+        target = active_target(registry, name)
+        if not target or target.binding.assessment_id != aid:
+            label = 'Hyper-V' if name == DRIVER else 'VMware Workstation/WinRM'
+            reasons.append(f'Thiếu cấu hình đợt {label}, quyền, thời hạn hoặc script hợp lệ.')
         else:
             with get_connection() as con:
                 row = con.execute("SELECT client_id FROM consulting_campaigns WHERE assessment_id=%s AND current_database() LIKE 'ac11lab%%' AND to_regclass('public.ac11_trials') IS NOT NULL", (aid,)).fetchone()
-                if not row or str(row[0]) != str(registry.target.binding.company_id):
+                if not row or str(row[0]) != str(target.binding.company_id):
                     reasons.append('Cần đúng doanh nghiệp, DB riêng có tiền tố ac11lab và bảng ac11_trials.')
     elif str(aid) not in allowed: reasons.append('Đợt chưa có trong allowlist transport thử phía server.')
     if not registry.available(name): reasons.append('Transport chưa đăng ký; không có kết nối Windows thật, không fallback.')
@@ -120,14 +149,16 @@ def board(assessment_id: UUID, user=Depends(require_user), registry=Depends(get_
             FROM assessment_members m JOIN team_users u ON u.user_id=m.user_id
             LEFT JOIN remediation_roles r ON r.assessment_id=m.assessment_id AND r.user_id=m.user_id
             WHERE m.assessment_id=%s''', (assessment_id,)).fetchall()
-    return {'state': DRIVER if name == DRIVER else 'MOCK_TEST_ONLY', 'transport_id': name,
-            'transport_config_sha256': registry.config_hash(name,registry.target.binding if name == DRIVER else fixture(assessment_id).binding,script_hash()),
+    target = active_target(registry, name)
+    is_real = name in REAL_DRIVERS and target is not None
+    return {'state': name if is_real else 'MOCK_TEST_ONLY', 'transport_id': name,
+            'transport_config_sha256': registry.config_hash(name,target.binding if is_real else fixture(assessment_id).binding,script_hash()),
             'actual_lab_execution': False, 'ac11_status': 'BLOCKED',
             'records': [row[0] for row in rows if role != 'operator'
                         or row[0]['plan']['operator'] == str(user['user_id'])],
             'role': role, 'user_id': str(user['user_id']),
             'members': [dict(user_id=str(row[0]), name=row[1], role=row[2]) for row in members],
-            'reasons': ['VM lab thật. Phục hồi sẽ hoàn nguyên toàn bộ VM về checkpoint đã duyệt.'] if name == DRIVER else ['Dữ liệu thử/transport giả, không kết nối Windows; không tính là ca LAB thật.']}
+            'reasons': ['VM lab thật. Phục hồi sẽ hoàn nguyên toàn bộ VM về checkpoint đã duyệt.'] if is_real else ['Dữ liệu thử/transport giả, không kết nối Windows; không tính là ca LAB thật.']}
 
 
 @router.post('/plans', status_code=201)
@@ -149,10 +180,11 @@ def proposal(assessment_id: UUID, req: Proposal, user=Depends(require_user), reg
             AND user_id=%s AND role='operator' ''', (assessment_id, req.operator)).fetchone()
         if not member:
             raise HTTPException(422, 'Chọn người thực hiện thuộc đúng đợt và vai trò operator.')
-        if name == DRIVER:
+        target = active_target(registry, name)
+        if name in REAL_DRIVERS:
             require_lab_role(con,assessment_id,user['user_id'],'consultant')
-        before = None if name == DRIVER else fixture(assessment_id)
-        binding = registry.target.binding if name == DRIVER else before.binding
+        before = None if name in REAL_DRIVERS else fixture(assessment_id)
+        binding = target.binding if name in REAL_DRIVERS and target is not None else before.binding
         try:
             session = registry.resolve(name, binding, before, script_hash())
             doc = engine.propose(binding, UUID(str(user['user_id'])), req.operator,
@@ -200,7 +232,8 @@ def capture_session(doc, session):
 
 
 def resolve_session(registry, name, assessment_id, doc, plan):
-    binding = registry.target.binding if name == DRIVER else fixture(assessment_id).binding
+    target = active_target(registry, name)
+    binding = target.binding if name in REAL_DRIVERS and target is not None else fixture(assessment_id).binding
     registered = doc.get('transport_id', 'MOCK_TEST_ONLY')
     if registered == 'MOCK_TEST_ONLY' and not doc.get('transport_id'):
         binding = binding.model_copy(update={'profile_id': None}) if not plan.binding.profile_id else binding
@@ -228,14 +261,15 @@ def transition(assessment_id: UUID, identifier: UUID,
         try:
             doc = load(con, assessment_id, identifier)
             try:
-                plan = engine.guard(doc, registry.target.binding.company_id if name == DRIVER else assessment_id, assessment_id, script_hash())
+                target = active_target(registry, name)
+                plan = engine.guard(doc, target.binding.company_id if name in REAL_DRIVERS and target is not None else assessment_id, assessment_id, script_hash())
                 if req.plan_hash != doc['plan_hash']:
                     raise ValueError('Hash kế hoạch đã đổi; tải lại.')
                 if command in ('execute','measure') and (actor != plan.operator or role != 'operator'):
                     raise HTTPException(403, 'Chỉ người thực hiện được giao đúng vai trò.')
-                if name == DRIVER:
+                if name in REAL_DRIVERS:
                     require_lab_role(con,assessment_id,actor,role)
-                    if doc.get('is_synthetic') is not False or doc.get('transport') != DRIVER or plan.before.source != DRIVER:
+                    if doc.get('is_synthetic') is not False or doc.get('transport') != name or plan.before.source != name:
                         raise ValueError('Không chuyển bản thử thành hồ sơ VM.')
                     if command in ('execute','recover'):
                         reviewer=(doc.get('approval') or {}).get('actor')
@@ -265,7 +299,7 @@ def transition(assessment_id: UUID, identifier: UUID,
                         save(con, assessment_id, doc)
                         return doc
                     # Validate the state before persisting an at-most-once intent.
-                    if name == DRIVER:
+                    if name in REAL_DRIVERS:
                         approval = doc.get('approval') or {}
                         if (approval.get('plan_hash') != doc['plan_hash']
                             or approval.get('expires_at') != plan.expires_at.isoformat()
@@ -279,7 +313,7 @@ def transition(assessment_id: UUID, identifier: UUID,
                     doc[claim] = True
                     save(con, assessment_id, doc)
                     con.commit()
-                    if name == DRIVER:
+                    if name in REAL_DRIVERS:
                         con.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',(str(plan.binding.vm_id),))
                         engine.guard(doc,plan.binding.company_id,assessment_id,script_hash())
                         require_lab_role(con,assessment_id,actor,role)

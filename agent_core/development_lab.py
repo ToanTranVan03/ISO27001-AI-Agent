@@ -77,9 +77,10 @@ def evaluate(case,model,generate=None):
         source_hashes={a['filename']:a['sha256'] for a in case['artifacts']})
     try:
         if generate is None:
+            from agent_core.runtime_config import ollama_num_ctx
             response=requests.post(os.getenv('OLLAMA_BASE_URL','http://127.0.0.1:11434').rstrip('/')+'/api/generate',
                 json=dict(model=model,prompt=prompt,stream=False,format=output_schema(case),
-                    options=dict(temperature=0,num_ctx=8192,num_predict=700)),timeout=180)
+                    options=dict(temperature=0,num_ctx=ollama_num_ctx(),num_predict=700)),timeout=180)
             response.raise_for_status();raw=response.json()['response']
         else:raw=generate(prompt)
         result['raw_response']=raw

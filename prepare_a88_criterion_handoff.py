@@ -69,11 +69,11 @@ def read_run(report_path):
     return report, anchors
 
 
-def metadata(run, anchors):
+def metadata(run, anchors, rubric_sha256=RUBRIC_SHA256):
     return {
         "schema": "a88-criterion-blind-v1", "run_id": run["job_id"],
         "assessment_id": run["assessment_id"], "asset_id": run["criterion_report"]["asset_id"],
-        "rubric_version": VERSION, "rubric_sha256": RUBRIC_SHA256,
+        "rubric_version": VERSION, "rubric_sha256": rubric_sha256,
         "criteria": list(CRITERIA), "sources": {key + ".json": value for key, value in anchors.items()},
         "instructions_sha256": sha256(INSTRUCTIONS.encode()),
     }
@@ -148,9 +148,9 @@ def write_packet(report_path, baseline, rubric_zip, output):
         archive.writestr(MANIFEST, json.dumps(manifest, ensure_ascii=False, indent=2).encode())
 
 
-def open_packet(path, report_path):
+def open_packet(path, report_path, rubric_sha256=RUBRIC_SHA256):
     run, anchors = read_run(report_path)
-    locked = metadata(run, anchors)
+    locked = metadata(run, anchors, rubric_sha256=rubric_sha256)
     expected = set(locked["sources"]) | {RUBRIC, GUIDE, FORM, MANIFEST}
     manifest = {**locked, "packet_sha256": digest(locked)}
     form = blank_form(manifest)
@@ -160,7 +160,7 @@ def open_packet(path, report_path):
         if (len(entries) != len(expected) or set(archive.namelist()) != expected
                 or any(entry.file_size > MAX_MEMBER_BYTES for entry in entries)):
             raise ValueError("Danh sách tệp bàn giao không khớp gói đã khóa.")
-        if (json.loads(archive.read(MANIFEST)) != manifest or sha256(archive.read(RUBRIC)) != RUBRIC_SHA256
+        if (json.loads(archive.read(MANIFEST)) != manifest or sha256(archive.read(RUBRIC)) != rubric_sha256
                 or archive.read(GUIDE) != INSTRUCTIONS.encode() or archive.read(FORM) != form):
             raise ValueError("Manifest, rubric, hướng dẫn hoặc mẫu phiếu không khớp bản đã khóa.")
         sources = {name: verify_source(name, archive.read(name), locked) for name in locked["sources"]}
@@ -347,6 +347,7 @@ def write_comparison_output(path, packet, report_path, manifest, sources, result
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=Path("docs/a8-results/a88-criterion-edge-1201.json"))
+    parser.add_argument("--rubric-sha256", default=RUBRIC_SHA256)
     commands = parser.add_subparsers(dest="command", required=True)
     export = commands.add_parser("export")
     check = commands.add_parser("check")
@@ -363,7 +364,7 @@ def main():
     args = parser.parse_args()
     if args.command == "export":
         write_packet(args.report, args.baseline, args.rubric_zip, args.packet)
-    run, manifest, sources = open_packet(args.packet, args.report)
+    run, manifest, sources = open_packet(args.packet, args.report, rubric_sha256=args.rubric_sha256)
     output = {"packet_sha256": manifest["packet_sha256"], "zip_sha256": sha256(args.packet.read_bytes())}
     if getattr(args, "returned", None):
         output.update(checked_return(run,manifest,sources,args.returned,test_data=args.test_data,confirmed=args.reviewer_confirmed))

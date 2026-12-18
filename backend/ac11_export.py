@@ -6,10 +6,27 @@ from backend.remediation_document_export import pdf_report, xlsx_report
 
 def remediation_view(doc):
     plan = doc['plan']
-    direct = doc.get('transport') == 'HYPERV_DIRECT'
+    transport_kind = doc.get('transport')
+    direct = transport_kind == 'HYPERV_DIRECT'
+    vmware_winrm = transport_kind == 'WINRM'
+    real_lab = direct or vmware_winrm
     evidence = [dict(evidence_id=e['evidence_id'], sha256_hash=e['sha256']) for e in doc['evidence']]
+    banner = (
+        'LAB Hyper-V · PowerShell Direct. Chỉ xác nhận theo nguồn đo.'
+        if direct else
+        'LAB VMware Workstation · WinRM. Chỉ xác nhận theo nguồn đo và snapshot đã duyệt.'
+        if vmware_winrm else
+        'DỮ LIỆU THỬ · transport MOCK_TEST_ONLY · không kết nối hoặc thay đổi VM thật.'
+    )
+    trace_label = (
+        '\nDấu vết PowerShell Direct:'
+        if direct else
+        '\nDấu vết VMware Workstation / WinRM:'
+        if vmware_winrm else
+        '\nDấu vết adapter (WhatIf trong port giả, không chạy PowerShell thật):'
+    )
     detail = '\n'.join([
-        'LAB Hyper-V · PowerShell Direct. Chỉ xác nhận theo nguồn đo.' if direct else 'DỮ LIỆU THỬ · transport MOCK_TEST_ONLY · không kết nối hoặc thay đổi VM thật.',
+        banner,
         'Đăng ký transport phía server: '+doc.get('transport_id','MOCK_TEST_ONLY (hồ sơ cũ)'),
         'Hash cấu hình transport: '+doc.get('transport_config_sha256','Hồ sơ cũ chưa ghi'),
         'Baseline nghiên cứu: '+plan['policy_version']+'; không phải ngưỡng ISO.',
@@ -25,14 +42,28 @@ def remediation_view(doc):
           f" | revision {e['payload']['revision']} | SHA-256 {e['sha256']}" for e in doc['evidence']],
         '\nLịch sử (vai trò thử, không phải quyết định cá nhân thật):',
         *[f"{e['at']} | {e['event']} | {e['actor']} | {e['reason']}" for e in doc['history']],
-        '\nDấu vết PowerShell Direct:' if direct else '\nDấu vết adapter (WhatIf trong port giả, không chạy PowerShell thật):',
+        trace_label,
         *[json.dumps(e,ensure_ascii=False) for e in doc.get('transport_trace',[])],
     ])
-    action = dict(action_id=doc['id'],title='AC11 · LAB Hyper-V' if direct else 'AC11 · DỮ LIỆU THỬ · không thực thi VM thật',
+    action_title = (
+        'AC11 · LAB Hyper-V'
+        if direct else
+        'AC11 · LAB VMware/WinRM'
+        if vmware_winrm else
+        'AC11 · DỮ LIỆU THỬ · không thực thi VM thật'
+    )
+    resources_label = (
+        'PowerShell Direct'
+        if direct else
+        'VMware Workstation (vmrun) + WinRM'
+        if vmware_winrm else
+        'MOCK_TEST_ONLY; Windows transport chưa được kích hoạt'
+    )
+    action = dict(action_id=doc['id'],title=action_title,
         state=doc['state'],steps=detail,acceptance='Đọc mới cùng VM/user/checkpoint; không tính mock là AC11 PASS.',
         department='Lab thử cô lập',assignee=plan['operator'],priority='medium',
         approved_by=(doc.get('approval') or {}).get('actor'),tasks=[],evidence=evidence[1:],
-        verifications=[],resources='PowerShell Direct' if direct else 'MOCK_TEST_ONLY; Windows transport chưa được kích hoạt')
+        verifications=[],resources=resources_label)
     if doc.get('verification'):
         v=doc['verification']
         # Preserve sources at verification, excluding later recovery observations.

@@ -8,6 +8,8 @@ from typing import Any
 
 from compliance_ai.ac11 import Binding, MockTransport, Observation, Transport, digest
 from compliance_ai.ac11_direct import DRIVER, DirectPort, Target
+from compliance_ai.ac11_vmware_winrm import DRIVER as VMWARE_WINRM_DRIVER
+from compliance_ai.ac11_vmware_winrm import VmwareWinrmPort, VmwareWinrmTarget
 from compliance_ai.ac11_windows import WindowsTransport
 
 
@@ -34,8 +36,13 @@ def mock_factory(
 
 
 class Registry:
-    def __init__(self, target: Target | None = None) -> None:
+    def __init__(
+        self,
+        target: Target | None = None,
+        vmware_target: VmwareWinrmTarget | None = None,
+    ) -> None:
         self.target = target
+        self.vmware_target = vmware_target
         self._factories: dict[str, Factory] = {"MOCK_TEST_ONLY": mock_factory}
 
     def register_windows_test_port(self, factory: Factory, *, isolated: bool = False) -> None:
@@ -46,7 +53,11 @@ class Registry:
         self._factories["WINDOWS_PORT_TEST"] = factory
 
     def available(self, name: str) -> bool:
-        return name in self._factories or (name == DRIVER and self.target is not None)
+        return (
+            name in self._factories
+            or (name == DRIVER and self.target is not None)
+            or (name == VMWARE_WINRM_DRIVER and self.vmware_target is not None)
+        )
 
     def resolve(
         self,
@@ -63,6 +74,16 @@ class Registry:
             port = DirectPort(self.target, snapshot or {})
             driver = WindowsTransport(binding, script_hash, port=port, enabled=True)
             return Session(driver, port.snapshot, lambda: list(driver.events))
+        if name == VMWARE_WINRM_DRIVER and self.vmware_target:
+            self.vmware_target.check()
+            if (
+                binding != self.vmware_target.binding
+                or script_hash != self.vmware_target.script_sha256
+            ):
+                raise ValueError("Sai đích hoặc hash VMware/WinRM.")
+            vm_port = VmwareWinrmPort(self.vmware_target, snapshot or {})
+            vm_driver = WindowsTransport(binding, script_hash, port=vm_port, enabled=True)
+            return Session(vm_driver, vm_port.snapshot, lambda: list(vm_driver.events))
         if initial is None:
             raise ValueError("Thiếu nguồn thử.")
         factory = self._factories.get(name)
@@ -84,9 +105,14 @@ class Registry:
         return session
 
     def config_hash(self, name: str, binding: Binding, script_hash: str) -> str:
+        target_extra: dict[str, Any] = {}
+        if name == DRIVER and self.target is not None:
+            target_extra = {"target": digest(self.target)}
+        elif name == VMWARE_WINRM_DRIVER and self.vmware_target is not None:
+            target_extra = {"target": digest(self.vmware_target)}
         return digest(
             {
-                **({"target": digest(self.target)} if name == DRIVER else {}),
+                **target_extra,
                 "transport_id": name,
                 "binding": binding.model_dump(mode="json"),
                 "script_sha256": script_hash,

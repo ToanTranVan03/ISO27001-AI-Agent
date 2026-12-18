@@ -141,4 +141,10 @@ class WindowsTransport:
             if not isinstance(port, DirectPort):
                 raise ValueError("Sai port.")
             port.authorize_restore(plan)
+        elif port.provenance == "WINRM":
+            from compliance_ai.ac11_vmware_winrm import VmwareWinrmPort
+
+            if not isinstance(port, VmwareWinrmPort):
+                raise ValueError("Sai port VMware/WinRM.")
+            port.authorize_restore(plan)
         return port.restore_checkpoint(plan.binding)

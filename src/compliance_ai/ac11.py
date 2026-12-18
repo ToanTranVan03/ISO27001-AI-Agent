@@ -329,7 +329,7 @@ def execute(doc: dict[str, Any], actor: UUID, transport: Transport) -> None:
             doc["execution"]["status"] = "PRECONDITION_FAILED"
         else:
             ok = transport.apply(plan)
-            if ok and transport.provenance == "HYPERV_DIRECT":
+            if ok and transport.provenance in ("HYPERV_DIRECT", "WINRM"):
                 doc["actual_lab_execution"] = True
             doc["execution"]["status"] = "SUCCEEDED" if ok else "FAILED"
             doc["state"] = "WAITING_VERIFICATION" if ok else "FAILED"
