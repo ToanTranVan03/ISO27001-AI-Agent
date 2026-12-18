@@ -1,4 +1,6 @@
 export const TOOL_LABELS={
+  read_github_commits:'Đọc commit và review GitHub',
+  read_github_actions:'Đọc GitHub Actions',
   read_probe_receipts:'Đọc biên nhận kiểm tra',
   read_inventory:'Đọc hồ sơ kiểm kê',
   read_configuration:'Đọc hồ sơ cấu hình',
@@ -8,6 +10,8 @@ export const TOOL_LABELS={
 };
 
 const TOOL_PURPOSES={
+  read_github_commits:'Đọc nguồn công khai của repository và commit đã được cấp quyền.',
+  read_github_actions:'Đọc kết quả workflow; cần rà phạm vi kiểm thử và bằng chứng phê duyệt riêng.',
   read_probe_receipts:'Thu biên nhận kiểm tra đã lưu để đối chiếu kết quả đo.',
   read_inventory:'Thu hồ sơ kiểm kê đã lưu để đối chiếu đối tượng đang đánh giá.',
   read_configuration:'Thu cấu hình và tài liệu đã lưu làm căn cứ đánh giá.',

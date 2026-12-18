@@ -11,9 +11,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from agent_core import a88_criteria
 from evidence_collectors import a88_live_reads, a819_live_reads
+from evidence_collectors import github_reads
 
 TOOLS = ("read_probe_receipts", "read_inventory", "read_configuration")
 TOOL_DESCRIPTIONS = {
+    'read_github_commits': 'Đọc commit, tệp thay đổi, PR và review trên repository/SHA đã được server cho phép.',
+    'read_github_actions': 'Đọc workflow và job của commit đã cho phép; không coi CI thành công là đạt ISO.',
     "read_probe_receipts": "Đọc biên nhận kiểm tra đã lưu.",
     "read_inventory": "Đọc hồ sơ kiểm kê đã lưu.",
     "read_configuration": "Đọc hồ sơ cấu hình, nhân sự, chính sách, biểu mẫu và tài liệu đã lưu.",
@@ -100,6 +103,8 @@ def source_tool(source):
 def remaining_tools(state):
     observed = state.get("react_observations", [])
     tools = TOOLS
+    if github_reads.available(state.get('assessment_id'),state.get('control_id')):
+        tools=TOOLS+github_reads.TOOLS
     if a819_live_reads.available(state.get("assessment_id"), state.get("control_id")):
         tools = (a819_live_reads.TOOL,) if a819_live_reads.policy_source(
             state["collected_evidences"]
@@ -265,7 +270,7 @@ def react_observe(state):
     from backend.database import collect_user_evidence
 
     tool = state["react_tool"]
-    if (tool not in TOOLS and tool not in a88_live_reads.COMMANDS and tool != a819_live_reads.TOOL
+    if (tool not in TOOLS and tool not in a88_live_reads.COMMANDS and tool != a819_live_reads.TOOL and tool not in github_reads.TOOLS
             or not state.get("assessment_id") or state.get("source_mode") != "user_evidence_only"):
         raise ValueError("Unauthorized assessment tool or scope")
     scope = {"assessment_id": state["assessment_id"], "control_id": state["control_id"]}
@@ -276,7 +281,10 @@ def react_observe(state):
         present = {e["evidence_id"] for e in state["collected_evidences"]}
         if resuming and state["react_deadline"] <= started:
             raise TimeoutError("ReAct collection deadline expired")
-        if tool == a819_live_reads.TOOL:
+        if tool in github_reads.TOOLS:
+            batch=[github_reads.collect(tool,scope['assessment_id'],scope['control_id'],state['react_deadline']-time.monotonic())]
+            row.update(source_kind='live_github',sources=batch)
+        elif tool == a819_live_reads.TOOL:
             if not a819_live_reads.policy_source(state["collected_evidences"]):
                 raise ValueError("Missing approved package catalogue")
             batch = [a819_live_reads.collect(scope["assessment_id"], scope["control_id"],
@@ -322,6 +330,8 @@ def react_observe(state):
                    evidence_types=sorted({str(e.get("evidence_type")) for e in batch}))
     except Exception as exc:
         row.update(status="tool_error", error=type(exc).__name__, evidence_ids=[])
+        if tool in github_reads.TOOLS and str(exc).startswith('GITHUB_'):
+            row['reason']=str(exc)[:100]
     row["elapsed_seconds"] = round(time.monotonic() - started, 3)
     state["react_observations"].append(row)
     state["audit_trail"].append("REACT OBSERVE " + json.dumps(row, ensure_ascii=False))

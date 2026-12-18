@@ -154,6 +154,32 @@ function CriterionReport({report}) {
   </div>;
 }
 
+function GithubSnapshots({trail}) {
+  const snapshots=[];
+  for(const event of trail||[]){
+    if(typeof event!=='string'||!event.startsWith('REACT OBSERVE '))continue;
+    try{for(const source of JSON.parse(event.slice(14)).sources||[]){
+      const data=JSON.parse(source.content);
+      if(data.protocol==='github-readonly-research-v1')snapshots.push({source,data});
+    }}catch{/* Historical or incomplete trace remains visible as JSON. */}
+  }
+  if(!snapshots.length)return null;
+  const download=source=>{
+    const url=URL.createObjectURL(new Blob([source.content],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download=source.evidence_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  return <section aria-label="Snapshot GitHub chỉ đọc" className="space-y-2 rounded border p-2">
+    <h4>Snapshot GitHub · nguồn nghiên cứu tự đánh giá</h4>
+    <p>Commit, review và CI cần được đối chiếu chính sách. Chưa xác nhận phê duyệt triển khai hoặc tuân thủ ISO.</p>
+    {snapshots.map(({source,data})=><div key={source.evidence_id} className="break-all text-xs">
+      <p>{data.repository} · {data.revision} · {data.observed_at}</p>
+      <p>SHA-256 snapshot · {source.sha256_hash}</p>
+      <button onClick={()=>download(source)}>Tải snapshot GitHub {source.evidence_id}</button>
+      {data.responses.map(r=><p key={r.url}>{r.url} · SHA-256 phản hồi gốc {r.sha256} · {r.retrieved_at}{r.pagination_remaining?' · Còn trang chưa đọc':''}</p>)}
+    </div>)}
+  </section>;
+}
+
 function PackageCatalogReport({report}) {
   return <section aria-label="Kiểm tra danh mục gói A.8.19" className="space-y-2 rounded border border-slate-600 p-2">
     <h4>Phiên bản được danh mục cho phép · {VERDICT_LABELS[report.conclusion]}</h4>
@@ -286,6 +312,7 @@ export default function AssessmentRunReport({jobId,assessmentId,controlId,reques
       {report.package_catalog_report&&<PackageCatalogReport report={report.package_catalog_report}/>}
       {controlId==='A.8.8'&&!report.criterion_report&&<p>Lượt này lưu kết luận cấp control.</p>}
       <EvidenceSteps trail={report.audit_trail}/>
+      <GithubSnapshots trail={report.audit_trail}/>
       <details><summary>Nguồn viện dẫn và dấu vết gọi công cụ</summary><pre className="whitespace-pre-wrap break-all text-xs">{JSON.stringify({evidence_ids:report.evidence_ids,audit_trail:report.audit_trail},null,2)}</pre></details>
       {link?.baseline&&<p className="break-all">Nguồn ứng dụng mẫu đã đọc: {link.baseline.evidence_id} · {link.baseline.tool}. {link.baseline.decision.reason} Nháp theo luật lab, chờ chuyên viên duyệt.</p>}
       {link?.finding_id?<button type="button" onClick={()=>onOpenFinding(link.finding_id)}>Mở phát hiện của lượt này</button>:

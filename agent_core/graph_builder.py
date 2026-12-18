@@ -546,6 +546,12 @@ def node_verify(state: AgentState):
             state['control_record_report'].setdefault('issues',[]).append(state['rationale'])
             from agent_core.control_matrix import TRACE as RECORD_TRACE
             state['audit_trail'].append(RECORD_TRACE+json.dumps(state['control_record_report'],ensure_ascii=False))
+    if (any(e.get('evidence_type')=='READONLY_GITHUB' for e in state.get('collected_evidences',[]))
+            or any(row.get('tool') in ('read_github_commits','read_github_actions') for row in state.get('react_observations',[]))) and not state.get('control_record_report'):
+        state['compliance_status']='Insufficient Evidence'
+        state['confidence']=0.0
+        state['rationale']='Snapshot GitHub chứng minh commit/review/CI đã ghi nhận; chưa có hồ sơ chính sách, phê duyệt triển khai hoặc báo cáo SAST đúng phạm vi để kết luận control.'
+        state['audit_trail'].append('VERIFY GITHUB SNAPSHOT SCOPE: '+state['rationale'])
     state['audit_trail'].append('VERIFY')
     return state
 

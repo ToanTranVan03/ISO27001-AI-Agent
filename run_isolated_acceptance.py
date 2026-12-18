@@ -789,6 +789,7 @@ def main():
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.clean_demo and env.get('ISO_REMEDIATION_REVISIONS')=='1':specs=['tests/live-remediation-revisions.spec.js']
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
+                if args.record_matrix and env.get('ISO_GITHUB_READ_TRIAL')=='1':specs=['tests/live-github-reads.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']
                 if args.record_matrix and env.get('ISO_OPERATIONAL_SOURCE_TRIAL')=='1':specs=['tests/live-operational-sources.spec.js']
@@ -856,7 +857,19 @@ def main():
                     if args.keep_training:
                         seal_a88_handoff_access(directory/'training-access.dpapi',{'release_admin':env['INITIAL_ADMIN_PASSWORD']})
                         report['retained_training']={'port':port,'url':env['UI_BASE_URL']+proof['route']}
-                if args.record_matrix and report['passed']:
+                if args.record_matrix and env.get('ISO_GITHUB_READ_TRIAL')=='1' and report['passed']:
+                    proof=json.loads((directory/'github-proof.json').read_text(encoding='utf8'))
+                    if {r['control_id'] for r in proof}!={'A.8.25','A.8.28','A.8.32'}:
+                        raise ValueError('Missing GitHub trial control')
+                    with psycopg.connect(env['DATABASE_URL']) as con:
+                        for row in proof:
+                            saved=con.execute('SELECT status,control_id FROM agent_jobs WHERE job_id=%s',(row['job_id'],)).fetchone()
+                            if saved!=('SUCCEEDED',row['control_id']):raise ValueError('GitHub report job differs from PostgreSQL')
+                    events=[json.loads(line) for line in (directory/'record-matrix-ollama.jsonl').read_text(encoding='utf8').splitlines()]
+                    if not {r['control_id'] for r in proof}<={e['control_id'] for e in events if e['status_code']==200}:
+                        raise ValueError('Missing real Ollama response for GitHub trial')
+                    report['github_trial']={'reports':proof,'postgres_matches':True,'ollama_http_200':sum(e['status_code']==200 for e in events)}
+                if args.record_matrix and env.get('ISO_GITHUB_READ_TRIAL')!='1' and report['passed']:
                     proof=json.loads((directory/'record-matrix-56.json').read_text(encoding='utf-8'))
                     with psycopg.connect(env['DATABASE_URL']) as con:
                         from scripts.run_control_batch import validate_persisted_citations
@@ -989,6 +1002,10 @@ def main():
     report['passed']=report['passed'] and (report['database_dropped'] or keep) and report['main_table_counts_unchanged']
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
+        if os.environ.get('ISO_GITHUB_READ_TRIAL')=='1':
+            for file in directory.glob('github-*'):
+                if file.is_file() and file.suffix in {'.json','.pdf','.xlsx','.png'}:
+                    shutil.copy2(file,args.artifact_dir/file.name)
         if os.environ.get('ISO_DEVELOPMENT_EXPORT_TRIAL')=='1':
             for pattern in ('A.8.*-report.json','A.8.*-report.pdf','A.8.*-report.xlsx','development-*.png','technical-source-proof.json'):
                 for file in directory.glob(pattern):
