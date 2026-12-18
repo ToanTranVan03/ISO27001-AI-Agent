@@ -1,5 +1,12 @@
 ﻿measurement,numerator,denominator,scope
-controls_edge_qwen,3,3,real Qwen; all Insufficient Evidence
-controls_with_live_new_source,1,3,one final run only; not accuracy
-ollama_http_200,12,,same final run
+controls_edge_qwen,3,3,same final lab run; all Insufficient Evidence
+ollama_http_200,12,,same final lab run
+snapshot_download_hash_match,1,1,"only snapshot available, A.8.32"
+invalid_snapshot_ui,3,3,"browser response fault injection, not DB/model results"
 expert_labels_added,0,,unchanged
+agent_seconds_A.8.25,18.89,,agent job elapsed only; excludes login/export
+agent_seconds_A.8.28,18.95,,agent job elapsed only; excludes login/export
+agent_seconds_A.8.32,23.28,,agent job elapsed only; excludes login/export
+python_tests,2039,2039,8 PostgreSQL skipped in default suite
+postgres_tests,8,8,disposable DB
+javascript_tests,46,46,unit tests
