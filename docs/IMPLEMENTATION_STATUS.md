@@ -917,3 +917,7 @@ thu mới56 control bằng Qwen hoặc hoàn tất mapping nghiệp vụ/khắc 
 ## 18/12 ? Nghi?m thu b? sung Git/CI/SARIF
 
 ?? ki?m Edge SARIF 7/7 v?i Qwen ch?n c?ng c?, Git/CI 6/6 v?i m? h?nh th?, xu?t/reload PDF/Excel/JSON. A.8.8 ch?y l?i gi? REWORK. Python 2017, PostgreSQL 8/8. [Chi ti?t, gi?i h?n v? l?nh t?i l?p](KHOA_TUAN9_TUAN10_TICH_HOP.md). Kh?ng ??i tr?ng th?i AC.
+
+## 18/12 ? Thu GitHub ch? ??c
+
+Hai c?ng c? GitHub ???c ch?n qua ReAct theo allowlist server; ngu?n th? v? hash gi? trong work, xu?t s?n c?n d?ng ???c. Edge/Qwen ch?y 3 control, 12 HTTP 200 Ollama; Actions c? ngu?n m?i t?i A.8.25, commit endpoint c?n 429. VERIFY gi? thi?u b?ng ch?ng khi ch? c? snapshot ho?c thu m?ng l?i. [K?t qu? v? gi?i h?n](GITHUB_READONLY_ACCEPTANCE.md). Gi? 11/15 PASS.
