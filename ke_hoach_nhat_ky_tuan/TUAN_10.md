@@ -2,7 +2,7 @@
 
 - **Thời gian:** 14–20/12/2026 (thứ Hai–Chủ nhật).
 - **Trạng thái:** đang thực hiện. Checklist giữ 11/15 PASS.
-- **Cập nhật:** 14/12/2026, giờ Việt Nam.
+- **Cập nhật:** 18/12/2026, giờ Việt Nam.
 - **Mốc chuyển tiếp:** main `7579d32`, CI đạt; checklist **11/15 PASS (73,3%)**. AC06 chuyên gia **0/27**, A.8.8 **0/2**, tỷ lệ đồng ý để trống. Zlib1g đã CLOSED riêng; A.8.8 vẫn REWORK. [Tổng kết tuần 9](TUAN_09.md).
 
 ## Kế hoạch và việc chuyển tiếp
@@ -58,22 +58,23 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 - [Demo A.8.8 ngày 13/12 và hash](../docs/a8-results/a88-defense-recovery-1213.json) · [Zlib1g CLOSED](../docs/ZLIB1G_CLOSED_1213.md).
 - [AC06](../docs/CHAM_DOC_LAP_AC06.md) · [A.8.8 độc lập](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) · [AC03](../docs/AC03_NGUON_CONG_KHAI_1211.md) · [AC11](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
 
+## Thứ Sáu · 18/12 — Tích hợp, nghiệm thu và dọn dung lượng
+
+| Công việc | Kết quả |
+| --- | --- |
+| [Đóng góp của Lê Đăng Khoa](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md) | Tích hợp chọn lọc từ KhoaTuan9/KhoaTuan10, giữ kiến trúc main. SARIF A.8.28 qua Edge/Qwen khớp 7/7 ca thiết kế; Git/CI qua Edge khớp 6/6 ca với mô hình thử `MOCK_TEST_ONLY`. Phân biệt commit, review, phê duyệt và kết quả CI. |
+| Hồi quy sau tích hợp | Sửa đọc SARIF sai cấu trúc và giữ artifact. Python 2.017 đạt, PostgreSQL riêng 8/8; JavaScript, lint/build, Ruff/mypy đạt theo báo cáo. Giữ log lỗi thiếu RAM ban đầu; lượt chạy lại tuần tự đạt. |
+| Demo A.8.8 | Qwen thật chạy lại chu trình ứng dụng mẫu 1.0.0 → 1.1.0, có PDF/Excel/JSON; kết luận vẫn **REWORK**. Giữ nguyên hồ sơ zlib1g đã CLOSED. |
+| [GitHub chỉ đọc và giới hạn API](../docs/GITHUB_READONLY_ACCEPTANCE.md) | Hai công cụ Git/Actions được giới hạn theo đợt và SHA phía server. Có cache, ETag, chống gọi trùng và thời gian chờ theo giới hạn GitHub. Ba ca A.8.25/A.8.28/A.8.32 dùng Qwen thật, tổng 12 phản hồi Ollama HTTP 200; đều **Chưa đủ bằng chứng**. |
+| Snapshot trên Edge | Tải 1/1 snapshot có sẵn khớp SHA-256; kiểm tải lại trang, quyền truy cập và 3 ca sai cấu trúc. JSON/PDF/Excel khớp nguồn và hash; giữ trace gốc. |
+| Dọn dung lượng | Project giảm **10,62 → 5,90 GiB**; xóa khoảng **4,73 GiB** tệp tạm, môi trường cài thử và bản sao trùng đã kiểm. Đối chiếu SHA-256 của **81.025 tệp giữ lại**, không lệch. Giữ môi trường chính, minh chứng nghiên cứu, Docker/Ollama và dữ liệu vận hành. Một số mục bị từ chối quyền được giữ nguyên. Báo cáo riêng tại `work/storage-audit-20261218/index.html`, không đưa dữ liệu kiểm kê riêng lên Git. |
+| Kiểm lại sau dọn | **22/22** bài GitHub liên quan đạt; hash snapshot và bản xuất khớp. Dùng lại minh chứng Qwen/Edge đã lưu, không chạy benchmark mới hoặc khôi phục thư mục đã dọn. Sửa dấu tiếng Việt trong báo cáo GitHub và nhật ký. |
+
+**Giới hạn:** API commit vẫn trả HTTP 429 dù còn 59/60 quota; chưa xác nhận đọc trực tiếp commit/PR/review thành công và không suy diễn repository không có PR/review. Giữ nguyên lỗi ban đầu và thời gian chờ, không vượt giới hạn API. Các ca mô phỏng và kiểm thử giao diện không thay nhãn chuyên gia hoặc chứng minh tuân thủ đầy đủ ISO.
+
+**Trạng thái:** Checklist **11/15 PASS**; chuyên gia AC06 **0/27**, A.8.8 **0/2**. AC03/AC11 và hồ sơ vận hành còn chờ điều kiện tương ứng. Tiếp tục hoãn diễn tập bấm giờ; đề xuất đóng băng chức năng để chuẩn bị bảo vệ.
+
 ## Đồng bộ GitHub
 
-- **14/12 · main** — [10 commit kỹ thuật và tài liệu](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/c41a01e...543e2b6) về AC11, kiểm định, demo và đối chứng ReAct. [CI tại 543e2b6 đạt cả 3 job](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49309393035).
-
-## 18/12 ? T?ch h?p ch?n l?c ??ng g?p c?a Khoa
-
-Gi? ba commit ?? ki?m. B? sung ??c SARIF A.8.28 theo h?p ??ng ngu?n main, gi? ph?t hi?n high/critical v? vi?n d?n t?p g?c. 6 ca m?i v? 121 b?i li?n quan ??t; to?n b? Python tr??c s?a vi?n d?n ??t 2008, b? qua 8 PostgreSQL. JavaScript/lint/build v? Ruff/mypy ??t. Demo 8002 kh?i ??ng ???c. [Ph?m vi v? ph?n ch?a ki?m](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md). Ch?a thay checklist ho?c k?t qu? nghi?n c?u.
-
-### 18/12 ? Ho?n t?t ki?m b? sung hai nh?nh Khoa
-
-SARIF qua Edge/Qwen ??t 7/7 ca; Git v? GitHub Actions qua Edge ??t 6/6 ca d? li?u th?. Gi? ri?ng commit/review/ph? duy?t v? CI/tu?n th?. A.8.8 ch?y l?i 1.0.0 ? 1.1.0, v?n REWORK, xu?t ?? PDF/Excel/JSON. S?a gi? artifact v? l?i ??c SARIF sai c?u tr?c. Python 2017 ??t, PostgreSQL ri?ng 8/8, JavaScript/lint/build/Ruff/mypy ??t. Gi? l?i thi?u RAM ban ??u, ch?y l?i tu?n t? ??t. [B?o c?o v? l?nh t?i l?p](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md). Checklist gi? 11/15.
-
-### 18/12 — Công cụ GitHub chỉ đọc
-
-Đã nối hai công cụ Git/Actions vào ReAct theo đợt và SHA được server cho phép. Ba control A.8.25/A.8.28/A.8.32 đã chạy Edge với Qwen thật, 12 phản hồi Ollama HTTP 200, đều Chưa đủ bằng chứng. Giữ trace nguồn thành công/thất bại và các lượt lỗi ban đầu. [Báo cáo và minh chứng](../docs/GITHUB_READONLY_ACCEPTANCE.md).
-
-### 18/12 — Chốt 429, snapshot và kiểm lại sau dọn dung lượng
-
-`04a4fcc` và `fd2f331` đã có cache/hash/ETag, chống gọi trùng, cooldown/backoff; Edge đã tải 1/1 snapshot có sẵn khớp hash, kiểm reload/quyền và 3 ca snapshot sai cấu trúc. PDF/Excel/JSON và phản hồi gốc đã đối chiếu. Kiểm lại sau dọn: 22/22 test liên quan đạt, hash bản xuất khớp; API vẫn 429 dù còn 59/60 quota nên chưa chốt đọc commit/PR/review thật. Sửa dấu tiếng Việt trong phần báo cáo này, dùng lại các lượt Qwen/Edge đã lưu, không khôi phục môi trường cài thử hay chạy benchmark mới. Giữ 11/15 PASS. [Kết quả và giới hạn](../docs/GITHUB_READONLY_ACCEPTANCE.md).
+- **14/12 · main:** [10 commit](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/c41a01e...543e2b6) về AC11, demo và đối chứng ReAct; [CI đạt 3 job](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49309393035).
+- **18/12 · main:** Đồng bộ chọn lọc đóng góp của Khoa, SARIF/Git/CI, nghiệm thu GitHub và tài liệu; [các thay đổi đến 5494ad7](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/543e2b6...5494ad7), [CI tại 5494ad7 đạt Ubuntu, Windows và integration](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/50315191945). Bổ sung nhật ký trong cùng ngày; phiếu, log thô và dữ liệu riêng giữ ngoài Git.
