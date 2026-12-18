@@ -70,10 +70,10 @@ Gi? ba commit ?? ki?m. B? sung ??c SARIF A.8.28 theo h?p ??ng ngu?n main, gi? ph
 
 SARIF qua Edge/Qwen ??t 7/7 ca; Git v? GitHub Actions qua Edge ??t 6/6 ca d? li?u th?. Gi? ri?ng commit/review/ph? duy?t v? CI/tu?n th?. A.8.8 ch?y l?i 1.0.0 ? 1.1.0, v?n REWORK, xu?t ?? PDF/Excel/JSON. S?a gi? artifact v? l?i ??c SARIF sai c?u tr?c. Python 2017 ??t, PostgreSQL ri?ng 8/8, JavaScript/lint/build/Ruff/mypy ??t. Gi? l?i thi?u RAM ban ??u, ch?y l?i tu?n t? ??t. [B?o c?o v? l?nh t?i l?p](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md). Checklist gi? 11/15.
 
-### 18/12 ? C?ng c? GitHub ch? ??c
+### 18/12 — Công cụ GitHub chỉ đọc
 
-?? n?i hai c?ng c? Git/Actions v?o ReAct, kh?a ??t v? SHA t? server, gi? snapshot/hash v? file g?c. Ba control A.8.25/A.8.28/A.8.32 ch?y Edge v?i Qwen th?t, 12 HTTP 200 Ollama, ??u Ch?a ?? b?ng ch?ng. Actions c? ngu?n th?c; endpoint commit b? 429 n?n ch?a ch?t ??c commit/PR/review tr?c ti?p. S?a VERIFY tr?nh suy thu ngu?n th?t b?i th?nh vi ph?m v? s?a b??c nghi?m thu bi?n b?n GitHub. [B?o c?o, k?ch b?n v? l?nh](../docs/GITHUB_READONLY_ACCEPTANCE.md). Kh?ng ??i checklist ho?c benchmark.
+Đã nối hai công cụ Git/Actions vào ReAct theo đợt và SHA được server cho phép. Ba control A.8.25/A.8.28/A.8.32 đã chạy Edge với Qwen thật, 12 phản hồi Ollama HTTP 200, đều Chưa đủ bằng chứng. Giữ trace nguồn thành công/thất bại và các lượt lỗi ban đầu. [Báo cáo và minh chứng](../docs/GITHUB_READONLY_ACCEPTANCE.md).
 
-### 18/12 ? Ch?t 429 v? snapshot GitHub
+### 18/12 — Chốt 429, snapshot và kiểm lại sau dọn dung lượng
 
-Ph?n bi?t 429 t?m th?i (Remaining 51/60) v?i quota ch?nh; th?m cache/hash/ETag, ch?ng g?i tr?ng v? cooldown/backoff. Edge/Qwen ch?y ba control, 12 HTTP 200 Ollama; t?i 1/1 snapshot c? s?n kh?p hash, reload/quy?n truy c?p v? 3 ca snapshot sai c?u tr?c ??t. ??i chi?u PDF/Excel/JSON v? byte g?c kh?p. Commit/PR/review th?t c?n b? 429, kh?ng kh?ng ??nh kh?ng c? PR. [K?t qu?, gi?i h?n v? l?nh](../docs/GITHUB_READONLY_ACCEPTANCE.md). Gi? checklist 11/15 v? ?? xu?t ??ng b?ng ch?c n?ng khi CI ??t.
+`04a4fcc` và `fd2f331` đã có cache/hash/ETag, chống gọi trùng, cooldown/backoff; Edge đã tải 1/1 snapshot có sẵn khớp hash, kiểm reload/quyền và 3 ca snapshot sai cấu trúc. PDF/Excel/JSON và phản hồi gốc đã đối chiếu. Kiểm lại sau dọn: 22/22 test liên quan đạt, hash bản xuất khớp; API vẫn 429 dù còn 59/60 quota nên chưa chốt đọc commit/PR/review thật. Sửa dấu tiếng Việt trong phần báo cáo này, dùng lại các lượt Qwen/Edge đã lưu, không khôi phục môi trường cài thử hay chạy benchmark mới. Giữ 11/15 PASS. [Kết quả và giới hạn](../docs/GITHUB_READONLY_ACCEPTANCE.md).

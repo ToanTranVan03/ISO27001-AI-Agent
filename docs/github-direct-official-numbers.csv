@@ -10,3 +10,5 @@ agent_seconds_A.8.32,23.28,,agent job elapsed only; excludes login/export
 python_tests,2039,2039,8 PostgreSQL skipped in default suite
 postgres_tests,8,8,disposable DB
 javascript_tests,46,46,unit tests
+recheck_related_tests,22,22,after storage cleanup; no new AI run
+recheck_commit_http_status,429,,Remaining=59/60; temporary endpoint throttle

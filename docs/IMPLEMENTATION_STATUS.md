@@ -918,10 +918,8 @@ thu mới56 control bằng Qwen hoặc hoàn tất mapping nghiệp vụ/khắc 
 
 ?? ki?m Edge SARIF 7/7 v?i Qwen ch?n c?ng c?, Git/CI 6/6 v?i m? h?nh th?, xu?t/reload PDF/Excel/JSON. A.8.8 ch?y l?i gi? REWORK. Python 2017, PostgreSQL 8/8. [Chi ti?t, gi?i h?n v? l?nh t?i l?p](KHOA_TUAN9_TUAN10_TICH_HOP.md). Kh?ng ??i tr?ng th?i AC.
 
-## 18/12 ? Thu GitHub ch? ??c
+## 18/12 — Thu GitHub chỉ đọc và xác minh bản chốt
 
-Hai c?ng c? GitHub ???c ch?n qua ReAct theo allowlist server; ngu?n th? v? hash gi? trong work, xu?t s?n c?n d?ng ???c. Edge/Qwen ch?y 3 control, 12 HTTP 200 Ollama; Actions c? ngu?n m?i t?i A.8.25, commit endpoint c?n 429. VERIFY gi? thi?u b?ng ch?ng khi ch? c? snapshot ho?c thu m?ng l?i. [K?t qu? v? gi?i h?n](GITHUB_READONLY_ACCEPTANCE.md). Gi? 11/15 PASS.
+Hai công cụ GitHub đã được nối vào ReAct, khóa phạm vi server, giữ phản hồi gốc/hash và báo cáo. Nền `1277316` được bổ sung bởi `04a4fcc` và `fd2f331`; cache, chống gọi trùng, chờ Retry-After/reset và tải snapshot đã có kiểm thử. Lượt Edge/Qwen đã nghiệm thu ba control, 12 HTTP 200 Ollama, tải 1/1 snapshot thành công và kiểm 3 ca snapshot không hợp lệ.
 
-### 18/12 ? Ch?t 429 v? snapshot GitHub
-
-Ph?n bi?t 429 t?m th?i (Remaining 51/60) v?i quota ch?nh; th?m cache/hash/ETag, ch?ng g?i tr?ng v? cooldown/backoff. Edge/Qwen ch?y ba control, 12 HTTP 200 Ollama; t?i 1/1 snapshot c? s?n kh?p hash, reload/quy?n truy c?p v? 3 ca snapshot sai c?u tr?c ??t. ??i chi?u PDF/Excel/JSON v? byte g?c kh?p. Commit/PR/review th?t c?n b? 429, kh?ng kh?ng ??nh kh?ng c? PR. [K?t qu?, gi?i h?n v? l?nh](GITHUB_READONLY_ACCEPTANCE.md). Gi? checklist 11/15 v? ?? xu?t ??ng b?ng ch?c n?ng khi CI ??t.
+Kiểm lại sau dọn dung lượng: 22/22 bài liên quan và hash bản xuất đạt. Endpoint commit tiếp tục trả 429 khi quota còn 59/60; chưa kết luận PR/review có hay không. Không viết lại chức năng hoặc tạo lượt AI trùng lặp, không khôi phục dependency cài thử. Chỉ sửa phần tài liệu mất dấu và ghi nhận lần kiểm mới. Giữ 11/15 PASS. [Biên bản, nguồn và lệnh tái kiểm](GITHUB_READONLY_ACCEPTANCE.md).
