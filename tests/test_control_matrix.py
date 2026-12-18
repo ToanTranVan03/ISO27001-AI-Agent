@@ -26,6 +26,31 @@ def fixture(cid,aid='test-campaign'):
 def source(p,eid='source-01'):return dict(evidence_id=eid,content=json.dumps(p))
 
 
+def test_matrix_export_distinguishes_conflict_from_missing_and_escapes_ids():
+    from io import BytesIO
+    from openpyxl import load_workbook
+    from pypdf import PdfReader
+    from backend.assessment_export import pdf, xlsx
+
+    cid = next(c for c,p in profiles().items() if p['checks'][0]['op']=='subset')
+    original = fixture(cid)
+    other = deepcopy(original)
+    key = profiles()[cid]['checks'][0]['left']
+    other['facts'][key] = ['=1+1']
+    detail = evaluate(cid,[source(original),source(other,'source-02')],'test-campaign',now=NOW)
+    report = dict(control_record_report=detail)
+    sheet = load_workbook(BytesIO(xlsx(report)))['Đối chiếu nguồn']
+    assert sheet['B2'].value == sheet['B3'].value == 'Insufficient Evidence'
+    assert sheet['G2'].value == 'Khớp' and sheet['G3'].value == 'Không khớp'
+    assert sheet['H3'].data_type == 's' and sheet['H3'].value.startswith("'")
+    text = ' '.join(p.extract_text() for p in PdfReader(BytesIO(pdf(report))).pages)
+    assert 'source-02' in text and 'lab-scope-01' in text and 'facts.'+key in text
+    del original['facts'][key]
+    missing = evaluate(cid,[source(original)],'test-campaign',now=NOW)
+    sheet = load_workbook(BytesIO(xlsx(dict(control_record_report=missing))))['Đối chiếu nguồn']
+    assert sheet['G2'].value == 'Chưa đo' and sheet['I2'].value
+
+
 def fail(p,rule):
     op=rule['op'];left=rule['left']
     if op in ('subset','same_set'):p['facts'][left]=['unauthorized-'+left]

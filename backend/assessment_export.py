@@ -12,6 +12,31 @@ def rows(report: dict) -> list[list]:
             for s in detail.get('subjects',[])]
 
 
+OBS_HEADERS = ('Tiêu chí', 'Kết luận', 'Nguồn', 'Đối tượng', 'Thời điểm đo',
+               'Trường đối chiếu', 'Kết quả phép so', 'Mã ngoài tập tham chiếu', 'Cần làm rõ')
+
+
+def observation_rows(detail: dict):
+    """Use only observations frozen in this job, never the latest control state."""
+    if 'source_bindings' not in detail:
+        return
+    bindings = {b['evidence_id']: b for b in detail['source_bindings'] if 'evidence_id' in b}
+    for criterion in detail.get('criteria', []):
+        if not isinstance(criterion, dict) or 'observations' not in criterion:
+            continue
+        for obs in criterion['observations'] or [{}]:
+            eid = obs.get('evidence_id', '')
+            binding = bindings.get(eid, {})
+            yield (
+                criterion.get('criterion_id', ''), criterion.get('conclusion', ''), eid,
+                binding.get('target_id', ''), binding.get('observed_at', ''),
+                ', '.join(obs.get('fields', [])),
+                'Khớp' if obs.get('value') is True else 'Không khớp' if obs.get('value') is False else 'Chưa đo',
+                ', '.join(map(str, obs.get('problematic_ids', []))),
+                ' · '.join(criterion.get('missing_evidence', [])),
+            )
+
+
 def xlsx(report: dict) -> bytes:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment
@@ -31,6 +56,12 @@ def xlsx(report: dict) -> bytes:
             index=item['criterion_index'];descriptions=detail.get('criteria',[]);reasons=subject.get('reasons',[])
             criteria.append([excel_text(subject['subject_id']),index+1,excel_text(descriptions[index].get('description','') if index<len(descriptions) else ''),excel_text(item['conclusion']),excel_text(reasons[index] if index<len(reasons) else ''),item.get('omitted_field_references',0)])
             for field in item.get('source_fields',[]):fields.append([excel_text(subject['subject_id']),index+1,*[excel_text(field.get(k,'')) for k in ('evidence_id','json_pointer','value_preview','value_sha256','value_characters')],excel_text(json.dumps(field.get('reader_location'),ensure_ascii=False))])
+    observations = None
+    for row in observation_rows(detail):
+        if observations is None:
+            observations = book.create_sheet('Đối chiếu nguồn')
+            observations.append(OBS_HEADERS)
+        observations.append([excel_text(value) for value in row])
     trail=book.create_sheet('Trace')
     for event in report.get('audit_trail',[]):
         # JSON remains the full trace if a single event exceeds the spreadsheet cell limit.
@@ -59,6 +90,8 @@ def pdf(report: dict) -> bytes:
         for item in subject.get('criterion_results',[]):
             add(subject['subject_id']+' · tiêu chí '+str(item['criterion_index']+1)+' · '+item['conclusion'])
             for field in item.get('source_fields',[]):add(json.dumps(field,ensure_ascii=False))
+    for row in observation_rows(detail):
+        add(' · '.join(f'{key}: {value}' for key,value in zip(OBS_HEADERS,row) if value))
     add('Trace công cụ và VERIFY; báo cáo đối tượng đã trình bày phía trên.')
     for event in report.get('audit_trail',[]):
         if not str(event).startswith('CONTROL CRITERIA REPORT '):add(event)
