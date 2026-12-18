@@ -20,4 +20,3 @@ def test_development_exports_use_existing_rubric(tmp_path,cid,case,expected):
 def test_actions_unknown_and_wrong_revision_do_not_pass(tmp_path,case):
     folder=tmp_path/'sources';generate('A.8.25',AID,folder,case)
     assert evaluate('A.8.25',load(folder,'A.8.25'),AID)['conclusion']=='Insufficient Evidence'
-

@@ -1,0 +1,8 @@
+﻿measurement,numerator,denominator,scope
+python,2017,2017,unit and integration default; 8 PostgreSQL skipped
+postgres,8,8,disposable DB
+sarif_edge,7,7,synthetic design labels; Qwen tool selection
+git_ci_edge,6,6,synthetic design labels; MOCK_TEST_ONLY
+checklist_pass,11,15,unchanged
+ac06_expert_labels,0,27,unchanged
+a88_expert_labels,0,2,unchanged
