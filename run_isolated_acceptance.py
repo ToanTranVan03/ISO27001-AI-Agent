@@ -990,7 +990,6 @@ def main():
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
         if os.environ.get('ISO_DEVELOPMENT_EXPORT_TRIAL')=='1':
-            import shutil
             for pattern in ('A.8.*-report.json','A.8.*-report.pdf','A.8.*-report.xlsx','development-*.png','technical-source-proof.json'):
                 for file in directory.glob(pattern):
                     if file.is_file():shutil.copy2(file,args.artifact_dir/file.name)
