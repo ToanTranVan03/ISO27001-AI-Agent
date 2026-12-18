@@ -913,3 +913,7 @@ công thức. A.6.3 tổng hợp50/chi tiết47 chỉ đúng ba mã thiếu; Rea
 Kiểm1028 Python đạt/8 PostgreSQL skip mặc định; nhóm157 bài đạt, lint/build và Ruff
 đạt. Sau thêm context nguồn đã kiểm lại25 bài intake/reader. Đây chưa phải nghiệm
 thu mới56 control bằng Qwen hoặc hoàn tất mapping nghiệp vụ/khắc phục ba nhóm.
+
+## 18/12 ? Nghi?m thu b? sung Git/CI/SARIF
+
+?? ki?m Edge SARIF 7/7 v?i Qwen ch?n c?ng c?, Git/CI 6/6 v?i m? h?nh th?, xu?t/reload PDF/Excel/JSON. A.8.8 ch?y l?i gi? REWORK. Python 2017, PostgreSQL 8/8. [Chi ti?t, gi?i h?n v? l?nh t?i l?p](KHOA_TUAN9_TUAN10_TICH_HOP.md). Kh?ng ??i tr?ng th?i AC.
