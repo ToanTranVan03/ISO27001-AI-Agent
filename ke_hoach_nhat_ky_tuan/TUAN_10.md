@@ -61,3 +61,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 ## Đồng bộ GitHub
 
 - **14/12 · main** — [10 commit kỹ thuật và tài liệu](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/c41a01e...543e2b6) về AC11, kiểm định, demo và đối chứng ReAct. [CI tại 543e2b6 đạt cả 3 job](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49309393035).
+
+## 18/12 ? T?ch h?p ch?n l?c ??ng g?p c?a Khoa
+
+Gi? ba commit ?? ki?m. B? sung ??c SARIF A.8.28 theo h?p ??ng ngu?n main, gi? ph?t hi?n high/critical v? vi?n d?n t?p g?c. 6 ca m?i v? 121 b?i li?n quan ??t; to?n b? Python tr??c s?a vi?n d?n ??t 2008, b? qua 8 PostgreSQL. JavaScript/lint/build v? Ruff/mypy ??t. Demo 8002 kh?i ??ng ???c. [Ph?m vi v? ph?n ch?a ki?m](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md). Ch?a thay checklist ho?c k?t qu? nghi?n c?u.
