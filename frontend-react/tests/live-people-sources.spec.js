@@ -12,6 +12,9 @@ test('domain controls read raw source files through the real application',async(
  const controls=(technical?Array.from({length:34},(_,i)=>'A.8.'+(i+1)).filter(c=>c!=='A.8.13'):physical?Array.from({length:14},(_,i)=>'A.7.'+(i+1)).filter(c=>c!=='A.7.2'):['A.6.1','A.6.2','A.6.4','A.6.5','A.6.6','A.6.7','A.6.8']).filter(c=>!selected||selected.includes(c));
  const protocol=technical?'technical-source-join-v1':physical?'physical-inspection-source-join-v1':'people-source-join-v1',fixture=technical?'scripts.technical_source_fixtures':physical?'scripts.physical_source_fixtures':'scripts.people_source_fixtures',proofFile=technical?'technical-source-proof.json':physical?'physical-source-proof.json':'people-source-proof.json';
  const cases=[['complete','Compliant'],['bad','Partially Compliant'],['missing','Insufficient Evidence']];
+ if(process.env.ISO_DEVELOPMENT_EXPORT_TRIAL==='1'){
+  for(const name of (process.env.ISO_DEVELOPMENT_EXTRA_CASES||'').split(',').filter(Boolean))cases.push([name,'Insufficient Evidence']);
+ }
  const expectedFor=(cid,name,base)=>process.env.ISO_HR_BUSINESS_TRIAL==='1'&&cid==='A.6.5'&&name==='bad'?'Insufficient Evidence':base;
  await writeFile(join(out,'domain-locked-expected.json'),JSON.stringify({controls,cases_by_control:Object.fromEntries(controls.map(cid=>[cid,cases.map(([name,base])=>[name,expectedFor(cid,name,base)])])),synthetic:true,scope:'Design expectations, not supplied to model'}));
  await page.goto('/');await page.getByLabel('Tên đăng nhập',{exact:true}).fill(process.env.INITIAL_ADMIN_USERNAME);
@@ -23,7 +26,7 @@ test('domain controls read raw source files through the real application',async(
   const expected=expectedFor(cid,name,baseExpected);
   const created=await request.post('/api/clients',{headers,data:{name:'DỮ LIỆU THỬ · '+cid+' '+index,sector:'Lab',contact:'Synthetic test role',data_classification:'synthetic_development',campaign:{name:'Domain sources '+ci+' '+index,isms_scope:'Synthetic source records; not production or real physical/VM execution'}}});expect(created.status()).toBe(201);
   const aid=(await created.json()).campaign.assessment_id,folder=join(out,cid+'-'+name);
-  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',process.env.ISO_HR_BUSINESS_TRIAL==='1'?'scripts.people_business_fixtures':process.env.ISO_NEW_DOMAIN_TRIAL==='1'?'scripts.new_domain_source_fixtures':fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
+  execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m',process.env.ISO_DEVELOPMENT_EXPORT_TRIAL==='1'?'scripts.development_export_fixtures':process.env.ISO_HR_BUSINESS_TRIAL==='1'?'scripts.people_business_fixtures':process.env.ISO_NEW_DOMAIN_TRIAL==='1'?'scripts.new_domain_source_fixtures':fixture,'--control',cid,'--assessment',aid,'--output',folder,'--case',name,'--seed',String(870+ci)],{cwd:'..'});
   await page.goto(`/?people=${aid}#view=scope56&assessment=${aid}&control=${cid}`);
   for(const file of await readdir(folder)){
    await page.getByLabel('Xuất xứ / đơn vị cung cấp').fill(technical?'DỮ LIỆU THỬ · configuration export JSON/XLSX/DOCX, not an actual VM or technical probe':physical?'DỮ LIỆU THỬ · inspection XLSX/CSV/DOCX, not an on-site physical inspection':'DỮ LIỆU THỬ · raw HR CSV/DOCX, not real signatures or employee acts');
@@ -41,6 +44,12 @@ test('domain controls read raw source files through the real application',async(
    execFileSync(process.env.ISO_PYTHON_EXE,['-X','utf8','-m','scripts.check_training_exports',reportPath],{cwd:'..'});
   }
   await page.reload();await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();await expect(page.getByRole('button',{name:'Tải báo cáo lượt JSON',exact:true})).toBeVisible();
+  if(process.env.ISO_DEVELOPMENT_EXPORT_TRIAL==='1'){
+   await page.screenshot({path:join(out,'development-'+cid+'-'+name+'.png')});
+   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Tải báo cáo lượt JSON',exact:true}).click()]);
+   const saved=JSON.parse(await (await import('node:fs/promises')).readFile(await download.path(),'utf8'));
+   expect(saved.job_id).toBe(job.job_id);expect(saved.conclusion).toBe(report.conclusion);
+  }
   const mapped=report.control_record_report?.protocol===protocol;
   results.push({control_id:cid,assessment_id:aid,job_id:job.job_id,evaluation_id:report.evaluation_id,evidence_ids:report.evidence_ids,
    case:name,expected,actual:report.conclusion,mapped,matched:mapped&&report.conclusion===expected,execution_mode:report.execution_mode,route:`/#view=scope56&assessment=${aid}&control=${cid}&job=${job.job_id}`});

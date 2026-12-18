@@ -18,9 +18,10 @@ def get(data,path):
     trace=_FIELD_TRACE.get()
     if trace is not None and id(original) in trace['index']:
         eid,prefix=trace['index'][id(original)];pointer=prefix+'/'+path.replace('.','/')
-        if path.startswith('sast.') and 'sarif' in original:
-            pointer=prefix+'/sarif'
-            raw=json.dumps(original['sarif'],ensure_ascii=False,sort_keys=True)
+        export_key=next((key for field,key in [('sast.','sarif'),('change.','git_history'),('pipeline.','github_actions')] if path.startswith(field) and key in original),None)
+        if export_key:
+            pointer=prefix+'/'+export_key
+            raw=json.dumps(original[export_key],ensure_ascii=False,sort_keys=True)
             trace['used'][(eid,pointer)]=dict(evidence_id=eid,json_pointer=pointer,value_preview=raw[:160],value_sha256=sha256(raw.encode()).hexdigest(),value_characters=len(raw),derived_field=path)
             return data
         raw=json.dumps(data,ensure_ascii=False,sort_keys=True)
@@ -306,6 +307,11 @@ def evaluate(cid: str,sources: list[dict],assessment_id: str) -> dict | None:
                 matching=[(i,r) for i,r in enumerate(exports) if r.get('asset_id')==aid]
                 if len(matching)!=1:raise ValueError('Thiếu/trùng export đúng tài sản')
                 index,observed=matching[0]
+                for target,export_key,field in [('A.8.32','git_history','change'),('A.8.25','github_actions','pipeline')]:
+                    if cid==target and export_key in observed:
+                        from evidence_collectors.development_exports import git_change,actions_pipeline
+                        if field in observed:raise ValueError('Nguồn xuất và kết quả tổng hợp cùng tồn tại; cần rà mâu thuẫn')
+                        observed={**observed,field:(git_change if field=='change' else actions_pipeline)(observed)}
                 if cid=='A.8.28' and 'sarif' in observed:
                     from evidence_collectors.sarif_reader import read_sarif
                     if 'sast' in observed:

@@ -18,7 +18,9 @@ def read_sarif(document: dict, asset_id: str) -> dict:
         raise ValueError('SARIF không có lượt quét')
     issues = []
     for index, run in enumerate(runs):
-        if not isinstance(run, dict) or not run.get('tool', {}).get('driver', {}).get('name'):
+        tool=run.get('tool') if isinstance(run,dict) else None
+        driver=tool.get('driver') if isinstance(tool,dict) else None
+        if not isinstance(driver,dict) or not driver.get('name'):
             raise ValueError('SARIF thiếu định danh công cụ')
         invocations = run.get('invocations')
         if not isinstance(invocations, list) or not invocations or any(
@@ -33,6 +35,7 @@ def read_sarif(document: dict, asset_id: str) -> dict:
             if not isinstance(result, dict):
                 raise ValueError('Kết quả SARIF sai định dạng')
             properties = result.get('properties') or {}
+            if not isinstance(properties,dict):raise ValueError('Thuộc tính SARIF sai cấu trúc')
             severity = properties.get('severity')
             score = properties.get('security-severity')
             if score is not None:

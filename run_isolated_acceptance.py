@@ -989,6 +989,11 @@ def main():
     report['passed']=report['passed'] and (report['database_dropped'] or keep) and report['main_table_counts_unchanged']
     if args.artifact_dir:
         args.artifact_dir.mkdir(parents=True, exist_ok=False)
+        if os.environ.get('ISO_DEVELOPMENT_EXPORT_TRIAL')=='1':
+            import shutil
+            for pattern in ('A.8.*-report.json','A.8.*-report.pdf','A.8.*-report.xlsx','development-*.png','technical-source-proof.json'):
+                for file in directory.glob(pattern):
+                    if file.is_file():shutil.copy2(file,args.artifact_dir/file.name)
         for filename in ('backend.log', 'browser.log', 'retry-browser.log', 'handover.json', 'clean-demo.json',
                          'record-matrix-56.json','training-source-proof.json','record-matrix-soa.json','record-matrix-ollama.jsonl','A.6.2-matrix-report.json','A.7.2-matrix-report.json','A.8.28-matrix-report.json',
                          'collection-steps.png','collection-steps.txt','a88-defense-proof.json','a88-ollama.jsonl',
