@@ -29,8 +29,8 @@ def collect(tool,assessment,control,timeout):
     def get(path):
         remaining=deadline-time.monotonic()
         if remaining<=0:raise TimeoutError('GitHub hết ngân sách thời gian')
-        response=requests.get(root+path,headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
-                              timeout=min(remaining,6),allow_redirects=False)
+        from evidence_collectors.github_http import get as cached_get
+        response=cached_get(root+path,STORAGE_ROOT,assessment,deadline)
         if response.status_code in (403,429):raise ValueError('GITHUB_RATE_OR_ACCESS_LIMIT')
         if response.status_code!=200:raise ValueError('GITHUB_HTTP_'+str(response.status_code))
         if len(response.content)>1500000:raise ValueError('GITHUB_RESPONSE_TOO_LARGE')
@@ -55,7 +55,7 @@ def collect(tool,assessment,control,timeout):
             summary=[{k:r.get(k) for k in ('id','name','status','conclusion','started_at','completed_at','html_url')} for r in data['jobs'][:10]]
         responses.append(dict(url=root+path,status=200,sha256=sha256(response.content).hexdigest(),
                               original_artifact=str(original.relative_to(STORAGE_ROOT)),artifact_root='work/github-reads',
-                              retrieved_at=datetime.now(timezone.utc).isoformat(),pagination_remaining=bool(response.headers.get('Link')),data=summary))
+                              cache_status=response.cache_status,retrieved_at=datetime.fromtimestamp(response.retrieved_at,timezone.utc).isoformat(),pagination_remaining=bool(response.headers.get('Link')),data=summary))
         return data
     if tool==TOOLS[0]:
         commit=get('/commits/'+revision)
@@ -81,7 +81,7 @@ def collect(tool,assessment,control,timeout):
     payload=dict(protocol='github-readonly-research-v1',repository=REPOSITORY,revision=revision,
         assessment_id=str(assessment),control_id=control,tool=tool,responses=responses,
         scope='Bounded snapshot: five commits, files of pinned commit, up to ten associated PRs; reviews of first PR; up to five workflow runs and jobs of first run. Not complete history, deployment approval, SAST report or ISO compliance.',
-        observed_at=datetime.now(timezone.utc).isoformat(),professional_confirmation=False)
+        observed_at=max(r['retrieved_at'] for r in responses),professional_confirmation=False)
     content=json.dumps(payload,ensure_ascii=False,sort_keys=True);digest=sha256(content.encode()).hexdigest()
     return dict(evidence_id='GITHUB-'+digest[:24],sha256_hash=digest,evidence_type='READONLY_GITHUB',
                 source=root+'/commits/'+revision,content=content)

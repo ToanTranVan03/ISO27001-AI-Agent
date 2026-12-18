@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
 test('authorized repository snapshots through Qwen and the application',async({page,request})=>{
@@ -29,9 +30,25 @@ test('authorized repository snapshots through Qwen and the application',async({p
   await page.screenshot({path:join(out,'github-'+cid+'.png')});
   const events=report.audit_trail.filter(e=>e.startsWith('REACT OBSERVE ')).map(e=>JSON.parse(e.slice(14)));
   const reads=events.filter(e=>e.tool.startsWith('read_github_'));
-  proof.push({control_id:cid,job_id:job.job_id,conclusion:report.conclusion,github_reads:reads.map(e=>({tool:e.tool,status:e.status,evidence_ids:e.evidence_ids})),source:'Qwen real; repository self-assessment, no expert labels'});
+  const sources=reads.flatMap(e=>e.sources||[]).filter(s=>s.evidence_type==='READONLY_GITHUB');
+  let downloaded=false;
+  if(sources.length){
+   const source=sources[0];const pending=page.waitForEvent('download');
+   await page.getByRole('button',{name:'Tải snapshot GitHub '+source.evidence_id,exact:true}).click();
+   const file=await pending;const path=join(out,'github-'+cid+'-snapshot.json');await file.saveAs(path);
+   const bytes=await readFile(path);expect(createHash('sha256').update(bytes).digest('hex')).toBe(source.sha256_hash);
+   expect(JSON.parse(bytes.toString()).revision).toBe(process.env.ISO_GITHUB_COMMIT);downloaded=true;
+   const unauthorized=await request.get('/api/jobs/'+job.job_id+'/report');expect([401,403]).toContain(unauthorized.status());
+  }
+  proof.push({control_id:cid,job_id:job.job_id,conclusion:report.conclusion,started_at:report.started_at,finished_at:report.finished_at,snapshot_download_hash_checked:downloaded,github_reads:reads.map(e=>({tool:e.tool,status:e.status,evidence_ids:e.evidence_ids})),source:'Qwen real; repository self-assessment, no expert labels'});
   await writeFile(join(out,'github-proof.json'),JSON.stringify(proof,null,2));
   expect(report.conclusion).toBe('Insufficient Evidence');
+  // Fault injection only in the browser's read response; PostgreSQL remains untouched.
+  await page.route('**/api/jobs/'+job.job_id+'/report',route=>route.fulfill({json:{...report,audit_trail:['REACT OBSERVE '+JSON.stringify({tool:'read_github_actions',sources:[{evidence_type:'READONLY_GITHUB',content:'{"protocol":"github-readonly-research-v1"}'}]})]}}));
+  await page.reload();await page.getByRole('button',{name:'Mở báo cáo lượt này',exact:true}).click();
+  await expect(page.getByText('Có snapshot thiếu hoặc sai cấu trúc; xem trace gốc để rà soát.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Tải snapshot GitHub /})).toHaveCount(0);
+  await page.unroute('**/api/jobs/'+job.job_id+'/report');
  }
  await writeFile(join(out,'github-proof.json'),JSON.stringify(proof,null,2));
 });

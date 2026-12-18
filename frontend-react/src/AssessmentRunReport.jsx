@@ -155,21 +155,35 @@ function CriterionReport({report}) {
 }
 
 function GithubSnapshots({trail}) {
-  const snapshots=[];
+  const snapshots=[];let invalid=0;
+  const [downloadError,setDownloadError]=useState('');
   for(const event of trail||[]){
     if(typeof event!=='string'||!event.startsWith('REACT OBSERVE '))continue;
     try{for(const source of JSON.parse(event.slice(14)).sources||[]){
+      if(source.evidence_type!=='READONLY_GITHUB')continue;
       const data=JSON.parse(source.content);
-      if(data.protocol==='github-readonly-research-v1')snapshots.push({source,data});
-    }}catch{/* Historical or incomplete trace remains visible as JSON. */}
+      if(data.protocol==='github-readonly-research-v1'){
+        if(!/^[a-f0-9]{40}$/.test(data.revision||'')||!Array.isArray(data.responses)||
+           !/^[a-f0-9]{64}$/.test(source.sha256_hash||'')||
+           data.responses.some(r=>!r||typeof r.url!=='string'||!/^[a-f0-9]{64}$/.test(r.sha256||''))){invalid++;continue;}
+        snapshots.push({source,data});
+      }
+      else invalid++;
+    }}catch{if(event.includes('READONLY_GITHUB'))invalid++;}
   }
-  if(!snapshots.length)return null;
-  const download=source=>{
+  if(!snapshots.length&&!invalid)return null;
+  const download=async source=>{
+    const bytes=new TextEncoder().encode(source.content);
+    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(digest!==source.sha256_hash){setDownloadError('Snapshot không khớp SHA-256; mở trace gốc và yêu cầu rà soát.');return;}
+    setDownloadError('');
     const url=URL.createObjectURL(new Blob([source.content],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download=source.evidence_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   return <section aria-label="Snapshot GitHub chỉ đọc" className="space-y-2 rounded border p-2">
     <h4>Snapshot GitHub · nguồn nghiên cứu tự đánh giá</h4>
+    {invalid>0&&<p role="alert">Có snapshot thiếu hoặc sai cấu trúc; xem trace gốc để rà soát.</p>}
+    {downloadError&&<p role="alert">{downloadError}</p>}
     <p>Commit, review và CI cần được đối chiếu chính sách. Chưa xác nhận phê duyệt triển khai hoặc tuân thủ ISO.</p>
     {snapshots.map(({source,data})=><div key={source.evidence_id} className="break-all text-xs">
       <p>{data.repository} · {data.revision} · {data.observed_at}</p>
