@@ -86,6 +86,8 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 | Khắc phục và nguồn | Sáu chu trình thử; A.6.3/A.7.2 đóng hành động, ba ca A.6.5/A.8.28/A.8.32 còn thiếu căn cứ phiên bản. Sửa A.8.13 mất tên tệp khi khử trùng cùng bytes, chạy lại khôi phục và đóng riêng hành động lab. A.8.8 cập nhật Linux 1.0.0 → 1.1.0, đo lại và giữ REWORK. |
 | Lỗi và hồi quy | Bổ sung lựa chọn dữ liệu mô phỏng; sửa chỉ mục nhóm 0 nguồn, giữ liên kết tệp cùng hash khác tên và phân biệt hết công cụ với hết ngân sách. **2.082 Python đạt**, PostgreSQL riêng **8/8**, JavaScript **46/46**, lint/build/Ruff/mypy và toàn vẹn bàn giao đạt. Giữ lỗi đầu; một bài CI cần đồng bộ hợp đồng chỉ mục mới, đã sửa riêng. |
 | Bàn giao | Có HTML, Excel 56 dòng, PDF mẫu, ảnh và video nghiệm thu **7:48,20** chưa có voice; 896 tệp nguồn còn khớp hash. Phỏng vấn/đào tạo và OCR qua Edge/DB thử đạt. Giữ video bảo vệ cũ; không nâng chuyên gia hoặc AC. |
+| [Chốt phần bị gián đoạn](../docs/ABC_BAN_GIAO_CUOI_1220.md) | Xác nhận CI `4f6a1ca` đạt. Rà 56 báo cáo: Qwen chọn công cụ 56/56, luật phân loại 56/56, không coi là độ đúng thực tế 100%. Sửa ba viện dẫn SARIF vào cây dẫn xuất; 133 hồi quy đạt, phát lại cùng nguồn không đổi nhãn. |
+| Video và phụ đề | Phát/reload trên Edge, kiểm đầu–giữa–cuối và 25 khung; hash video không đổi. Thêm lời dự kiến và **39 đoạn SRT/VTT**. Ghi rõ clip chưa chứa đủ phỏng vấn, OCR và cập nhật Linux; không tạo voice hoặc số đo diễn tập. |
 
 **Giữ nguyên:** 11/15 PASS; AC06 chuyên gia 0/27, A.8.8 chuyên gia 0/2.
 Container PostgreSQL thử tự dọn; giữ các dịch vụ có sẵn và hồ sơ zlib1g CLOSED.

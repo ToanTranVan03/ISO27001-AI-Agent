@@ -1,6 +1,7 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
 [Nghiệm thu ABC 20/12: 150 nhân viên, 56 đường đánh giá và giới hạn](docs/ABC_NGHIEM_THU_NGHIEP_VU_1220.md). Dữ liệu mô phỏng; không thay checklist hoặc hồ sơ vận hành.
+[Bản chốt ABC: phân tích 56/56, viện dẫn SARIF và lời video](docs/ABC_BAN_GIAO_CUOI_1220.md).
 
 **Cập nhật 13/12, 17:46:** [hành động kế nhiệm zlib1g đã CLOSED](docs/ZLIB1G_CLOSED_1213.md), chỉ một gói Debian lab; không đóng toàn A.8.8, không thay nhãn chuyên gia hoặc checklist **11/15 PASS**. [Phần code và đầu vào còn thiếu của AC11](docs/AC11_LO_TRINH_SAU_ZLIB_1213.md).
 
