@@ -789,6 +789,8 @@ def main():
                 if args.clean_demo:specs=['tests/live-clean-demo.spec.js']
                 if args.clean_demo and env.get('ISO_REMEDIATION_REVISIONS')=='1':specs=['tests/live-remediation-revisions.spec.js']
                 if args.record_matrix:specs=['tests/live-control-matrix.spec.js']
+                if args.record_matrix and env.get('ISO_ABC_ACCEPTANCE_TRIAL')=='1':
+                    specs=['tests/live-abc-acceptance.spec.js']
                 if args.record_matrix and env.get('ISO_GITHUB_READ_TRIAL')=='1':specs=['tests/live-github-reads.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_SOURCE_TRIAL')=='1':specs=['tests/live-training-sources.spec.js']
                 if args.record_matrix and env.get('ISO_REAL_CONTROL_BATCH')=='1':specs=['tests/live-control-batch.spec.js']
@@ -830,7 +832,7 @@ def main():
                     (directory/'action-benchmark.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
                     report.update(benchmark_exit_code=result.returncode, benchmark_result=str(benchmark/'report.json'))
                 else:
-                    browser_timeout=1800 if args.record_matrix or args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
+                    browser_timeout=5400 if env.get('ISO_ABC_ACCEPTANCE_TRIAL')=='1' else 1800 if args.record_matrix or args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
                     with (directory/'browser.log').open('w',encoding='utf-8') as browser_log:
                         result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
                             cwd=ROOT/'frontend-react',env=env,stdout=browser_log,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=browser_timeout)

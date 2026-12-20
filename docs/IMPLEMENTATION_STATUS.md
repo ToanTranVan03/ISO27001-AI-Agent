@@ -947,3 +947,18 @@ không mô phỏng mất điện vật lý hoặc bảo đảm tuyệt đối ph
 Không gọi model, không dùng DB vận hành, không sửa zlib1g, AC11 hoặc benchmark.
 Checklist giữ **11/15 PASS**, AC06 **0/27**, A.8.8 **0/2** chuyên gia; bước tiếp
 theo vẫn là người có chuyên môn tự chấm và điều phối xác nhận độc lập đúng căn cứ.
+
+## 20/12 — ABC: phân loại dữ liệu khi tạo khách hàng
+
+Đã tái hiện P1 trên Edge/DB cô lập: backend hỗ trợ `synthetic_development` nhưng
+biểu mẫu tạo khách hàng không có lựa chọn phân loại. Bổ sung lựa chọn tiếng Việt,
+giữ mặc định hồ sơ do doanh nghiệp cung cấp và không đổi dữ liệu khách hàng cũ.
+Đã sửa nhãn truy cập của trường mới sau lượt kiểm đầu chưa tìm được tên chính xác.
+
+Đường kiểm: `ISO_ABC_ACCEPTANCE_TRIAL=1` chọn bài
+`frontend-react/tests/live-abc-acceptance.spec.js` trong runner DB dùng một lần.
+Đăng nhập trước khi ghi video để không ghi mật khẩu; tạo khách hàng/đợt qua UI,
+kiểm API phân loại đúng, reload giữ đợt. Lượt trước sửa và sau sửa giữ riêng tại
+`work/ABC_Acceptance/07_Ket_qua_truoc_sau/onboarding-*`.
+Đây mới là nghiệm thu tạo khách hàng; chưa phải đánh giá đủ 56 control hoặc chấm
+chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên.
