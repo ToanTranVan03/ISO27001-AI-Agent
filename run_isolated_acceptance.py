@@ -671,6 +671,12 @@ def main():
                 ROOT/'scripts/training_source_fixtures.py',ROOT/'scripts/check_training_exports.py',
                 ROOT/'frontend-react/src/AssessmentRunReport.jsx',ROOT/'frontend-react/tests/live-training-sources.spec.js',
                 ROOT/'frontend-react/tests/training-source-repair.js',ROOT/'backend/remediation.py',ROOT/'backend/remediation_api.py']}}
+        if os.getenv('ISO_ABC_ACCEPTANCE_TRIAL')=='1':
+            report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
+                ROOT/'scripts/abc_acceptance_fixtures.py', ROOT/'scripts/check_abc_exports.py',
+                ROOT/'agent_core/react_collection.py', ROOT/'frontend-react/tests/live-abc-acceptance.spec.js',
+                ROOT/'frontend-react/tests/support/abc-business-flow.js',
+                ROOT/'frontend-react/tests/support/abc-remediation-flow.js']})
         if os.getenv('ISO_REAL_CONTROL_BATCH')=='1':
             report['code_state']['sha256'].update({str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in [
                 ROOT/'scripts/run_control_batch.py',ROOT/'scripts/control_batch_snapshot.py',ROOT/'frontend-react/tests/live-control-batch.spec.js']})

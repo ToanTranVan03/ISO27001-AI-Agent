@@ -1,5 +1,7 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
+[Nghiệm thu ABC 20/12: 150 nhân viên, 56 đường đánh giá và giới hạn](docs/ABC_NGHIEM_THU_NGHIEP_VU_1220.md). Dữ liệu mô phỏng; không thay checklist hoặc hồ sơ vận hành.
+
 **Cập nhật 13/12, 17:46:** [hành động kế nhiệm zlib1g đã CLOSED](docs/ZLIB1G_CLOSED_1213.md), chỉ một gói Debian lab; không đóng toàn A.8.8, không thay nhãn chuyên gia hoặc checklist **11/15 PASS**. [Phần code và đầu vào còn thiếu của AC11](docs/AC11_LO_TRINH_SAU_ZLIB_1213.md).
 
 **AC11 trước VM (14/12):** đã nối PowerShell Direct cho Hyper-V, mặc định tắt. Kiểm giao thức bằng phản hồi thử và kiểm 12 ca bất thường trên Edge qua WindowsPort giả. Chưa thực thi trên Windows guest. [Kết quả và lệnh chạy lại](docs/AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn/biểu mẫu lab](docs/AC11_HUONG_DAN_QUAN_LY_LAB.md). AC11 vẫn BLOCKED.

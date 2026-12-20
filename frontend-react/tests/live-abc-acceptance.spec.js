@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {runABCBusinessFlow} from './support/abc-business-flow.js';
 
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||undefined});
 
@@ -57,5 +58,7 @@ test('ABC synthetic enterprise onboarding and evidence lifecycle',async({page,br
    assessment_id:aid,created_through_ui:true,synthetic:true,classification:'synthetic_development'}));
   await writeFile(join(out,'record-matrix-56.json'),JSON.stringify({assessment_id:aid,
    exercised_controls:0,results:[],scope:'Onboarding only; controls not yet evaluated'}));
+  if(['full','remediation'].includes(process.env.ISO_ABC_ACCEPTANCE_PHASE))
+   await runABCBusinessFlow({page:ui,request,client,headers,out});
  }finally{await context.close();}
 });
