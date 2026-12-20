@@ -8,6 +8,7 @@ from agent_core.training_sources import table,instant
 
 CONTROLS=tuple('A.8.'+str(i) for i in range(1,35) if i!=13)
 _FIELD_TRACE=ContextVar('technical_field_trace',default=None)
+DERIVED_EXPORTS = {'sast': 'sarif', 'change': 'git_history', 'pipeline': 'github_actions'}
 
 
 def get(data,path):
@@ -18,7 +19,7 @@ def get(data,path):
     trace=_FIELD_TRACE.get()
     if trace is not None and id(original) in trace['index']:
         eid,prefix=trace['index'][id(original)];pointer=prefix+'/'+path.replace('.','/')
-        export_key=next((key for field,key in [('sast.','sarif'),('change.','git_history'),('pipeline.','github_actions')] if path.startswith(field) and key in original),None)
+        export_key=next((key for field,key in DERIVED_EXPORTS.items() if path.startswith(field+'.') and key in original),None)
         if export_key:
             pointer=prefix+'/'+export_key
             raw=json.dumps(original[export_key],ensure_ascii=False,sort_keys=True)
@@ -33,7 +34,12 @@ def field_index(value,eid,pointer='',result=None):
     result={} if result is None else result
     if isinstance(value,(dict,list)):
         result[id(value)]=(eid,pointer)
-        for key,child in value.items() if isinstance(value,dict) else enumerate(value):field_index(child,eid,pointer+'/'+str(key).replace('~','~0').replace('/','~1'),result)
+        for key,child in value.items() if isinstance(value,dict) else enumerate(value):
+            # These child objects are derived, not paths in the submitted JSON.
+            # get() on the parent records the original export plus derived_field.
+            if isinstance(value,dict) and key in DERIVED_EXPORTS and DERIVED_EXPORTS[key] in value:
+                continue
+            field_index(child,eid,pointer+'/'+str(key).replace('~','~0').replace('/','~1'),result)
     return result
 
 

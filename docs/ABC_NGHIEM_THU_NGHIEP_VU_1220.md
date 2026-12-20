@@ -48,6 +48,16 @@ $env:ISO_PLAYWRIGHT_CHANNEL = 'msedge'
 
 ## Giới hạn chưa đóng
 
+### Rà tiếp sau `4f6a1ca`
+
+CI `4f6a1ca` đã đạt Ubuntu, Windows và integration: [lượt 50634911454](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/50634911454).
+
+Kiểm lại dữ liệu lưu cho thấy **56/56 control có phản hồi Qwen thật để chọn công cụ**, **56/56 dùng reader/rule engine để phân loại**, **0/56 chỉ kiểm cấu trúc** và **0/56 dùng Qwen làm bộ phân loại cuối** trong bộ ABC này. Đây là các chiều không loại trừ nhau. Cả 56 control đã qua đường nộp nguồn/chạy/mở JSON/reload trên Edge; cả 56 vẫn cần thẩm định đúng thẩm quyền khi áp dụng thật.
+
+Rà viện dẫn phát hiện ba JSON Pointer A.8.28 trỏ vào `sast.issues` đã chuẩn hóa, không có trong SARIF gốc. Đã tái hiện bằng hồi quy, sửa việc đánh chỉ mục cây dữ liệu dẫn xuất; viện dẫn dùng export gốc kèm trường dẫn xuất, không tạo đường dẫn giả. Phát lại luật trên chính bytes đã lưu: sáu trường JSON hợp lệ, không còn đường dẫn sai, kết luận vẫn Partially Compliant. Đây không phải lượt Qwen mới; báo cáo cũ và nhãn 56/56 giữ nguyên. Minh chứng: `work/ABC_Acceptance/07_Ket_qua_truoc_sau/a828-citation-replay.json`. Hồi quy A.8.25/A.8.28/A.8.32, SARIF và bộ luật công nghệ: **133/133 đạt**.
+
+Kiểm hash/đường dẫn chỉ xác nhận truy vết dữ liệu, không thay chuyên gia xác nhận lý do đánh giá. Nhật ký Ollama lưu hash yêu cầu và phản hồi, không lưu toàn văn yêu cầu; chưa thể chứng minh tuyệt đối không rò đáp án trong mọi prompt. Mã kiểm thử giữ đáp án ở tệp kề thư mục nguồn và chỉ so sau khi nhận báo cáo; không tải đáp án vào hồ sơ Agent.
+
 - Ba nhóm nguồn A.6.5/A.8.28/A.8.32 sau bổ sung còn nhiều phiên bản chính sách/nguồn không nối được chuỗi hiện hành; hệ thống giữ thiếu bằng chứng, chưa chọn phiên bản thay người thẩm định. Chưa nghiệm thu cơ chế tự chọn chuỗi thay thế cho các nhóm này.
 - Không kiểm mọi tổ hợp nút × vai trò; một phần nghiệp vụ thử được gọi qua API, không phải mọi vai trò đều đăng nhập và bấm toàn bộ trên web.
 - Không có nguồn doanh nghiệp thật hoặc kết luận chuyên gia mới. Checklist giữ **11/15 PASS**; AC06 **0/27**, A.8.8 **0/2**; AC03/AC11 tiếp tục thiếu điều kiện tương ứng.
