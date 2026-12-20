@@ -2,7 +2,7 @@
 
 - **Thời gian:** 14–20/12/2026 (thứ Hai–Chủ nhật).
 - **Trạng thái:** đang thực hiện. Checklist giữ 11/15 PASS.
-- **Cập nhật:** 18/12/2026, giờ Việt Nam.
+- **Cập nhật:** 20/12/2026, giờ Việt Nam.
 - **Mốc chuyển tiếp:** main `7579d32`, CI đạt; checklist **11/15 PASS (73,3%)**. AC06 chuyên gia **0/27**, A.8.8 **0/2**, tỷ lệ đồng ý để trống. Zlib1g đã CLOSED riêng; A.8.8 vẫn REWORK. [Tổng kết tuần 9](TUAN_09.md).
 
 ## Kế hoạch và việc chuyển tiếp
@@ -74,7 +74,21 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 
 **Trạng thái:** Checklist **11/15 PASS**; chuyên gia AC06 **0/27**, A.8.8 **0/2**. AC03/AC11 và hồ sơ vận hành còn chờ điều kiện tương ứng. Tiếp tục hoãn diễn tập bấm giờ; đề xuất đóng băng chức năng để chuẩn bị bảo vệ.
 
+## Chủ Nhật · 20/12 — Hỗ trợ chấm mù và bàn giao
+
+| Công việc | Kết quả |
+| --- | --- |
+| [CLI chấm mù](../docs/HUONG_DAN_CLI_CHAM_MU.md) | Tích hợp chọn lọc từ KhoaTuan10 `3b40564`. Người thật nhập 27 ý AC06 hoặc 2 tiêu chí A.8.8; kiểm ZIP/manifest/rubric, lưu từng ý, xem/sửa trước chốt, tiếp tục đúng người và không ghi đè CSV. Giữ Excel làm phương án thay thế. |
+| Kiểm thử | **2.066 Python đạt**, 8 PostgreSQL bỏ qua ở lệnh mặc định; DB cô lập riêng **8/8**, nhóm CLI **27/27**. Ruff/mypy đạt. Không sửa frontend, không chạy lại benchmark hoặc gọi model. |
+| Tiếp nhận phiếu thử | AC06 nhận **27/27**, nhập lại thêm **0**; A.8.8 nhận **2/2**, cố ý đồng ý **1/2**. Xuất JSON/HTML truy nguồn; hai ZIP không đổi hash. Phiếu thử/nháp giữ ngoài Git, không cộng vào nhãn chuyên gia. |
+| [Báo cáo đóng góp của Khoa](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md) | Sửa các đoạn mất dấu, phân biệt lịch sử và kết quả hiện tại; ghi đúng phần đã lấy, đã cải tiến và phần hoãn. Không đổi số liệu nghiên cứu. |
+
+**Giữ nguyên:** 11/15 PASS; AC06 chuyên gia 0/27, A.8.8 chuyên gia 0/2.
+Container PostgreSQL thử tự dọn; giữ các dịch vụ có sẵn và hồ sơ zlib1g CLOSED.
+Tiếp tục hoãn diễn tập; kiểm thoát tiến trình không thay nghiệm thu mất điện vật lý.
+
 ## Đồng bộ GitHub
 
 - **14/12 · main:** [10 commit](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/c41a01e...543e2b6) về AC11, demo và đối chứng ReAct; [CI đạt 3 job](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/49309393035).
 - **18/12 · main:** Đồng bộ chọn lọc đóng góp của Khoa, SARIF/Git/CI, nghiệm thu GitHub và tài liệu; [các thay đổi đến 5494ad7](https://github.com/ToanTranVan03/ISO27001-AI-Agent/compare/543e2b6...5494ad7), [CI tại 5494ad7 đạt Ubuntu, Windows và integration](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/50315191945). Bổ sung nhật ký trong cùng ngày; phiếu, log thô và dữ liệu riêng giữ ngoài Git.
+- **20/12 · main:** Đồng bộ CLI chấm mù, hướng dẫn và báo cáo đóng góp của Khoa; [commit CLI 265460e](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/265460e), [CI đạt Ubuntu, Windows và integration](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/50627029398). Phiếu và dữ liệu thử không đưa lên Git.

@@ -1,79 +1,111 @@
-# ??i chi?u v? t?ch h?p ??ng g?p c?a L? ??ng Khoa
+# Đối chiếu và tích hợp đóng góp của Lê Đăng Khoa
 
-Ng?y 18/12/2026. N?n main b28d01b, KhoaTuan9 42aad77, KhoaTuan10 6dcf9da. Gi? ba commit f34f034, 81aadb4, 7be495c.
+Cập nhật 20/12/2026. Tài liệu này ghi riêng kết quả lịch sử và phần bổ sung hiện tại;
+không dùng số bài kiểm thử làm tỷ lệ đúng ISO hoặc thay nhãn chuyên gia.
 
-| Ch?c n?ng v? ngu?n | Main v? quy?t ??nh | Ki?m ch?ng |
-| --- | --- | --- |
-| KhoaTuan9 backend/batch_work.py, teamwork.py | A. L?u ngu?n v? hash khi claim, s? ki?n h? th?ng khi gi?n ?o?n | 8 b?i theo l?; Edge retry DB ri?ng ?? ??t ? l??t tr??c |
-| KhoaTuan9 remediation_detail_helpers.py, remediation_document_export.py | A. Gh?p v?o assessment_export.py theo ??ng l??t, gi? xu?t t?ng ??i t??ng tr?n main | 78 b?i ma tr?n v? xu?t PDF/Excel ? l??t tr??c |
-| KhoaTuan10 runtime_config.py | A. Gi? m?c ??nh t?ng b??c, c?u h?nh chung t?i thi?u 16384, lo?i NaN/inf, gi? 3/35 | 3 b?i v? Edge Qwen A.6.1 ? l??t tr??c |
-| KhoaTuan9 domain_readers.py SARIF | C ? t?ch h?p c? s?a trong sarif_reader.py, technical_sources.py | 6 ca m?i; 121 b?i li?n quan ??t. JSON ngu?n n?p c? records, m?i b?n ghi g?n asset_id/system_id/period/observed_at/collection_status v? sarif |
-| Git protection, CI/CD readers | D. Main technical_sources.py ?? c? A.8.4, A.8.25, A.8.29, A.8.32; c?n ch?nh s?ch v? ngu?n g?n hash | Kh?ng suy CI th?nh c?ng th?nh ??t ISO. Ch?a b? sung adapter Git history th? |
-| Structured export collectors | D. Main c? ngu?n k? thu?t, nh?n s?, v?t l?, OCR v? b?ng nhi?u sheet | Gi? h?p ??ng 56 control v? 113 ti?u ch? nghi?n c?u |
-| VMware/WinRM | C. Ch?a nh?p adapter; c?n r?ng bu?c VM v?i WinRM v? ph? duy?t ph?c h?i ri?ng | Gi? Hyper-V PowerShell Direct; ch?a ch?y VM th?t, AC11 BLOCKED |
-| Blind package exporter | D. Main ?? c? Excel/CSV, ki?m d?ng v? nh?n phi?u; b?n ngu?n cho ph?p ??i hash rubric | Gi? hai g?i kh?a; kh?ng t?o nh?n |
-| Timer | Ch?a t?ch h?p theo y?u c?u ho?n di?n t?p | Kh?ng ghi th?i l??ng c?a To?n |
-| run_56_qwen_checkpoint.py | D. Main run_control_batch.py ?? ki?m manifest hash v? ti?p t?c l??t c?n ch?y | Artifact ch? ghi 6 ho?n th?nh, 50 c?n l?i. Kh?ng ?? log k?t lu?n RAM/timeout. Runner ngu?n ??t deadline 120 gi?y kh?c ng?n s?ch 35 gi?y |
-| PostgreSQL runner | D. D?ng check_disposable.py hi?n c? | L??t tr??c DB ri?ng 8/8 |
+## 1. Nguồn và nguyên tắc tích hợp
 
-## Ph?m vi SARIF ?? s?a
+- Đợt 18/12: main nền `b28d01b`, KhoaTuan9 `42aad77`, KhoaTuan10 `6dcf9da`.
+- Đợt 20/12: main nền `adaeb9d`, nguồn KhoaTuan10 `3b40564` (CLI chấm mù và ba test).
+- Lấy chọn lọc mã, ý tưởng và kiểm thử, ghép theo kiến trúc main; không merge nguyên
+  nhánh hoặc lấy nguyên commit chứa các chức năng ngoài phạm vi.
+- Ghi nhận đóng góp nguồn của **Lê Đăng Khoa**; phần gia cố và nghiệm thu trên main
+  được mô tả riêng dưới đây. Hai nhánh của Khoa được giữ nguyên.
 
-??c SARIF 2.1.0 ?? cung c?p trong export A.8.28. B?t bu?c c? t?n c?ng c?, invocations executionSuccessful=true, danh s?ch results v? m?c ?? di?n gi?i ???c. Gi? high/critical k? c? c? suppression, kh?ng coi suppression l? x?c nh?n an to?n. Hai bi?u di?n sast v? sarif c?ng t?n t?i ???c ??a v? thi?u b?ng ch?ng ?? r?. Kh?ng d?ng SARIF thay gi?y ph? duy?t ho?c ch?nh s?ch l?p tr?nh an to?n. Hash SARIF chu?n h?a ???c ghi ri?ng v?i SHA-256 byte g?c do source_intake l?u. Vi?n d?n v? /records/.../sarif trong t?p g?c, tr??ng suy ra ???c g?n derived_field.
+## 2. Những phần đã tích hợp và cải tiến
 
-Kh?ng m? r?ng sang A.8.8/A.8.9/A.8.25/A.8.29/A.8.32 b?ng b?o c?o SARIF khi kh?ng c? thu?c t?nh t??ng ???ng. Ch?a nghi?m thu SARIF m?i b?ng Edge; ki?m th? hi?n ?i qua source_intake v? evaluator ch?nh. Giao di?n v? xu?t b?o c?o d?ng c?u tr?c criterion_results/source_fields ?ang c?.
-
-## K?t qu? v? gi?i h?n
-
-Python 2008 ??t, 8 PostgreSQL b? qua ? l??t m?c ??nh, tr??c s?a cu?i vi?n d?n SARIF. Sau s?a vi?n d?n, 121 b?i li?n quan ??t. JavaScript, lint/build, Ruff/mypy ??t tr??c s?a cu?i vi?n d?n. Ch?a ch?y l?i PostgreSQL, ki?m API to?n b? v? Edge SARIF ? phi?n n?y. Demo 8002 ?? kh?i ??ng l?i; ch?a thao t?c h?t chu tr?nh m?i. Kh?ng d?ng s? b?i test l?m t? l? ??ng ISO. K?t qu? benchmark c? gi? nguy?n, ch?a ch?y benchmark m?i.
-
-Checklist gi? 11/15 PASS. AC06 thi?u chuy?n gia 0/27, AC13 hai nh?n A.8.8 0/2, AC03 quy?n n?i dung chu?n v? r? ?nh x?, AC11 VM ???c duy?t. Kh?ng c? s? li?u nghi?n c?u m?i c?n thay s? trong Word/PPT; c? th? b? sung kh? n?ng ??c SARIF v?i gi?i h?n tr?n.
-
-B?o c?o n?y ghi c?c ph?n ?? ki?m v? ch?a ki?m ri?ng. Commit/CI ch?nh th?c tra l?ch s? Git v? GitHub Actions, ch?a g?n k?t qu? CI khi ch?a ch?y.
-
-
-## Nghi?m thu b? sung ho?n t?t ng?y 18/12/2026
-
-C?c ghi nh?n ch?a ki?m b?n tr?n l? l?ch s? t?i f365b3b. L??t b? sung ?? ki?m nh?ng ph?n sau tr?n n?n ?? c?ng diff c?c b?. Manifest ngu?n n?m trong work/khoa-final-source-manifest.json; d? li?u th? gi? t?i m?y.
-
-| Ch?c n?ng | Ngu?n ??ng g?p c?a L? ??ng Khoa | T?ch h?p v? c?i ti?n | Minh ch?ng th?c ch?y |
+| Hạng mục | Nhánh và tệp nguồn | Phần trên main | Minh chứng/giới hạn |
 | --- | --- | --- | --- |
-| SARIF A.8.28 | KhoaTuan9 domain_readers.py | read_sarif; ki?m c?u tr?c tool/properties; kh?ng b? high/critical; gi? hash byte g?c v? vi?n d?n v? SARIF | [7 ca Edge/Qwen](../work/khoa-sarif-qwen-retry/browser/technical-source-proof.json), [bi?n b?n DB](../work/khoa-sarif-qwen-retry/acceptance.json) |
-| Git A.8.32 | ? t??ng ??c export domain_readers.py c?a KhoaTuan9 | development_exports.git_change; commit tri?n khai ph?i x?c ??nh, c? th?i gian, t?p, m? t?. Ph? duy?t ri?ng c? actor/reference/revision; review kh?ng thay ph? duy?t | [6 ca Git/CI Edge](../work/khoa-git-ci-edge-retry/browser/technical-source-proof.json) |
-| CI A.8.25 | KhoaTuan9 _parse_cicd_pipeline | actions_pipeline; workflow/run/SHA, th?i gian, ph?m vi test, c?u h?nh scan; failure l? kh?ng ??t ph?p ki?m, h?y/b? qua l? ch?a ?? b?ng ch?ng | C?ng bi?n b?n Git/CI; 9 ca Python m?i g?m cancelled/skipped/sai revision |
-| A.8.8 | Runner/main ?ang c? | Qwen th?t, vai tr? th? ph? duy?t, c?p nh?t ?ng d?ng Linux, ??c l?i, REQUEST_REVIEW, REWORK; PDF/XLSX/JSON | [Bi?n nh?n](../work/khoa-a88-final/browser/a88-defense-proof.json), [PDF](../work/khoa-a88-final/browser/a88-defense-final.pdf), [Ollama](../work/khoa-a88-final/browser/a88-ollama.jsonl) |
-| Gi? artifact | Runner main | Sao ch?p b?o c?o k? thu?t v? ?nh theo whitelist v?o th? m?c b?n giao tr??c khi d?n DB th? | C?c th? m?c browser n?u tr?n c? b?o c?o sau reload |
+| Công việc theo lô | KhoaTuan9: `backend/batch_work.py`, `backend/teamwork.py` | `f34f034`: giữ nguồn/hash khi nhận việc, ghi sự kiện khi gián đoạn | 8 bài theo lô ở lượt nghiệm thu trước; không đổi ngân sách ReAct |
+| Báo cáo từng đối tượng | KhoaTuan9: `backend/remediation_detail_helpers.py`, `backend/remediation_document_export.py` | `81aadb4`: ghép theo mã lượt vào bộ xuất main | 78 bài ma trận/báo cáo ở lượt trước; không chép đè kiến trúc xuất hiện có |
+| Ngữ cảnh Ollama | KhoaTuan10: `agent_core/runtime_config.py` | `7be495c`: giữ mặc định từng bước, kiểm cấu hình chung, từ chối NaN/inf | Giữ giới hạn 3 lần đọc/35 giây; không chạy lại trong đợt 20/12 |
+| SARIF A.8.28 | KhoaTuan9: `evidence_collectors/domain_readers.py` | `evidence_collectors/sarif_reader.py`, `agent_core/technical_sources.py`: kiểm cấu trúc, giữ High/Critical kể cả suppression, viện dẫn về tệp gốc | 7/7 ca Edge với Qwen chọn công cụ; kết luận nghiệp vụ từ rubric/VERIFY |
+| Git A.8.32 | Ý tưởng đọc Git export trong `domain_readers.py` của KhoaTuan9 | `evidence_collectors/development_exports.py`: SHA triển khai, thời điểm, tệp, mô tả; phê duyệt có actor/reference/revision riêng | Commit, review và phê duyệt không thay thế nhau |
+| CI A.8.25 | `_parse_cicd_pipeline` trong reader KhoaTuan9 | Kiểm workflow/run/SHA, trạng thái, phạm vi test; hủy/bỏ qua không thành Đạt | Git/CI tổng 6/6 ca Edge với `MOCK_TEST_ONLY`; không phải đo chất lượng Qwen |
+| CLI chấm mù | KhoaTuan10 `3b40564`: `scripts/interactive_blind_grader.py`, `tests/test_interactive_blind_grader.py` | Main `265460e`: giữ cách hỏi từng ý, kiểm viện dẫn và CSV; thêm kiểm ZIP khóa/manifest/rubric, lưu từng ý, sửa trước chốt, kiểm nháp theo người, khóa phiên và chống ghi đè | 27/27 test CLI; phiếu thử không thành nhãn chuyên gia. [Hướng dẫn](HUONG_DAN_CLI_CHAM_MU.md) |
 
-SARIF: 7/7 ca kh?p ??p ?n thi?t k?, g?m s?ch, high, thi?u k?t qu?, ch?a ho?n t?t, tool sai c?u tr?c, sai h? th?ng v? hai bi?u di?n m?u thu?n. Git/CI: 6/6 ca Edge kh?p thi?t k? g?m ??, b?t l?i v? thi?u. ??y l? ki?m ph?n m?m tr?n ngu?n t?ng h?p. L??t SARIF d?ng Qwen th?t ch?n c?ng c?, k?t lu?n nghi?p v? t? rubric/VERIFY; l??t Git/CI d?ng MOCK_TEST_ONLY ?? ki?m h?p ??ng ?ng d?ng. Kh?ng coi 13 ca n?y l? ki?m ??nh ??c l?p ch?t l??ng model hay to?n b? ISO.
+Thu GitHub trực tiếp, cache/ETag/cooldown và tải snapshot được main phát triển tiếp
+sau phần Git/CI export; không gán toàn bộ phần này cho mã nguồn nhánh Khoa.
+Xem [biên bản GitHub](GITHUB_READONLY_ACCEPTANCE.md).
 
-M?i ca ???c n?p ngu?n qua giao di?n, ch?y Agent, t?i PDF/Excel, m? l?i JSON sau reload v? ki?m m? l??t/k?t lu?n. JSON/PDF/Excel ??u ???c ki?m b?ng scripts.check_training_exports. ?nh l? khung nh?n, kh?ng ch?p to?n b?o c?o. Log hai l??t l?i ban ??u do OpenBLAS thi?u RAM/?nh to?n trang gi? t?i work/khoa-sarif-qwen-final v? work/khoa-git-ci-edge-final; l??t sau ch?y tu?n t?, OPENBLAS_NUM_THREADS=1.
+## 3. Kết quả lịch sử đã nghiệm thu ngày 18/12
 
-A.8.8 l??t d9c9ce14-ff71-4503-9da4-bc41e9ef9c81: 1.0.0 ? 1.1.0, gi?i h?n ?ng d?ng m?u, gi? REWORK to?n h? s?. Kh?ng ??i zlib1g. DB th? ?? d?n; b?n PDF/JSON m? ngo?i tuy?n. Demo DB th? ?? l?u tr??c ?? ???c kh?i ??ng l?i t?i http://127.0.0.1:8002, health HTTP 200; kh?ng ??ng nh?t m? l??t m?i v?i DB demo c?.
+- SARIF **7/7** ca khớp đáp án thiết kế: sạch, High, thiếu kết quả, quét chưa hoàn tất,
+  cấu trúc công cụ sai, sai hệ thống và hai biểu diễn nguồn mâu thuẫn.
+- Git/CI **6/6** ca khớp thiết kế bằng mô hình thử, gồm đủ/bất lợi/thiếu nguồn.
+  Hai nhóm là kiểm phần mềm trên dữ liệu tổng hợp; không cộng vào benchmark lịch sử.
+- Mỗi ca nộp nguồn qua giao diện, chạy đánh giá, tải PDF/Excel/JSON, reload và đối
+  chiếu mã lượt/kết luận. Ảnh là khung nhìn, không phải ảnh toàn bộ báo cáo.
+- A.8.8 lượt `d9c9ce14-ff71-4503-9da4-bc41e9ef9c81`: Qwen thật, vai trò lab phê
+  duyệt, cập nhật ứng dụng Linux **1.0.0 → 1.1.0**, đo lại, REQUEST_REVIEW và **REWORK**.
+  Không đổi hồ sơ zlib1g. DB thử của lượt đã dọn; artifact là minh chứng lưu trữ,
+  không khẳng định mã lượt này tồn tại trong DB demo đang mở.
+- Giữ lỗi ban đầu do thiếu RAM OpenBLAS/ảnh toàn trang; chạy lại tuần tự với
+  `OPENBLAS_NUM_THREADS=1`. Không loại lỗi để làm đẹp kết quả.
+- Mốc trước sửa viện dẫn: Python **2.008**, nhóm liên quan **121** đạt. Mốc nghiệm thu
+  bổ sung: Python **2.017**, PostgreSQL riêng **8/8**, JavaScript/lint/build/Ruff/mypy đạt.
+  Các số này là lịch sử, không thay số bằng kết quả mới mà không ghi phiên bản.
 
-### L?nh t?i l?p
+Artifact giữ cục bộ, ngoài Git: `work/khoa-sarif-qwen-retry/`,
+`work/khoa-git-ci-edge-retry/`, `work/khoa-a88-final/`; các lượt lỗi ban đầu được giữ
+ở thư mục tương ứng `*-final`. Không gửi log thô hoặc thông tin truy cập lên Git.
 
-T? g?c repo d?ng Python c?a .venv. C?n Docker, PostgreSQL, Edge v? Ollama qwen2.5:7b cho ph?n m? h?nh th?t. Th? m?c output ph?i m?i.
+## 4. Nghiệm thu bổ sung CLI ngày 20/12
+
+Nền `adaeb9d`, mã CLI/test/hướng dẫn bàn giao tại `265460e`.
+[CI đúng commit](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/50627029398)
+đạt Ubuntu, Windows và integration; đây là CI của mã CLI, không phải nhãn chuyên gia.
+
+| Phép kiểm | Kết quả thực chạy |
+| --- | --- |
+| Python toàn bộ trên mã cuối | **2.066 đạt**, 8 PostgreSQL bỏ qua ở lệnh mặc định |
+| PostgreSQL DB riêng | **8/8**, không bỏ qua; runner tự dọn container thử |
+| CLI riêng | **27/27**: hợp lệ, gói/manifest/phiên bản sai, thiếu file, nhãn/viện dẫn sai, lưu từng ý, ngắt/khôi phục, sửa, sai người, nháp hỏng, khóa đồng thời, CSV đã có, thoát tiến trình đột ngột |
+| Kiểm tĩnh | Ruff toàn repo theo bộ kiểm CI, Ruff đầy đủ hai tệp mới và `src migrations ui`; mypy 43 tệp đạt |
+| Qua bộ tiếp nhận AC06 | Phiếu thử đủ **27/27**, nhập lại thêm **0**, xuất JSON/HTML và chỉ số bằng bộ so sánh hiện có |
+| Qua bộ tiếp nhận A.8.8 | Phiếu thử đủ **2/2**, cố ý đồng ý **1/2**; xuất JSON/HTML có nguồn gốc |
+| Tính toàn vẹn | Hai ZIP gốc giữ nguyên SHA-256; CLI không đọc kết quả AI trong phiên chấm |
+
+Các thay đổi so với nhánh nguồn: lưu sau từng **ý** thay vì từng câu; kiểm nháp và
+người chấm; cho xem/sửa trước chốt; không ghi đè; khóa hệ điều hành tự nhả khi
+ngắt tiến trình; hiện toàn bộ nguồn thay vì chỉ vài phần tử đầu. Dùng lại ba ý
+kiểm thử của Khoa và mở rộng thành 27 test, không tuyên bố giữ nguyên cả ba test.
+
+Phiếu/nháp và báo cáo thử: `work/blind-cli-20261220/trials/`. Tất cả ghi dữ liệu thử,
+**0 nhãn chuyên gia**; không dùng kết quả thử để nâng checklist. Thử ngắt tiến trình
+không tương đương kiểm mất điện vật lý. Không đổi frontend nên không chạy lại
+Edge/JavaScript trong đợt CLI này; dùng lại kết quả hợp lệ trước đó.
+
+Lệnh chạy lại từ gốc repo:
 
 ```powershell
-$env:OPENBLAS_NUM_THREADS='1'
-$env:ISO_PLAYWRIGHT_CHANNEL='msedge'
-$env:ISO_TECHNICAL_SOURCE_TRIAL='1'
-$env:ISO_DEVELOPMENT_EXPORT_TRIAL='1'
-$env:ISO_TECHNICAL_CONTROLS='A.8.28'
-$env:ISO_DEVELOPMENT_EXTRA_CASES='unfinished,malformed,scope,conflict'
-.\.venv\Scripts\python.exe -X utf8 scripts/check_disposable.py records --real-model qwen2.5:7b --output work/sarif-new
-# Git/CI: ??i control th?nh A.8.25,A.8.32, b? EXTRA_CASES, b? --real-model ?? l?p ??ng ph?p th? giao di?n ?? nghi?m thu.
-# A.8.8: g?i runner c? --execute --a88-react-only --a88-react-remediation --defense-demo v? output/artifact-dir m?i.
-powershell -NoProfile -File scripts/Start-Defense.ps1
+.\.venv\Scripts\python.exe -B -m pytest -q tests/test_interactive_blind_grader.py
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -B -X utf8 scripts/check_disposable.py postgres --output work/blind-cli-postgres-moi
 ```
 
-Ngu?n Git/CI ???c n?p d??i d?ng JSON export ?? cung c?p, kh?ng truy xu?t repository t?y ?. Tr??ng git_history ho?c github_actions n?m trong records c?a configuration export, ?i k?m assets.xlsx, policy.json g?n hash v? policy-document.docx. C? th? d?ng scripts.development_export_fixtures ?? t?o d? li?u th?. Ch?a ?nh x? sang control kh?c khi kh?ng c? ph?p ki?m t??ng ???ng.
+Chọn output PostgreSQL mới, không ghi đè biên bản cũ. Xem lệnh CLI cho từng gói
+và quy trình nhận phiếu tại [hướng dẫn sử dụng](HUONG_DAN_CLI_CHAM_MU.md).
 
-### S? li?u d?ng cho Word/PowerPoint
+## 5. Những phần không tích hợp và lý do
 
-- Python 2017 ??t; 8 PostgreSQL b? qua ? m?c ??nh, ch?y DB ri?ng 8/8 ??t.
-- SARIF 7/7 ca ?ng d?ng v?i Qwen ch?n c?ng c?; Git/CI 6/6 ca ?ng d?ng d?ng m? h?nh th?.
-- Gi? c?c m?u s? benchmark l?ch s?, kh?ng c?ng c?c ca ki?m giao di?n v?o benchmark.
-- Gi? 56 control/113 ti?u ch? nghi?n c?u, kh?ng tuy?n b? ?? nghi?m thu ??y ?? ISO.
-- Checklist 11/15 PASS; AC06 0/27 nh?n chuy?n gia, A.8.8 0/2. AC03 v? AC11 c?n ?i?u ki?n ngo?i.
+| Phần nguồn | Quyết định |
+| --- | --- |
+| VMware/WinRM | Hoãn; main giữ Hyper-V/PowerShell Direct. Chưa có nghiệm thu VM thật; không thay môi trường hoặc đổi AC11 |
+| Xuất lại gói chấm mù | Không lấy; main đã có Excel/CSV, hai ZIP khóa và tiếp nhận/đối chiếu. Không cho đổi hash rubric để hợp thức hóa gói khác |
+| Bộ đếm diễn tập | Không lấy theo yêu cầu tiếp tục hoãn bấm giờ |
+| `run_56_qwen_checkpoint.py` | Không lấy; main đã có `run_control_batch.py` kiểm manifest/khôi phục. Artifact nguồn chỉ ghi 6 hoàn thành, 50 còn lại, chưa đủ căn cứ kết luận toàn bộ lượt |
+| Structured collectors trùng | Dùng reader main cho nhân sự, vật lý, OCR và bảng nhiều sheet; giữ hợp đồng 56 control/113 tiêu chí nghiên cứu |
+| PostgreSQL runner riêng | Dùng `scripts/check_disposable.py` hiện có, tránh tạo công cụ trùng |
 
-Hyper-V gi? nguy?n. VMware/WinRM ti?p t?c ho?n. Hai g?i ch?m kh?a, Render v? d? li?u v?n h?nh kh?ng ??i. Kh?ng c? k?t qu? chuy?n gia m?i.
+## 6. Giới hạn và trạng thái hiện hành
+
+Giữ **11/15 PASS**, AC06 chuyên gia **0/27**, A.8.8 chuyên gia **0/2**. AC03 còn
+quyền nội dung chuẩn/bản rà; AC11 còn nghiệm thu VM được duyệt. Zlib1g đã CLOSED
+riêng, A.8.8 REWORK không tự đóng. Không thay benchmark, Hyper-V, Render hoặc dữ
+liệu vận hành. Có nguồn trong 56 control không đồng nghĩa nghiệm thu đầy đủ ISO.
+
+Không suy CI thành công hoặc không có phát hiện SARIF thành tuân thủ đầy đủ.
+Kiểm viện dẫn tồn tại chỉ chứng minh định dạng/căn cứ truy được, không chứng nhận
+ý nghĩa đúng hay người chấm độc lập. Excel tiếp tục dùng được. Điều kiện tiếp theo
+là người có chuyên môn tự chấm và điều phối xác nhận đúng hồ sơ.
