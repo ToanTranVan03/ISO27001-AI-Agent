@@ -12,7 +12,8 @@ def test_source_index_reads_scoped_metadata_without_document_content(monkeypatch
         def execute(self,query,args):calls.append((query,args))
         def fetchall(self):return [('INCIDENT_REPORT','upload-source://A.6.8/a.csv'),('POLICY','upload-source://A.6.8/form.docx')]
     monkeypatch.setattr(database,'get_connection',lambda:Connection())
-    assert database.evidence_source_index('A.6.8','trial-assessment')=={'read_configuration':2}
+    assert database.evidence_source_index('A.6.8','trial-assessment')=={
+        'read_configuration':2, 'read_inventory':0, 'read_probe_receipts':0}
     assert calls[0][1]==('trial-assessment','A.6.8') and 'extracted_text' not in calls[0][0]
 
 
