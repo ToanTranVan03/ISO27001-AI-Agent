@@ -185,7 +185,7 @@ def react_decide(state):
     timeout = state["react_deadline"] - time.monotonic()
     state["react_tool"] = ""
     state["react_finished"] = False
-    reason = "tool_limit"
+    reason = "tool_limit" if len(observed) >= MAX_STEPS else "no_eligible_tools"
     stop_code = reason
     if timeout <= 0:
         reason = stop_code = "time_limit"
@@ -266,6 +266,20 @@ def scoped_resume_sources(state, batch):
     return [source for source in batch if source["evidence_id"] in relevant]
 
 
+def resume_source_key(source):
+    """Equal bytes can represent separately named backup and restored objects."""
+    digest = source.get("sha256_hash")
+    try:
+        wrapper = json.loads(source.get("content", ""))
+        if (isinstance(wrapper, dict)
+                and wrapper.get("source_kind") == "USER_PROVIDED_WEB_SOURCE"
+                and isinstance(wrapper.get("file"), str)):
+            return (digest, wrapper["file"])
+    except (TypeError, ValueError):
+        pass
+    return (digest, None)
+
+
 def react_observe(state):
     from backend.database import collect_user_evidence
 
@@ -307,18 +321,19 @@ def react_observe(state):
                                         "sha256": policy["sha256_hash"], **a819_live_reads.POLICY}
         if resuming:
             prior_hashes = {
-                e["sha256_hash"] for e in state["collected_evidences"] if e.get("sha256_hash")
+                resume_source_key(e) for e in state["collected_evidences"] if e.get("sha256_hash")
             }
             unique = []
             duplicate_ids = []
             for source in batch:
                 source_id, digest = source["evidence_id"], source.get("sha256_hash")
-                if source_id in present or digest in prior_hashes:
+                key = resume_source_key(source)
+                if source_id in present or digest and key in prior_hashes:
                     duplicate_ids.append(source_id)
                     continue
                 present.add(source_id)
                 if digest:
-                    prior_hashes.add(digest)
+                    prior_hashes.add(key)
                 unique.append(source)
             if duplicate_ids:
                 row["duplicate_evidence_ids"] = duplicate_ids

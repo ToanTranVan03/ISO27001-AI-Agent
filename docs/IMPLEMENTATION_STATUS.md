@@ -969,3 +969,10 @@ chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên
 - Không đổi prompt, ngân sách 3 lần đọc/35 giây, quyền quyết định của mô hình hoặc quyền thẩm định. Công cụ trực tiếp được cấp phép và báo cáo cũ không có chỉ mục vẫn được giữ.
 - Hồi quy chỉ mục/ReAct/báo cáo/fixture ABC: 24/24 đạt. Lệnh: `python -m pytest -q tests/test_source_index_empty_buckets.py tests/test_react_collection_reliability.py tests/test_abc_export_check.py tests/test_assessment_export.py tests/test_abc_acceptance_fixtures.py`.
 
+## ABC — nguồn khôi phục cùng bytes và lý do dừng
+
+- Tái hiện A.8.13: khử trùng sau VERIFY theo hash bytes đã loại tệp `restored-after.txt` vì giống `backup.txt`, làm reader không tìm được tên tệp ghi trong biên nhận. Giữ kết quả đầu tại `work/iso_acceptance_c7d58adf0011/`.
+- Sửa khóa khử trùng nguồn web thành hash và tên tệp đã tiếp nhận; vẫn loại cùng ID/cùng tên và cùng hash, không sửa hash hay biên nhận. Nguồn cũ/nguồn trực tiếp không có tên tệp giữ cách khử trùng cũ.
+- Qua Edge/Qwen và phép khôi phục bytes trong Docker riêng: `work/iso_acceptance_30a3e38ae86d/abc-remediation-proof.json` ghi A.8.13 Compliant và hành động thử CLOSED. Không phải quyết định SoA vận hành.
+- Phân biệt `no_eligible_tools` với `tool_limit` khi còn ngân sách nhưng không còn công cụ phù hợp. Hồi quy ReAct/nguồn: 28/28 đạt; không đổi giới hạn đọc.
+- A.8.8 tại `work/iso_acceptance_25c451935a74/`: phê duyệt thử, cập nhật Linux 1.0.0 → 1.1.0, đo lại và giữ REWORK; xuất JSON/PDF/Excel cùng hồ sơ. Assertion trình duyệt kiểm phủ nguồn và tổng ngân sách, không áp đặt thứ tự công cụ của Qwen.

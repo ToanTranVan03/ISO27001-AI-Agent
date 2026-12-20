@@ -120,11 +120,13 @@ test('React starts the real ReAct job and exports the same report',async({page,r
     expect(sources.length).toBeGreaterThanOrEqual(1);
     expect(sources.length).toBeLessThanOrEqual(2);
     if(remediation){
-      // Indexed inventory and the separate application baseline consume real
-      // reads too; do not require two live reads irrespective of that budget.
+      // One indexed bucket can contain both historical inventory and baseline.
+      // Assert budget and actual coverage, not a fixed model-selected tool order.
       expect(reads).toHaveLength(3);
-      expect(reads.filter(r=>r.source_kind==='stored_dossier')).toHaveLength(2);
-      expect(sources).toHaveLength(1);
+      const stored=reads.filter(r=>r.source_kind==='stored_dossier');
+      expect(stored.length).toBeGreaterThanOrEqual(1);
+      expect(stored.length+sources.length).toBe(3);
+      expect(stored.flatMap(r=>r.evidence_ids)).toContain(baselineId);
     }
   }else{
     expect(sources).toHaveLength(packageLab?1:2);
