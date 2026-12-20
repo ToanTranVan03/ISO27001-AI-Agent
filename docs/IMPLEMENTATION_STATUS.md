@@ -923,3 +923,27 @@ thu mới56 control bằng Qwen hoặc hoàn tất mapping nghiệp vụ/khắc 
 Hai công cụ GitHub đã được nối vào ReAct, khóa phạm vi server, giữ phản hồi gốc/hash và báo cáo. Nền `1277316` được bổ sung bởi `04a4fcc` và `fd2f331`; cache, chống gọi trùng, chờ Retry-After/reset và tải snapshot đã có kiểm thử. Lượt Edge/Qwen đã nghiệm thu ba control, 12 HTTP 200 Ollama, tải 1/1 snapshot thành công và kiểm 3 ca snapshot không hợp lệ.
 
 Kiểm lại sau dọn dung lượng: 22/22 bài liên quan và hash bản xuất đạt. Endpoint commit tiếp tục trả 429 khi quota còn 59/60; chưa kết luận PR/review có hay không. Không viết lại chức năng hoặc tạo lượt AI trùng lặp, không khôi phục dependency cài thử. Chỉ sửa phần tài liệu mất dấu và ghi nhận lần kiểm mới. Giữ 11/15 PASS. [Biên bản, nguồn và lệnh tái kiểm](GITHUB_READONLY_ACCEPTANCE.md).
+
+## 20/12 — PASS phần mềm hỗ trợ điền phiếu chấm mù
+
+Nền `adaeb9d`, tích hợp chọn lọc CLI và ý tưởng ba test từ KhoaTuan10 `3b40564`.
+Không merge nhánh nguồn. [CLI và hướng dẫn](HUONG_DAN_CLI_CHAM_MU.md) dùng hai ZIP
+khóa, kiểm manifest/rubric/nguồn, lưu từng ý, xác thực nháp theo người chấm,
+cho xem/sửa trước chốt, khóa phiên ở mức hệ điều hành và xuất CSV không ghi đè.
+Không đọc kết quả AI trong phiên chấm, không tự ghi kho chuyên gia.
+
+Kiểm trên mã cuối: `python -B -m pytest -q -p no:cacheprovider` đạt **2.066**,
+bỏ qua 8 PostgreSQL ở lệnh mặc định; `scripts/check_disposable.py postgres
+--output work/blind-cli-20261220/postgres` chạy DB riêng **8/8**, tự dọn container.
+`tests/test_interactive_blind_grader.py` **27/27**, Ruff toàn repo theo bộ kiểm CI,
+Ruff đầy đủ hai tệp mới và `src migrations ui`, mypy **43 tệp** đạt.
+Không sửa frontend; dùng lại nghiệm thu frontend trước đó, không ghi thành lượt mới.
+
+Phiếu thử qua CLI với chính hai ZIP đã khóa: AC06 nhận **27/27**, nhập lại thêm **0**;
+A.8.8 nhận **2/2**, cố ý đồng ý **1/2**. JSON/HTML đối chiếu và nguồn tại
+`work/blind-cli-20261220/trials/`, `test_data=true`, nhãn chuyên gia đều **0**.
+Hai ZIP giữ nguyên SHA-256. Kiểm thoát tiến trình đột ngột và mở lại khóa đạt;
+không mô phỏng mất điện vật lý hoặc bảo đảm tuyệt đối phần cứng lưu trữ.
+Không gọi model, không dùng DB vận hành, không sửa zlib1g, AC11 hoặc benchmark.
+Checklist giữ **11/15 PASS**, AC06 **0/27**, A.8.8 **0/2** chuyên gia; bước tiếp
+theo vẫn là người có chuyên môn tự chấm và điều phối xác nhận độc lập đúng căn cứ.
