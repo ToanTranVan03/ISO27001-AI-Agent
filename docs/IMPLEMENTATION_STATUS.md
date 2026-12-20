@@ -962,3 +962,10 @@ kiểm API phân loại đúng, reload giữ đợt. Lượt trước sửa và 
 `work/ABC_Acceptance/07_Ket_qua_truoc_sau/onboarding-*`.
 Đây mới là nghiệm thu tạo khách hàng; chưa phải đánh giá đủ 56 control hoặc chấm
 chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên.
+# Nghiệm thu ABC ngày 20/12/2026 — chỉ mục công cụ
+
+- Sửa chỉ mục nguồn trả đủ ba nhóm công cụ lưu trữ, kể cả số lượng 0. Trước sửa, A.8.15 có nguồn biên nhận nhưng Qwen đã chọn nhóm cấu hình không có nguồn sau VERIFY; giữ nguyên trace đầu tiên trong `work/iso_acceptance_48225ff89c37/`.
+- Sau sửa, lượt thử `75ca2fde-7f14-4e4f-acba-eeddbd228fa5` chạy A.8.15–A.8.34 qua Edge/Qwen thật: 20/20 khớp đáp án thiết kế. Đây là dữ liệu tổng hợp và tiêu chí đại diện, không phải đánh giá đủ nội dung ISO hay nhãn chuyên gia.
+- Không đổi prompt, ngân sách 3 lần đọc/35 giây, quyền quyết định của mô hình hoặc quyền thẩm định. Công cụ trực tiếp được cấp phép và báo cáo cũ không có chỉ mục vẫn được giữ.
+- Hồi quy chỉ mục/ReAct/báo cáo/fixture ABC: 24/24 đạt. Lệnh: `python -m pytest -q tests/test_source_index_empty_buckets.py tests/test_react_collection_reliability.py tests/test_abc_export_check.py tests/test_assessment_export.py tests/test_abc_acceptance_fixtures.py`.
+
