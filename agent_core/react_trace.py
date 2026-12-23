@@ -153,6 +153,11 @@ def summarize_execution_trace(
         if decision is not None:
             saw_react = True
             outcome = str(decision.get("outcome") or "")
+            allowed = decision.get('allowed_tools')
+            if isinstance(allowed, list) and allowed:
+                steps.append(dict(phase='options', phase_label='Lựa chọn khả dụng', tool=None,
+                                  summary='Công cụ được cấp cho lần chọn này: ' + ', '.join(str(x) for x in allowed),
+                                  allowed_tools=allowed, evidence_ids=[], at=None, degraded=False))
             if outcome in DEGRADED_STOP_CODES and degraded_code is None:
                 degraded_code = outcome
             continue
@@ -176,6 +181,7 @@ def summarize_execution_trace(
                     "tool": tool_name,
                     "summary": f"{tool_label}: {status_vi}.",
                     "evidence_ids": ids,
+                    "source_summaries": obs.get('source_summaries', []),
                     "at": obs.get("observed_at"),
                     "degraded": status == "tool_error",
                 }

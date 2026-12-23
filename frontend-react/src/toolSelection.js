@@ -129,6 +129,11 @@ export function buildStructuredTrace(trail){
       continue;
     }
     const obs=parseJsonPrefix(event,'REACT OBSERVE ');
+    const decision=parseJsonPrefix(event,'REACT DECISION ');
+    if(Array.isArray(decision?.allowed_tools)&&decision.allowed_tools.length){
+      phases.push({phase:'options',phase_label:'Lựa chọn khả dụng',tool:null,summary:`Công cụ được cấp cho lần chọn này: ${decision.allowed_tools.join(', ')}`,allowed_tools:decision.allowed_tools,evidence_ids:[],degraded:false});
+      continue;
+    }
     if(obs&&typeof obs.tool==='string'){
       const ids=Array.isArray(obs.evidence_ids)?obs.evidence_ids:[];
       phases.push({
@@ -137,6 +142,7 @@ export function buildStructuredTrace(trail){
         tool:obs.tool,
         summary:`${TOOL_LABELS[obs.tool]||obs.tool}: ${obs.status==='new_sources'?`thu được ${ids.length} nguồn mới`:obs.status==='tool_error'?'lỗi khi đọc nguồn':'không có nguồn mới'}.`,
         evidence_ids:ids,
+        source_summaries:Array.isArray(obs.source_summaries)?obs.source_summaries:[],
         degraded:obs.status==='tool_error',
       });
       continue;

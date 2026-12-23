@@ -7,6 +7,16 @@ import {
   TOOL_LABELS,
 } from '../frontend-react/src/toolSelection.js';
 
+test('available tools and observed fields survive structured trace fallback',()=>{
+  const summaries=[{evidence_id:'SOURCE-1',columns:['employee_id'],facts:{period:'2026-Q4'}}];
+  const trace=buildStructuredTrace([
+    'REACT DECISION '+JSON.stringify({allowed_tools:['read_inventory','read_configuration'],outcome:'selected'}),
+    'REACT OBSERVE '+JSON.stringify({tool:'read_inventory',status:'new_sources',evidence_ids:['SOURCE-1'],source_summaries:summaries}),
+  ]);
+  assert.deepEqual(trace[0].allowed_tools,['read_inventory','read_configuration']);
+  assert.deepEqual(trace[1].source_summaries,summaries);
+});
+
 test('real mixed-language Qwen explanation uses a labeled tool description, preserving raw audit',()=>{
   // b4db4dc9-fa9e-4e6f-8875-ecb6bd4427ba, LOCAL_OLLAMA, 09/12/2026.
   const event='REACT SELECT read_inventory: Cần đối chiếu nguồn tiếp следующий шаг для проверки соответствия требованиям A.6.1 будет чтение инвентаря.';

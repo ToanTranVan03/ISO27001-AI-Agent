@@ -73,6 +73,7 @@ function ExecutionModeBanner({report}) {
         {steps.map((step,idx)=><li key={idx} className={step.degraded?'rounded border border-red-600 p-1 text-red-200':'rounded border border-slate-700 p-1'}>
           <strong>[{step.phase_label}]</strong> {step.summary}
           {Array.isArray(step.evidence_ids)&&step.evidence_ids.length>0&&<span className="ml-2 text-xs"><code>{step.evidence_ids.join(' · ')}</code></span>}
+          {Array.isArray(step.source_summaries)&&step.source_summaries.length>0&&<details className="mt-1"><summary>Cấu trúc và dữ kiện nguồn đã quan sát</summary><pre className="whitespace-pre-wrap break-all text-xs">{JSON.stringify(step.source_summaries,null,2)}</pre><p className="text-xs">Chỉ tóm tắt dữ liệu đã đọc; mở nguồn gốc để đối chiếu. Không phải suy luận nội bộ của mô hình.</p></details>}
         </li>)}
       </ol>
     </details>}
