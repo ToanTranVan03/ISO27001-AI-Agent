@@ -64,7 +64,16 @@ def augment(result,sources,policy,assessment_id):
                 if set(answers)!=set(questions):raise ValueError('Chưa đủ câu trả lời theo bộ đề')
                 refs.extend(reference(paper[0],paper[1],p) for p in questions.values())
                 state='Compliant';reason='Có bộ đề gốc và bài làm nộp đủ câu đúng người/kỳ; chưa xác thực hành vi người học hoặc chất lượng ngữ nghĩa.'
-            except (KeyError,ValueError,TypeError) as exc:reason=str(exc)
+                if 'awareness_minimum_score' in policy:
+                    threshold=policy['awareness_minimum_score']
+                    if type(threshold) not in (int,float) or not 0<=threshold<=100:raise ValueError('Ngưỡng nhận thức trong chính sách không hợp lệ')
+                    scores=[r.get('awareness_score') for r,_ in rows]
+                    if any(type(v) is bool or v is None for v in scores):raise ValueError('Thiếu kết quả chấm nhận thức; bài làm không đồng nghĩa đã đạt')
+                    scores=[float(v) for v in scores]
+                    if any(not 0<=v<=100 for v in scores) or len(set(scores))!=1:raise ValueError('Điểm nhận thức sai miền hoặc mâu thuẫn trong cùng lần làm')
+                    state='Compliant' if scores[0]>=threshold else 'Non-Compliant'
+                    reason=f'Điểm nhận thức được nguồn khai báo {scores[0]}; ngưỡng nội bộ {threshold}, chính sách {policy["version"]}. Không phải ngưỡng ISO hoặc xác nhận ngữ nghĩa của chuyên gia.'
+            except (KeyError,ValueError,TypeError) as exc:state='Insufficient Evidence';reason=str(exc)
         quiz_states.append(state);subject['evidence'].extend(refs)
         subject['criterion_results']=[dict(criterion_index=0,conclusion=training,source_fields=[]),dict(criterion_index=1,conclusion=state,source_fields=[])]
         subject['reasons']=['; '.join(subject['reasons']),reason];subject['conclusion']=aggregate([training,state])
@@ -73,4 +82,8 @@ def augment(result,sources,policy,assessment_id):
                   criterion('awareness_test','Có bài kiểm tra đánh giá nhận thức',aggregate(quiz_states),[])])
     result['conclusion']='Insufficient Evidence' if issues else aggregate([c['conclusion'] for c in result['criteria']])
     result['scope']='Đối chiếu hồ sơ đào tạo và sự tồn tại bộ đề/bài làm gốc theo người/kỳ; không thay chấm ngữ nghĩa AC06, xác thực con người hay nhãn chuyên gia.'
+    if 'awareness_minimum_score' in policy:
+        result['policy_reference']['awareness_minimum_score']=policy['awareness_minimum_score']
+        result['policy_reference']['json_pointers'].append('/awareness_minimum_score')
+        result['scope']+=' Điểm nhận thức do nguồn khai báo được so riêng với ngưỡng nội bộ đã ghi trong chính sách; không phải model tự xác nhận câu trả lời đúng.'
     return result

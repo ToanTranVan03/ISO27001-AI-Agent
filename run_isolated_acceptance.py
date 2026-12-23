@@ -805,6 +805,7 @@ def main():
                 if args.record_matrix and env.get('ISO_PHYSICAL_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.record_matrix and env.get('ISO_TECHNICAL_SOURCE_TRIAL')=='1':specs=['tests/live-people-sources.spec.js']
                 if args.record_matrix and env.get('ISO_TRAINING_AWARENESS_TRIAL')=='1':specs=['tests/live-training-awareness.spec.js']
+                if args.record_matrix and env.get('ISO_AWARENESS_V3_TRIAL')=='1':specs=['tests/live-multitool-awareness.spec.js']
                 if args.record_matrix and env.get('ISO_NEW_COMPANY_TRIAL')=='1':specs=['tests/live-new-company-sources.spec.js']
                 if args.record_matrix and env.get('ISO_OCR_SOURCE_TRIAL')=='1':specs=['tests/live-ocr-source.spec.js']
                 if args.record_matrix and env.get('ISO_MAPPING_SOURCE_TRIAL')=='1':specs=['tests/live-table-mapping.spec.js']
