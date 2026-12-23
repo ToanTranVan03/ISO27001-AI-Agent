@@ -7,7 +7,7 @@ from backend import database
 
 def test_authoritative_index_includes_empty_stored_buckets(monkeypatch):
     cursor = Mock()
-    cursor.fetchall.return_value = [("EVID_PROBE", "a8-capture://trial")]
+    cursor.fetchall.return_value = [("EVID_PROBE", "a8-capture://trial", "")]
     connection = Mock()
     connection.cursor.return_value = nullcontext(cursor)
     monkeypatch.setattr(database, "get_connection", lambda: nullcontext(connection))

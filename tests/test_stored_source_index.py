@@ -3,18 +3,18 @@ from backend import database
 from agent_core import react_collection
 
 
-def test_source_index_reads_scoped_metadata_without_document_content(monkeypatch):
+def test_source_index_derives_scoped_routing_without_exposing_document_content(monkeypatch):
     calls=[]
     class Connection:
         def __enter__(self):return self
         def __exit__(self,*args):pass
         def cursor(self):return self
         def execute(self,query,args):calls.append((query,args))
-        def fetchall(self):return [('INCIDENT_REPORT','upload-source://A.6.8/a.csv'),('POLICY','upload-source://A.6.8/form.docx')]
+        def fetchall(self):return [('INCIDENT_REPORT','upload-source://A.6.8/a.csv',''),('POLICY','upload-source://A.6.8/form.docx','')]
     monkeypatch.setattr(database,'get_connection',lambda:Connection())
     assert database.evidence_source_index('A.6.8','trial-assessment')=={
         'read_configuration':2, 'read_inventory':0, 'read_probe_receipts':0}
-    assert calls[0][1]==('trial-assessment','A.6.8') and 'extracted_text' not in calls[0][0]
+    assert calls[0][1]==('trial-assessment','A.6.8') and 'is_sample=FALSE' in calls[0][0]
 
 
 def test_qwen_sees_tool_source_counts_without_receiving_an_answer(monkeypatch):

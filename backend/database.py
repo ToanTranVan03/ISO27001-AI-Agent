@@ -182,9 +182,9 @@ def evidence_source_index(control_id: str, assessment_id: str) -> dict[str,int]:
     from collections import Counter
     from agent_core.react_collection import TOOLS, source_tool
     with get_connection() as connection,connection.cursor() as cursor:
-        cursor.execute('''SELECT evidence_type,source FROM evidence
+        cursor.execute('''SELECT evidence_type,source,extracted_text FROM evidence
             WHERE assessment_id=%s::uuid AND control_id=%s AND is_sample=FALSE''',(assessment_id,control_id))
-        counts = Counter(source_tool(dict(evidence_type=row[0],source=row[1])) for row in cursor.fetchall())
+        counts = Counter(source_tool(dict(evidence_type=row[0],source=row[1],content=row[2])) for row in cursor.fetchall())
         # This query covers the whole authorized dossier, including empty buckets.
         # Explicit zeros prevent offering a stored tool that has no source to read.
         return {tool: counts[tool] for tool in TOOLS}

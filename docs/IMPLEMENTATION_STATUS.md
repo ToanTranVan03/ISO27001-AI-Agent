@@ -976,3 +976,10 @@ chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên
 - Qua Edge/Qwen và phép khôi phục bytes trong Docker riêng: `work/iso_acceptance_30a3e38ae86d/abc-remediation-proof.json` ghi A.8.13 Compliant và hành động thử CLOSED. Không phải quyết định SoA vận hành.
 - Phân biệt `no_eligible_tools` với `tool_limit` khi còn ngân sách nhưng không còn công cụ phù hợp. Hồi quy ReAct/nguồn: 28/28 đạt; không đổi giới hạn đọc.
 - A.8.8 tại `work/iso_acceptance_25c451935a74/`: phê duyệt thử, cập nhật Linux 1.0.0 → 1.1.0, đo lại và giữ REWORK; xuất JSON/PDF/Excel cùng hồ sơ. Assertion trình duyệt kiểm phủ nguồn và tổng ngân sách, không áp đặt thứ tự công cụ của Qwen.
+
+## Tuần 11 — định tuyến nhiều nguồn (23/12/2026)
+
+- Phase 09/10: IN_PROGRESS cho nghiệm thu mở rộng; không đổi AC06/AC13 hoặc 11/15 PASS.
+- Chỉ mục server phân loại cấu trúc nguồn thành kiểm kê, chính sách và biên nhận; mỗi nguồn chỉ thuộc một reader. Không dựa tên tệp, mã ca hay đáp án. Qwen chỉ nhận số lượng trước khi đọc, rồi nhận tóm tắt trường cho phép từ nguồn đã đọc; không nhận câu trả lời nhân viên trong bước chọn công cụ.
+- Reader lỗi/đọc thiếu có thể được Qwen chọn lại tối đa một lần, vẫn trong tổng 3 lần đọc/35 giây. Trace cũ không ghi trạng thái không tự trở thành lượt lỗi để thử lại.
+- Đã chạy `python -m pytest -q tests/test_structural_source_routing.py tests/test_react_collection_reliability.py tests/test_assessment_react_collection.py tests/test_a88_readonly_react.py tests/test_a819_react_collection.py tests/test_react_restore_alias.py tests/test_stored_source_index.py tests/test_source_index_empty_buckets.py tests/test_isolated_acceptance.py`: 68 đạt. Kết quả Qwen/Edge mở rộng đang được lưu riêng, chưa dùng để tuyên bố nghiệm thu toàn bộ.

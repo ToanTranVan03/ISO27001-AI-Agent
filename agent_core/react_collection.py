@@ -59,7 +59,7 @@ def select_tool(state, remaining, timeout, *, retry=False):
                if 'stored_source_counts' in state else {}),
             **({"verification_feedback": state["react_feedback"]}
                if state.get("react_feedback") else {}),
-            "response_example": {"tool": remaining[0], "reason": "Cần đối chiếu nguồn tiếp theo."},
+            "response_schema": {"tool": "one exact name from tools, or finish", "reason": "short explanation"},
             "finish_example": {"tool": "finish", "reason": "Gửi hồ sơ hiện có để đánh giá."},
         }, ensure_ascii=False)},
     ]
@@ -90,6 +90,9 @@ def select_tool(state, remaining, timeout, *, retry=False):
 
 
 def source_tool(source):
+    from agent_core.source_routing import structured_tool
+    if tool := structured_tool(source):
+        return tool
     kind = str(source.get("evidence_type", ""))
     if any(word in kind for word in ("INVENTORY", "ASSET")):
         return "read_inventory"
@@ -98,6 +101,13 @@ def source_tool(source):
     ):
         return "read_probe_receipts"
     return "read_configuration"
+
+
+def read_stored_sources(control_id, assessment_id, tool):
+    """Trusted read-only port; each registered reader returns a disjoint bucket."""
+    from backend.database import collect_user_evidence
+    sources, quality = collect_user_evidence(control_id, assessment_id)
+    return [source for source in sources if source_tool(source) == tool], quality
 
 
 def remaining_tools(state):
@@ -115,7 +125,7 @@ def remaining_tools(state):
         # application baseline. Do not hide unread stored tools after that read.
         counts = state.get('stored_source_counts', {})
         unread = tuple(tool for tool in TOOLS if counts.get(tool, 0) > 0
-                       and all(row['tool'] != tool for row in observed))
+                       and eligible_stored_read(state, tool))
         tools = unread or tuple(a88_live_reads.COMMANDS)
         report = state.get("criterion_report")
         if state.get("react_feedback") and report and not any(
@@ -124,8 +134,23 @@ def remaining_tools(state):
         ):
             return []
     counts = state.get('stored_source_counts', {})
-    return [tool for tool in tools if all(row["tool"] != tool for row in observed)
+    return [tool for tool in tools if eligible_stored_read(state, tool)
             and not (tool in TOOLS and type(counts.get(tool)) is int and counts[tool] == 0)]
+
+
+def eligible_stored_read(state, tool):
+    attempts = [row for row in state.get('react_observations', []) if row['tool'] == tool]
+    if not attempts:
+        return True
+    count = state.get('stored_source_counts', {}).get(tool)
+    if (tool not in TOOLS or type(count) is not int or len(attempts) >= 2
+            or attempts[-1].get('status') not in ('tool_error', 'no_new_sources', 'new_sources')):
+        return False
+    received = {source['evidence_id'] for source in state.get('collected_evidences', [])
+                if source_tool(source) == tool}
+    # One bounded retry remains a model choice, consumes the same global read
+    # budget and never equates a failed/partial attempt with complete coverage.
+    return len(received) < count
 
 
 def resume_trace(state, event, reason, **details):
@@ -281,7 +306,6 @@ def resume_source_key(source):
 
 
 def react_observe(state):
-    from backend.database import collect_user_evidence
 
     tool = state["react_tool"]
     if (tool not in TOOLS and tool not in a88_live_reads.COMMANDS and tool != a819_live_reads.TOOL and tool not in github_reads.TOOLS
@@ -309,9 +333,8 @@ def react_observe(state):
                                           state["react_deadline"] - time.monotonic())]
             row.update(source_kind="live_container", sources=batch)
         else:
-            sources, quality = collect_user_evidence(scope["control_id"], scope["assessment_id"])
-            batch = [e for e in sources if source_tool(e) == tool
-                     and (resuming or e["evidence_id"] not in present)]
+            sources, quality = read_stored_sources(scope["control_id"], scope["assessment_id"], tool)
+            batch = [e for e in sources if resuming or e["evidence_id"] not in present]
             state["deterministic_rule"] = quality
             row["source_kind"] = "stored_dossier"
             if a819_live_reads.available(scope["assessment_id"], scope["control_id"]):
@@ -343,6 +366,8 @@ def react_observe(state):
         row.update(status="new_sources" if batch else "no_new_sources",
                    evidence_ids=[e["evidence_id"] for e in batch],
                    evidence_types=sorted({str(e.get("evidence_type")) for e in batch}))
+        from agent_core.source_routing import observed_summary
+        row['source_summaries'] = [observed_summary(source) for source in batch[:8]]
     except Exception as exc:
         row.update(status="tool_error", error=type(exc).__name__, evidence_ids=[])
         if tool in github_reads.TOOLS and str(exc).startswith('GITHUB_'):

@@ -134,12 +134,20 @@ def test_attempted_bucket_is_not_covered_after_error_or_partial_read():
             rationale="adverse", confidence=1.0,
             control_record_report={"conclusion": "Non-Compliant"},
         )
-        assert not react_collection.remaining_tools(s)
+        assert react_collection.remaining_tools(s) == ['read_configuration']
         result = graph_builder.node_verify(s)
         assert result["compliance_status"] == "Insufficient Evidence"
         assert result["control_record_report"]["conclusion"] == "Insufficient Evidence"
         assert result["validated_evidence_ids"] == ["probe"]
         assert "read_configuration" in result["audit_trail"][-3]
+
+
+def test_incomplete_stored_reader_can_be_retried_only_once():
+    s = state()
+    s['react_observations'] = [dict(tool='read_configuration', status='tool_error')]
+    assert react_collection.remaining_tools(s) == ['read_configuration']
+    s['react_observations'].append(dict(tool='read_configuration', status='tool_error'))
+    assert react_collection.remaining_tools(s) == []
 
 
 def test_sufficient_preloaded_sources_need_no_redundant_reads():
