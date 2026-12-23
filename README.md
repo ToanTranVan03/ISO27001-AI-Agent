@@ -34,6 +34,10 @@ Không dùng cổng tạm57631 hoặc chép hồ sơ cũ vào DB vận hành. C�
 
 ## Mục tiêu và phạm vi
 
+**Tuần 11:** [ReAct ba nhóm nguồn, A.6.3 và kết quả đối chứng](docs/REACT_MULTITOOL_1223.md).
+Bộ mới khớp nhãn thiết kế 20/20 ở cả ba cấu hình; chưa cho thấy ReAct vượt baseline.
+Độ phủ 113/113 là tích lũy báo cáo mẫu, không phải tỷ lệ tuân thủ hoặc điểm chuyên gia.
+
 Hệ thống hỗ trợ người đánh giá thu thập bằng chứng, kiểm tra tiêu chí, theo dõi khắc phục và lập bản tuyên bố áp dụng dự thảo (SoA). Phạm vi quản lý gồm **56 control**, chia thành 8 control về con người (A.6), 14 về vật lý (A.7) và 34 về công nghệ (A.8). Các lượt demo kiểm chứng những tiêu chí đại diện trên lab cô lập. [Ma trận 56 control](docs/MA_TRAN_56_CONTROL.md)
 
 **Bổ sung 12/12:** cả 56 mã có bộ luật đối chiếu hồ sơ có cấu trúc, kết quả từng

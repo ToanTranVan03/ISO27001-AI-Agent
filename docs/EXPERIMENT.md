@@ -474,3 +474,21 @@ Start-Process msedge.exe (Resolve-Path 'docs/defense/experiment-results.html').P
 ```
 
 Muốn chạy demo mới, cài đúng [README](../README.md); artifact cục bộ dùng thư mục đầu ra riêng. Báo cáo này không tự tạo phê duyệt hoặc thay quyết định zlib1g/SoA. Video **4 phút 54,36 giây** là bản ghi đã có; thời lượng diễn tập đủ lời nói và thao tác của Toàn tiếp tục để trống và hoãn.
+
+## Tuần 11 — nhiều công cụ và hồ sơ nhận thức A.6.3
+
+[Báo cáo và lệnh tái lập ngày 23/12](REACT_MULTITOOL_1223.md) dùng bộ mới tách
+benchmark lịch sử. Trên 20 snapshot held-out, đọc cố định/VERIFY, ReAct một lượt/
+VERIFY và ReAct có thể thu lại/VERIFY đều khớp nhãn thiết kế 20/20. Cả 20 ca có
+ba reader có nguồn ban đầu; không phải 20 phép đo thiết bị hay nhãn chuyên gia.
+Mỗi cấu hình chạy một lần/ca; chưa thấy lượt đọc sau VERIFY trong bộ mới.
+
+Stress v1 khớp 8/9: S09 có nhãn thiết kế sai do gộp một tiêu chí Không đạt thành
+toàn control Không đạt. Giữ v1 và số đo; generator v2 chỉ sửa nhãn cho lần chạy
+tương lai. Không gọi Macro-F1 của stress v1 là độ đúng Agent. Baseline đọc cố
+định nhanh hơn và khớp ngang nhau ở held-out; chưa chứng minh ReAct ưu việt.
+
+A.6.3 có 10 tình huống/11 lượt Edge, hai tiêu chí và 50 đối tượng/lượt, có nộp
+bổ sung theo hash rồi đánh giá lại. Giữ ABC cũ 112/113; bộ minh chứng tích lũy
+có báo cáo mẫu cho 113/113 dòng tiêu chí, không phải một đợt mới hoặc tỷ lệ Đạt
+ISO. Chuyên gia AC06 0/27, A.8.8 0/2; checklist 11/15 PASS không thay đổi.

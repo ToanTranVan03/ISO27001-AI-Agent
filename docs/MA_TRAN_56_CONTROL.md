@@ -2,6 +2,11 @@
 
 # Ma trận triển khai toàn bộ 56 control
 
+**Bổ sung 23/12/2026:** [A.6.3 nhận thức và ReAct nhiều nguồn](REACT_MULTITOOL_1223.md).
+Giữ bộ ABC cũ 112/113. Ma trận tích lũy có 113/113 dòng tiêu chí có kết quả mẫu
+sau bổ sung A.6.3 và kiểm lại viện dẫn A.8.28; không phải một đợt chạy mới đủ
+56 control hoặc 113/113 Đạt ISO. Checklist vẫn 11/15 PASS.
+
 **Mốc 12/12/2026:** [Bảng trước–sau và phép đối chiếu riêng đủ 56 mã](CONTROL_56_DELIVERY_1212.md).
 56 mã đã có profile hồ sơ chạy trong graph/React và kiểm thử riêng; 18 probe lab
 đại diện được giữ riêng. Bảng dưới là mô tả nền trước lần bổ sung này, không dùng

@@ -1,0 +1,552 @@
+{
+  "protocol": "week11-multitool-public-summary-v1",
+  "model": "qwen2.5:7b",
+  "ollama_version": "0.40.11",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "results": {
+    "before": {
+      "results": {
+        "FIXED_READERS_VERIFY": {
+          "total": 20,
+          "matched": 17,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693
+            },
+            "Insufficient Evidence": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.7272727272727273,
+              "f1": 0.8421052631578947
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 0.8704453441295547,
+          "missing_correct": 8,
+          "missing_total": 11,
+          "mean_seconds": 0.06738973999981682,
+          "median_seconds": 0.019378749999305,
+          "model_calls": 0,
+          "tool_calls": 50,
+          "complete_source_runs": 20,
+          "post_verify_reads": 0
+        },
+        "REACT_ONE_PASS_VERIFY": {
+          "total": 20,
+          "matched": 16,
+          "errors": 1,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693
+            },
+            "Insufficient Evidence": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.7272727272727273,
+              "f1": 0.8421052631578947
+            },
+            "Partially Compliant": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          },
+          "macro_f1": 0.822826296510507,
+          "missing_correct": 8,
+          "missing_total": 11,
+          "mean_seconds": 8.56122646499971,
+          "median_seconds": 8.479735700000674,
+          "model_calls": 49,
+          "tool_calls": 48,
+          "complete_source_runs": 19,
+          "post_verify_reads": 0
+        },
+        "REACT_RECOLLECT_VERIFY": {
+          "total": 20,
+          "matched": 16,
+          "errors": 1,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693
+            },
+            "Insufficient Evidence": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.7272727272727273,
+              "f1": 0.8421052631578947
+            },
+            "Partially Compliant": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          },
+          "macro_f1": 0.822826296510507,
+          "missing_correct": 8,
+          "missing_total": 11,
+          "mean_seconds": 8.298765210000237,
+          "median_seconds": 8.404244299999846,
+          "model_calls": 49,
+          "tool_calls": 48,
+          "complete_source_runs": 19,
+          "post_verify_reads": 0
+        }
+      },
+      "completed_runs": 60,
+      "distinct_cases": 20,
+      "historical_m1_m4_unchanged": true,
+      "scope": "In-memory isolated stored-source port; real Ollama/main graph. Faults injected, no endpoint latency. Time covers collection/evaluation/VERIFY, excludes intake/export."
+    },
+    "replay": {
+      "results": {
+        "FIXED_READERS_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 0.07311081999941962,
+          "median_seconds": 0.01841315000092436,
+          "model_calls": 0,
+          "tool_calls": 60,
+          "complete_source_runs": 17,
+          "post_verify_reads": 0
+        },
+        "REACT_ONE_PASS_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 10.24203266999939,
+          "median_seconds": 10.248909399997501,
+          "model_calls": 60,
+          "tool_calls": 60,
+          "complete_source_runs": 17,
+          "post_verify_reads": 0
+        },
+        "REACT_RECOLLECT_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 10.1473214550002,
+          "median_seconds": 10.180997900000875,
+          "model_calls": 60,
+          "tool_calls": 60,
+          "complete_source_runs": 17,
+          "post_verify_reads": 0
+        }
+      },
+      "completed_runs": 60,
+      "distinct_cases": 20,
+      "historical_m1_m4_unchanged": true,
+      "scope": "In-memory isolated stored-source port; real Ollama/main graph. Faults injected, no endpoint latency. Time covers collection/evaluation/VERIFY, excludes intake/export."
+    },
+    "heldout": {
+      "results": {
+        "FIXED_READERS_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 0.071749705000002,
+          "median_seconds": 0.01929874999950698,
+          "model_calls": 0,
+          "tool_calls": 60,
+          "complete_source_runs": 17,
+          "post_verify_reads": 0
+        },
+        "REACT_ONE_PASS_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 9.814104459999907,
+          "median_seconds": 10.022787349998907,
+          "model_calls": 58,
+          "tool_calls": 54,
+          "complete_source_runs": 16,
+          "post_verify_reads": 0
+        },
+        "REACT_RECOLLECT_VERIFY": {
+          "total": 20,
+          "matched": 20,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Partially Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "macro_f1": 1.0,
+          "missing_correct": 11,
+          "missing_total": 11,
+          "mean_seconds": 10.654413799999748,
+          "median_seconds": 10.275668850001239,
+          "model_calls": 63,
+          "tool_calls": 58,
+          "complete_source_runs": 17,
+          "post_verify_reads": 0
+        }
+      },
+      "completed_runs": 60,
+      "distinct_cases": 20,
+      "historical_m1_m4_unchanged": true,
+      "scope": "In-memory isolated stored-source port; real Ollama/main graph. Faults injected, no endpoint latency. Time covers collection/evaluation/VERIFY, excludes intake/export."
+    },
+    "stress": {
+      "results": {
+        "FIXED_READERS_VERIFY": {
+          "total": 9,
+          "matched": 8,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Non-Compliant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Partially Compliant": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.5,
+          "missing_correct": 4,
+          "missing_total": 4,
+          "mean_seconds": 0.08366202222249638,
+          "median_seconds": 0.0064807999988261145,
+          "model_calls": 0,
+          "tool_calls": 25,
+          "complete_source_runs": 8,
+          "post_verify_reads": 0
+        },
+        "REACT_ONE_PASS_VERIFY": {
+          "total": 9,
+          "matched": 8,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Non-Compliant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Partially Compliant": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.5,
+          "missing_correct": 4,
+          "missing_total": 4,
+          "mean_seconds": 9.384068300000056,
+          "median_seconds": 9.983861799999431,
+          "model_calls": 25,
+          "tool_calls": 25,
+          "complete_source_runs": 8,
+          "post_verify_reads": 0
+        },
+        "REACT_RECOLLECT_VERIFY": {
+          "total": 9,
+          "matched": 8,
+          "errors": 0,
+          "per_class": {
+            "Compliant": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Insufficient Evidence": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "Non-Compliant": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Partially Compliant": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            }
+          },
+          "macro_f1": 0.5,
+          "missing_correct": 4,
+          "missing_total": 4,
+          "mean_seconds": 9.378417455554477,
+          "median_seconds": 10.198609399998531,
+          "model_calls": 25,
+          "tool_calls": 25,
+          "complete_source_runs": 8,
+          "post_verify_reads": 0
+        }
+      },
+      "completed_runs": 27,
+      "distinct_cases": 9,
+      "historical_m1_m4_unchanged": true,
+      "scope": "In-memory isolated stored-source port; real Ollama/main graph. Faults injected, no endpoint latency. Time covers collection/evaluation/VERIFY, excludes intake/export."
+    }
+  },
+  "coverage_old": 112,
+  "coverage_cumulative": 113,
+  "expert_ac06": 0,
+  "expert_a88": 0,
+  "checklist_pass": 11,
+  "checklist_total": 15,
+  "reference_note": "Stress S09 v1 reference is invalid: SDLC Compliant + pipeline Non-Compliant aggregates to Partially Compliant. Preserve original v1 metrics, not Agent accuracy. Future reference v2 only.",
+  "new_post_verify_reads": 0
+}
