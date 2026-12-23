@@ -172,7 +172,7 @@ def unread_indexed_tools(state, *, verify=False):
 
 
 def reconsider_evidence(state):
-    report = state.get("criterion_report")
+    report = state.get("criterion_report") or state.get('control_record_report')
     missing = [
         row for row in (report or {}).get("criteria", [])
         if row["conclusion"] == a88_criteria.MISSING
@@ -183,14 +183,14 @@ def reconsider_evidence(state):
         resume_trace(state, "skipped", "tool_limit")
     elif "EVALUATE INPUT_BUDGET_EXCEEDED; NO MODEL CLASSIFICATION" in state["audit_trail"]:
         resume_trace(state, "skipped", "input_budget")
-    elif (report and not missing or any(
+    elif (report and not missing and not unread_indexed_tools(state, verify=True) or any(
         entry.startswith(("VERIFY (REJECTED UNKNOWN EVIDENCE IDS)", "A819 RUBRIC BLOCK"))
         for entry in state["audit_trail"]
     )):
         resume_trace(state, "skipped", "verification_block")
     else:
         feedback = " ".join(
-            item for row in missing for item in row["missing_evidence"]
+            item for row in missing for item in row.get("missing_evidence", [])
         ) if report else state["rationale"]
         state["react_feedback"] = feedback[:400] or "VERIFY xác định vẫn thiếu bằng chứng."
         allowed = remaining_tools(state)

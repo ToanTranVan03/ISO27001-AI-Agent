@@ -150,6 +150,16 @@ def test_incomplete_stored_reader_can_be_retried_only_once():
     assert react_collection.remaining_tools(s) == []
 
 
+def test_generic_record_feedback_identifies_missing_evidence_without_answer_key():
+    s = state()
+    s.update(react_deadline=time.monotonic() + 10, react_observations=[], audit_trail=[],
+             rationale='general scope', control_record_report={'criteria': [
+                 {'conclusion': 'Insufficient Evidence', 'missing_evidence': ['Missing original submissions']}]})
+    result = react_collection.reconsider_evidence(s)
+    assert result['react_feedback'] == 'Missing original submissions'
+    assert 'expected' not in result['react_feedback']
+
+
 def test_sufficient_preloaded_sources_need_no_redundant_reads():
     s = state()
     s.update(react_observations=[dict(tool="read_configuration", status="no_new_sources")],
