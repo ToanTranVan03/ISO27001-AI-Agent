@@ -35,7 +35,8 @@ test('clean demo: sign in, add synthetic evidence, run Agent and download its re
   const {job_id: jobId} = await job.json();
   await page.getByRole('button', {name:'Mở báo cáo lượt này', exact:true}).click({timeout:100000});
   await page.getByText('Nguồn viện dẫn và dấu vết gọi công cụ', {exact:true}).click();
-  await expect(page.getByRole('region', {name:'Lượt Agent vừa chạy'}).locator('pre'))
+  await expect(page.getByRole('region', {name:'Lượt Agent vừa chạy'})
+    .getByText('Nguồn viện dẫn và dấu vết gọi công cụ', {exact:true}).locator('..').locator('pre'))
     .toContainText(evidenceId);
   const download = page.waitForEvent('download');
   await page.getByRole('button', {name:'Tải báo cáo lượt JSON', exact:true}).click();
