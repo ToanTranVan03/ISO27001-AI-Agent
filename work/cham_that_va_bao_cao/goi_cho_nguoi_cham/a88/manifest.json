@@ -1,0 +1,20 @@
+{
+  "schema": "a88-criterion-blind-v1",
+  "run_id": "a8cb2edc-38c2-4595-94d0-6187422a44f5",
+  "assessment_id": "781f9732-aab8-46ec-9399-d2f51d201d9e",
+  "asset_id": "08b11382ce927bf278f4483458986278480291bb6c7f83938b41771c2f11ec03",
+  "rubric_version": "a88-collab-rubric-v1",
+  "rubric_sha256": "69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58",
+  "criteria": [
+    "periodic_vulnerability_scan",
+    "os_patch_verification"
+  ],
+  "sources": {
+    "WEB-d755782d3355988b69fce1647d8b5abf.json": "8137fcba28698b1261019a05f8edbd1e7c1bcdb41955b22e7ef5cdf73c580eb3",
+    "LIVE-A88-06457c490873cf651358.json": "06457c490873cf651358612b439a537a3d7a9402ac51ab9740e27cebd9f42cc4",
+    "LIVE-A88-3ca178f9f7b95d1627ca.json": "3ca178f9f7b95d1627cad1ce82a6b1acfa309b96a63b2d813088763e4f66f626"
+  },
+  "instructions_sha256": "39e4a93203a97bf3e3bf9b4a6c0bd48f3462ad2ee56deb2dc2f028460ccc2a4f",
+  "packet_sha256": "97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15",
+  "form_sha256": "be78abe62f749f8cf493cdf46a116024139561b8810c1c5010eb37b8b60bad96"
+}

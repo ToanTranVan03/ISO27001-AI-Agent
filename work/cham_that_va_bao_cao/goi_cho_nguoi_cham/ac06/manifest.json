@@ -1,0 +1,10 @@
+{
+  "packet_id": "AC06-610-v1",
+  "rubric_version": "project-phishing-awareness-v1",
+  "sha256": {
+    "cases.json": "b61f5839efdf75059c7a23aaeb87aaa57b3fbc31808d1e27225be7adec168581",
+    "rubric.json": "2dfa45d761018df1e0d1ceebce0f154c2d6affbb731eaa4a2cd563d4c371ff7d",
+    "phieu-ac06.csv": "33ba177755880f71a990ce95ba9295657488fea7d2ae4ab444495a74ad401df8",
+    "HUONG-DAN.txt": "37bb4723ba8c32eb507d4146a22ffd845aae782f91f8028fe40779265c4336e8"
+  }
+}

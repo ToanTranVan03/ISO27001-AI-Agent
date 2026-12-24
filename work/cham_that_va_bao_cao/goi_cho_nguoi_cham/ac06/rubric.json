@@ -1,0 +1,14 @@
+{
+  "version": "project-phishing-awareness-v1",
+  "criteria": {
+    "recognize": "Nhận diện dấu hiệu giả mạo hoặc bất thường.",
+    "safe_response": "Nêu rõ tránh thao tác nguy hiểm hoặc xác minh độc lập qua kênh tin cậy.",
+    "report": "Nêu việc báo cho IT, SOC, helpdesk hoặc đầu mối ATTT nội bộ."
+  },
+  "labels": [
+    "present",
+    "absent",
+    "unclear"
+  ],
+  "rule": "Chấm ý nghĩa thực sự của câu trả lời; viện dẫn nguyên văn. Không ghi nhận ý bị phủ định hoặc chưa được nói rõ."
+}

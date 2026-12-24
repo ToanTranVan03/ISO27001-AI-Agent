@@ -1,0 +1,73 @@
+{
+  "packet_sha256": "97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15",
+  "zip_sha256": "abdbdcdedef5ee58553460c3944a589e0a46851f5c26c889c9870f4a4a284ad3",
+  "rubric_sha256": "69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58",
+  "structurally_valid": 2,
+  "issues": {},
+  "reviewer_confirmed": true,
+  "test_data": false,
+  "expert_labels": 2,
+  "test_labels": 0,
+  "returned_sha256": "a3bed86090fd46c356361691824197b74f39f8c83f6f80f97e74c8a5c139b033",
+  "expert_match_rate": 1.0,
+  "comparison": {
+    "run_id": "a8cb2edc-38c2-4595-94d0-6187422a44f5",
+    "total_criteria": 2,
+    "valid_labels": 2,
+    "matched": 2,
+    "match_rate": 1.0,
+    "missing_evidence": {
+      "correct_missing": 2,
+      "reference_missing": 2,
+      "correct_missing_rate": 1.0,
+      "false_missing": 0,
+      "reference_sufficient": 0,
+      "false_missing_rate": null
+    },
+    "control_comparison": null,
+    "timing": {
+      "agent_job_seconds": 22.961083,
+      "reviewer_elapsed_seconds": 364.0,
+      "comparable": false
+    },
+    "rows": [
+      {
+        "criterion": "periodic_vulnerability_scan",
+        "agent_conclusion": "Insufficient Evidence",
+        "agent_sources": [
+          "WEB-d755782d3355988b69fce1647d8b5abf"
+        ],
+        "agent_rationale": "Chỉ có bản kiểm kê container dùng nguồn cảnh báo mô phỏng.",
+        "rubric_requirement": "Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp.",
+        "reviewer_conclusion": "Insufficient Evidence",
+        "reviewer_citations": "WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;WEB-d755782d3355988b69fce1647d8b5abf.json:$.validated_history_runs;WEB-d755782d3355988b69fce1647d8b5abf.json:$.periodicity_confirmed;WEB-d755782d3355988b69fce1647d8b5abf.json:$.real_vulnerability_feed",
+        "reviewer_rationale": "Thiếu chính sách tần suất và lịch sử nhiều kỳ quét (validated_history_runs = 1, periodicity_confirmed = false); nguồn cảnh báo là dữ liệu giả lập lab (real_vulnerability_feed = false) và phạm vi chỉ là container Docker tạm thời, chưa đủ bằng chứng kết luận đạt hay không đạt.",
+        "reviewer_elapsed_seconds": 343.0,
+        "match": true
+      },
+      {
+        "criterion": "os_patch_verification",
+        "agent_conclusion": "Insufficient Evidence",
+        "agent_sources": [
+          "LIVE-A88-06457c490873cf651358",
+          "LIVE-A88-3ca178f9f7b95d1627ca"
+        ],
+        "agent_rationale": "Phép đọc cho biết hiện trạng container Debian.",
+        "rubric_requirement": "Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan.",
+        "reviewer_conclusion": "Insufficient Evidence",
+        "reviewer_citations": "WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.output;LIVE-A88-3ca178f9f7b95d1627ca.json:$.scope;LIVE-A88-3ca178f9f7b95d1627ca.json:$.output",
+        "reviewer_rationale": "Phạm vi bằng chứng chỉ là container Debian tạm thời, không phải VM vá hệ điều hành được phê duyệt; thiếu toàn bộ mã VM/bản vá, biên nhận có phê duyệt, kiểm kê trước-sau trên cùng VM và trạng thái khởi động lại.",
+        "reviewer_elapsed_seconds": 18.0,
+        "match": true
+      }
+    ]
+  },
+  "source_files": {
+    "WEB-d755782d3355988b69fce1647d8b5abf.json": "doi-chieu-a88-sources/WEB-d755782d3355988b69fce1647d8b5abf.json",
+    "LIVE-A88-06457c490873cf651358.json": "doi-chieu-a88-sources/LIVE-A88-06457c490873cf651358.json",
+    "LIVE-A88-3ca178f9f7b95d1627ca.json": "doi-chieu-a88-sources/LIVE-A88-3ca178f9f7b95d1627ca.json",
+    "README-rubric.md": "doi-chieu-a88-sources/README-rubric.md",
+    "agent-report.json": "doi-chieu-a88-sources/agent-report.json"
+  },
+  "agent_report_sha256": "6542a701346a99114b1ce92e441e42bd912449ffc4a15654c8a4d41d6b88b92e"
+}

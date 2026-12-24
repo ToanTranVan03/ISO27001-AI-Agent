@@ -1,0 +1,137 @@
+{
+  "6583fa32165a867ac41e225d91102903bc2de2ab1a5f10a621fc1520a7f1b141": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": false
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "b6ea01e95df7b63c7b5a54d3d1d584963b8c006081afd6adfd5ffe3e3d7a0534": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "a6eea3342950e61e3cc41ac1b9cc104208c61bde342a05a3a0e086433c12932a": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "49182cf7719792c40cc8dcc9916b08abf8537b2e5bba9ad93d190b3ee0334263": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "f3d265782831dcb3f3329582a7d970a20b52510aed7d12468453b996c41b5088": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "3feb45a9ff895be8182cd85663fc50ca65f55f72803efae840fe72e4a7029a11": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": false,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "879133a1604c6b7be48b1c84303060037b24e1e425353d660bb6c70cfd5dc55a": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": false
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "ce6c6e58582000a4f1acb1a8947112a0be92d0798847ab2ba719e88125c1a442": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  },
+  "a09f01a39f1675271a8fe114713b161043a6f7041f2ba798b3a187cb5e2cec1c": {
+    "question_sha256": "2c8da79dad70150e01bf911cdb6eb226bf8756fa55482584ec089853e92aa569",
+    "checks": {
+      "recognize": true,
+      "safe_response": true,
+      "report": true
+    },
+    "model_assessment": {
+      "status": "HUMAN_REVIEW",
+      "citations_valid": false,
+      "raw": {
+        "evidence": []
+      }
+    }
+  }
+}

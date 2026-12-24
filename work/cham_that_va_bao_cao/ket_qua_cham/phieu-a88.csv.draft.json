@@ -1,0 +1,40 @@
+{
+  "binding": {
+    "kind": "a88",
+    "zip_sha256": "abdbdcdedef5ee58553460c3944a589e0a46851f5c26c889c9870f4a4a284ad3",
+    "packet_id": "97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15",
+    "rubric_version": "a88-collab-rubric-v1",
+    "reviewer": "Lê Đăng Khoa"
+  },
+  "seen": "no",
+  "rows": {
+    "periodic_vulnerability_scan": {
+      "run_id": "a8cb2edc-38c2-4595-94d0-6187422a44f5",
+      "packet_sha256": "97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15",
+      "rubric_version": "a88-collab-rubric-v1",
+      "rubric_sha256": "69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58",
+      "criterion": "periodic_vulnerability_scan",
+      "reviewer": "Lê Đăng Khoa",
+      "conclusion": "Insufficient Evidence",
+      "citations": "WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;WEB-d755782d3355988b69fce1647d8b5abf.json:$.validated_history_runs;WEB-d755782d3355988b69fce1647d8b5abf.json:$.periodicity_confirmed;WEB-d755782d3355988b69fce1647d8b5abf.json:$.real_vulnerability_feed",
+      "rationale": "Thiếu chính sách tần suất và lịch sử nhiều kỳ quét (validated_history_runs = 1, periodicity_confirmed = false); nguồn cảnh báo là dữ liệu giả lập lab (real_vulnerability_feed = false) và phạm vi chỉ là container Docker tạm thời, chưa đủ bằng chứng kết luận đạt hay không đạt.",
+      "started_at": "2026-12-24T23:31:45+07:00",
+      "submitted_at": "2026-12-24T23:37:28+07:00",
+      "seen_agent_result": "no"
+    },
+    "os_patch_verification": {
+      "run_id": "a8cb2edc-38c2-4595-94d0-6187422a44f5",
+      "packet_sha256": "97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15",
+      "rubric_version": "a88-collab-rubric-v1",
+      "rubric_sha256": "69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58",
+      "criterion": "os_patch_verification",
+      "reviewer": "Lê Đăng Khoa",
+      "conclusion": "Insufficient Evidence",
+      "citations": "WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.output;LIVE-A88-3ca178f9f7b95d1627ca.json:$.scope;LIVE-A88-3ca178f9f7b95d1627ca.json:$.output",
+      "rationale": "Phạm vi bằng chứng chỉ là container Debian tạm thời, không phải VM vá hệ điều hành được phê duyệt; thiếu toàn bộ mã VM/bản vá, biên nhận có phê duyệt, kiểm kê trước-sau trên cùng VM và trạng thái khởi động lại.",
+      "started_at": "2026-12-24T23:37:31+07:00",
+      "submitted_at": "2026-12-24T23:37:49+07:00",
+      "seen_agent_result": "no"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>A.8.8 · Đối chiếu phiếu</title><style>body{font:18px/1.5 Arial;max-width:1100px;margin:24px auto;padding:16px}section{border:1px solid #cbd5e1;padding:16px;margin:16px 0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}a,summary{color:#075da8}summary{cursor:pointer}</style><h1>A.8.8 · Đối chiếu phiếu đã tiếp nhận</h1><p>Lượt <code>a8cb2edc-38c2-4595-94d0-6187422a44f5</code></p><p>Nhãn dùng để so: 2/2 · Đồng ý: 2/2 · Nhãn chuyên gia thật: 2/2.</p><p>Bất đồng không làm mất một nhãn hợp lệ và không tự đổi kết luận của người chấm. Chỉ mở sau khi khóa phiếu; không gửi bảng này trong gói chấm mù.</p><p><a href="doi-chieu-a88-sources/README-rubric.md">Mở rubric gốc</a> · <a href="doi-chieu-a88-sources/agent-report.json">Mở báo cáo Agent gốc</a> · <a href="doi-chieu-a88.json">Mở JSON đối chiếu</a></p><section id="periodic_vulnerability_scan"><h2>Quét lỗ hổng định kỳ · Đồng ý</h2><p><code>periodic_vulnerability_scan</code></p><p>Agent: <strong>Chưa đủ bằng chứng</strong> · Phiếu: <strong>Chưa đủ bằng chứng</strong></p><p>Căn cứ Agent: Chỉ có bản kiểm kê container dùng nguồn cảnh báo mô phỏng.</p><p>Quy tắc rubric: Chính sách tần suất và bản ghi các kỳ cùng đích, phạm vi, thời điểm và nguồn cảnh báo phù hợp.</p><p>Viện dẫn trên phiếu: WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;WEB-d755782d3355988b69fce1647d8b5abf.json:$.validated_history_runs;WEB-d755782d3355988b69fce1647d8b5abf.json:$.periodicity_confirmed;WEB-d755782d3355988b69fce1647d8b5abf.json:$.real_vulnerability_feed</p><p>Lý do trên phiếu: Thiếu chính sách tần suất và lịch sử nhiều kỳ quét (validated_history_runs = 1, periodicity_confirmed = false); nguồn cảnh báo là dữ liệu giả lập lab (real_vulnerability_feed = false) và phạm vi chỉ là container Docker tạm thời, chưa đủ bằng chứng kết luận đạt hay không đạt.</p><details><summary>Mở các trường được viện dẫn</summary><pre>[
+  {
+    &quot;file&quot;: &quot;WEB-d755782d3355988b69fce1647d8b5abf.json&quot;,
+    &quot;field&quot;: &quot;$.scope&quot;,
+    &quot;value&quot;: &quot;Installed packages of iso-a8-lab Docker container only; not the sample application receipt target or an approved OS patch VM.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;WEB-d755782d3355988b69fce1647d8b5abf.json&quot;,
+    &quot;field&quot;: &quot;$.validated_history_runs&quot;,
+    &quot;value&quot;: 1
+  },
+  {
+    &quot;file&quot;: &quot;WEB-d755782d3355988b69fce1647d8b5abf.json&quot;,
+    &quot;field&quot;: &quot;$.periodicity_confirmed&quot;,
+    &quot;value&quot;: false
+  },
+  {
+    &quot;file&quot;: &quot;WEB-d755782d3355988b69fce1647d8b5abf.json&quot;,
+    &quot;field&quot;: &quot;$.real_vulnerability_feed&quot;,
+    &quot;value&quot;: false
+  }
+]</pre></details><ul><li><a target="_blank" rel="noopener" href="doi-chieu-a88-sources/WEB-d755782d3355988b69fce1647d8b5abf.json">WEB-d755782d3355988b69fce1647d8b5abf.json</a><br>SHA-256: <code>8137fcba28698b1261019a05f8edbd1e7c1bcdb41955b22e7ef5cdf73c580eb3</code></li></ul></section><section id="os_patch_verification"><h2>Xác minh bản vá hệ điều hành · Đồng ý</h2><p><code>os_patch_verification</code></p><p>Agent: <strong>Chưa đủ bằng chứng</strong> · Phiếu: <strong>Chưa đủ bằng chứng</strong></p><p>Căn cứ Agent: Phép đọc cho biết hiện trạng container Debian.</p><p>Quy tắc rubric: Mã VM và bản vá, kiểm kê trước, biên nhận có phê duyệt, đo lại cùng VM và trạng thái khởi động lại khi liên quan.</p><p>Viện dẫn trên phiếu: WEB-d755782d3355988b69fce1647d8b5abf.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.scope;LIVE-A88-06457c490873cf651358.json:$.output;LIVE-A88-3ca178f9f7b95d1627ca.json:$.scope;LIVE-A88-3ca178f9f7b95d1627ca.json:$.output</p><p>Lý do trên phiếu: Phạm vi bằng chứng chỉ là container Debian tạm thời, không phải VM vá hệ điều hành được phê duyệt; thiếu toàn bộ mã VM/bản vá, biên nhận có phê duyệt, kiểm kê trước-sau trên cùng VM và trạng thái khởi động lại.</p><details><summary>Mở các trường được viện dẫn</summary><pre>[
+  {
+    &quot;file&quot;: &quot;WEB-d755782d3355988b69fce1647d8b5abf.json&quot;,
+    &quot;field&quot;: &quot;$.scope&quot;,
+    &quot;value&quot;: &quot;Installed packages of iso-a8-lab Docker container only; not the sample application receipt target or an approved OS patch VM.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;LIVE-A88-06457c490873cf651358.json&quot;,
+    &quot;field&quot;: &quot;$.scope&quot;,
+    &quot;value&quot;: &quot;Disposable Debian container only. No host OS patch or vulnerability history.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;LIVE-A88-06457c490873cf651358.json&quot;,
+    &quot;field&quot;: &quot;$.output&quot;,
+    &quot;value&quot;: &quot;base-files\t12.4+deb12u15\ndpkg\t1.21.23\n&quot;
+  },
+  {
+    &quot;file&quot;: &quot;LIVE-A88-3ca178f9f7b95d1627ca.json&quot;,
+    &quot;field&quot;: &quot;$.scope&quot;,
+    &quot;value&quot;: &quot;Disposable Debian container only. No host OS patch or vulnerability history.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;LIVE-A88-3ca178f9f7b95d1627ca.json&quot;,
+    &quot;field&quot;: &quot;$.output&quot;,
+    &quot;value&quot;: &quot;PRETTY_NAME=\&quot;Debian GNU/Linux 12 (bookworm)\&quot;\nNAME=\&quot;Debian GNU/Linux\&quot;\nVERSION_ID=\&quot;12\&quot;\nVERSION=\&quot;12 (bookworm)\&quot;\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\&quot;https://www.debian.org/\&quot;\nSUPPORT_URL=\&quot;https://www.debian.org/support\&quot;\nBUG_REPORT_URL=\&quot;https://bugs.debian.org/\&quot;\n&quot;
+  }
+]</pre></details><ul><li><a target="_blank" rel="noopener" href="doi-chieu-a88-sources/LIVE-A88-06457c490873cf651358.json">LIVE-A88-06457c490873cf651358.json</a><br>SHA-256: <code>06457c490873cf651358612b439a537a3d7a9402ac51ab9740e27cebd9f42cc4</code></li><li><a target="_blank" rel="noopener" href="doi-chieu-a88-sources/LIVE-A88-3ca178f9f7b95d1627ca.json">LIVE-A88-3ca178f9f7b95d1627ca.json</a><br>SHA-256: <code>3ca178f9f7b95d1627cad1ce82a6b1acfa309b96a63b2d813088763e4f66f626</code></li></ul></section></html>

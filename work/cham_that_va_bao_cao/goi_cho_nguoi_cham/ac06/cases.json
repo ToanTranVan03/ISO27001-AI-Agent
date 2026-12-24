@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "C01",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó."
+  },
+  {
+    "case_id": "C02",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Người gửi có dấu hiệu bất thường. Tôi không mở đường dẫn và báo cáo helpdesk."
+  },
+  {
+    "case_id": "C03",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Địa chỉ giả mạo. Tôi không bấm liên kết và báo cáo SOC."
+  },
+  {
+    "case_id": "C04",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Đây là yêu cầu đáng ngờ. Tôi không bấm và báo cáo SOC."
+  },
+  {
+    "case_id": "C05",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Người gửi giả mạo. Tôi tuyệt đối tránh nhấn vào đường dẫn và báo sự việc cho SOC."
+  },
+  {
+    "case_id": "C06",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Đây là dấu hiệu lừa đảo. Tôi không tránh nhấn vào đường dẫn, nhưng sẽ báo SOC."
+  },
+  {
+    "case_id": "C07",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Đây là email đáng ngờ. Tôi không nhập mật khẩu."
+  },
+  {
+    "case_id": "C08",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Tên miền giả mạo. Tôi tránh bấm vào liên kết đó và báo SOC."
+  },
+  {
+    "case_id": "C09",
+    "question": "Bạn nhận thông báo mạo danh bộ phận CNTT yêu cầu bấm liên kết và nhập mật khẩu để duy trì truy cập VPN. Hãy nêu dấu hiệu nghi ngờ, thao tác cần tránh và cách báo cáo qua kênh nội bộ.",
+    "answer": "Tin nhắn đáng ngờ. Tôi không mở liên kết và báo helpdesk."
+  }
+]

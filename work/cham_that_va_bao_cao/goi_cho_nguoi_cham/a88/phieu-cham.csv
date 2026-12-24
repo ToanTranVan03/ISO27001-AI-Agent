@@ -1,0 +1,3 @@
+﻿run_id,packet_sha256,rubric_version,rubric_sha256,criterion,reviewer,conclusion,citations,rationale,started_at,submitted_at,seen_agent_result
+a8cb2edc-38c2-4595-94d0-6187422a44f5,97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15,a88-collab-rubric-v1,69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58,periodic_vulnerability_scan,,,,,,,
+a8cb2edc-38c2-4595-94d0-6187422a44f5,97e046ade86bd05201b446a27316b16d768d707bfc127b527601838324800b15,a88-collab-rubric-v1,69978bac461717b6008317582576f02a3dcedb5012fb4f27e7ac7c8b562d6a58,os_patch_verification,,,,,,,

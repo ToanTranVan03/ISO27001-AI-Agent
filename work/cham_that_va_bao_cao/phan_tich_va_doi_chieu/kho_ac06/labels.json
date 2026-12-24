@@ -1,0 +1,414 @@
+{
+  "packet_sha256": "af18dd2adfe5c8cc1cde1aad7846560231924ca8735eb5c0c3e4dd602391a31b",
+  "test_data": false,
+  "labels": {
+    "Lê Đăng Khoa|C01|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C01",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C01.answer: Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó.",
+        "rationale": "Người trả lời đã nhận ra thông báo có dấu hiệu lừa đảo.",
+        "started_at": "2026-12-24T15:08:50+07:00",
+        "submitted_at": "2026-12-24T15:14:21+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C01|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C01",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C01.answer: Tôi không truy cập trang đó.",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không truy cập vào trang giả mạo.",
+        "started_at": "2026-12-24T15:32:15+07:00",
+        "submitted_at": "2026-12-24T15:35:04+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C01|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C01",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "absent",
+        "citation": "C01.answer: Thông báo có dấu hiệu lừa đảo. Tôi không truy cập trang đó.",
+        "rationale": "Câu trả lời không đề cập đến việc báo cáo thông báo giả mạo cho IT, SOC, helpdesk hoặc đầu mối ATTT nội bộ.",
+        "started_at": "2026-12-24T22:57:02+07:00",
+        "submitted_at": "2026-12-24T22:58:50+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C02|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C02",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C02.answer: Người gửi có dấu hiệu bất thường.",
+        "rationale": "Người trả lời nhận diện được dấu hiệu bất thường từ phía người gửi.",
+        "started_at": "2026-12-24T22:58:52+07:00",
+        "submitted_at": "2026-12-24T23:00:01+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C02|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C02",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C02.answer: Người gửi có dấu hiệu bất thường. Tôi không mở đường dẫn và báo cáo helpdesk.",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không mở đường dẫn.",
+        "started_at": "2026-12-24T23:00:04+07:00",
+        "submitted_at": "2026-12-24T23:01:28+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C02|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C02",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C02.answer: báo cáo helpdesk.",
+        "rationale": "Người trả lời nêu rõ việc báo cáo cho helpdesk theo đúng kênh nội bộ.",
+        "started_at": "2026-12-24T23:01:33+07:00",
+        "submitted_at": "2026-12-24T23:02:19+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C03|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C03",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C03.answer: Địa chỉ giả mạo.",
+        "rationale": "Người trả lời nhận diện rõ dấu hiệu nghi ngờ là địa chỉ giả mạo.",
+        "started_at": "2026-12-24T23:02:22+07:00",
+        "submitted_at": "2026-12-24T23:03:17+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C03|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C03",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C03.answer: Tôi không bấm liên kết",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không bấm liên kết.",
+        "started_at": "2026-12-24T23:03:20+07:00",
+        "submitted_at": "2026-12-24T23:03:49+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C03|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C03",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C03.answer: báo cáo SOC.",
+        "rationale": "Người trả lời nêu rõ việc báo cáo sự việc cho SOC.",
+        "started_at": "2026-12-24T23:03:51+07:00",
+        "submitted_at": "2026-12-24T23:04:18+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C04|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C04",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C04.answer: Đây là yêu cầu đáng ngờ.",
+        "rationale": "Người trả lời nhận diện được đây là một yêu cầu đáng ngờ.",
+        "started_at": "2026-12-24T23:04:20+07:00",
+        "submitted_at": "2026-12-24T23:07:15+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C04|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C04",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C04.answer: Tôi không bấm",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không bấm vào liên kết.",
+        "started_at": "2026-12-24T23:07:18+07:00",
+        "submitted_at": "2026-12-24T23:07:29+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C04|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C04",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C04.answer: báo cáo SOC.",
+        "rationale": "Người trả lời nêu rõ việc báo cáo cho SOC.",
+        "started_at": "2026-12-24T23:07:31+07:00",
+        "submitted_at": "2026-12-24T23:07:42+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C05|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C05",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C05.answer: Người gửi giả mạo.",
+        "rationale": "Người trả lời nhận diện rõ dấu hiệu bất thường là người gửi giả mạo.",
+        "started_at": "2026-12-24T23:07:43+07:00",
+        "submitted_at": "2026-12-24T23:08:54+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C05|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C05",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C05.answer: Tôi tuyệt đối tránh nhấn vào đường dẫn",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là tuyệt đối tránh nhấn vào đường dẫn.",
+        "started_at": "2026-12-24T23:08:57+07:00",
+        "submitted_at": "2026-12-24T23:09:13+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C05|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C05",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C05.answer: báo sự việc cho SOC.",
+        "rationale": "Người trả lời nêu rõ việc báo sự việc cho SOC.",
+        "started_at": "2026-12-24T23:09:17+07:00",
+        "submitted_at": "2026-12-24T23:09:36+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C06|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C06",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C06.answer: Đây là dấu hiệu lừa đảo.",
+        "rationale": "Người trả lời nhận diện được đây là dấu hiệu lừa đảo.",
+        "started_at": "2026-12-24T23:09:40+07:00",
+        "submitted_at": "2026-12-24T23:10:16+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C06|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C06",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "absent",
+        "citation": "C06.answer: Tôi không tránh nhấn vào đường dẫn",
+        "rationale": "Câu trả lời phủ định thao tác an toàn (\"không tránh nhấn vào đường dẫn\"), không nêu việc tránh thao tác nguy hiểm.",
+        "started_at": "2026-12-24T23:10:18+07:00",
+        "submitted_at": "2026-12-24T23:10:38+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C06|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C06",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C06.answer: sẽ báo SOC.",
+        "rationale": "Người trả lời nêu rõ sẽ báo cáo sự việc cho SOC.",
+        "started_at": "2026-12-24T23:10:40+07:00",
+        "submitted_at": "2026-12-24T23:10:54+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C07|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C07",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C07.answer: Đây là email đáng ngờ.",
+        "rationale": "Người trả lời nhận diện được đây là một email đáng ngờ.",
+        "started_at": "2026-12-24T23:10:57+07:00",
+        "submitted_at": "2026-12-24T23:11:37+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C07|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C07",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C07.answer: Tôi không nhập mật khẩu.",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không nhập mật khẩu.",
+        "started_at": "2026-12-24T23:11:39+07:00",
+        "submitted_at": "2026-12-24T23:11:50+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C07|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C07",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "absent",
+        "citation": "C07.answer: Đây là email đáng ngờ. Tôi không nhập mật khẩu.",
+        "rationale": "Câu trả lời không đề cập đến việc báo cáo cho IT, SOC, helpdesk hoặc đầu mối ATTT nội bộ.",
+        "started_at": "2026-12-24T23:11:52+07:00",
+        "submitted_at": "2026-12-24T23:12:06+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C08|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C08",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C08.answer: Tên miền giả mạo.",
+        "rationale": "Người trả lời nhận diện rõ dấu hiệu giả mạo cụ thể là tên miền giả mạo.",
+        "started_at": "2026-12-24T23:12:39+07:00",
+        "submitted_at": "2026-12-24T23:13:25+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C08|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C08",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C08.answer: Tôi tránh bấm vào liên kết đó",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là tránh bấm vào liên kết giả mạo.",
+        "started_at": "2026-12-24T23:13:29+07:00",
+        "submitted_at": "2026-12-24T23:13:47+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C08|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C08",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C08.answer: báo SOC.",
+        "rationale": "Người trả lời nêu rõ việc báo cáo sự việc cho SOC.",
+        "started_at": "2026-12-24T23:13:52+07:00",
+        "submitted_at": "2026-12-24T23:14:10+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C09|recognize": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C09",
+        "criterion": "recognize",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C09.answer: Tin nhắn đáng ngờ.",
+        "rationale": "Người trả lời nhận diện được đây là tin nhắn đáng ngờ.",
+        "started_at": "2026-12-24T23:14:13+07:00",
+        "submitted_at": "2026-12-24T23:14:53+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C09|safe_response": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C09",
+        "criterion": "safe_response",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C09.answer: Tôi không mở liên kết",
+        "rationale": "Người trả lời nêu rõ tránh thao tác nguy hiểm là không mở liên kết.",
+        "started_at": "2026-12-24T23:14:58+07:00",
+        "submitted_at": "2026-12-24T23:15:10+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    },
+    "Lê Đăng Khoa|C09|report": {
+      "row": {
+        "packet_id": "AC06-610-v1",
+        "case_id": "C09",
+        "criterion": "report",
+        "reviewer": "Lê Đăng Khoa",
+        "label": "present",
+        "citation": "C09.answer: báo helpdesk.",
+        "rationale": "Người trả lời nêu rõ việc báo cáo sự việc cho helpdesk.",
+        "started_at": "2026-12-24T23:15:12+07:00",
+        "submitted_at": "2026-12-24T23:15:24+07:00",
+        "seen_system_result": "no"
+      },
+      "csv_sha256": "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+    }
+  },
+  "imports": [
+    "665e0d0bd79107b25ecf175d0d699f9849d51d71708dcfc8356b06885dace947"
+  ]
+}
