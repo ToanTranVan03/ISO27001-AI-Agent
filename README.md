@@ -1,5 +1,7 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
+**[Báo cáo đồ án chuyên ngành Nhóm 11 trên Google Drive](https://drive.google.com/drive/folders/1TIm1vaQTr4ndJBXUrAsRAulLkrAnGLvM)**
+
 [Nghiệm thu ABC 20/12: 150 nhân viên, 56 đường đánh giá và giới hạn](docs/ABC_NGHIEM_THU_NGHIEP_VU_1220.md). Dữ liệu mô phỏng; không thay checklist hoặc hồ sơ vận hành.
 [Bản chốt ABC: phân tích 56/56, viện dẫn SARIF và lời video](docs/ABC_BAN_GIAO_CUOI_1220.md).
 
