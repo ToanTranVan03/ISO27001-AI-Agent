@@ -1,4 +1,4 @@
-> **Cập nhật connector 56:** đã có thu thư mục tài liệu/cấu hình/log cho toàn phạm vi, thẩm định và phê duyệt SoA có phiên bản. Các ô "chưa có collector chuyên biệt" bên dưới nói về probe theo nghiệp vụ, không phủ nhận connector hồ sơ chung. Xem [hướng dẫn hồ sơ 56](THU_HO_SO_VA_THAM_DINH_56.md).
+> **Cập nhật connector 56:** đã có thu thư mục tài liệu/cấu hình/log cho toàn phạm vi, thẩm định và phê duyệt SoA có phiên bản. Các ô "chưa có collector chuyên biệt" bên dưới nói về probe theo nghiệp vụ, không phủ nhận connector hồ sơ chung. Xem [hướng dẫn hồ sơ 56](archive/THU_HO_SO_VA_THAM_DINH_56.md).
 
 # Ma trận triển khai toàn bộ 56 control
 

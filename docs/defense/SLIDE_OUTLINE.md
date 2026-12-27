@@ -176,7 +176,7 @@
   - **Tập mở rộng 38 hồ sơ mô phỏng:** Khớp khóa thiết kế phát triển 23/38 ca (60,53%), giữ nguyên 15 ca lệch để phân tích chuyên môn.
   - **Kiểm thử phần mềm:** **442/442 test Python PASS** · **14/14 test JS PASS** · **17/17 kịch bản UI Edge PASS**.
   - **E2E Real-Write & Restart:** Chạy xuyên suốt trên PostgreSQL thật + Qwen2.5:7b thật, bảo toàn 100% dữ liệu sau khi khởi động lại.
-- **Hình ảnh / Sơ đồ cần sử dụng:** Bảng tổng hợp kết quả test từ `docs/FINAL_ACCEPTANCE_2026.md`.
+- **Hình ảnh / Sơ đồ cần sử dụng:** Bảng tổng hợp kết quả test từ `docs/archive/FINAL_ACCEPTANCE_2026.md`.
 - **Nội dung thuyết trình:** Nhóm báo cáo trung thực các con số thực nghiệm: giữ nguyên cả các ca AI lệch khóa thiết kế để phân tích, đồng thời đạt 442 bài kiểm thử Python, 14 bài kiểm thử JS và kiểm thử xuyên suốt ghi thật qua khởi động lại.
 
 ---

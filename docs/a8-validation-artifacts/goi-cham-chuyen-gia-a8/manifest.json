@@ -1,0 +1,34 @@
+{
+  "schema": "external-blind-a8-packet-v1",
+  "criteria": [
+    "A88-C01",
+    "A88-C02",
+    "A813-C01",
+    "A813-C02",
+    "A815-C01",
+    "A819-C01"
+  ],
+  "rubric_sha256": "2a208965bf14862596e4d4809c9e732a8128960770d210e1725fa9ff55bdeb28",
+  "guide_sha256": "db16efd0fe3db5cfd01f857b2102c8dea27fec4579ba8964e830275a05722418",
+  "sources": {
+    "A813-C01-backup-policy.json": "dbfba6ae39e28c59f66aa5c4c82fa668cca8429512c46d65120d27776b672f3d",
+    "A813-C01-restore-test.json": "2e1708f3c2eae7562167a9fb68f58fdbcbb57caa3f4ac7fc46ea7b7b5e5c2ed9",
+    "A813-C02-backup-index.json": "cd1f7029c2acde755e788987eb76ea28824e7bdd022d8f858ab1c7b8375883c0",
+    "A813-C02-integrity-check.json": "cfd3dc6a7161eaa04a6f2c0673a36f1ade5f8bda474f4a0d4a9d74a7dbe6977e",
+    "A815-C01-log-sample.json": "7a6c110d4f677855644274f012beebf02fea5853c62f6404f605c1dfcda1b042",
+    "A815-C01-logging-policy.json": "2fe75463fa7028dbd200db036f9fbbc0e1f9ce91827e2910411582a8939cea7c",
+    "A819-C01-install-policy.json": "de21efa70cf77cea09a0425d8d4150cd852c13a4a345854d49fe927c5ee6d08a",
+    "A819-C01-install-receipt.json": "9a457e8c97879061cbb955a32285be0ede45a19f218549d6902c9ae10c2c84c3",
+    "A88-C01-scan-history.json": "2df93ebb2d2ffc9220e6cc59b9a25756ef89665d729bc6933227554fda7ba01b",
+    "A88-C01-scope.json": "7118f108f898e44ff8d5e00c0643a3d825f1c194e274be005bd4f08091493f2a",
+    "A88-C02-inventory.json": "fcf447ea2ecf7fba071b999a25a35e3cfd78f74eb280716ba998635e7de2d89e",
+    "A88-C02-scan-coverage.json": "b82aa2d335f3c5c26dd07770d9b9e905aacae6e9f0e62c1600d53d9d3c30506b"
+  },
+  "packet_id": "47b9aa46d1f01e440891d9b67609de69ef00b9621974b520f032bb55b9532d39",
+  "form_sha256": "225f92388088507234fdf3efda3dbe343b077be244fcace5788ad625a859d0bc",
+  "labels": [
+    "Compliant",
+    "Non-Compliant",
+    "Insufficient Evidence"
+  ]
+}

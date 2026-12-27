@@ -64,12 +64,12 @@ Khi nhận thêm thông tin của Khoa/Tú: bổ sung vào đúng ngày ở bả
 
 Tài liệu minh chứng chính:
 
-- [Ma trận 56 control](../docs/MA_TRAN_56_CONTROL.md), [rubric/nguồn 18 A.8 raw](../docs/MA_TRAN_A8.md), [quy trình nghiệm thu](../docs/QUY_TRINH_NGHIEM_THU_A8.md).
-- [Kết quả raw v2 và ca sai](../docs/a8-results/KET_QUA_RAW_V2.md), [CSV từng control](../docs/a8-results/raw-v2-combined.csv), [phạm vi và kiểm chứng live v2](../docs/LIVE_A8_V2.md).
-- [Đánh giá nguồn nhập theo rubric 56](../docs/a8-results/dossier-capture-evaluations.json), [SoA 56 dự thảo](../docs/a8-results/SOA_56_HIEN_TAI.md), [thu hồ sơ và thẩm định](../docs/THU_HO_SO_VA_THAM_DINH_56.md).
-- [Gói bàn giao 113 tiêu chí](../docs/BAN_GIAO_TUAN_05_2026_11_12.md), [theo dõi xử lý](../docs/KE_HOACH_XU_LY_VA_KIEM_TRA_LAI.md), [báo cáo điều phối](../docs/BAO_CAO_DIEU_PHOI_GIANG_VIEN.md).
-- [Tích hợp hai nhánh](../docs/TICH_HOP_HAI_NHANH_TUAN_05.md), [hướng dẫn chấm tương tác](../docs/HUONG_DAN_CHAM_THAT_A8.md), [audit căn cứ lưu riêng](../docs/a8-results/review-quality-audit-2026-11-15.json).
-- [Bàn giao nghiệm thu bổ sung và checklist UI](../docs/HOAN_THIEN_NGHIEM_THU_2026_11_15.md), [kết quả rà nguồn trong project](../docs/RA_SOAT_NGUON_KIEM_DINH_2026_11_15.md).
+- [Ma trận 56 control](../docs/MA_TRAN_56_CONTROL.md), [rubric/nguồn 18 A.8 raw](../docs/archive/MA_TRAN_A8.md), [quy trình nghiệm thu](../docs/archive/QUY_TRINH_NGHIEM_THU_A8.md).
+- [Kết quả raw v2 và ca sai](../docs/a8-results/KET_QUA_RAW_V2.md), [CSV từng control](../docs/a8-results/raw-v2-combined.csv), [phạm vi và kiểm chứng live v2](../docs/archive/LIVE_A8_V2.md).
+- [Đánh giá nguồn nhập theo rubric 56](../docs/a8-results/dossier-capture-evaluations.json), [SoA 56 dự thảo](../docs/a8-results/SOA_56_HIEN_TAI.md), [thu hồ sơ và thẩm định](../docs/archive/THU_HO_SO_VA_THAM_DINH_56.md).
+- [Gói bàn giao 113 tiêu chí](../docs/archive/BAN_GIAO_TUAN_05_2026_11_12.md), [theo dõi xử lý](../docs/archive/KE_HOACH_XU_LY_VA_KIEM_TRA_LAI.md), [báo cáo điều phối](../docs/archive/BAO_CAO_DIEU_PHOI_GIANG_VIEN.md).
+- [Tích hợp hai nhánh](../docs/archive/TICH_HOP_HAI_NHANH_TUAN_05.md), [hướng dẫn chấm tương tác](../docs/archive/HUONG_DAN_CHAM_THAT_A8.md), [audit căn cứ lưu riêng](../docs/a8-results/review-quality-audit-2026-11-15.json).
+- [Bàn giao nghiệm thu bổ sung và checklist UI](../docs/archive/HOAN_THIEN_NGHIEM_THU_2026_11_15.md), [kết quả rà nguồn trong project](../docs/archive/RA_SOAT_NGUON_KIEM_DINH_2026_11_15.md).
 
 ## Vướng mắc và giới hạn
 

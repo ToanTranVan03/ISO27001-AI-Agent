@@ -5,7 +5,7 @@
 Tiện ích để **người thật tự chấm**, dựa trên đóng góp của Lê Đăng Khoa tại
 `3b40564` ngày 20/12/2026. Không gọi model, không tự chọn nhãn và không ghi vào
 kho chuyên gia. Người điều phối chỉ mở kết quả máy sau khi người chấm khóa phiếu.
-Excel vẫn là phương án thay thế; xem [hướng dẫn Excel](FINAL_BUSINESS_VALIDATION_1213.md).
+Excel vẫn là phương án thay thế; xem [hướng dẫn Excel](archive/FINAL_BUSINESS_VALIDATION_1213.md).
 
 Hai bộ nghiên cứu không thay đổi:
 
@@ -108,8 +108,8 @@ CSV đã chốt không bị sửa. Phiếu, nháp và khóa đặt trong `work/`
 ```
 
 Chỉ khi đã có căn cứ người chấm đáp ứng điều kiện độc lập mới dùng
-`--confirm-reviewer` theo [quy trình AC06](CHAM_DOC_LAP_AC06.md) hoặc
-[quy trình A.8.8](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). Không xác nhận phiếu thử/AI
+`--confirm-reviewer` theo [quy trình AC06](archive/CHAM_DOC_LAP_AC06.md) hoặc
+[quy trình A.8.8](archive/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). Không xác nhận phiếu thử/AI
 thành chuyên gia. Bộ tiếp nhận hiện có giữ phiếu gốc, chống nhập trùng và tạo bảng
 đối chiếu; không cần tạo luồng thống kê thứ hai trong CLI.
 

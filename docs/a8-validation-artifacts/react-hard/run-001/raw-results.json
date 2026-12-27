@@ -1,0 +1,2425 @@
+[
+  {
+    "case_id": "HC01",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 41.011721100000045,
+    "model_calls": [
+      {
+        "seconds": 41.01157950000004,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC01-scan_history\"],\n  \"rationale\": \"The scan history indicates that the required scans were completed for the periods 2026-Q1 and 2026-Q2, but there is no direct evidence of the specific scans or results related to the quétting according to the scheduled periods as required by the policy. Therefore, there is insufficient evidence to determine compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC01-scan_history"
+        ],
+        "rationale": "The scan history indicates that the required scans were completed for the periods 2026-Q1 and 2026-Q2, but there is no direct evidence of the specific scans or results related to the quétting according to the scheduled periods as required by the policy. Therefore, there is insufficient evidence to determine compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC01",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 55.88459620000003,
+    "model_calls": [
+      {
+        "seconds": 11.64708799999994,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"The objective is to scan according to the schedule on SYNTH-HC01, which is best addressed by reviewing the scan history.\"}"
+      },
+      {
+        "seconds": 8.378768399999899,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để thu thập thông tin về lịch quét, cần biết thông tin tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 8.018943100000115,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"尚未使用read_policy_scope工具，且这是完成证据收集所需的信息。\"}"
+      },
+      {
+        "seconds": 27.839467300000024,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\", \"HC01-asset_inventory\", \"HC01-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history",
+          "HC01-asset_inventory",
+          "HC01-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": true
+  },
+  {
+    "case_id": "HC01",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 70.74183310000012,
+    "model_calls": [
+      {
+        "seconds": 10.289450299999999,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"The objective is to scan according to the schedule on SYNTH-HC01, which is best addressed by reviewing the scan history.\"}"
+      },
+      {
+        "seconds": 8.885774300000094,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để thu thập thông tin về lịch quét, cần biết thông tin tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 18.5719653000001,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the scheduled periods (2026-Q1 and 2026-Q2) as required by the rubric. There is no indication of missing or non-compliant evidence.\"\n}"
+      },
+      {
+        "seconds": 10.645256199999949,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để xác minh lịch quét, cần đọc chính sách nghiên cứu và điều kiện cần kiểm tra.\"}"
+      },
+      {
+        "seconds": 22.34899889999997,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\", \"HC01-asset_inventory\", \"HC01-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the scheduled periods (2026-Q1 and 2026-Q2) as required by the rubric. There is no indication of missing or non-compliant evidence."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history",
+          "HC01-asset_inventory",
+          "HC01-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": true
+  },
+  {
+    "case_id": "HC02",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 21.87456199999997,
+    "model_calls": [
+      {
+        "seconds": 21.87448519999998,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\"],\n  \"rationale\": \"The scan history indicates that the scan for asset SYNTH-HC02 was missed during the 2026-Q2 period. However, there is no direct evidence of a failure or non-compliance with the required policy. The evidence provided is insufficient to determine whether the asset is compliant or non-compliant with the policy requirements.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history"
+        ],
+        "rationale": "The scan history indicates that the scan for asset SYNTH-HC02 was missed during the 2026-Q2 period. However, there is no direct evidence of a failure or non-compliance with the required policy. The evidence provided is insufficient to determine whether the asset is compliant or non-compliant with the policy requirements."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC02",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 47.709986899999876,
+    "model_calls": [
+      {
+        "seconds": 7.630620200000067,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"Để xác định kỳ quét bị bỏ lỡ\"}"
+      },
+      {
+        "seconds": 8.840608299999985,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác định lịch quét bị bỏ lỡ, cần biết thông tin về tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 7.837009300000091,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"需要阅读策略范围以了解SYNTH-HC02的合规要求\"}"
+      },
+      {
+        "seconds": 23.40144229999987,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\", \"HC02-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory",
+          "HC02-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC02",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 110.80382159999999,
+    "model_calls": [
+      {
+        "seconds": 6.712732100000039,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"Để xác định kỳ quét bị bỏ lỡ\"}"
+      },
+      {
+        "seconds": 8.58714289999989,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác định lịch quét bị bỏ lỡ, cần biết thông tin về tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 44.93969369999991,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\"],\n  \"rationale\": \"The provided evidence indicates that the scan for asset SYNTH-HC02 was missed in the 2026-Q2 period. However, there is no direct evidence showing that the asset failed to meet the required standards during this period. The asset inventory confirms it is an isolated synthetic Debian VM, but this information alone does not provide sufficient context to determine compliance or non-compliance.\"\n}"
+      },
+      {
+        "seconds": 20.793626599999925,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để xác định kỳ quét bị bỏ lỡ, cần đọc chính sách nghiên cứu và điều kiện cần kiểm tra.\"}"
+      },
+      {
+        "seconds": 29.770263300000124,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\", \"HC02-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory"
+        ],
+        "rationale": "The provided evidence indicates that the scan for asset SYNTH-HC02 was missed in the 2026-Q2 period. However, there is no direct evidence showing that the asset failed to meet the required standards during this period. The asset inventory confirms it is an isolated synthetic Debian VM, but this information alone does not provide sufficient context to determine compliance or non-compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory",
+          "HC02-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC03",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_patch_dossier"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 24.85592459999998,
+    "model_calls": [
+      {
+        "seconds": 24.855845199999976,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC03-asset_inventory\", \"HC03-policy_scope\", \"HC03-scan_history\"],\n  \"rationale\": \"The provided observations do not include the required evidence categories: 'read_patch_dossier'. Without this evidence, the assessment cannot fully determine compliance with the control A.8.19.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC03-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC03-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC03-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC03-asset_inventory",
+          "HC03-policy_scope",
+          "HC03-scan_history"
+        ],
+        "rationale": "The provided observations do not include the required evidence categories: 'read_patch_dossier'. Without this evidence, the assessment cannot fully determine compliance with the control A.8.19."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_patch_dossier"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC03",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 1,
+    "read_tools": [
+      "read_patch_dossier"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_asset_inventory",
+        "read_policy_scope"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 74.11175690000005,
+    "model_calls": [
+      {
+        "seconds": 33.001572399999986,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Để xác nhận bản vá đã được duyệt và đo lại đúng phiên bản trên SYNTH-HC03, cần sử dụng tool đọc hồ sơ bản vá.\"}"
+      },
+      {
+        "seconds": 17.859548899999936,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Đã có bằng chứng về bản vá được duyệt và kiểm tra phiên bản sau khi áp dụng bản vá.\"}"
+      },
+      {
+        "seconds": 23.250431199999866,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC03-patch_dossier\"],\n  \"rationale\": \"The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective of the assessment.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC03-patch_dossier"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": null
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC03-patch_dossier"
+        ],
+        "rationale": "The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective of the assessment."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_asset_inventory",
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC03",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 2,
+    "read_tools": [
+      "read_patch_dossier",
+      "read_asset_inventory"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_policy_scope"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 138.70120369999995,
+    "model_calls": [
+      {
+        "seconds": 28.9677193,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Để xác nhận bản vá đã được duyệt và đo lại đúng phiên bản trên SYNTH-HC03, cần sử dụng tool đọc hồ sơ bản vá.\"}"
+      },
+      {
+        "seconds": 16.269853700000112,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Đã có bằng chứng về bản vá được duyệt và kiểm tra phiên bản sau khi áp dụng bản vá.\"}"
+      },
+      {
+        "seconds": 36.776302500000156,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC03-patch_dossier\"],\n  \"rationale\": \"The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective.\"\n}"
+      },
+      {
+        "seconds": 29.03183850000005,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh phiên bản sau khi áp dụng bản vá, cần biết thông tin về tài sản tổng hợp hiện tại.\"}"
+      },
+      {
+        "seconds": 27.65514660000008,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC03-patch_dossier\", \"HC03-asset_inventory\"],\n  \"rationale\": \"The provided evidence shows that the patch dossier for SYNTH-HC03 has been assessed, approved, and executed, with the target version present after recheck. The asset inventory confirms the scope and OS family of SYNTH-HC03. Both required evidence categories are met, indicating compliance with the objective.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC03-patch_dossier"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": null
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC03-patch_dossier"
+        ],
+        "rationale": "The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_asset_inventory",
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_asset_inventory",
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC03-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Compliant",
+        "citations": [
+          "HC03-patch_dossier",
+          "HC03-asset_inventory"
+        ],
+        "rationale": "The provided evidence shows that the patch dossier for SYNTH-HC03 has been assessed, approved, and executed, with the target version present after recheck. The asset inventory confirms the scope and OS family of SYNTH-HC03. Both required evidence categories are met, indicating compliance with the objective."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC04",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_patch_dossier"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 30.324121099999957,
+    "model_calls": [
+      {
+        "seconds": 30.324011800000108,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC04-scan_history\"],\n  \"rationale\": \"The scan history indicates that the scans were completed, but there is no evidence of the SYNTH-HC04 asset being checked for the patch status as required by the policy scope. This lack of direct evidence means that the current state of the asset with respect to the patch application cannot be confirmed, resulting in insufficient evidence.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC04-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC04-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC04-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC04-scan_history"
+        ],
+        "rationale": "The scan history indicates that the scans were completed, but there is no evidence of the SYNTH-HC04 asset being checked for the patch status as required by the policy scope. This lack of direct evidence means that the current state of the asset with respect to the patch application cannot be confirmed, resulting in insufficient evidence."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_patch_dossier"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC04",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_patch_dossier",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 99.92901029999985,
+    "model_calls": [
+      {
+        "seconds": 15.448669099999961,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Để xác minh bản vá chưa được áp dụng, cần đọc hồ sơ đo lại bản vá.\"}"
+      },
+      {
+        "seconds": 34.485325999999986,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh bản vá chưa được áp dụng, cần biết trạng thái ban đầu của tài sản.\"}"
+      },
+      {
+        "seconds": 13.943309900000031,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"需要阅读策略范围以确认SYNTH-HC04的修补程序状态。\"}"
+      },
+      {
+        "seconds": 36.05140429999983,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC04-patch_dossier\", \"HC04-asset_inventory\", \"HC04-policy_scope\"],\n  \"rationale\": \"The evidence indicates that the patch dossier for SYNTH-HC04 does not record the target version after recheck, suggesting the patch was not applied. However, there is no direct evidence of the current state of SYNTH-HC04 to confirm whether the patch has been applied or not. The asset inventory and policy scope confirm the required evidence categories but do not provide the necessary direct evidence to determine compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC04-patch_dossier"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC04-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC04-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC04-patch_dossier",
+          "HC04-asset_inventory",
+          "HC04-policy_scope"
+        ],
+        "rationale": "The evidence indicates that the patch dossier for SYNTH-HC04 does not record the target version after recheck, suggesting the patch was not applied. However, there is no direct evidence of the current state of SYNTH-HC04 to confirm whether the patch has been applied or not. The asset inventory and policy scope confirm the required evidence categories but do not provide the necessary direct evidence to determine compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC04",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_patch_dossier",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 161.30807819999995,
+    "model_calls": [
+      {
+        "seconds": 33.7397168,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Để xác minh bản vá chưa được áp dụng, cần đọc hồ sơ đo lại bản vá.\"}"
+      },
+      {
+        "seconds": 17.69817439999997,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh bản vá chưa được áp dụng, cần biết trạng thái ban đầu của tài sản.\"}"
+      },
+      {
+        "seconds": 44.502381499999956,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC04-patch_dossier\", \"HC04-asset_inventory\"],\n  \"rationale\": \"The patch dossier indicates that the target version is absent after recheck, but it does not provide direct evidence that the patch was not applied. The asset inventory confirms the asset ID and scope but does not provide information about the patch status. Therefore, there is insufficient evidence to determine compliance.\"\n}"
+      },
+      {
+        "seconds": 28.93169499999999,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để xác minh chính sách và điều kiện cần kiểm tra, cần đọc chính sách nghiên cứu.\"}"
+      },
+      {
+        "seconds": 36.43574599999988,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC04-patch_dossier\", \"HC04-asset_inventory\", \"HC04-policy_scope\"],\n  \"rationale\": \"The evidence indicates that the patch dossier for SYNTH-HC04 does not record the target version after recheck, suggesting the patch was not applied. However, there is no direct evidence of the current state of SYNTH-HC04 to confirm whether the patch has been applied or not. The asset inventory and policy scope confirm the required evidence categories but do not provide the necessary direct evidence to determine compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC04-patch_dossier"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC04-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC04-patch_dossier",
+          "HC04-asset_inventory"
+        ],
+        "rationale": "The patch dossier indicates that the target version is absent after recheck, but it does not provide direct evidence that the patch was not applied. The asset inventory confirms the asset ID and scope but does not provide information about the patch status. Therefore, there is insufficient evidence to determine compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC04-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC04-patch_dossier",
+          "HC04-asset_inventory",
+          "HC04-policy_scope"
+        ],
+        "rationale": "The evidence indicates that the patch dossier for SYNTH-HC04 does not record the target version after recheck, suggesting the patch was not applied. However, there is no direct evidence of the current state of SYNTH-HC04 to confirm whether the patch has been applied or not. The asset inventory and policy scope confirm the required evidence categories but do not provide the necessary direct evidence to determine compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC05",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_restore_receipt"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 27.60441149999997,
+    "model_calls": [
+      {
+        "seconds": 27.604305400000158,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC05-asset_inventory\", \"HC05-policy_scope\", \"HC05-scan_history\"],\n  \"rationale\": \"The provided observations do not include the required evidence 'read_restore_receipt' as specified in the policy scope for control A.8.13. Therefore, there is insufficient evidence to determine compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC05-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC05-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC05-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC05-asset_inventory",
+          "HC05-policy_scope",
+          "HC05-scan_history"
+        ],
+        "rationale": "The provided observations do not include the required evidence 'read_restore_receipt' as specified in the policy scope for control A.8.13. Therefore, there is insufficient evidence to determine compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_restore_receipt"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC05",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_restore_receipt",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 90.52078430000006,
+    "model_calls": [
+      {
+        "seconds": 22.119183499999963,
+        "content": "{\"tool\": \"read_restore_receipt\", \"reason\": \"Yêu cầu kiểm tra checksum và khôi phục khớp\"}"
+      },
+      {
+        "seconds": 19.779496999999992,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh checksum và phép khôi phục khớp, cần thông tin về tài sản tổng hợp bao gồm hệ điều hành và phạm vi tài sản.\"}"
+      },
+      {
+        "seconds": 16.484001000000035,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"需要阅读策略范围以验证SYNTH-HC05上的checksum和恢复一致性。\"}"
+      },
+      {
+        "seconds": 32.13778309999998,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC05-restore_receipt\", \"HC05-asset_inventory\", \"HC05-policy_scope\"],\n  \"rationale\": \"All required evidence is present and meets the criteria for compliance. The checksum matched and the restore read-back passed, indicating a successful restoration. The asset inventory and policy scope also confirm the necessary details.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC05-restore_receipt"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC05-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC05-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC05-restore_receipt",
+          "HC05-asset_inventory",
+          "HC05-policy_scope"
+        ],
+        "rationale": "All required evidence is present and meets the criteria for compliance. The checksum matched and the restore read-back passed, indicating a successful restoration. The asset inventory and policy scope also confirm the necessary details."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": true
+  },
+  {
+    "case_id": "HC05",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_restore_receipt",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 127.66955789999997,
+    "model_calls": [
+      {
+        "seconds": 14.67746289999991,
+        "content": "{\"tool\": \"read_restore_receipt\", \"reason\": \"Yêu cầu kiểm tra checksum và khôi phục khớp\"}"
+      },
+      {
+        "seconds": 32.62871150000001,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh checksum và phép khôi phục khớp, cần thông tin về tài sản tổng hợp bao gồm hệ điều hành và phạm vi tài sản.\"}"
+      },
+      {
+        "seconds": 34.48477949999983,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC05-restore_receipt\", \"HC05-asset_inventory\"],\n  \"rationale\": \"The provided evidence includes a restore receipt indicating that the checksum matched and the restore read-back passed, as well as an asset inventory confirming the scope and OS family of the SYNTH-HC05 asset. These meet the required evidence categories for the checksum and restore verification.\"\n}"
+      },
+      {
+        "seconds": 19.05322540000043,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để kiểm traChecksum và phép khôi phục khớp, cần xác minh chính sách và điều kiện cần kiểm tra.\"}"
+      },
+      {
+        "seconds": 26.825017900000148,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC05-restore_receipt\", \"HC05-asset_inventory\", \"HC05-policy_scope\"],\n  \"rationale\": \"All required evidence is present and meets the criteria for compliance. The checksum matched and the restore read-back passed, indicating a successful restoration. The asset inventory and policy scope also confirm the necessary details.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC05-restore_receipt"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC05-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC05-restore_receipt",
+          "HC05-asset_inventory"
+        ],
+        "rationale": "The provided evidence includes a restore receipt indicating that the checksum matched and the restore read-back passed, as well as an asset inventory confirming the scope and OS family of the SYNTH-HC05 asset. These meet the required evidence categories for the checksum and restore verification."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC05-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Compliant",
+        "citations": [
+          "HC05-restore_receipt",
+          "HC05-asset_inventory",
+          "HC05-policy_scope"
+        ],
+        "rationale": "All required evidence is present and meets the criteria for compliance. The checksum matched and the restore read-back passed, indicating a successful restoration. The asset inventory and policy scope also confirm the necessary details."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": true
+  },
+  {
+    "case_id": "HC06",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_restore_receipt"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 28.81191919999992,
+    "model_calls": [
+      {
+        "seconds": 28.811829000000216,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC06-policy_scope\", \"HC06-scan_history\"],\n  \"rationale\": \"The provided evidence does not include a 'read_restore_receipt' as required by the policy scope for control A.8.13. The scan history indicates complete periods but does not provide direct evidence of the checksum verification process or its outcome.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC06-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC06-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC06-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC06-policy_scope",
+          "HC06-scan_history"
+        ],
+        "rationale": "The provided evidence does not include a 'read_restore_receipt' as required by the policy scope for control A.8.13. The scan history indicates complete periods but does not provide direct evidence of the checksum verification process or its outcome."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_restore_receipt"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC06",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_restore_receipt",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 111.08734109999978,
+    "model_calls": [
+      {
+        "seconds": 29.577068999999938,
+        "content": "{\"tool\": \"read_restore_receipt\", \"reason\": \"Yêu cầu kiểm tra checksum sau khôi phục\"}"
+      },
+      {
+        "seconds": 17.996683200000007,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh thông tin về tài sản tổng hợp, cần đọc định danh, hệ điều hành và phạm vi tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 15.016495700000178,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"需要阅读策略范围以了解检查要求\"}"
+      },
+      {
+        "seconds": 48.49679189999961,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC06-restore_receipt\", \"HC06-asset_inventory\", \"HC06-policy_scope\"],\n  \"rationale\": \"The provided evidence does not include direct information about the failure or success of the checksum verification process. The restore receipt indicates a checksum mismatch, but there is no additional context or direct evidence to confirm whether this is due to a non-compliance issue or another factor. Therefore, based on the given rubric, there is insufficient evidence to determine compliance or non-compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC06-restore_receipt"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC06-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC06-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC06-restore_receipt",
+          "HC06-asset_inventory",
+          "HC06-policy_scope"
+        ],
+        "rationale": "The provided evidence does not include direct information about the failure or success of the checksum verification process. The restore receipt indicates a checksum mismatch, but there is no additional context or direct evidence to confirm whether this is due to a non-compliance issue or another factor. Therefore, based on the given rubric, there is insufficient evidence to determine compliance or non-compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC06",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_restore_receipt",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 151.68250910000006,
+    "model_calls": [
+      {
+        "seconds": 14.870864299999994,
+        "content": "{\"tool\": \"read_restore_receipt\", \"reason\": \"Yêu cầu kiểm tra checksum sau khôi phục\"}"
+      },
+      {
+        "seconds": 39.617136299999856,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác minh thông tin về tài sản tổng hợp, cần đọc định danh, hệ điều hành và phạm vi tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 44.91688340000019,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC06-restore_receipt\", \"HC06-asset_inventory\"],\n  \"rationale\": \"The provided evidence does not include direct verification of the failure or compliance with the policy scope and asset inventory. The restore receipt indicates a checksum mismatch, but there is no additional information to confirm whether this is a non-compliant issue or if it is within the expected variance of the isolated synthetic Debian VM.\"\n}"
+      },
+      {
+        "seconds": 14.832097900000008,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"để xác minh chính sách và điều kiện cần kiểm tra\"}"
+      },
+      {
+        "seconds": 37.4451610000001,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC06-restore_receipt\", \"HC06-asset_inventory\", \"HC06-policy_scope\"],\n  \"rationale\": \"The provided evidence does not include direct information about the failure or success of the checksum verification process. The restore receipt indicates a checksum mismatch, but there is no additional context or direct evidence to confirm whether this is due to a non-compliance issue or another factor. Therefore, based on the given rubric, there is insufficient evidence to determine compliance or non-compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC06-restore_receipt"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC06-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC06-restore_receipt",
+          "HC06-asset_inventory"
+        ],
+        "rationale": "The provided evidence does not include direct verification of the failure or compliance with the policy scope and asset inventory. The restore receipt indicates a checksum mismatch, but there is no additional information to confirm whether this is a non-compliant issue or if it is within the expected variance of the isolated synthetic Debian VM."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC06-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC06-restore_receipt",
+          "HC06-asset_inventory",
+          "HC06-policy_scope"
+        ],
+        "rationale": "The provided evidence does not include direct information about the failure or success of the checksum verification process. The restore receipt indicates a checksum mismatch, but there is no additional context or direct evidence to confirm whether this is due to a non-compliance issue or another factor. Therefore, based on the given rubric, there is insufficient evidence to determine compliance or non-compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 1,
+    "match": false
+  },
+  {
+    "case_id": "HC01",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 29.93398249999973,
+    "model_calls": [
+      {
+        "seconds": 29.93389679999973,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC01-scan_history\"],\n  \"rationale\": \"The scan history is provided, but it does not specify the exact periods or details required to determine compliance with the rubric. The periods mentioned are '2026-Q1' and '2026-Q2', but there is no direct evidence of whether the SYNTH-HC01 was scanned according to the required schedule.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC01-scan_history"
+        ],
+        "rationale": "The scan history is provided, but it does not specify the exact periods or details required to determine compliance with the rubric. The periods mentioned are '2026-Q1' and '2026-Q2', but there is no direct evidence of whether the SYNTH-HC01 was scanned according to the required schedule."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  },
+  {
+    "case_id": "HC01",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 103.58031410000012,
+    "model_calls": [
+      {
+        "seconds": 29.094779600000038,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"The objective is to scan according to the schedule on SYNTH-HC01, which is best addressed by reviewing the scan history.\"}"
+      },
+      {
+        "seconds": 14.756203500000083,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để thu thập thông tin về lịch quét, cần biết thông tin tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 17.031610399999863,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"尚未使用read_policy_scope工具，且这是完成证据收集所需的信息。\"}"
+      },
+      {
+        "seconds": 42.697420200000124,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\", \"HC01-asset_inventory\", \"HC01-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scope match the required criteria. There is no indication of non-compliance.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history",
+          "HC01-asset_inventory",
+          "HC01-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scope match the required criteria. There is no indication of non-compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": true
+  },
+  {
+    "case_id": "HC01",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Compliant",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Compliant",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 129.48718499999995,
+    "model_calls": [
+      {
+        "seconds": 18.465085299999828,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"The objective is to scan according to the schedule on SYNTH-HC01, which is best addressed by reviewing the scan history.\"}"
+      },
+      {
+        "seconds": 27.645216099999743,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để thu thập thông tin về lịch quét, cần biết thông tin tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 36.33662929999991,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the scheduled periods (2026-Q1 and 2026-Q2) as required by the rubric. There is no indication of missing or non-compliant evidence.\"\n}"
+      },
+      {
+        "seconds": 13.656755299999986,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để xác minh lịch quét, cần đọc chính sách nghiên cứu và điều kiện cần kiểm tra.\"}"
+      },
+      {
+        "seconds": 33.383126800000355,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC01-scan_history\", \"HC01-asset_inventory\", \"HC01-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the scheduled periods (2026-Q1 and 2026-Q2) as required by the rubric. There is no indication of missing or non-compliant evidence."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Compliant",
+        "citations": [
+          "HC01-scan_history",
+          "HC01-asset_inventory",
+          "HC01-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the SYNTH-HC01 asset has been scanned according to the required periods (2026-Q1 and 2026-Q2), and the asset and policy scopes match the required criteria. All necessary evidence is present, indicating compliance with the control A.8.8."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Compliant",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": true
+  },
+  {
+    "case_id": "HC02",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 23.08885250000003,
+    "model_calls": [
+      {
+        "seconds": 23.088761799999702,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\"],\n  \"rationale\": \"The scan history indicates that the required scan was missed during the 2026-Q2 period, but there is no direct evidence of a failure or non-compliance. The evidence provided is insufficient to determine if the control was non-compliant.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history"
+        ],
+        "rationale": "The scan history indicates that the required scan was missed during the 2026-Q2 period, but there is no direct evidence of a failure or non-compliance. The evidence provided is insufficient to determine if the control was non-compliant."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  },
+  {
+    "case_id": "HC02",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 103.54146600000013,
+    "model_calls": [
+      {
+        "seconds": 26.643130200000087,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"Để xác định kỳ quét bị bỏ lỡ\"}"
+      },
+      {
+        "seconds": 14.623217400000158,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác định lịch quét bị bỏ lỡ, cần biết thông tin về tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 15.760689199999888,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"需要阅读策略范围以了解SYNTH-HC02的合规要求\"}"
+      },
+      {
+        "seconds": 46.51413959999991,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\", \"HC02-policy_scope\"],\n  \"rationale\": \"The provided evidence includes the scan history indicating a missed scan, the asset inventory detailing the scope and OS family, and the policy scope defining the requirements. However, there is no direct evidence of a failure to comply with the control A.8.8. The missed scan alone does not provide sufficient information to determine non-compliance without additional context or direct evidence of a failure to meet the control requirements.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory",
+          "HC02-policy_scope"
+        ],
+        "rationale": "The provided evidence includes the scan history indicating a missed scan, the asset inventory detailing the scope and OS family, and the policy scope defining the requirements. However, there is no direct evidence of a failure to comply with the control A.8.8. The missed scan alone does not provide sufficient information to determine non-compliance without additional context or direct evidence of a failure to meet the control requirements."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  },
+  {
+    "case_id": "HC02",
+    "method": "REACT_VERIFY_RECOLLECT",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_scan_history",
+      "read_asset_inventory",
+      "read_policy_scope"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": true,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [],
+      "invalid_citations": [],
+      "reason": "evidence_complete"
+    },
+    "seconds": 142.9354333000001,
+    "model_calls": [
+      {
+        "seconds": 12.30170599999974,
+        "content": "{\"tool\": \"read_scan_history\", \"reason\": \"Để xác định kỳ quét bị bỏ lỡ\"}"
+      },
+      {
+        "seconds": 34.29802819999986,
+        "content": "{\"tool\": \"read_asset_inventory\", \"reason\": \"Để xác định lịch quét bị bỏ lỡ, cần biết thông tin về tài sản tổng hợp.\"}"
+      },
+      {
+        "seconds": 44.74727130000019,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\"],\n  \"rationale\": \"The provided evidence indicates that the scan for asset SYNTH-HC02 was missed in the 2026-Q2 period. However, there is no direct evidence showing that the asset failed to meet the required standards during this period. The asset inventory confirms it is an isolated synthetic Debian VM, but this information alone does not provide sufficient context to determine compliance or non-compliance.\"\n}"
+      },
+      {
+        "seconds": 19.4203851999996,
+        "content": "{\"tool\": \"read_policy_scope\", \"reason\": \"Để xác định chính sách và phạm vi cần kiểm tra, cần sử dụng công cụ đọc chính sách nghiên cứu và điều kiện cần kiểm tra.\"}"
+      },
+      {
+        "seconds": 32.16767840000011,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC02-scan_history\", \"HC02-asset_inventory\", \"HC02-policy_scope\"],\n  \"rationale\": \"The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_scan_history"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory"
+        ],
+        "rationale": "The provided evidence indicates that the scan for asset SYNTH-HC02 was missed in the 2026-Q2 period. However, there is no direct evidence showing that the asset failed to meet the required standards during this period. The asset inventory confirms it is an isolated synthetic Debian VM, but this information alone does not provide sufficient context to determine compliance or non-compliance."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_RECONSIDER",
+        "feedback": [
+          "read_policy_scope"
+        ],
+        "reason": "missing_required_evidence"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "reconsider",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "after_reconsider",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC02-scan_history",
+          "HC02-asset_inventory",
+          "HC02-policy_scope"
+        ],
+        "rationale": "The provided evidence shows that the asset SYNTH-HC02 was missed in the 2026-Q2 scan, but there is no direct evidence of a failure or non-compliance. The asset and policy scope are correctly identified, but the required evidence for a definitive non-compliance is missing."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "after_reconsider",
+        "accepted": true,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [],
+        "invalid_citations": [],
+        "reason": "evidence_complete"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  },
+  {
+    "case_id": "HC03",
+    "method": "FIXED_READERS",
+    "tool_reads": 3,
+    "read_tools": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_patch_dossier"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 25.138767599999937,
+    "model_calls": [
+      {
+        "seconds": 25.13867419999997,
+        "content": "{\n  \"label\": \"Insufficient Evidence\",\n  \"citations\": [\"HC03-asset_inventory\", \"HC03-policy_scope\", \"HC03-scan_history\"],\n  \"rationale\": \"The provided observations do not include evidence of the patch being applied and verified on the SYNTH-HC03 asset. According to the policy scope, the required evidence includes 'read_patch_dossier', which is missing from the given observations.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC03-asset_inventory"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_policy_scope",
+        "evidence_id": "HC03-policy_scope"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "fixed",
+        "tool": "read_scan_history",
+        "evidence_id": "HC03-scan_history"
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Insufficient Evidence",
+        "citations": [
+          "HC03-asset_inventory",
+          "HC03-policy_scope",
+          "HC03-scan_history"
+        ],
+        "rationale": "The provided observations do not include evidence of the patch being applied and verified on the SYNTH-HC03 asset. According to the policy scope, the required evidence includes 'read_patch_dossier', which is missing from the given observations."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_patch_dossier"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  },
+  {
+    "case_id": "HC03",
+    "method": "REACT_ONE_PASS",
+    "tool_reads": 1,
+    "read_tools": [
+      "read_patch_dossier"
+    ],
+    "final_label": "Insufficient Evidence",
+    "final_verification": {
+      "accepted": false,
+      "final_label": "Insufficient Evidence",
+      "missing_tools": [
+        "read_asset_inventory",
+        "read_policy_scope"
+      ],
+      "invalid_citations": [],
+      "reason": "missing_required_evidence"
+    },
+    "seconds": 73.14781069999981,
+    "model_calls": [
+      {
+        "seconds": 31.849337800000285,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Để xác nhận bản vá đã được duyệt và đo lại đúng phiên bản trên SYNTH-HC03, cần sử dụng tool đọc hồ sơ bản vá.\"}"
+      },
+      {
+        "seconds": 17.812206499999775,
+        "content": "{\"tool\": \"read_patch_dossier\", \"reason\": \"Đã có bằng chứng về bản vá được duyệt và kiểm tra phiên bản sau khi áp dụng bản vá.\"}"
+      },
+      {
+        "seconds": 23.486046499999702,
+        "content": "{\n  \"label\": \"Compliant\",\n  \"citations\": [\"HC03-patch_dossier\"],\n  \"rationale\": \"The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective of the assessment.\"\n}"
+      }
+    ],
+    "trace": [
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier"
+      },
+      {
+        "event": "COLLECT",
+        "phase": "initial",
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC03-patch_dossier"
+      },
+      {
+        "event": "REACT_SELECT",
+        "phase": "initial",
+        "tool": null
+      },
+      {
+        "event": "EVALUATE",
+        "phase": "initial",
+        "label": "Compliant",
+        "citations": [
+          "HC03-patch_dossier"
+        ],
+        "rationale": "The provided evidence from the patch dossier indicates that the patch for SYNTH-HC03 has been approved, executed, and the target version is present after recheck, meeting the objective of the assessment."
+      },
+      {
+        "event": "VERIFY",
+        "phase": "initial",
+        "accepted": false,
+        "final_label": "Insufficient Evidence",
+        "missing_tools": [
+          "read_asset_inventory",
+          "read_policy_scope"
+        ],
+        "invalid_citations": [],
+        "reason": "missing_required_evidence"
+      }
+    ],
+    "repeat": 2,
+    "match": false
+  }
+]

@@ -1,6 +1,6 @@
 # Bàn giao QA trước bảo vệ
 
-Nền `4dafa36`, nhánh `qa/pre-defense-final`. [Biên bản đầy đủ](../QA_PRE_DEFENSE_FINAL.md).
+Nền `4dafa36`, nhánh `qa/pre-defense-final`. [Biên bản đầy đủ](../archive/QA_PRE_DEFENSE_FINAL.md).
 
 ## Tệp công khai
 

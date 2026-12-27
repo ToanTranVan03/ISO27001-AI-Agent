@@ -1,0 +1,72 @@
+{
+  "schema": "external-blind-a8-research-rubric-v1",
+  "notice": "Rubric nghiên cứu của dự án; không trích dẫn hoặc thay thế văn bản ISO/IEC 27001.",
+  "labels": {
+    "Compliant": "Các bằng chứng được viện dẫn đủ và phù hợp với câu hỏi nghiên cứu của tiêu chí.",
+    "Non-Compliant": "Có bằng chứng trực tiếp, phù hợp cho thấy yêu cầu nghiên cứu không được đáp ứng.",
+    "Insufficient Evidence": "Nguồn thiếu, không cùng phạm vi, không xác thực được hoặc chưa đủ để chọn hai nhãn còn lại."
+  },
+  "citation_rule": "Dẫn đúng tên tệp trong gói và đường dẫn JSON bắt đầu bằng $; nhiều viện dẫn cách nhau bằng dấu chấm phẩy.",
+  "criteria": [
+    {
+      "criterion_id": "A88-C01",
+      "control_id": "A.8.8",
+      "title": "Tính định kỳ của quét lỗ hổng",
+      "question": "Lịch sử quét có truy được về chính sách tần suất, tài sản trong phạm vi và các kỳ cần thiết không?",
+      "evidence": [
+        "A88-C01-scope.json",
+        "A88-C01-scan-history.json"
+      ]
+    },
+    {
+      "criterion_id": "A88-C02",
+      "control_id": "A.8.8",
+      "title": "Độ phủ và xử lý ngoại lệ quét",
+      "question": "Có thể xác định tài sản thuộc phạm vi, tài sản đã được quét và cách xử lý ngoại lệ không?",
+      "evidence": [
+        "A88-C02-inventory.json",
+        "A88-C02-scan-coverage.json"
+      ]
+    },
+    {
+      "criterion_id": "A813-C01",
+      "control_id": "A.8.13",
+      "title": "Kiểm thử khôi phục",
+      "question": "Hồ sơ cho thấy phép khôi phục được thử trên mục tiêu phù hợp và kết quả được kiểm tra độc lập không?",
+      "evidence": [
+        "A813-C01-backup-policy.json",
+        "A813-C01-restore-test.json"
+      ]
+    },
+    {
+      "criterion_id": "A813-C02",
+      "control_id": "A.8.13",
+      "title": "Tính toàn vẹn bản sao lưu",
+      "question": "Có thể truy nguồn bản sao lưu, checksum, thời điểm và kiểm tra tính toàn vẹn tương ứng không?",
+      "evidence": [
+        "A813-C02-backup-index.json",
+        "A813-C02-integrity-check.json"
+      ]
+    },
+    {
+      "criterion_id": "A815-C01",
+      "control_id": "A.8.15",
+      "title": "Tạo lập và lưu giữ log",
+      "question": "Bằng chứng cho thấy sự kiện liên quan được ghi, bảo vệ và giữ theo quy tắc áp dụng không?",
+      "evidence": [
+        "A815-C01-logging-policy.json",
+        "A815-C01-log-sample.json"
+      ]
+    },
+    {
+      "criterion_id": "A819-C01",
+      "control_id": "A.8.19",
+      "title": "Kiểm soát cài đặt phần mềm",
+      "question": "Hồ sơ có liên kết gói phần mềm, nguồn, phê duyệt và kết quả cài đặt trên tài sản trong phạm vi không?",
+      "evidence": [
+        "A819-C01-install-policy.json",
+        "A819-C01-install-receipt.json"
+      ]
+    }
+  ]
+}

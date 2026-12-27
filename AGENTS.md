@@ -2,7 +2,7 @@
 
 ## 1. Mission and source of truth
 
-Build a real, testable research prototype for people-centric information security compliance assessment and closed-loop remediation. Read `CODEX_BUILD_SPEC.md` in full. Follow the 15 phases (section 14) and acceptance criteria AC01–AC15 (section 16). The specification controls technical scope; this file controls how agents work safely in the repository. If existing code differs, inspect it and reconcile deliberately rather than deleting it. User authorization and safety boundaries take precedence over implementation convenience.
+Build a real, testable research prototype for people-centric information security compliance assessment and closed-loop remediation. Read `docs/archive/CODEX_BUILD_SPEC.md` in full. Follow the 15 phases (section 14) and acceptance criteria AC01–AC15 (section 16). The specification controls technical scope; this file controls how agents work safely in the repository. If existing code differs, inspect it and reconcile deliberately rather than deleting it. User authorization and safety boundaries take precedence over implementation convenience.
 
 Vietnamese UI, reports and user-facing explanations; English code identifiers, API fields and concise technical comments. Prioritize people (HR lifecycle, awareness, adaptive interview, training, NDA, access review), then hardware and software. Keep simulation and real lab adapters separate. The product is an assessment aid for selected criteria, not an ISO certificate or full ISMS audit.
 

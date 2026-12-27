@@ -1,0 +1,41 @@
+Lynis thật trên iso-a8-lab — siêu dữ liệu và băm SHA-256
+==========================================================
+
+SHA-256 của hai tệp gốc (không chỉnh sửa, sao chép nguyên bản bằng `docker cp`):
+8113fe8b8e0a9211e129a0ae37751dcb9363de8fefb5fb647aea05da0a2d4a93  lynis-report.dat
+20a39e5df86f1d2b8426e83faef9af1a5fd522f3e2f44f87d47856ebf34c4460  lynis.log
+
+Công cụ
+- Lynis 3.1.7 (CISOfy). Tệp nguồn: https://github.com/CISOfy/lynis/archive/refs/tags/3.1.7.tar.gz
+- SHA-256 tarball tính cục bộ: 48d829d0dc2c583a3e838cc09a7190b69a3af844bcb913c7cf9c0226b04b95c5 (363764 byte)
+- Commit của tag 3.1.7 theo GitHub API: 2e99f92265760b73fd6b139868eb8d4116624030
+- Chưa có chữ ký/checksum độc lập từ nhà phát hành để so; chỉ có hash tính tại máy và commit của tag.
+- Tải trên host Windows, rồi `docker cp` vào container; container giữ network_mode: none trong lúc quét.
+
+Tài sản
+- Container: iso-a8-lab
+- Container ID: 17ee1ca0de92c664db68d9376a7de6850dc2c9a8aea3ed0b6c28f74f982290cc
+- Image: iso-a8-live-lab:v2, image ID/digest: sha256:dbbcc11904846d73b4da0faa50ca47785431feb823994a1ca2d6dd84f37dcb60
+- HostConfig.NetworkMode: none; hostname trong container: 17ee1ca0de92
+- Kernel (dùng chung với WSL2 host): 6.18.54.1-microsoft-standard-WSL2
+
+Lệnh chạy (trong container, người dùng root)
+  docker compose -f docker-compose.a8.yml up -d
+  docker cp lynis-3.1.7.tar.gz iso-a8-lab:/tmp/lynis-3.1.7.tar.gz
+  docker exec iso-a8-lab sh -c "cd /tmp && tar xzf lynis-3.1.7.tar.gz && chown -R 0:0 lynis-3.1.7"
+  docker exec iso-a8-lab sh -c "cd /tmp/lynis-3.1.7 && ./lynis audit system --quick --no-colors --logfile /tmp/lynis.log --report-file /tmp/lynis-report.dat"
+  docker cp iso-a8-lab:/tmp/lynis-report.dat docs/a8-validation-artifacts/lynis/lynis-report.dat
+  docker cp iso-a8-lab:/tmp/lynis.log docs/a8-validation-artifacts/lynis/lynis.log
+
+Thời điểm
+- Bắt đầu theo report: 2026-12-27 08:05:46 UTC (15:05:46 +07:00)
+- Kết thúc theo report: 2026-12-27 08:07:00 UTC; mã thoát 0
+
+Kết quả tổng quát trong report
+- Hardening index: 62; Tests performed: 229; plugins bật: 2 (pam, systemd)
+- 34 mục suggestion, 1 warning (LOGG-2138); một số exception do container thiếu ps/ss/netstat/ip.
+
+Kiểm tra Lynis không đổi lab (trước/sau lệnh quét)
+- sha256 của danh sách sha256sum mọi tệp trong /etc, /usr/local, /opt: 9b7bdb07b33173b2630e901e3e0e41308dc2bdb64291c57560e8c44948835e53 (giống nhau trước và sau)
+- sha256 của `dpkg-query -W`: 72e6007021142c308e9529d2048c9905cb8ffd4d7f746f1167b8b51ffd375c43 (giống nhau trước và sau)
+- Tệp Lynis chỉ nằm ở /tmp trong container và đã được xóa sau khi sao chép ra ngoài.

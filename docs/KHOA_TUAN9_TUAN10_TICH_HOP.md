@@ -26,7 +26,7 @@ không dùng số bài kiểm thử làm tỷ lệ đúng ISO hoặc thay nhãn 
 
 Thu GitHub trực tiếp, cache/ETag/cooldown và tải snapshot được main phát triển tiếp
 sau phần Git/CI export; không gán toàn bộ phần này cho mã nguồn nhánh Khoa.
-Xem [biên bản GitHub](GITHUB_READONLY_ACCEPTANCE.md).
+Xem [biên bản GitHub](archive/GITHUB_READONLY_ACCEPTANCE.md).
 
 ## 3. Kết quả lịch sử đã nghiệm thu ngày 18/12
 

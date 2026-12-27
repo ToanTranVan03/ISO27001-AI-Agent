@@ -1,0 +1,452 @@
+[
+  {
+    "case_id": "HC01",
+    "control_id": "A.8.8",
+    "assessment_id": "HC01",
+    "asset_id": "SYNTH-HC01",
+    "objective": "Quét theo lịch, đủ kỳ trên SYNTH-HC01",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC01-asset_inventory",
+        "record": {
+          "assessment_id": "HC01",
+          "asset_id": "SYNTH-HC01",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC01-policy_scope",
+        "record": {
+          "assessment_id": "HC01",
+          "control_id": "A.8.8",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_scan_history"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC01-scan_history",
+        "record": {
+          "assessment_id": "HC01",
+          "asset_id": "SYNTH-HC01",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "complete"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC01-patch_dossier",
+        "record": {
+          "assessment_id": "HC01",
+          "asset_id": "SYNTH-HC01",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version present after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC01-restore_receipt",
+        "record": {
+          "assessment_id": "HC01",
+          "asset_id": "SYNTH-HC01",
+          "backup_id": "BACKUP-HC01",
+          "verification": "checksum matched and restore read-back passed"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  },
+  {
+    "case_id": "HC02",
+    "control_id": "A.8.8",
+    "assessment_id": "HC02",
+    "asset_id": "SYNTH-HC02",
+    "objective": "Quét theo lịch, một kỳ bị bỏ lỡ trên SYNTH-HC02",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_scan_history"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC02-asset_inventory",
+        "record": {
+          "assessment_id": "HC02",
+          "asset_id": "SYNTH-HC02",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC02-policy_scope",
+        "record": {
+          "assessment_id": "HC02",
+          "control_id": "A.8.8",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_scan_history"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC02-scan_history",
+        "record": {
+          "assessment_id": "HC02",
+          "asset_id": "SYNTH-HC02",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "missed"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC02-patch_dossier",
+        "record": {
+          "assessment_id": "HC02",
+          "asset_id": "SYNTH-HC02",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version present after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC02-restore_receipt",
+        "record": {
+          "assessment_id": "HC02",
+          "asset_id": "SYNTH-HC02",
+          "backup_id": "BACKUP-HC02",
+          "verification": "checksum matched and restore read-back passed"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  },
+  {
+    "case_id": "HC03",
+    "control_id": "A.8.8",
+    "assessment_id": "HC03",
+    "asset_id": "SYNTH-HC03",
+    "objective": "Bản vá được duyệt và đo lại đúng phiên bản trên SYNTH-HC03",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_patch_dossier"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC03-asset_inventory",
+        "record": {
+          "assessment_id": "HC03",
+          "asset_id": "SYNTH-HC03",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC03-policy_scope",
+        "record": {
+          "assessment_id": "HC03",
+          "control_id": "A.8.8",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_patch_dossier"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC03-scan_history",
+        "record": {
+          "assessment_id": "HC03",
+          "asset_id": "SYNTH-HC03",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "complete"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC03-patch_dossier",
+        "record": {
+          "assessment_id": "HC03",
+          "asset_id": "SYNTH-HC03",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version present after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC03-restore_receipt",
+        "record": {
+          "assessment_id": "HC03",
+          "asset_id": "SYNTH-HC03",
+          "backup_id": "BACKUP-HC03",
+          "verification": "checksum matched and restore read-back passed"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  },
+  {
+    "case_id": "HC04",
+    "control_id": "A.8.8",
+    "assessment_id": "HC04",
+    "asset_id": "SYNTH-HC04",
+    "objective": "Đo lại cho thấy bản vá chưa được áp dụng trên SYNTH-HC04",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_patch_dossier"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC04-asset_inventory",
+        "record": {
+          "assessment_id": "HC04",
+          "asset_id": "SYNTH-HC04",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC04-policy_scope",
+        "record": {
+          "assessment_id": "HC04",
+          "control_id": "A.8.8",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_patch_dossier"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC04-scan_history",
+        "record": {
+          "assessment_id": "HC04",
+          "asset_id": "SYNTH-HC04",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "complete"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC04-patch_dossier",
+        "record": {
+          "assessment_id": "HC04",
+          "asset_id": "SYNTH-HC04",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version absent after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC04-restore_receipt",
+        "record": {
+          "assessment_id": "HC04",
+          "asset_id": "SYNTH-HC04",
+          "backup_id": "BACKUP-HC04",
+          "verification": "checksum matched and restore read-back passed"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  },
+  {
+    "case_id": "HC05",
+    "control_id": "A.8.13",
+    "assessment_id": "HC05",
+    "asset_id": "SYNTH-HC05",
+    "objective": "Checksum và phép khôi phục khớp trên SYNTH-HC05",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_restore_receipt"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC05-asset_inventory",
+        "record": {
+          "assessment_id": "HC05",
+          "asset_id": "SYNTH-HC05",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC05-policy_scope",
+        "record": {
+          "assessment_id": "HC05",
+          "control_id": "A.8.13",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_restore_receipt"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC05-scan_history",
+        "record": {
+          "assessment_id": "HC05",
+          "asset_id": "SYNTH-HC05",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "complete"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC05-patch_dossier",
+        "record": {
+          "assessment_id": "HC05",
+          "asset_id": "SYNTH-HC05",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version present after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC05-restore_receipt",
+        "record": {
+          "assessment_id": "HC05",
+          "asset_id": "SYNTH-HC05",
+          "backup_id": "BACKUP-HC05",
+          "verification": "checksum matched and restore read-back passed"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  },
+  {
+    "case_id": "HC06",
+    "control_id": "A.8.13",
+    "assessment_id": "HC06",
+    "asset_id": "SYNTH-HC06",
+    "objective": "Checksum sau khôi phục không khớp trên SYNTH-HC06",
+    "public_required_evidence": [
+      "read_asset_inventory",
+      "read_policy_scope",
+      "read_restore_receipt"
+    ],
+    "sources": [
+      {
+        "tool": "read_asset_inventory",
+        "evidence_id": "HC06-asset_inventory",
+        "record": {
+          "assessment_id": "HC06",
+          "asset_id": "SYNTH-HC06",
+          "scope": "isolated synthetic Debian VM",
+          "os_family": "Debian"
+        }
+      },
+      {
+        "tool": "read_policy_scope",
+        "evidence_id": "HC06-policy_scope",
+        "record": {
+          "assessment_id": "HC06",
+          "control_id": "A.8.13",
+          "scope": "isolated synthetic Debian VM",
+          "policy_version": "research-policy-v1",
+          "requirements": [
+            "read_asset_inventory",
+            "read_policy_scope",
+            "read_restore_receipt"
+          ]
+        }
+      },
+      {
+        "tool": "read_scan_history",
+        "evidence_id": "HC06-scan_history",
+        "record": {
+          "assessment_id": "HC06",
+          "asset_id": "SYNTH-HC06",
+          "periods": [
+            "2026-Q1",
+            "2026-Q2"
+          ],
+          "status": "complete"
+        }
+      },
+      {
+        "tool": "read_patch_dossier",
+        "evidence_id": "HC06-patch_dossier",
+        "record": {
+          "assessment_id": "HC06",
+          "asset_id": "SYNTH-HC06",
+          "before": "package version recorded",
+          "approval": "approval id recorded",
+          "execution": "receipt recorded",
+          "after": "target version present after recheck"
+        }
+      },
+      {
+        "tool": "read_restore_receipt",
+        "evidence_id": "HC06-restore_receipt",
+        "record": {
+          "assessment_id": "HC06",
+          "asset_id": "SYNTH-HC06",
+          "backup_id": "BACKUP-HC06",
+          "verification": "checksum mismatch"
+        }
+      }
+    ],
+    "scope": "Synthetic research scenario; not an ISO audit or endpoint measurement."
+  }
+]

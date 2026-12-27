@@ -2,7 +2,7 @@
 
 ## Bản hiện tại · nguồn gốc theo đối tượng
 
-**Kiểm định bổ sung:** [biên bản và lệnh chạy](SYSTEM_VALIDATION_1212.md) ·
+**Kiểm định bổ sung:** [biên bản và lệnh chạy](archive/SYSTEM_VALIDATION_1212.md) ·
 [56 lượt có biên nhận Qwen](qwen-coverage-audit-1212.json) ·
 [36 ca doanh nghiệp mới, nguồn và thời gian](new-company-validation-1212.json).
 Ba control đại diện trên dữ liệu mới khớp36/36 nhãn thiết kế; không suy thành độ
@@ -45,9 +45,9 @@ Nền đã có31 mã chuyên biệt một phần,56 profile trường và18 prob
 không hiểu “chưa có module mới” là hệ thống trước đó không có chức năng.
 
 [Tóm tắt56 mã và hash payload](native-source-summary-1212.json).
-[A.6 nhân sự](PEOPLE_RAW_SOURCE_1212.md) · [A.6.3 bộ đề/khắc phục](A63_AWARENESS_SOURCE_1212.md) ·
-[A.7 vật lý](PHYSICAL_RAW_SOURCE_1212.md) · [A.8 công nghệ](TECHNICAL_RAW_SOURCE_1212.md) ·
-[A.7.2/A.8.13 khắc phục](OPERATIONAL_SOURCE_LOOPS_1212.md).
+[A.6 nhân sự](archive/PEOPLE_RAW_SOURCE_1212.md) · [A.6.3 bộ đề/khắc phục](archive/A63_AWARENESS_SOURCE_1212.md) ·
+[A.7 vật lý](archive/PHYSICAL_RAW_SOURCE_1212.md) · [A.8 công nghệ](archive/TECHNICAL_RAW_SOURCE_1212.md) ·
+[A.7.2/A.8.13 khắc phục](archive/OPERATIONAL_SOURCE_LOOPS_1212.md).
 
 ### Từng control: đường nguồn, mã và lượt có thể mở
 
@@ -187,11 +187,11 @@ CI của commit tài liệu trước khi workflow của chính SHA đó kết th
 Các mốc dưới đây được giữ để truy lịch sử; số mã còn thiếu adapter và112 phép
 so là trạng thái ở từng mốc đó, đã được cập nhật bằng phần nguồn mới phía trên.
 
-**Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](PHYSICAL_RAW_SOURCE_1212.md),
+**Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](archive/PHYSICAL_RAW_SOURCE_1212.md),
 39/39 ca thử đi qua mapper, gồm một lượt degraded. Bảng nền dưới đây giữ lịch sử
 phạm vi luật hợp đồng; không dùng nhãn đó thay cho phạm vi adapter mới.
 
-**Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](PEOPLE_RAW_SOURCE_1212.md)
+**Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](archive/PEOPLE_RAW_SOURCE_1212.md)
 đã có dữ liệu CSV/DOCX gốc và lượt Qwen thực; cùng A.6.3 thành8/8 mã con người có
 mapper nguồn theo đối tượng trong phạm vi hồ sơ đã định nghĩa. Tính cả A.7.2 và
 A.8.13, có10 mã được bổ sung adapter nguồn riêng sau `9f12b9f`; không tính đây
@@ -200,9 +200,9 @@ là đã hoàn tất adapter mới cho46 mã còn lại hoặc xác thực toàn
 **Bổ sung sau reader `9f12b9f`:** A.6.3 đã đọc XLSX/CSV gốc cho 50 nhân viên;
 A.7.2 đọc/ghép quyền và nhật ký theo vùng/thời điểm; A.8.13 đối chiếu bytes bản
 sao–khôi phục. Ba chu trình khắc phục có vai trò thử, nguồn mới, đánh giá lại và
-SoA đã chạy; xem [A.6.3](A63_RAW_SOURCE_ACCEPTANCE_1212.md) và
-[hai ca vận hành thử](OPERATIONAL_SOURCE_LOOPS_1212.md).
-[Runner Qwen 56](CONTROL_BATCH_QWEN_1212.md) là kiểm đường chạy hồ sơ cấu trúc:
+SoA đã chạy; xem [A.6.3](archive/A63_RAW_SOURCE_ACCEPTANCE_1212.md) và
+[hai ca vận hành thử](archive/OPERATIONAL_SOURCE_LOOPS_1212.md).
+[Runner Qwen 56](archive/CONTROL_BATCH_QWEN_1212.md) là kiểm đường chạy hồ sơ cấu trúc:
 56 job hoàn tất/52 trace thường/bốn degraded, khớp smoke55/56. Không thay cột
 "thiếu để kết luận toàn control" bằng số lượt Qwen hoặc coi53 mã khác đã có
 adapter nguồn nghiệp vụ mới.
@@ -293,7 +293,7 @@ Mọi dòng dưới đều có kiểm đơn vị, graph và HTTP/PG cho hồ sơ
 - A.6: NDA đã đọc không thay chữ ký; số không tài khoản còn lại cần tập người trong phạm vi. A.7: record_rows giữ địa điểm/tài sản/lần kiểm/người ghi/người xác nhận; phần mềm chưa xác thực việc quan sát ngoài đời.
 - 16 A.8 mới nhận hồ sơ có cấu trúc về quyền repo, năng lực, masking, dự phòng, tiện ích, SLA, lọc web, SDLC, yêu cầu, kiến trúc, SAST, test/build, nhà cung cấp, môi trường, dữ liệu thử và kiểm toán. Chưa tự kết nối mọi nhà cung cấp, tự quét mã nguồn, kiểm chứng nội dung masking hoặc thực thi failover chỉ từ các trường tóm tắt.
 - 18 probe cũ vẫn có giới hạn: kiểm một thư mục/ứng dụng/tệp không thành toàn firewall, phân vùng mạng hoặc mã hóa đĩa. Không chạy lại thao tác ghi/patch. Hồi quy A.8.8/A.8.19 giữ nguồn và cơ chế duyệt cũ.
-- GNU Find 2/2 thuộc A.8.19 / installation_restricted trên thư mục thử, không được tính thêm thành nghiệm thu A.8.3. [Nguồn đối chứng](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md).
+- GNU Find 2/2 thuộc A.8.19 / installation_restricted trên thư mục thử, không được tính thêm thành nghiệm thu A.8.3. [Nguồn đối chứng](archive/DOI_CHIEU_QUYEN_GHI_LINUX_1211.md).
 - 26 mã MVP, 26 tiêu chí, 20 họ kịch bản và 3 chính sách vẫn được validator chấp nhận. Bốn mã A.5.9/A.5.11/A.5.16/A.5.18 ở ngoài56 giữ evaluator cũ; có hồi quy không bị registry56 chặn.
 
 ## Nghiệm thu ứng dụng và dữ liệu vận hành

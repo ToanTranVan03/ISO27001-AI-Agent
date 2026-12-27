@@ -50,7 +50,7 @@ Không bổ sung công việc cho ngày chưa có ghi chép. Số lượng và k
 - Dùng lại kết quả còn mới, theo dõi job chung khi người khác đã chạy; bổ sung khóa chọn/claim và giữ bảo vệ nguyên tử theo đợt/kiểm soát của hệ thống.
 - Thêm lượt tiếp tục tự động tối đa 12 kiểm soát có collector khi trang đang mở; bỏ qua kết quả mới và hồ sơ chờ xử lý thủ công, dừng khi lỗi. Chưa phải scheduler nền hoặc đánh giá tăng dần theo nhân viên.
 - 210 test Python và build đạt; API thật bốn yêu cầu đồng thời A.6.1 chỉ tạo một job, hoàn tất rồi dùng lại kết quả. Chưa kiểm thử toàn bộ luồng tự động qua UI.
-- Minh chứng và giới hạn: [Công việc chung Agent](../docs/CONG_VIEC_CHUNG_AGENT.md).
+- Minh chứng và giới hạn: [Công việc chung Agent](../docs/archive/CONG_VIEC_CHUNG_AGENT.md).
 
 ## Kết quả và minh chứng
 
@@ -66,8 +66,8 @@ Không bổ sung công việc cho ngày chưa có ghi chép. Số lượng và k
 
 - [Bình luận và quy tắc trạng thái](../docs/BINH_LUAN_DIEU_KHIEN.md), [xử lý lệnh](../backend/employee_commands.py), [điều kiện chuyển trạng thái](../backend/office_logic.py).
 - [Kiến trúc áp dụng từ video](../docs/KIEN_TRUC_AGENT_TU_VIDEO.md), [trụ sở điều phối](../docs/TRU_SO_DIEU_PHOI.md), [lập kế hoạch](../backend/mission_planner.py), [nhiệm vụ liên phòng](../backend/enterprise_missions.py).
-- [Doanh nghiệp dùng chung](../docs/DOANH_NGHIEP_DUNG_CHUNG.md), [văn phòng Agent 3D và kiểm chứng](../docs/VAN_PHONG_AGENT_3D.md).
-- [Phạm vi đánh giá](../docs/PHAM_VI_DANH_GIA.md), [kết quả benchmark và giới hạn](../docs/KIEM_CHUNG_DANH_GIA.md).
+- [Doanh nghiệp dùng chung](../docs/archive/DOANH_NGHIEP_DUNG_CHUNG.md), [văn phòng Agent 3D và kiểm chứng](../docs/VAN_PHONG_AGENT_3D.md).
+- [Phạm vi đánh giá](../docs/archive/PHAM_VI_DANH_GIA.md), [kết quả benchmark và giới hạn](../docs/KIEM_CHUNG_DANH_GIA.md).
 
 ## Vướng mắc chưa giải quyết
 

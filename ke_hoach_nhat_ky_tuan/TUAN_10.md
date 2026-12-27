@@ -37,11 +37,11 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 
 | Công việc | Kết quả |
 | --- | --- |
-| [AC11 trước VM](../docs/AC11_HUONG_DAN_QUAN_LY_LAB.md) | Tích hợp PowerShell Direct, mặc định khóa. Mô phỏng trên Edge kiểm 12 tình huống bất thường và phục hồi từ 300 về 900 giây. Chưa thử trên VM thật. |
+| [AC11 trước VM](../docs/archive/AC11_HUONG_DAN_QUAN_LY_LAB.md) | Tích hợp PowerShell Direct, mặc định khóa. Mô phỏng trên Edge kiểm 12 tình huống bất thường và phục hồi từ 300 về 900 giây. Chưa thử trên VM thật. |
 | [Giao diện và phân quyền](../docs/TONG_KIEM_DINH_TUAN_10.html) | Sửa lỗi đọc danh sách doanh nghiệp sau nhập, chỉ thử lại GET một lần. Từ 4/5 lên 5/5 nhóm vai trò, dữ liệu khớp sau khi mở lại API. |
 | Kiểm tra bàn giao | Chạy demo từ bản cài sạch. Mở 56/56 hồ sơ control, kiểm 30 ca A.6.3, OCR và ánh xạ. Cả 122 thao tác API đều từ chối danh tính sai. |
 | Phiếu [AC06](../receive_ac06.py) và [A.8.8](../prepare_a88_criterion_handoff.py) | Kiểm hash hai ZIP, Excel khớp CSV 27/27 và 2/2 dòng. Bổ sung macro-F1, thời gian, phân biệt thiếu snapshot với thiếu viện dẫn và loại giờ nộp tương lai. Phiếu thử A.8.8 khớp 1/2. |
-| [Demo A.8.8](../docs/BAN_GIAO_BAO_VE_1213.md) | Khôi phục cổng 8002, mở lại đúng lượt trên Edge. Lượt thử mới có 3 phản hồi Qwen, cập nhật ứng dụng mẫu trên Linux 1.0.0 → 1.1.0. PDF, Excel và JSON cùng ghi **REWORK**. |
+| [Demo A.8.8](../docs/archive/BAN_GIAO_BAO_VE_1213.md) | Khôi phục cổng 8002, mở lại đúng lượt trên Edge. Lượt thử mới có 3 phản hồi Qwen, cập nhật ứng dụng mẫu trên Linux 1.0.0 → 1.1.0. PDF, Excel và JSON cùng ghi **REWORK**. |
 | Truy nguồn trên Edge | Kiểm 3/3 ca Đạt, Không đạt và Chưa đủ bằng chứng. Bổ sung nút mở nguồn khi thiếu trường đo. Sau tải lại, hash bản gốc và viện dẫn PostgreSQL đều khớp. |
 | [ReAct và VERIFY](../docs/EXPERIMENT.md) | Tái hiện R07 dừng sớm và R09 bỏ sót nguồn mâu thuẫn. Sửa VERIFY để phát hiện cả nguồn đọc lỗi hoặc chỉ đọc được một phần. |
 | [Đối chứng](../docs/a8-results/doi-chung-1214.json) | 15 ca × 3 lần, hai bản ReAct có chỉ mục cùng khớp 45/45, số lần gọi Qwen giảm 135 → 111. Với 8 ca mới × 3 lần, mức khớp tăng 18/24 → 24/24, Macro-F1 tăng 0,7778 → 1. |
@@ -54,9 +54,9 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 ## Minh chứng chuyển tiếp
 
 - [Checklist AC01–AC15](../docs/ACCEPTANCE.md).
-- [Bắt đầu bảo vệ](../docs/defense/start.html) · [Khởi động, 5/10 phút và dự phòng](../docs/BAN_GIAO_BAO_VE_1213.md).
-- [Demo A.8.8 ngày 13/12 và hash](../docs/a8-results/a88-defense-recovery-1213.json) · [Zlib1g CLOSED](../docs/ZLIB1G_CLOSED_1213.md).
-- [AC06](../docs/CHAM_DOC_LAP_AC06.md) · [A.8.8 độc lập](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) · [AC03](../docs/AC03_NGUON_CONG_KHAI_1211.md) · [AC11](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
+- [Bắt đầu bảo vệ](../docs/defense/start.html) · [Khởi động, 5/10 phút và dự phòng](../docs/archive/BAN_GIAO_BAO_VE_1213.md).
+- [Demo A.8.8 ngày 13/12 và hash](../docs/a8-results/a88-defense-recovery-1213.json) · [Zlib1g CLOSED](../docs/archive/ZLIB1G_CLOSED_1213.md).
+- [AC06](../docs/archive/CHAM_DOC_LAP_AC06.md) · [A.8.8 độc lập](../docs/archive/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) · [AC03](../docs/archive/AC03_NGUON_CONG_KHAI_1211.md) · [AC11](../docs/archive/AC11_KIEM_THU_TRUOC_VM_1213.md).
 
 ## Thứ Sáu · 18/12 — Tích hợp, nghiệm thu và dọn dung lượng
 
@@ -65,7 +65,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 | [Đóng góp của Lê Đăng Khoa](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md) | Tích hợp chọn lọc từ KhoaTuan9/KhoaTuan10, giữ kiến trúc main. SARIF A.8.28 qua Edge/Qwen khớp 7/7 ca thiết kế; Git/CI qua Edge khớp 6/6 ca với mô hình thử `MOCK_TEST_ONLY`. Phân biệt commit, review, phê duyệt và kết quả CI. |
 | Hồi quy sau tích hợp | Sửa đọc SARIF sai cấu trúc và giữ artifact. Python 2.017 đạt, PostgreSQL riêng 8/8; JavaScript, lint/build, Ruff/mypy đạt theo báo cáo. Giữ log lỗi thiếu RAM ban đầu; lượt chạy lại tuần tự đạt. |
 | Demo A.8.8 | Qwen thật chạy lại chu trình ứng dụng mẫu 1.0.0 → 1.1.0, có PDF/Excel/JSON; kết luận vẫn **REWORK**. Giữ nguyên hồ sơ zlib1g đã CLOSED. |
-| [GitHub chỉ đọc và giới hạn API](../docs/GITHUB_READONLY_ACCEPTANCE.md) | Hai công cụ Git/Actions được giới hạn theo đợt và SHA phía server. Có cache, ETag, chống gọi trùng và thời gian chờ theo giới hạn GitHub. Ba ca A.8.25/A.8.28/A.8.32 dùng Qwen thật, tổng 12 phản hồi Ollama HTTP 200; đều **Chưa đủ bằng chứng**. |
+| [GitHub chỉ đọc và giới hạn API](../docs/archive/GITHUB_READONLY_ACCEPTANCE.md) | Hai công cụ Git/Actions được giới hạn theo đợt và SHA phía server. Có cache, ETag, chống gọi trùng và thời gian chờ theo giới hạn GitHub. Ba ca A.8.25/A.8.28/A.8.32 dùng Qwen thật, tổng 12 phản hồi Ollama HTTP 200; đều **Chưa đủ bằng chứng**. |
 | Snapshot trên Edge | Tải 1/1 snapshot có sẵn khớp SHA-256; kiểm tải lại trang, quyền truy cập và 3 ca sai cấu trúc. JSON/PDF/Excel khớp nguồn và hash; giữ trace gốc. |
 | Dọn dung lượng | Project giảm **10,62 → 5,90 GiB**; xóa khoảng **4,73 GiB** tệp tạm, môi trường cài thử và bản sao trùng đã kiểm. Đối chiếu SHA-256 của **81.025 tệp giữ lại**, không lệch. Giữ môi trường chính, minh chứng nghiên cứu, Docker/Ollama và dữ liệu vận hành. Một số mục bị từ chối quyền được giữ nguyên. Báo cáo riêng tại `work/storage-audit-20261218/index.html`, không đưa dữ liệu kiểm kê riêng lên Git. |
 | Kiểm lại sau dọn | **22/22** bài GitHub liên quan đạt; hash snapshot và bản xuất khớp. Dùng lại minh chứng Qwen/Edge đã lưu, không chạy benchmark mới hoặc khôi phục thư mục đã dọn. Sửa dấu tiếng Việt trong báo cáo GitHub và nhật ký. |
@@ -82,11 +82,11 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 | Kiểm thử | **2.066 Python đạt**, 8 PostgreSQL bỏ qua ở lệnh mặc định; DB cô lập riêng **8/8**, nhóm CLI **27/27**. Ruff/mypy đạt. Không sửa frontend, không chạy lại benchmark hoặc gọi model. |
 | Tiếp nhận phiếu thử | AC06 nhận **27/27**, nhập lại thêm **0**; A.8.8 nhận **2/2**, cố ý đồng ý **1/2**. Xuất JSON/HTML truy nguồn; hai ZIP không đổi hash. Phiếu thử/nháp giữ ngoài Git, không cộng vào nhãn chuyên gia. |
 | [Báo cáo đóng góp của Khoa](../docs/KHOA_TUAN9_TUAN10_TICH_HOP.md) | Sửa các đoạn mất dấu, phân biệt lịch sử và kết quả hiện tại; ghi đúng phần đã lấy, đã cải tiến và phần hoãn. Không đổi số liệu nghiên cứu. |
-| [Nghiệm thu ABC](../docs/ABC_NGHIEM_THU_NGHIEP_VU_1220.md) | Tạo doanh nghiệp mô phỏng 150 nhân viên, tám phòng ban; chạy Edge/Qwen và mở lại đủ 56 control, khớp thiết kế 56/56 trong phạm vi mẫu. Không đồng nghĩa kiểm toán đủ ISO. Một phần khai báo và sự kiện vai trò dùng API. |
+| [Nghiệm thu ABC](../docs/archive/ABC_NGHIEM_THU_NGHIEP_VU_1220.md) | Tạo doanh nghiệp mô phỏng 150 nhân viên, tám phòng ban; chạy Edge/Qwen và mở lại đủ 56 control, khớp thiết kế 56/56 trong phạm vi mẫu. Không đồng nghĩa kiểm toán đủ ISO. Một phần khai báo và sự kiện vai trò dùng API. |
 | Khắc phục và nguồn | Sáu chu trình thử; A.6.3/A.7.2 đóng hành động, ba ca A.6.5/A.8.28/A.8.32 còn thiếu căn cứ phiên bản. Sửa A.8.13 mất tên tệp khi khử trùng cùng bytes, chạy lại khôi phục và đóng riêng hành động lab. A.8.8 cập nhật Linux 1.0.0 → 1.1.0, đo lại và giữ REWORK. |
 | Lỗi và hồi quy | Bổ sung lựa chọn dữ liệu mô phỏng; sửa chỉ mục nhóm 0 nguồn, giữ liên kết tệp cùng hash khác tên và phân biệt hết công cụ với hết ngân sách. **2.082 Python đạt**, PostgreSQL riêng **8/8**, JavaScript **46/46**, lint/build/Ruff/mypy và toàn vẹn bàn giao đạt. Giữ lỗi đầu; một bài CI cần đồng bộ hợp đồng chỉ mục mới, đã sửa riêng. |
 | Bàn giao | Có HTML, Excel 56 dòng, PDF mẫu, ảnh và video nghiệm thu **7:48,20** chưa có voice; 896 tệp nguồn còn khớp hash. Phỏng vấn/đào tạo và OCR qua Edge/DB thử đạt. Giữ video bảo vệ cũ; không nâng chuyên gia hoặc AC. |
-| [Chốt phần bị gián đoạn](../docs/ABC_BAN_GIAO_CUOI_1220.md) | Xác nhận CI `4f6a1ca` đạt. Rà 56 báo cáo: Qwen chọn công cụ 56/56, luật phân loại 56/56, không coi là độ đúng thực tế 100%. Sửa ba viện dẫn SARIF vào cây dẫn xuất; 133 hồi quy đạt, phát lại cùng nguồn không đổi nhãn. |
+| [Chốt phần bị gián đoạn](../docs/archive/ABC_BAN_GIAO_CUOI_1220.md) | Xác nhận CI `4f6a1ca` đạt. Rà 56 báo cáo: Qwen chọn công cụ 56/56, luật phân loại 56/56, không coi là độ đúng thực tế 100%. Sửa ba viện dẫn SARIF vào cây dẫn xuất; 133 hồi quy đạt, phát lại cùng nguồn không đổi nhãn. |
 | Video và phụ đề | Phát/reload trên Edge, kiểm đầu–giữa–cuối và 25 khung; hash video không đổi. Thêm lời dự kiến và **39 đoạn SRT/VTT**. Ghi rõ clip chưa chứa đủ phỏng vấn, OCR và cập nhật Linux; không tạo voice hoặc số đo diễn tập. |
 
 **Giữ nguyên:** 11/15 PASS; AC06 chuyên gia 0/27, A.8.8 chuyên gia 0/2.

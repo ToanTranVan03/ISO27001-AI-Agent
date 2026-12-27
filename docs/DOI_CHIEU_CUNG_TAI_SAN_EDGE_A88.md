@@ -30,7 +30,9 @@ Agent trả một kết luận cấp control, **Chưa đủ bằng chứng**. Ha
 | Báo thiếu đúng lúc và báo thiếu nhầm | **0** ca tham chiếu xác nhận thiếu và **0** ca tham chiếu xác nhận đủ. Agent báo thiếu một lượt, chưa phân loại đúng hay nhầm. |
 | Thời gian từng bên | **19,360 giây** từ gọi đến hoàn tất đồ thị. **22,711 giây** từ mở đúng đợt sau đăng nhập đến kiểm tra báo cáo Edge. Chấm tay đo từ lúc mở gói đến khóa phiếu. Chưa có phép đo tương đương để so tốc độ. |
 
-Đã kiểm tra tại container: thiếu cả `lynis` và `oscap`, cache APT chưa có kết quả cho hai gói. Chưa có bản chạy hay báo cáo gốc. Kể cả khi có công cụ, phép kiểm phiên bản/cấu hình hiện trạng chỉ chia sẻ dữ kiện thành phần, chưa có mục tương đương để chấm hai tiêu chí này. Nếu thử công cụ trên trạng thái mới, cần môi trường cô lập, quyền và profile chỉ đọc đã xác nhận. Khóa lại nguồn hai bên trên cùng trạng thái rồi chỉ tính mục ánh xạ được.
+Đã kiểm tra tại container: thiếu cả `lynis` và `oscap`, cache APT chưa có kết quả cho hai gói. Lúc đó chưa có bản chạy hay báo cáo gốc. Kể cả khi có công cụ, phép kiểm phiên bản/cấu hình hiện trạng chỉ chia sẻ dữ kiện thành phần, chưa có mục tương đương để chấm hai tiêu chí này. Nếu thử công cụ trên trạng thái mới, cần môi trường cô lập, quyền và profile chỉ đọc đã xác nhận. Khóa lại nguồn hai bên trên cùng trạng thái rồi chỉ tính mục ánh xạ được.
+
+**Cập nhật 27/12/2026:** đã chạy Lynis 3.1.7 thật trên container `iso-a8-lab` (hardening index 62, 229 phép kiểm; report SHA-256 `8113fe8b…2d4a93`, log SHA-256 `20a39e5d…34c4460`). Bảng 8 phép kiểm đối chiếu với Agent nằm ở [DOI_CHIEU_LYNIS_LAB_A8.md](DOI_CHIEU_LYNIS_LAB_A8.md). Container đó khác tài sản `08b11382…` của lượt chấm A.8.8 phía trên nên không trộn hai bộ số liệu; nội dung lịch sử phía trên không phải phép đối chiếu Lynis.
 
 Chưa xác nhận sai lệch trong lượt Edge vì chưa có tham chiếu đủ điều kiện. [Lượt V2 trước đó](a8-results/a88-react-lab-v2-2911.json) là ví dụ lỗi suy luận riêng: Qwen đọc kiểm kê container và biên nhận cập nhật ứng dụng nhưng suy ra vá OS chậm hơn 7 ngày. Nguồn thiếu mốc phát hành và áp dụng bản vá OS. Lượt Edge gốc giữ nguyên. **214/216 lượt khớp đáp án thiết kế** và **AI tham khảo 4/4** thuộc các bộ lịch sử riêng.
 
@@ -57,7 +59,7 @@ Khi có phiếu hợp lệ, ghi từng tiêu chí, kết luận hai bên, nguồ
 | Tỷ lệ khớp chuyên gia | — |
 | Thời gian chấm và bất đồng theo tiêu chí | Chờ phiếu |
 
-Người chấm gửi bản CSV đã điền và ghi kèm mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận chưa xem kết quả Agent của đúng lượt này. Với mỗi tiêu chí, cần kết luận, tên tệp và trường viện dẫn, lý do áp dụng rubric. **Chưa đủ bằng chứng** là một kết luận hợp lệ nếu chỉ rõ nguồn còn thiếu và lý do. Nếu có số đo, gửi giờ bắt đầu, giờ nộp và múi giờ. Điều phối viên giữ nguyên phiếu gốc, đối chiếu hash nguồn với manifest và ghi rõ trường cần bổ sung trước khi đưa dòng vào mẫu số. Theo dõi bộ bốn ca trong [hồ sơ riêng](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md).
+Người chấm gửi bản CSV đã điền và ghi kèm mã gói, SHA-256 ZIP, phiên bản rubric và xác nhận chưa xem kết quả Agent của đúng lượt này. Với mỗi tiêu chí, cần kết luận, tên tệp và trường viện dẫn, lý do áp dụng rubric. **Chưa đủ bằng chứng** là một kết luận hợp lệ nếu chỉ rõ nguồn còn thiếu và lý do. Nếu có số đo, gửi giờ bắt đầu, giờ nộp và múi giờ. Điều phối viên giữ nguyên phiếu gốc, đối chiếu hash nguồn với manifest và ghi rõ trường cần bổ sung trước khi đưa dòng vào mẫu số. Theo dõi bộ bốn ca trong [hồ sơ riêng](archive/KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md).
 
 ## Đối chiếu AI tham khảo · Codex
 

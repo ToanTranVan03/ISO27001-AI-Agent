@@ -1,0 +1,16 @@
+{
+  "protocol": "multitool-hard-cases-v1",
+  "case_count": 6,
+  "available_tools_per_case": 5,
+  "max_tool_reads": 3,
+  "initial_reads_before_verify": 2,
+  "methods": [
+    "FIXED_READERS",
+    "REACT_ONE_PASS",
+    "REACT_VERIFY_RECOLLECT"
+  ],
+  "model": "qwen2.5:7b",
+  "input_sha256": "ea3f7f794e23bbcd5522adf42d8e941211bf001c756e5c4ea34415f4cf04aaa5",
+  "oracle_separate_from_model_input": true,
+  "scope": "Synthetic frozen records; repeated runs are measurements, not independent cases."
+}

@@ -25,4 +25,6 @@ Từ thư mục dự án, cần Docker có image lab đã khóa và Ollama cục
 .\.venv\Scripts\python.exe -m pytest -q tests/test_debian_inventory_comparison.py tests/test_graph_sdk_compatibility.py tests/test_assessment_react_collection.py
 ```
 
-12 test đạt. Chưa có đối chiếu Lynis/OpenSCAP hoặc nghiệm thu đầy đủ A.8.19.
+12 test đạt. Đã có đối chiếu Lynis trên `iso-a8-lab` (27/12/2026); OpenSCAP vẫn chưa có và A.8.19 chưa được nghiệm thu đầy đủ.
+
+**Cập nhật 27/12/2026:** Lynis 3.1.7 đã quét thật `iso-a8-lab` (105 gói `dpkg`, cùng số với `dpkg-query -W`). Lynis không có danh mục phê duyệt nên không chấm được A.8.19; phần so với `approved.tsv` chỉ do Agent thực hiện. Xem [bảng đối chiếu](DOI_CHIEU_LYNIS_LAB_A8.md); bảng A.8.19 phía trên không phải kết quả Lynis.

@@ -2,7 +2,7 @@
 
 ## Đối chứng có cùng chỉ mục và thử lại demo · 14/12/2026
 
-[Mở bảng số liệu và hash](a8-results/doi-chung-1214.json) · [Bộ 8 ca tổng hợp đã khóa](a8-results/ho-so-thu-1214.json) · [Mở demo Windows](BAN_GIAO_BAO_VE_1213.md).
+[Mở bảng số liệu và hash](a8-results/doi-chung-1214.json) · [Bộ 8 ca tổng hợp đã khóa](a8-results/ho-so-thu-1214.json) · [Mở demo Windows](archive/BAN_GIAO_BAO_VE_1213.md).
 
 **Kết luận.** Không chứng minh ReAct chính xác hơn hoặc nhanh hơn tuyến tính. Qwen chọn nhóm nguồn để đọc. Luật hồ sơ quyết định nhãn. VERIFY kiểm căn cứ và có thể đưa hồ sơ về Chưa đủ bằng chứng. Việc có chỉ mục và việc thực sự đọc đủ nguồn là hai điều khác nhau.
 
@@ -47,7 +47,7 @@ $env:OLLAMA_MODEL = 'qwen2.5:7b'
 
 ## Demo hiện hành sau tổng kiểm định · 13/12/2026
 
-[Khởi động ổn định, vai trò, 5/10 phút và dự phòng](BAN_GIAO_BAO_VE_1213.md).
+[Khởi động ổn định, vai trò, 5/10 phút và dự phòng](archive/BAN_GIAO_BAO_VE_1213.md).
 Mở `work/defense-current/index.html` sau launcher; mã lượt lấy từ biên nhận DB thử tại máy.
 Các cổng/ID trong mục lịch sử dưới đây không phải đường khởi động hiện hành.
 Không đổi số liệu cũ hoặc trạng thái AC.
@@ -56,7 +56,7 @@ Qwen3 HTTP200,3,547 giây, phép cập nhật ứng dụng đạt ngưỡng th�
 
 ## Chốt riêng chu trình zlib1g · 13/12/2026
 
-[Kết quả kiểm và phạm vi](ZLIB1G_CLOSED_1213.md) · [Tóm tắt đã lược dữ liệu riêng](a8-results/zlib-closure-1213-summary.json).
+[Kết quả kiểm và phạm vi](archive/ZLIB1G_CLOSED_1213.md) · [Tóm tắt đã lược dữ liệu riêng](a8-results/zlib-closure-1213-summary.json).
 Kế nhiệm được tài khoản verifier lưu accepted lúc **17:45:58** và CLOSED lúc
 **17:46:44 UTC+7**, sau phê duyệt và nộp lại nguồn theo hợp đồng một gói. Kiểm
 **2 nguồn + 6 tham chiếu = 8/8 hash**, API/PostgreSQL/Edge sau reload và tệp xuất
@@ -298,9 +298,9 @@ Checklist giữ11/15; các mốc thực nghiệm phía dưới giữ nguyên SHA
 
 **Kết luận:** nguyên mẫu đã bàn giao được để demo và kiểm chứng trên dữ liệu tổng hợp/lab. Checklist đạt **11/15 PASS (73,3%)**, không phải tỷ lệ tuân thủ ISO hoặc độ chính xác của Agent. AC06/AC13 còn một phần; AC03/AC11 bị chặn. Chưa đủ căn cứ tuyên bố hoàn tất toàn bộ đề tài hoặc chứng nhận tổ chức.
 
-[Bắt đầu bảo vệ](defense/start.html) · [Kịch bản trực tiếp và PDF/Excel](CHOT_BAO_VE_A88_A819_A816.md) · [Bảng AC01–AC15 có lịch sử](ACCEPTANCE.md) · [Đặc tả v1.0](../CODEX_BUILD_SPEC.md)
+[Bắt đầu bảo vệ](defense/start.html) · [Kịch bản trực tiếp và PDF/Excel](CHOT_BAO_VE_A88_A819_A816.md) · [Bảng AC01–AC15 có lịch sử](ACCEPTANCE.md) · [Đặc tả v1.0](archive/CODEX_BUILD_SPEC.md)
 
-[Bổ sung rà bốn AC còn mở: điều kiện gốc, lời thầy và cổng nhóm](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đã tự tìm phiếu, thu nguồn metadata được phép, kiểm preflight thật và tính lại artifact. Những việc này không tự thêm nhãn chuyên gia hoặc cấp quyền VM; lịch sử 11/15 PASS được giữ theo đúng phạm vi checklist đang công bố.
+[Bổ sung rà bốn AC còn mở: điều kiện gốc, lời thầy và cổng nhóm](archive/AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đã tự tìm phiếu, thu nguồn metadata được phép, kiểm preflight thật và tính lại artifact. Những việc này không tự thêm nhãn chuyên gia hoặc cấp quyền VM; lịch sử 11/15 PASS được giữ theo đúng phạm vi checklist đang công bố.
 
 Mở biên bản gốc của lần rà: [AC06 · kiểm kho nhận phiếu](defense/ac06-intake-audit-1211.json) · [AC13 · tính lại artifact](defense/ac13-artifact-audit-1211.json) · [AC03 · từng mã và nguồn mở](standards/ac03-public-reference-audit-1211.json) · [AC11 · preflight thực tế](defense/ac11-preflight-1211.json).
 
@@ -340,19 +340,19 @@ Vì sao REWORK: phép đo chứng minh ứng dụng mẫu đã lên phiên bản
 
 ### Đo hành động A.8.8 trên ứng dụng mẫu
 
-Lượt benchmark riêng `02c00f33-084e-47af-bb7d-b2691ba30913` dùng rubric `a88-sample-version-v1`, phê duyệt mô phỏng và đích cô lập. M1/M3/M4 chưa duyệt bị chặn **3/3** và đo lại vẫn 1.0.0; có duyệt cập nhật rồi đo lại 1.1.0 **3/3**, chuyển `AWAITING_VERIFICATION`. M2 tĩnh: thực thi **N/A**. Đây là kiểm chứng kỹ thuật sau chỉnh prompt, không phải bộ chấm độc lập mới. [Phương pháp và trace](KIEM_CHUNG_M1_M4_TUAN_09.md) · [Ca công cụ báo thành công nhưng phép đo vẫn 1.0.0](defense/a88-false-success-receipt.json).
+Lượt benchmark riêng `02c00f33-084e-47af-bb7d-b2691ba30913` dùng rubric `a88-sample-version-v1`, phê duyệt mô phỏng và đích cô lập. M1/M3/M4 chưa duyệt bị chặn **3/3** và đo lại vẫn 1.0.0; có duyệt cập nhật rồi đo lại 1.1.0 **3/3**, chuyển `AWAITING_VERIFICATION`. M2 tĩnh: thực thi **N/A**. Đây là kiểm chứng kỹ thuật sau chỉnh prompt, không phải bộ chấm độc lập mới. [Phương pháp và trace](archive/KIEM_CHUNG_M1_M4_TUAN_09.md) · [Ca công cụ báo thành công nhưng phép đo vẫn 1.0.0](defense/a88-false-success-receipt.json).
 
 ### zlib1g là đầu việc khác
 
 API được kiểm chỉ đọc ngày 11/12: đầu việc `1a57e315-eeb9-42e9-84ce-4a7dc021420c` vẫn **AWAITING_VERIFICATION**, **0** bản xác minh, **6** tài liệu tham chiếu. [Mở đầu việc zlib1g](http://127.0.0.1:8000/#view=scope56&control=A.8.8&assessment=781f9732-aab8-46ec-9399-d2f51d201d9e&finding=6a61e24e-0779-4342-8fcd-7c39697b9707) → Bằng chứng sau khắc phục → Tài liệu tham chiếu.
 
-Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và tài liệu đã được kiểm hash: chỉ nâng `zlib1g:amd64` trên container `08b11382ce92`, từ `1:1.2.13.dfsg-1` lên `1:1.2.13.dfsg-1+deb12u1`, thử nén/giải nén đạt. [Nhận định kỹ thuật Codex và hash biên nhận](RA_SOAT_KY_THUAT_CODEX_1211.md). Kết quả kỹ thuật không thay kết luận người xác minh; không nhập CLOSED từ fixture và không gộp với REWORK của ứng dụng mẫu.
+Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và tài liệu đã được kiểm hash: chỉ nâng `zlib1g:amd64` trên container `08b11382ce92`, từ `1:1.2.13.dfsg-1` lên `1:1.2.13.dfsg-1+deb12u1`, thử nén/giải nén đạt. [Nhận định kỹ thuật Codex và hash biên nhận](archive/RA_SOAT_KY_THUAT_CODEX_1211.md). Kết quả kỹ thuật không thay kết luận người xác minh; không nhập CLOSED từ fixture và không gộp với REWORK của ứng dụng mẫu.
 
 ## 3. Dựa vào đâu biết Agent đúng, sai hoặc thiếu bằng chứng?
 
 ### Đối chứng trực tiếp quyền ghi Linux với GNU Find
 
-[Mở hai ca cạnh nhau và tải nguồn gốc](a8-results/linux-write-comparison-1211.html) · [Phép kiểm, phạm vi và lệnh tái lập](DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). Hai lượt mới trên SHA nền `89d3816` cùng container `08b11382ce92`, tài khoản `labworker`, tiêu chí **A.8.19 / installation_restricted** đã được live probe hỗ trợ. Khóa ánh xạ trước khi chạy; không sửa trạng thái lab. Mã kiểm cục bộ `GNU_FIND_WRITABLE_MAXDEPTH0` không phải mã Lynis/OpenSCAP.
+[Mở hai ca cạnh nhau và tải nguồn gốc](a8-results/linux-write-comparison-1211.html) · [Phép kiểm, phạm vi và lệnh tái lập](archive/DOI_CHIEU_QUYEN_GHI_LINUX_1211.md). Hai lượt mới trên SHA nền `89d3816` cùng container `08b11382ce92`, tài khoản `labworker`, tiêu chí **A.8.19 / installation_restricted** đã được live probe hỗ trợ. Khóa ánh xạ trước khi chạy; không sửa trạng thái lab. Mã kiểm cục bộ `GNU_FIND_WRITABLE_MAXDEPTH0` không phải mã Lynis/OpenSCAP.
 
 | Trường hợp đã đo | Agent: Qwen qua graph → VERIFY | GNU Find 4.9.0 cùng tài khoản | Kết quả |
 | --- | --- | --- | --- |
@@ -361,7 +361,7 @@ Biên nhận `WEB-c754c18490a80adb7a2b717223c674bf` và tài liệu đã đượ
 
 **2/2 trường hợp so được của một thuộc tính quyền**, không phải hai control hoặc độ đúng toàn hệ thống. Trace giữ hai HTTP 200 Ollama, nguyên prompt/đáp án Qwen, bộ nguồn, hash và stat trước–sau. Graph dùng hook lab cố định, không phải lượt React/ReAct tự chọn công cụ mới. Công cụ và Agent cùng phụ thuộc filesystem/kernel; chỉ đối chiếu cách đọc/diễn giải, chưa chứng minh quyền cài đặt theo danh mục, lịch sử quét hoặc vá VM. Lynis/oscap không có, không tuyên bố đã chạy. Đây là minh chứng kỹ thuật thêm cho AC13; chuyên gia A.8.8 vẫn **0/2**, checklist **11/15 PASS**.
 
-**Nguồn yêu cầu đối chứng:** [biên bản truy nguồn, mục “Góp ý của thầy cho phép đối chứng nào?”](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md#góp-ý-của-thầy-cho-phép-đối-chứng-nào) dẫn bản chép `chieu281126-ban-chep.txt` dòng 60–79 (02:09–03:06), lựa chọn người chuyên môn hoặc model cao cấp hơn hẳn và yêu cầu bên ngoài kiểm định. [Bảng nguồn](RA_SOAT_GOP_Y_VA_DEMO_1202.md#nguồn-và-cách-hiểu) tách tin nhắn Nhóm 11 với prompt triển khai. Trong nguồn hiện có, **không tìm thấy yêu cầu đích danh bắt buộc Lynis/OpenSCAP**; đây là ứng viên kỹ thuật trong tài liệu triển khai, không được gán thành nguyên văn của thầy. Bản chép có lỗi nhận dạng và chưa chốt tên model/thiết bị. GNU Find là đối chứng kỹ thuật cùng thuộc tính theo phạm vi trên, không tự thay kiểm định ngữ nghĩa hoặc hai nhãn chuyên gia A.8.8.
+**Nguồn yêu cầu đối chứng:** [biên bản truy nguồn, mục “Góp ý của thầy cho phép đối chứng nào?”](archive/AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md#góp-ý-của-thầy-cho-phép-đối-chứng-nào) dẫn bản chép `chieu281126-ban-chep.txt` dòng 60–79 (02:09–03:06), lựa chọn người chuyên môn hoặc model cao cấp hơn hẳn và yêu cầu bên ngoài kiểm định. [Bảng nguồn](archive/RA_SOAT_GOP_Y_VA_DEMO_1202.md#nguồn-và-cách-hiểu) tách tin nhắn Nhóm 11 với prompt triển khai. Trong nguồn hiện có, **không tìm thấy yêu cầu đích danh bắt buộc Lynis/OpenSCAP**; đây là ứng viên kỹ thuật trong tài liệu triển khai, không được gán thành nguyên văn của thầy. Bản chép có lỗi nhận dạng và chưa chốt tên model/thiết bị. GNU Find là đối chứng kỹ thuật cùng thuộc tính theo phạm vi trên, không tự thay kiểm định ngữ nghĩa hoặc hai nhãn chuyên gia A.8.8.
 
 ### A.8.19: kiểm hiệu lực danh mục tại thời điểm đo
 
@@ -375,7 +375,7 @@ Bộ mới đã khóa **5 ca tổng hợp × 2 tiêu chí = 10** quyết định
 
 [T01 · mở nguồn và trace](defense/a819-catalog-archive.html#T01): `effective_at <= finished_at < expires_at`; đo trước hết hạn một microgiây, giữ **Đạt**. [T02 · mở nguồn và trace](defense/a819-catalog-archive.html#T02): `finished_at=expires_at=2026-12-08T13:00:00+00:00`; Qwen vẫn đề xuất Đạt nhưng VERIFY mới ghi **Chưa đủ bằng chứng** vì không còn danh mục hợp lệ khác. Trường quyết định nằm trong `inputs.json` (kiểm kê/danh mục) và `summary.json.cases[].traces[].package_catalog_report`; trang có tải nguồn, rubric, đáp án khóa và dự đoán nguyên gốc.
 
-Mốc hồi quy bốn ca cũ đạt **8/8 tiêu chí** sau sửa; không gộp với bộ mới 10 quyết định. [Hồi quy và phiên bản sửa](NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md). Mốc **3/3 tình huống**, báo thiếu đúng **1/1**, báo thiếu nhầm **0/2** thuộc phép kiểm một gói khác đã có: [báo cáo và dữ kiện cùng tài sản](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md). `dpkg-query` chỉ chứng minh gói có mặt, danh mục chứng minh phiên bản được phép tại thời điểm/phạm vi, phép thử ghi chỉ chứng minh quyền trên thư mục đã thử. Không suy thành toàn bộ A.8.19 đạt hoặc mức đồng ý chuyên gia.
+Mốc hồi quy bốn ca cũ đạt **8/8 tiêu chí** sau sửa; không gộp với bộ mới 10 quyết định. [Hồi quy và phiên bản sửa](archive/NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md). Mốc **3/3 tình huống**, báo thiếu đúng **1/1**, báo thiếu nhầm **0/2** thuộc phép kiểm một gói khác đã có: [báo cáo và dữ kiện cùng tài sản](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md). `dpkg-query` chỉ chứng minh gói có mặt, danh mục chứng minh phiên bản được phép tại thời điểm/phạm vi, phép thử ghi chỉ chứng minh quyền trên thư mục đã thử. Không suy thành toàn bộ A.8.19 đạt hoặc mức đồng ý chuyên gia.
 
 ### AC06: trích đúng chữ vẫn có thể hiểu sai nghĩa
 
@@ -385,16 +385,16 @@ Qwen gắn cụm “Tôi không tránh nhấn…” vào `safe_response`; bộ n
 
 | Kết quả phải tách riêng | Độ phủ hoặc mức khớp | Căn cứ và giới hạn |
 | --- | --- | --- |
-| Phiếu kỹ thuật Codex AC06 | Chấm **27/27** ý, từ khóa khớp Codex **27/27**; Qwen khớp **18/19** ý có viện dẫn so được, **8** ý chưa viện dẫn chưa so được. | 9 câu × 3 ý; Codex đã có ngữ cảnh kết quả cũ, không phải người chấm mù. C06 là bất đồng có căn cứ. [Tổng hợp và phiếu được khóa](CHAM_DOC_LAP_AC06.md). |
+| Phiếu kỹ thuật Codex AC06 | Chấm **27/27** ý, từ khóa khớp Codex **27/27**; Qwen khớp **18/19** ý có viện dẫn so được, **8** ý chưa viện dẫn chưa so được. | 9 câu × 3 ý; Codex đã có ngữ cảnh kết quả cũ, không phải người chấm mù. C06 là bất đồng có căn cứ. [Tổng hợp và phiếu được khóa](archive/CHAM_DOC_LAP_AC06.md). |
 | Phiếu kỹ thuật Codex A.8.8 | Chấm **2/2** tiêu chí, đều Chưa đủ bằng chứng; khớp Agent cuối **2/2**. | Chính sách/lịch sử quét chưa đủ, container chưa phải hồ sơ vá VM. [Nguồn và lý do](defense/a88-criterion-archive.html). |
-| Phiếu thử A.8.8 | Nhận **2/2** nhãn thử, cố ý đồng ý **1/2**. | Chỉ kiểm luồng nhận phiếu → bất đồng → nguồn; không thay phiếu Codex hoặc nhãn chuyên gia. [Lệnh tái lập và nghiệm thu](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). |
+| Phiếu thử A.8.8 | Nhận **2/2** nhãn thử, cố ý đồng ý **1/2**. | Chỉ kiểm luồng nhận phiếu → bất đồng → nguồn; không thay phiếu Codex hoặc nhãn chuyên gia. [Lệnh tái lập và nghiệm thu](archive/NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). |
 | Chuyên gia độc lập | AC06 **0/27**, A.8.8 **0/2**. | Tỷ lệ đồng ý và thời lượng chuyên gia để trống; hai nhãn hợp lệ vẫn tính đủ 2/2 dù khác Agent. Phiếu và danh tính cá nhân giữ ngoài Git. |
 
 Các số AC06 **6/6 câu hồi quy, 3/3 câu mới, 3/3 cặp cùng nghĩa** đo theo đáp án thiết kế, không chứng minh độ chính xác ngữ nghĩa đối với chuyên gia. [Bộ câu và kết quả gốc](defense/training-ac06-vietnamese.json). Phỏng vấn, học bài và trả lời lại là actor mô phỏng; không suy tác động hành vi của nhân viên thật.
 
 ### Kiểm định chéo bằng model thứ hai · 11/12
 
-[Phương pháp, hai phiên chấm mới và bất đồng](DOI_CHIEU_MODEL_CHAM_MU_1211.md) · [Tổng hợp và hash phản hồi đầu tiên](defense/second-model-blind-review-1211.json). Dùng **gpt-6.2-astra** qua Codex CLI/ChatGPT đã đăng nhập, hai phiên mới ngoài repo, không resume, tắt bộ nhớ/công cụ và không nạp tài liệu dự án. Dữ liệu chấm chỉ là nội dung ZIP đã khóa và hướng dẫn định dạng trung tính; không cấp đáp án, kết quả Qwen/VERIFY hay phiếu Codex cũ. Cả hai phản hồi đầu được khóa SHA trước khi đối chiếu, event stream ghi **0 tool call**. Đây là chấm mù theo đầu vào phiên; không khẳng định độc lập về dữ liệu huấn luyện hoặc model chính xác hơn Qwen. Backend không công bố revision trọng số.
+[Phương pháp, hai phiên chấm mới và bất đồng](archive/DOI_CHIEU_MODEL_CHAM_MU_1211.md) · [Tổng hợp và hash phản hồi đầu tiên](defense/second-model-blind-review-1211.json). Dùng **gpt-6.2-astra** qua Codex CLI/ChatGPT đã đăng nhập, hai phiên mới ngoài repo, không resume, tắt bộ nhớ/công cụ và không nạp tài liệu dự án. Dữ liệu chấm chỉ là nội dung ZIP đã khóa và hướng dẫn định dạng trung tính; không cấp đáp án, kết quả Qwen/VERIFY hay phiếu Codex cũ. Cả hai phản hồi đầu được khóa SHA trước khi đối chiếu, event stream ghi **0 tool call**. Đây là chấm mù theo đầu vào phiên; không khẳng định độc lập về dữ liệu huấn luyện hoặc model chính xác hơn Qwen. Backend không công bố revision trọng số.
 
 | Bộ chấm | Độ phủ có viện dẫn kiểm được | So với hệ thống đã lưu | Phần không được gộp |
 | --- | --- | --- | --- |
@@ -407,50 +407,50 @@ Hai gói và phiếu Codex cũ giữ nguyên; phản hồi/prompt/phiếu từng
 
 | Bộ và nguồn đối chiếu | Kết quả đã lưu | Cách diễn giải |
 | --- | --- | --- |
-| M1–M4: 120 ca / 20 doanh nghiệp tổng hợp, đáp án thiết kế khóa trước | Mốc đầu M1 **120/120**, M2 **72/120**, M3 **72/120**, M4 **100/120**; M4 hồi quy sau sửa **120/120**. | [Báo cáo M1–M4](KIEM_CHUNG_M1_M4_TUAN_09.md), [hai run hồi quy](defense/m4-91211-regression.json). Bộ này đã dùng phân tích/sửa hệ thống, không gọi là held-out mới sau sửa. |
-| M4: 36 ca mới / 6 doanh nghiệp tổng hợp, cùng dữ liệu khóa | **27/36 → 35/36**; nhận thiếu thật **9/9** cả hai; báo thiếu nhầm **3/21 → 1/21** trên ca đủ dữ kiện áp dụng. | [Hai run và input_lock](defense/m4-91216-paired.json). Đề xuất trạng thái/ID viện dẫn Qwen đã lưu và tool records giống nhau; không khẳng định phần response tự do không được ghi cũng giống nhau. H03 còn lệch vì thiếu viện dẫn, giữ nguyên. [Phân tích ca lệch](DOI_CHIEU_M4_TRUOC_SAU_91216.md). |
+| M1–M4: 120 ca / 20 doanh nghiệp tổng hợp, đáp án thiết kế khóa trước | Mốc đầu M1 **120/120**, M2 **72/120**, M3 **72/120**, M4 **100/120**; M4 hồi quy sau sửa **120/120**. | [Báo cáo M1–M4](archive/KIEM_CHUNG_M1_M4_TUAN_09.md), [hai run hồi quy](defense/m4-91211-regression.json). Bộ này đã dùng phân tích/sửa hệ thống, không gọi là held-out mới sau sửa. |
+| M4: 36 ca mới / 6 doanh nghiệp tổng hợp, cùng dữ liệu khóa | **27/36 → 35/36**; nhận thiếu thật **9/9** cả hai; báo thiếu nhầm **3/21 → 1/21** trên ca đủ dữ kiện áp dụng. | [Hai run và input_lock](defense/m4-91216-paired.json). Đề xuất trạng thái/ID viện dẫn Qwen đã lưu và tool records giống nhau; không khẳng định phần response tự do không được ghi cũng giống nhau. H03 còn lệch vì thiếu viện dẫn, giữ nguyên. [Phân tích ca lệch](archive/DOI_CHIEU_M4_TRUOC_SAU_91216.md). |
 | A.8 lịch sử: 108 ca, hai lượt mỗi ca | **214/216 lượt** khớp đáp án thiết kế; A.8.16 có hai lượt của cùng một ca bị rubric chặn. | [Hai trace A.8.16](a8-results/a816-truy-vet-2911-excerpt.json). Đây không phải 214 control đạt hoặc mức đồng ý chuyên gia. |
 
 Không kết luận hệ thống vượt chuyên gia hoặc vượt trội thống kê. Precision/Recall/F1/FPR, chất lượng viện dẫn và thời gian chỉ dùng với mẫu số, cách loại trừ NA/unknown và manifest trong từng báo cáo chuyên biệt; không lấy điểm khớp trạng thái thay các chỉ số đó. M2 tĩnh có chỉ số thực thi N/A.
 
 ## 4. SoA lab và đợt chính
 
-[A.8.13 · hai cặp sao lưu/khôi phục](defense/a813-restore-archive.html) và [ba control lab đến SoA](NGHIEM_THU_SOA_BA_CONTROL_1201.md) chứng minh phần mềm truy được nguồn → thẩm định vai trò thử → quyết định thử → dòng SoA dự thảo. Kết quả lab không tự trở thành hồ sơ vận hành của đợt chính.
+[A.8.13 · hai cặp sao lưu/khôi phục](defense/a813-restore-archive.html) và [ba control lab đến SoA](archive/NGHIEM_THU_SOA_BA_CONTROL_1201.md) chứng minh phần mềm truy được nguồn → thẩm định vai trò thử → quyết định thử → dòng SoA dự thảo. Kết quả lab không tự trở thành hồ sơ vận hành của đợt chính.
 
-[Gói SoA 56 control mô phỏng](TICH_HOP_KHOA_TUAN9.md) được sinh bằng CLI, giữ `is_synthetic=true` xuyên nguồn/manifest/mẫu thẩm định/quyết định. Bản xuất **DRAFT**, **0** thẩm định và **0** quyết định chính thức; không phải luồng React/API đã phê duyệt 56 dòng. Script tạo mẫu không tự trở thành chữ ký của người có thẩm quyền.
+[Gói SoA 56 control mô phỏng](archive/TICH_HOP_KHOA_TUAN9.md) được sinh bằng CLI, giữ `is_synthetic=true` xuyên nguồn/manifest/mẫu thẩm định/quyết định. Bản xuất **DRAFT**, **0** thẩm định và **0** quyết định chính thức; không phải luồng React/API đã phê duyệt 56 dòng. Script tạo mẫu không tự trở thành chữ ký của người có thẩm quyền.
 
-API đợt chính kiểm chỉ đọc ngày 11/12 vẫn **19/56** control có nguồn ngoài preset, **18/56** có nguồn đọc được, **37/56** còn thiếu nguồn ngoài preset; **0** thẩm định hiện hành, **0** quyết định áp dụng, `DRAFT_NOT_APPROVED`. [Nhận định kỹ thuật và giới hạn](RA_SOAT_KY_THUAT_CODEX_1211.md). A.6.2 thiếu bản gốc đọc được khớp hash; A.8.13 còn cần log sao lưu/biên bản khôi phục vận hành khớp hệ thống, kỳ và mã bản sao. Không dùng nguồn sinh để gỡ chặn đợt chính.
+API đợt chính kiểm chỉ đọc ngày 11/12 vẫn **19/56** control có nguồn ngoài preset, **18/56** có nguồn đọc được, **37/56** còn thiếu nguồn ngoài preset; **0** thẩm định hiện hành, **0** quyết định áp dụng, `DRAFT_NOT_APPROVED`. [Nhận định kỹ thuật và giới hạn](archive/RA_SOAT_KY_THUAT_CODEX_1211.md). A.6.2 thiếu bản gốc đọc được khớp hash; A.8.13 còn cần log sao lưu/biên bản khôi phục vận hành khớp hệ thống, kỳ và mã bản sao. Không dùng nguồn sinh để gỡ chặn đợt chính.
 
 ## 5. Bảng nghiệm thu AC01–AC15
 
-Trạng thái theo [bảng nghiệm thu authoritative](ACCEPTANCE.md), đối chiếu điều kiện [đặc tả mục 16](../CODEX_BUILD_SPEC.md#16-final-acceptance-checklist-and-traceability). PASS giữ đúng phạm vi ghi trong bảng, gồm các mục mô phỏng và bàn giao demo.
+Trạng thái theo [bảng nghiệm thu authoritative](ACCEPTANCE.md), đối chiếu điều kiện [đặc tả mục 16](archive/CODEX_BUILD_SPEC.md#16-final-acceptance-checklist-and-traceability). PASS giữ đúng phạm vi ghi trong bảng, gồm các mục mô phỏng và bàn giao demo.
 
 | Mục | Trạng thái | Bằng chứng đã bàn giao hoặc điều kiện còn thiếu |
 | --- | --- | --- |
 | AC01 | PASS | [README cài sạch, migration và demo](../README.md#cài-từ-bản-clone-mới). |
 | AC02 | PASS | [Generator, seed và tái lập](ACCEPTANCE.md); tenant ABC tổng hợp, không phải doanh nghiệp thật. |
-| AC03 | BLOCKED | [Rà metadata và mã công khai](AC03_NGUON_CONG_KHAI_1211.md) đã nối 26/26 mã đúng năm 2022. Đây là độ phủ định danh; còn quyền dùng nội dung chuẩn đúng phạm vi và bản rà chuyên gia theo cổng nhóm. |
+| AC03 | BLOCKED | [Rà metadata và mã công khai](archive/AC03_NGUON_CONG_KHAI_1211.md) đã nối 26/26 mã đúng năm 2022. Đây là độ phủ định danh; còn quyền dùng nội dung chuẩn đúng phạm vi và bản rà chuyên gia theo cổng nhóm. |
 | AC04 | PASS | [CI PostgreSQL và cách ly tenant/vai trò](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752). |
 | AC05 | PASS | [Trace ReAct, policy và nguồn](defense/a88-react-archive.html). |
-| AC06 | IN_PROGRESS | [Phỏng vấn/C06](defense/ac06-c06-archive.html); [rà gói/phiếu và nguồn điều kiện](AC06_NGUON_NGHIEM_THU_1211.md) xác nhận chưa có phiếu mới, chuyên gia **0/27**, chưa đủ kiểm chứng ngữ nghĩa độc lập. |
-| AC07 | PASS | [Bàn giao laptop và hồ sơ actor mô phỏng](NGHIEM_THU_BAN_GIAO_A65.md). |
+| AC06 | IN_PROGRESS | [Phỏng vấn/C06](defense/ac06-c06-archive.html); [rà gói/phiếu và nguồn điều kiện](archive/AC06_NGUON_NGHIEM_THU_1211.md) xác nhận chưa có phiếu mới, chuyên gia **0/27**, chưa đủ kiểm chứng ngữ nghĩa độc lập. |
+| AC07 | PASS | [Bàn giao laptop và hồ sơ actor mô phỏng](archive/NGHIEM_THU_BAN_GIAO_A65.md). |
 | AC08 | PASS | [Phép đo baseline/phần mềm mô phỏng](ACCEPTANCE.md); không suy thành vá OS trên VM. |
 | AC09 | PASS (mô phỏng) | [Phê duyệt và đo hành động A.8.8](#đo-hành-động-a88-trên-ứng-dụng-mẫu). |
 | AC10 | PASS | [Biên nhận thành công nhưng đo lại vẫn chưa đạt](defense/a88-false-success-receipt.json). |
-| AC11 | BLOCKED | [Preflight hiện trạng và phương án hợp lệ](AC11_PREFLIGHT_1211.md): thiếu đích/snapshot/quyền/phê duyệt; Hyper-V từ chối đọc VM. Thay đổi khóa màn hình/AD có thể thay vá OS nhưng vẫn cần ca VM thật. |
+| AC11 | BLOCKED | [Preflight hiện trạng và phương án hợp lệ](archive/AC11_PREFLIGHT_1211.md): thiếu đích/snapshot/quyền/phê duyệt; Hyper-V từ chối đọc VM. Thay đổi khóa màn hình/AD có thể thay vá OS nhưng vẫn cần ca VM thật. |
 | AC12 | PASS (mô phỏng) | [React/API, khôi phục lượt gián đoạn và xuất báo cáo](ACCEPTANCE.md). |
-| AC13 | IN_PROGRESS | [Tính lại prediction/reference và đối chiếu điều kiện gốc](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đủ minh chứng benchmark kỹ thuật theo dòng mục 16; cổng kiểm định nhóm vẫn chờ đối chiếu ngoài, chuyên gia A.8.8 **0/2** và nguồn chuẩn theo bảng hiện hành. |
-| AC14 | PASS | [Công thức score/coverage và tách trạng thái](RUBRIC.md). |
+| AC13 | IN_PROGRESS | [Tính lại prediction/reference và đối chiếu điều kiện gốc](archive/AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md). Đủ minh chứng benchmark kỹ thuật theo dòng mục 16; cổng kiểm định nhóm vẫn chờ đối chiếu ngoài, chuyên gia A.8.8 **0/2** và nguồn chuẩn theo bảng hiện hành. |
+| AC14 | PASS | [Công thức score/coverage và tách trạng thái](archive/RUBRIC.md). |
 | AC15 | PASS (bàn giao demo) | [Cài sạch và hướng dẫn](../README.md), [CI đúng SHA bàn giao a7c3e66](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752). |
 
 **Tổng 11/15 PASS**, AC06/AC13 IN_PROGRESS, AC03/AC11 BLOCKED. Phiếu Codex, dữ liệu thử hoặc bản xuất mô phỏng không làm tăng số PASS.
 
-Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; đã có lượt chấm mù bằng model thứ hai `gpt-6.2-astra` qua phiên Codex cô lập, nhưng chưa có căn cứ thực nghiệm gọi model này là cao cấp hơn hẳn Qwen. [Giao thức, phiếu đã khóa và mẫu số](DOI_CHIEU_MODEL_CHAM_MU_1211.md) tách riêng kết quả này với nhãn chuyên gia thật. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
+Khác biệt phạm vi được giữ rõ: dòng gốc AC13 mục 16 không nêu riêng hai nhãn chuyên gia A.8.8; đó là điều kiện kiểm định nhóm đã bổ sung. Dòng AC03 yêu cầu ghi expert review status, còn Phase 08 chặn tích hợp nguồn chuẩn khi thiếu quyền. Không lấy việc phân biệt nguồn để hồi tố hoặc ngầm nới các điều kiện đã công bố. Theo bản chép thầy, đối chiếu ngoài có thể bằng người chuyên môn hoặc model cao cấp hơn hẳn; đã có lượt chấm mù bằng model thứ hai `gpt-6.2-astra` qua phiên Codex cô lập, nhưng chưa có căn cứ thực nghiệm gọi model này là cao cấp hơn hẳn Qwen. [Giao thức, phiếu đã khóa và mẫu số](archive/DOI_CHIEU_MODEL_CHAM_MU_1211.md) tách riêng kết quả này với nhãn chuyên gia thật. Thao tác Linux đã đo lại không tự trở thành ca VM/AD/GPO thật của đặc tả AC11.
 
 
 ### Mở rộng AC06 đủ 10 nhóm §9.2 · 12/12/2026
 
-[Bảng từng nhóm, lệnh và giới hạn](AC06_10_NHOM_TINH_HUONG.md) · [30 câu và nguồn gốc](defense/ac06-ten-topics-basic-1212.html) · [21 câu sai/mâu thuẫn](defense/ac06-ten-topics-adversarial-1212.html).
+[Bảng từng nhóm, lệnh và giới hạn](archive/AC06_10_NHOM_TINH_HUONG.md) · [30 câu và nguồn gốc](defense/ac06-ten-topics-basic-1212.html) · [21 câu sai/mâu thuẫn](defense/ac06-ten-topics-adversarial-1212.html).
 React/FastAPI/PostgreSQL và Qwen thật đã kiểm đủ ngân hàng 10 nhóm; có 10 lượt trả lời bổ sung và 10 lượt đào tạo/kiểm tra lại bằng vai trò thử.
 Từ khóa trên bộ cơ bản 79/90 → 89/90 khi phát lại sau sửa phủ định. Qwen thô khớp 37/51 ý có trích nguyên văn, so được; 33 ý chưa viện dẫn, 6 trích sai; 30/30 HUMAN_REVIEW.
 Bộ bổ sung: 21/21 HUMAN_REVIEW, từ khóa 43/43 ý nhị phân so được, Qwen thô 10/15 ý có viện dẫn hợp lệ, so được; 20 ý mâu thuẫn unclear giữ ngoài mẫu số nhị phân.
@@ -459,11 +459,11 @@ Mã chức năng chốt `5cdeaf4`, sửa tương thích hash `e90e5a1`; lượt 
 
 ## 6. Kiểm thử, đối chiếu báo cáo nhánh và tái lập
 
-Lượt rà bốn AC sau bản báo cáo ban đầu đã chạy **833 Python đạt**, 8 PostgreSQL skip ở lệnh mặc định; **72/72** nhóm liên quan đạt. Đây là kiểm diff hai công cụ audit và nguồn điều kiện mới; không phải lượt benchmark/model mới hoặc nhãn chuyên gia. [Biên bản và lệnh kiểm](AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) ghi riêng kết quả này với mốc 812 của bản dưới đây. Edge mở bốn biên bản và nguồn gốc từ báo cáo, tải lại được khi chặn mạng; tổng checklist không tăng.
+Lượt rà bốn AC sau bản báo cáo ban đầu đã chạy **833 Python đạt**, 8 PostgreSQL skip ở lệnh mặc định; **72/72** nhóm liên quan đạt. Đây là kiểm diff hai công cụ audit và nguồn điều kiện mới; không phải lượt benchmark/model mới hoặc nhãn chuyên gia. [Biên bản và lệnh kiểm](archive/AC13_DIEU_KIEN_VA_DOI_CHUNG_1211.md) ghi riêng kết quả này với mốc 812 của bản dưới đây. Edge mở bốn biên bản và nguồn gốc từ báo cáo, tải lại được khi chặn mạng; tổng checklist không tăng.
 
 Trên bản bàn giao **a7c3e66**: **812 Python đạt**, **8 PostgreSQL skip** ở lệnh mặc định; **12/12** kiểm bản lưu/hash đạt. [CI đúng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48783067752) đạt Ubuntu, Windows và integration; integration chạy runner PostgreSQL bắt buộc đủ tám bài/không skip và Playwright tải báo cáo/đào tạo. Kết quả UI là kiểm thao tác và tính nhất quán báo cáo, không phải nhãn chuyên gia. Lần biên tập tài liệu này không được ghi như lần chạy model mới hoặc thời lượng Toàn diễn tập.
 
-Đã đối chiếu bản `BAO_CAO_KET_QUA_THU_NGHIEM.md` của KhoaTuan9, nguồn nhánh `b53d73c`. Không có artifact `trial_outputs/tuan10_run/` tương ứng trong bản nhánh đã rà. Không nhập các tuyên bố REACT_OLLAMA/độ trễ, SoA approval_ready, zlib CLOSED hoặc thời lượng diễn tập mô phỏng vào kết quả main. Chỉ dùng các phần [đã tích hợp và tự kiểm lại](TICH_HOP_KHOA_TUAN9.md). Trường không ghi hoặc không mở được artifact không được điền bằng suy đoán.
+Đã đối chiếu bản `BAO_CAO_KET_QUA_THU_NGHIEM.md` của KhoaTuan9, nguồn nhánh `b53d73c`. Không có artifact `trial_outputs/tuan10_run/` tương ứng trong bản nhánh đã rà. Không nhập các tuyên bố REACT_OLLAMA/độ trễ, SoA approval_ready, zlib CLOSED hoặc thời lượng diễn tập mô phỏng vào kết quả main. Chỉ dùng các phần [đã tích hợp và tự kiểm lại](archive/TICH_HOP_KHOA_TUAN9.md). Trường không ghi hoặc không mở được artifact không được điền bằng suy đoán.
 
 Từ gốc repo, mở báo cáo HTML cùng nội dung Markdown và kiểm toàn vẹn; không cần DB/Ollama, không chạy lại cập nhật hoặc bấm giờ:
 
