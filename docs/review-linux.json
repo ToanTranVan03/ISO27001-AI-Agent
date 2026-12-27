@@ -1,0 +1,35 @@
+{
+  "asset": "f744c486b75b2855909c2df3a80441005d2b89ad95cf09fa22c1750372a64dbf",
+  "image": "sha256:edfa111386395cbc69b383d6cec3e972e6d24528aace69f823023dea53003e29",
+  "observed": "2026-12-27T06:37:36.018337+00:00",
+  "report_sha256": "dfcd0d8bc94b2f70799b6349f280ac10f03ed3aa9b181f626719d902e1f3f5a5",
+  "reader_seconds": 0.20548020000569522,
+  "audit_seconds": 60.47887019999325,
+  "checks": {
+    "os": {
+      "reader": "Debian GNU/Linux 12 (bookworm)",
+      "lynis": "Debian GNU/Linux 12 (bookworm)",
+      "match": true
+    },
+    "release": {
+      "reader": "12",
+      "lynis": "12",
+      "match": true
+    },
+    "base-files": {
+      "reader": "12.4+deb12u15",
+      "lynis": "12.4+deb12u15",
+      "match": true
+    },
+    "dpkg": {
+      "reader": "1.21.23",
+      "lynis": "1.21.23",
+      "match": true
+    }
+  },
+  "raw": {
+    "live_package_versions": "base-files\t12.4+deb12u15\ndpkg\t1.21.23\n",
+    "live_os_configuration": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n"
+  },
+  "scope": "A.8.8 fixed reader commands only, no ISO verdict or model run"
+}

@@ -1,0 +1,2081 @@
+{
+  "manifest_sha256": "475c7f3898458bb8a14fbf200eb03c11102733c0ecb5ef2e0ec1fc619d40df57",
+  "model": "qwen2.5:7b",
+  "diagnostic_only": "T15",
+  "results": {
+    "FIXED_READERS_VERIFY": {
+      "total": 18,
+      "correct": 15,
+      "wrong_by_case": {
+        "T14": 3
+      },
+      "errors": 0,
+      "missing_correct": 6,
+      "missing_expected": 6,
+      "missing_predicted": 9,
+      "resumed": 0,
+      "mean_seconds": 0.0206
+    },
+    "DEPENDENCY_RULE_VERIFY": {
+      "total": 18,
+      "correct": 18,
+      "wrong_by_case": {},
+      "errors": 0,
+      "missing_correct": 6,
+      "missing_expected": 6,
+      "missing_predicted": 6,
+      "resumed": 0,
+      "mean_seconds": 0.00985
+    },
+    "REACT_RECOLLECT_VERIFY": {
+      "total": 18,
+      "correct": 9,
+      "wrong_by_case": {
+        "T11": 3,
+        "T12": 3,
+        "T13": 3
+      },
+      "errors": 0,
+      "missing_correct": 6,
+      "missing_expected": 6,
+      "missing_predicted": 15,
+      "resumed": 0,
+      "mean_seconds": 2.79727
+    },
+    "REACT_PREREQUISITES_VERIFY": {
+      "total": 18,
+      "correct": 18,
+      "wrong_by_case": {},
+      "errors": 0,
+      "missing_correct": 6,
+      "missing_expected": 6,
+      "missing_predicted": 6,
+      "resumed": 0,
+      "mean_seconds": 2.98532
+    }
+  },
+  "runs": [
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.22914,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00737,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.71872,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.77044,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 2.83739,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.42586,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.00934,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.0094,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00549,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00688,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.76929,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.74923,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.75572,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.55272,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00761,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00956,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.0057,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.0077,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.02953,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.0167,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.96692,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.76299,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00804,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/tool_error",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.0048,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00935,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00899,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.64925,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Insufficient Evidence"
+      ],
+      "resumed": true
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 0,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.87562,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Compliant"
+      ],
+      "resumed": true
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.97259,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.62785,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00968,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00985,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.00869,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.0093,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.60481,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.12299,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.99589,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.78982,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00747,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00622,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00869,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01289,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.79809,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.82182,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.17464,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.1967,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.00851,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00577,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/tool_error",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.0101,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00898,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.90925,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 3.07915,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.85198,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Compliant"
+      ],
+      "resumed": true
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.93257,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Insufficient Evidence"
+      ],
+      "resumed": true
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01628,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 1,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01474,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01054,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00947,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.73149,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T11",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 3.12597,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.04899,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.73225,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.01626,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T12",
+      "control": "A.8.25",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.0134,
+      "dependency": [
+        "read_probe_receipts",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00758,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00817,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.90897,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T16",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 3.02524,
+      "dependency": [
+        "read_inventory",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 2.93139,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.79505,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01025,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T13",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.00864,
+      "dependency": [
+        "read_inventory",
+        "read_configuration"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/tool_error",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00786,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 0.01143,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.20145,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T14",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Partially Compliant",
+      "actual": "Partially Compliant",
+      "error": null,
+      "seconds": 3.16105,
+      "dependency": [
+        "read_configuration",
+        "read_probe_receipts"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Partially Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_inventory/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 3.17964,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.79597,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_configuration/new_sources",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.01792,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T17",
+      "control": "A.8.28",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/tool_error",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Insufficient Evidence",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 0.00935,
+      "dependency": [
+        "read_configuration",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "FIXED_READERS_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01727,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "DEPENDENCY_RULE_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 0.01239,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Compliant"
+      ],
+      "resumed": false
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_RECOLLECT_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_inventory/tool_error",
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Insufficient Evidence",
+      "error": null,
+      "seconds": 2.78904,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Insufficient Evidence"
+      ],
+      "resumed": true
+    },
+    {
+      "case": "T15",
+      "control": "A.8.32",
+      "method": "REACT_PREREQUISITES_VERIFY",
+      "repeat": 2,
+      "steps": [
+        "read_probe_receipts/new_sources",
+        "read_inventory/new_sources",
+        "read_configuration/new_sources"
+      ],
+      "expected": "Compliant",
+      "actual": "Compliant",
+      "error": null,
+      "seconds": 3.00731,
+      "dependency": [
+        "read_probe_receipts",
+        "read_inventory"
+      ],
+      "provider_errors": [],
+      "verify": [
+        "Insufficient Evidence",
+        "Compliant"
+      ],
+      "resumed": true
+    }
+  ]
+}

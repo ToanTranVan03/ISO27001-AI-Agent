@@ -1,7 +1,7 @@
 # Tuần 11 — Hoàn thiện báo cáo và chuẩn bị nộp đồ án
 
 - **Thời gian:** 21–27/12/2026 (thứ Hai–Chủ nhật).
-- **Cập nhật:** 23/12/2026, giờ Việt Nam.
+- **Cập nhật:** 27/12/2026, giờ Việt Nam.
 - **Mục tiêu:** Chốt báo cáo Word/PDF, slide thuyết trình, video và bộ source theo yêu cầu nộp bài.
 - **Chuyển tiếp:** [Nhật ký tuần 10](TUAN_10.md). Giữ nguyên các kết quả và giới hạn nghiệm thu đã ghi; không coi việc nộp báo cáo là hoàn thành các AC còn thiếu.
 
@@ -12,7 +12,7 @@
 - [ ] Xuất PDF, mở lại kiểm tra bố cục và nội dung.
 - [ ] Chốt PowerPoint thống nhất với báo cáo, ghi rõ phạm vi mô phỏng và hạn chế.
 - [ ] Kiểm tra video, phụ đề và các liên kết demo/minh chứng.
-- [ ] Chuẩn bị bộ source và hướng dẫn chạy; loại thông tin đăng nhập, dữ liệu riêng và tệp tạm khỏi bộ nộp.
+- [x] Chuẩn bị bộ source và hướng dẫn chạy; loại thông tin đăng nhập, dữ liệu riêng và tệp tạm khỏi bộ nộp.
 - [ ] Nộp báo cáo, slide và các tệp theo yêu cầu; lưu xác nhận nộp thực tế.
 
 ## Công việc và kết quả thực tế
@@ -33,8 +33,8 @@ Chuyên gia AC06 **0/27**, A.8.8 **0/2**, checklist **11/15 PASS** giữ nguyên
 
 | Hạng mục | Trạng thái | Ngày giờ nộp / xác nhận |
 | --- | --- | --- |
-| Báo cáo Word/PDF | Chưa ghi nhận nộp | — |
-| Slide PowerPoint | Chưa ghi nhận nộp | — |
+| Báo cáo Word/PDF | Nhóm xác nhận đã có Word, chưa có xác nhận nộp | — |
+| Slide PowerPoint | Nhóm xác nhận đã có slide, chưa có xác nhận nộp | — |
 | Video demo | Chưa ghi nhận nộp | — |
 | Source và hướng dẫn chạy | Chưa ghi nhận nộp | — |
 
@@ -43,3 +43,7 @@ Chuyên gia AC06 **0/27**, A.8.8 **0/2**, checklist **11/15 PASS** giữ nguyên
 **23/12:** Đồng bộ main theo các nhóm ReAct, giao diện trace, A.6.3, hồi quy locator
 và tài liệu tuần 11. Giữ log, phiếu, dữ liệu thử và video ngoài Git.
 [GitHub Actions theo từng SHA](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions).
+
+## 27/12 · Xử lý phản biện
+
+Đã nhập nhánh KhoaTuan11, đối chiếu Lynis trên Debian, đo lại ba lần và kiểm tra ca thu thêm sau VERIFY. [Bảng kết quả và phân công trình bày](../docs/PHAN_BIEN_11.md). Chưa có phiếu chuyên gia ngoài nhóm.

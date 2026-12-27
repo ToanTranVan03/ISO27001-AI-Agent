@@ -988,3 +988,10 @@ chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên
 - Reader điểm nhận thức theo chính sách khai báo có 23 hồi quy đạt; không suy từ có mặt/hoàn thành đào tạo thành đạt nhận thức. Giữ nguyên ABC cũ, phiếu chuyên gia và 11/15 PASS. Xem [hướng dẫn tái lập A.6.3](A63_AWARENESS_V3.md). Lượt đầu của runner bị kẹt đổi đợt; đã sửa full navigation và chỉ chạy tiếp tám ca chưa hoàn thành.
 - Bộ mới: 20 ca phát triển + phát lại, 20 snapshot held-out mới, ba cấu hình; held-out khớp 20/20 ở cả ba, không chứng minh ReAct vượt baseline. Chín stress v1 giữ 8/9 vì S09 có nhãn thiết kế sai; sửa phiên bản tham chiếu tương lai, không ghi đè v1. Chưa ghi nhận đọc sau VERIFY ở bộ mới; giữ minh chứng lịch sử và hồi quy cơ chế riêng. [Số đo và giới hạn](REACT_MULTITOOL_1223.md).
 - Đã đối chiếu hash 56 báo cáo ABC cũ; bổ sung hai dòng A.6.3 và kiểm lại pointer/hash A.8.28: ma trận tích lũy 113/113 dòng có báo cáo mẫu. Không phải 113/113 Đạt hoặc một chiến dịch ABC mới đủ 56 control. Hai video mới Full HD 1:04,60 và 1:07,68 có SRT/lời thoại, lưu ở `work/week11-delivery-20261223/`; không dùng làm thời lượng diễn tập.
+
+## 27/12 · Phản biện Nhóm 11
+
+- Phase 10/14 PASS trong phạm vi thử thứ tự đọc. Cấu hình ràng buộc khớp 18/18 trên sáu ca lặp ba lần. T15 là ca kiểm tra riêng. [Phép đo và giới hạn](PHAN_BIEN_11.md).
+- Phase 12 IN_PROGRESS. Docker Debian và Lynis trùng 4/4 trường kiểm kê. AC11 vẫn thiếu VM. AC03 chờ chuyên gia và nguồn ISO được phép sử dụng.
+- Phase 15 IN_PROGRESS. python -m pytest -q đạt 2114, 8 bỏ qua đã chạy riêng bằng scripts/check_disposable.py postgres và đạt 8/8. Frontend build, lint, 47 unit, Ruff và mypy đạt. Edge clean demo đạt MOCK_TEST_ONLY. Chưa nhận phiếu độc lập hoặc xác nhận nộp.
+- Mốc 6735444 cho Lynis, 27d5b25 cho đồ thị, c428c7f cho runner, 0dd947e cho giao diện. Checklist giữ 11/15.
