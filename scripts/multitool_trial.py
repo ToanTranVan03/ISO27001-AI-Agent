@@ -135,6 +135,9 @@ def run(output, repeats=1, seed=20261223, limit=None):
         ]
         + [ROOT / "scripts" / n for n in ("multitool_trial.py", "awareness_trial_v3.py")]
     }
+    if manifest.get("protocol") == "balanced-dependencies-v1":
+        for name in ("review_trial.py", "review_summary.py"):
+            code[name] = sha256((ROOT / "scripts" / name).read_bytes()).hexdigest()
     code_path = output / "code.json"
     if code_path.exists():
         assert json.loads(code_path.read_text())["sha256"] == code, (
@@ -154,7 +157,8 @@ def run(output, repeats=1, seed=20261223, limit=None):
     original_client = react.ollama.Client
     for repeat in range(repeats):
         for ci, case in enumerate(manifest["cases"][:limit]):
-            for method in METHODS if (ci + repeat) % 2 == 0 else reversed(METHODS):
+            methods = manifest["methods"]
+            for method in methods if (ci + repeat) % 2 == 0 else reversed(methods):
                 if (case["case_id"], repeat, method) in done:
                     continue
                 calls, checks = [], []
@@ -194,8 +198,14 @@ def run(output, repeats=1, seed=20261223, limit=None):
                             )
                             raise
 
+                received = set()
+                dependency = case.get("dependency")
+
                 def collect(cid, aid, tool):
                     assert (cid, aid) == (case["control_id"], case["assessment_id"])
+                    if dependency and tool == dependency[1] and dependency[0] not in received:
+                        raise ConnectionError("Synthetic dependency not ready")
+                    received.add(tool)
                     if tool == "read_probe_receipts" and case["fault"]:
                         if case["fault"] == "error":
                             raise ConnectionError("Isolated reader fault injection")
@@ -231,6 +241,7 @@ def run(output, repeats=1, seed=20261223, limit=None):
                 state = dict(
                     assessment_id=case["assessment_id"],
                     control_id=case["control_id"],
+                    control_name=case["control_id"],
                     objective=(
                         "Đối chiếu hồ sơ theo rubric nghiên cứu; "
                         "thiếu nguồn giữ chưa đủ bằng chứng. " + case.get("guidance", "")
@@ -245,9 +256,23 @@ def run(output, repeats=1, seed=20261223, limit=None):
                     },
                 )
                 started = time.perf_counter()
+                if method == "REACT_PREREQUISITES_VERIFY":
+                    state["reader_prerequisites"] = {dependency[1]: dependency[0]}
                 started_at = datetime.now(UTC).isoformat()
                 error, result = None, {}
+                decide = react.react_decide
+
+                def checkpoint(current):
+                    if case.get("checkpoint") == len(
+                        current.get("react_observations", [])
+                    ) and not current.get("react_feedback"):
+                        current.update(react_tool="", react_finished=True)
+                        current["audit_trail"].append("EXPERIMENT: scheduled early VERIFY")
+                        return current
+                    return decide(current)
+
                 with (
+                    patch.object(react, "react_decide", checkpoint),
                     patch.object(react, "read_stored_sources", collect),
                     patch.object(react.ollama, "Client", Recorder),
                     patch.object(graph, "node_verify", record_verify),
@@ -259,14 +284,18 @@ def run(output, repeats=1, seed=20261223, limit=None):
                     ),
                 ):
                     try:
-                        if method == "FIXED_READERS_VERIFY":
+                        if method in ("FIXED_READERS_VERIFY", "DEPENDENCY_RULE_VERIFY"):
                             state["react_deadline"] = time.monotonic() + 35
                             state["react_observations"] = []
-                            for tool in case["tool_order"]:
+                            order = list(case["tool_order"])
+                            if method == "DEPENDENCY_RULE_VERIFY":
+                                order.remove(dependency[0])
+                                order.insert(0, dependency[0])
+                            for tool in order:
                                 if state["stored_source_counts"][tool]:
                                     state["react_tool"] = tool
                                     react.react_observe(state)
-                            state["react_enabled"] = False
+                            state["react_enabled"] = bool(dependency)
                             result = graph.node_report(record_verify(graph.node_evaluate(state)))
                         else:
                             result = graph.build_iso_agent_graph().invoke(state)
@@ -311,7 +340,7 @@ def run(output, repeats=1, seed=20261223, limit=None):
 def summarize(output):
     rows = json.loads((output / "results.json").read_text(encoding="utf8"))
     report = {}
-    for method in METHODS:
+    for method in sorted({row["method"] for row in rows}):
         group = [row for row in rows if row["method"] == method]
         if not group:
             continue
