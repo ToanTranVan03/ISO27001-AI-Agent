@@ -40,6 +40,9 @@ def select_tool(state, remaining, timeout, *, retry=False):
         {"role": "system", "content": (
             "Chọn bước thu nguồn tiếp theo dựa trên quan sát. Chỉ trả JSON có tool và reason "
             "ngắn bằng tiếng Việt. Chỉ dùng công cụ trong danh sách hoặc finish. "
+            "Xét điều kiện phụ thuộc trong mục tiêu trước khi chọn. Nếu B chỉ sẵn sàng "
+            "sau A, hãy đọc A trước B. Mỗi lần thử kể cả lỗi đều tốn một lượt. "
+            "Khi VERIFY yêu cầu bổ sung, ưu tiên nguồn còn thiếu được phép đọc. "
             "Nếu cần thêm nguồn phù hợp cho lượt đánh giá hiện tại, chọn một công cụ khác. "
             "Chọn finish khi sẵn sàng gửi hồ sơ hiện có để đánh giá và kiểm tra viện dẫn, "
             "kể cả khi còn công cụ chưa dùng. Bước VERIFY sẽ kiểm tra phần còn thiếu. "
@@ -80,11 +83,18 @@ def select_tool(state, remaining, timeout, *, retry=False):
         )
     from agent_core.runtime_config import ollama_num_ctx
 
+    output_format = "json"
+    if state.get("reader_prerequisites"):
+        from importlib.metadata import version
+        # Older desktop clients only accept JSON mode. Server checks apply in both modes.
+        if tuple(map(int, version("ollama").split(".")[:2])) >= (0, 6):
+            output_format = Decision.model_json_schema()
+            output_format["properties"]["tool"]["enum"] = [*remaining, "finish"]
     response = ollama.Client(
-        host=os.getenv("OLLAMA_HOST", "http://localhost:11434"), timeout=timeout
+        host=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"), timeout=timeout
     ).chat(
         model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b"), messages=messages,
-        format="json", options={"temperature": 0, "num_predict": 384, "num_ctx": ollama_num_ctx(4096)},
+        format=output_format, options={"temperature": 0, "num_predict": 384, "num_ctx": ollama_num_ctx(4096)},
     )
     return Decision.model_validate_json(response["message"]["content"])
 
@@ -134,8 +144,22 @@ def remaining_tools(state):
         ):
             return []
     counts = state.get('stored_source_counts', {})
-    return [tool for tool in tools if eligible_stored_read(state, tool)
+    return [tool for tool in tools if prerequisite_met(state, tool)
+            and eligible_stored_read(state, tool)
             and not (tool in TOOLS and type(counts.get(tool)) is int and counts[tool] == 0)]
+
+
+def prerequisite_met(state, tool):
+    """Connector metadata may narrow the registry, never authorize a new tool."""
+    required = state.get("reader_prerequisites", {}).get(tool)
+    if required is None:
+        return True
+    if required not in TOOLS or required == tool:
+        return False
+    return any(row.get("tool") == required and row.get("status") == "new_sources"
+               and row.get("assessment_id") == state.get("assessment_id")
+               and row.get("control_id") == state.get("control_id")
+               and row.get("evidence_ids") for row in state.get("react_observations", []))
 
 
 def eligible_stored_read(state, tool):
@@ -308,7 +332,8 @@ def resume_source_key(source):
 def react_observe(state):
 
     tool = state["react_tool"]
-    if (tool not in TOOLS and tool not in a88_live_reads.COMMANDS and tool != a819_live_reads.TOOL and tool not in github_reads.TOOLS
+    if (not prerequisite_met(state, tool) or
+            tool not in TOOLS and tool not in a88_live_reads.COMMANDS and tool != a819_live_reads.TOOL and tool not in github_reads.TOOLS
             or not state.get("assessment_id") or state.get("source_mode") != "user_evidence_only"):
         raise ValueError("Unauthorized assessment tool or scope")
     scope = {"assessment_id": state["assessment_id"], "control_id": state["control_id"]}

@@ -64,6 +64,7 @@ class AgentState(TypedDict):
     criterion_report: NotRequired[dict[str, Any]]
     evaluation_criterion: NotRequired[str]
     control_record_report: NotRequired[dict[str, Any]]
+    reader_prerequisites: NotRequired[dict[str, str]]
     stored_source_counts: NotRequired[dict[str,int]]
 
 # ==========================================
@@ -217,6 +218,18 @@ def node_evaluate(state: AgentState, rubric_override=None):
             rationale=shared['rationale'], proposed_evidence_ids=[shared['evidence_id']])
         state['audit_trail'].append('EVALUATE (SHARED COMPANY RULES; NO LLM CLASSIFICATION)')
         return state
+    # VERIFY cannot accept a model verdict while indexed sources are missing.
+    # Preserve the remaining time for an authorized follow-up read.
+    if (state.get("react_enabled") and state.get("source_mode") == "user_evidence_only"
+            and rubric_override is None and state.get("stored_source_counts")):
+        from agent_core.react_collection import unread_indexed_tools
+        pending_tools = unread_indexed_tools(state, verify=True)
+        if pending_tools:
+            state.update(compliance_status="Insufficient Evidence", confidence=0.0,
+                         rationale="Còn nguồn chưa đọc trong hồ sơ. Cần thu thêm bằng chứng.",
+                         proposed_evidence_ids=[])
+            state["audit_trail"].append("EVALUATE DEFER MODEL " + json.dumps(pending_tools))
+            return state
     import re
     import os
     logging.getLogger(__name__).info("Evaluating evidence and rubric with configured model")
@@ -538,7 +551,7 @@ def node_verify(state: AgentState):
     if unread and state.get('compliance_status') in ('Compliant','Non-Compliant','Partially Compliant'):
         state['compliance_status'] = 'Insufficient Evidence'
         state['confidence'] = 0.0
-        state['rationale'] = 'Còn bucket nguồn cùng control chưa đọc; cần thu bổ sung hoặc thẩm định độ đầy đủ.'
+        state['rationale'] = 'Còn nguồn chưa đọc cho kiểm soát này. Cần thu thêm hoặc kiểm tra độ đầy đủ của hồ sơ.'
         state['react_finished'] = not state.get('react_recheck', False)
         state['audit_trail'].append('VERIFY UNREAD INDEXED SOURCES '+json.dumps(unread))
         if state.get('control_record_report'):

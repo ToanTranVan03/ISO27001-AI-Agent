@@ -383,6 +383,11 @@ def execute_agent_job(job_id: str, assessment_id: str, control_id: str, evidence
         }
         import time
         if evidence_only:
+            from agent_core.reader_policy import prerequisites
+            rules = prerequisites(assessment_id, control_id)
+            if rules:
+                initial['reader_prerequisites'] = rules
+                initial['audit_trail'].append('PLAN READER POLICY ' + json.dumps(rules))
             initial['stored_source_counts']=database.evidence_source_index(control_id,assessment_id)
             initial['audit_trail'].append('PLAN SOURCE INDEX '+json.dumps(initial['stored_source_counts'],sort_keys=True))
         started = time.monotonic()
