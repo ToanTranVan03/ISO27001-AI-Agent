@@ -23,6 +23,10 @@ Với máy đã cài, mở Docker và Ollama rồi chạy dòng cuối. Mở [�
 
 ## Đọc kết quả
 
+[Demo khôi phục dữ liệu A.8.13](docs/defense/recovery11.html) · [Cách nhận ca thử độc lập](docs/CHAM_NGOAI_NHOM_11.md)
+
+Ở 12 lượt ReAct thử khôi phục, đồ thị đọc lại sau VERIFY 9 lần. Sáu lần tìm được tệp mới, ba lần còn thiếu. Quy tắc đọc lại cũng khớp cả 12 lượt và nhanh hơn.
+
 [Thử nghiệm mới với 84 lượt](docs/defense/review11.html) gồm 72 lượt so sánh và 12 lượt kiểm tra riêng. Với điều kiện thứ tự được cấu hình, ReAct và quy tắc cùng khớp 18/18 lượt. Quy tắc nhanh hơn. Cấu hình này cần chính sách do máy chủ cung cấp.
 
 Qwen chọn nguồn trong danh sách được phép. LangGraph lưu các bước đọc, kiểm tra viện dẫn và cho phép thu bổ sung khi còn ngân sách. Bộ luật xác định nhãn đối với hồ sơ có cấu trúc. Người phụ trách duyệt khắc phục, người xác minh kiểm tra bằng chứng mới.

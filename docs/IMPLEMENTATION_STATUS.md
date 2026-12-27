@@ -995,3 +995,7 @@ chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên
 - Phase 12 IN_PROGRESS. Docker Debian và Lynis trùng 4/4 trường kiểm kê. AC11 vẫn thiếu VM. AC03 chờ chuyên gia và nguồn ISO được phép sử dụng.
 - Phase 15 IN_PROGRESS. python -m pytest -q đạt 2114, 8 bỏ qua đã chạy riêng bằng scripts/check_disposable.py postgres và đạt 8/8. Frontend build, lint, 47 unit, Ruff và mypy đạt. Edge clean demo đạt MOCK_TEST_ONLY. Chưa nhận phiếu độc lập hoặc xác nhận nộp.
 - Mốc 6735444 cho Lynis, 27d5b25 cho đồ thị, c428c7f cho runner, 0dd947e cho giao diện. Checklist giữ 11/15.
+
+## 27/12 · A.8.13 khi bộ đọc trả thiếu tệp
+
+28158a0 và 8ed329d. Phase 10/14 PASS trong phạm vi thử. Đo 36 lượt qua scripts.recovery_trial với Qwen 2.5 7B cục bộ. ReAct và quy tắc thử lại khớp 12/12 mỗi phương pháp. Chín lần đọc lại sau VERIFY, sáu lần có bằng chứng mới. Đã kiểm 2116 ca Python, tám ca PostgreSQL riêng, 47 ca giao diện, mypy và Edge demo MOCK_TEST_ONLY. Phase 15 IN_PROGRESS. Chờ người ngoài nhóm cung cấp hồ sơ và phiếu độc lập. Giữ 11/15.

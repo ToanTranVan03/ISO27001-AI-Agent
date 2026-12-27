@@ -47,3 +47,7 @@ và tài liệu tuần 11. Giữ log, phiếu, dữ liệu thử và video ngoà
 ## 27/12 · Xử lý phản biện
 
 Đã nhập nhánh KhoaTuan11, đối chiếu Lynis trên Debian, đo lại ba lần và kiểm tra ca thu thêm sau VERIFY. [Bảng kết quả và phân công trình bày](../docs/PHAN_BIEN_11.md). Chưa có phiếu chuyên gia ngoài nhóm.
+
+## 27/12 · A.8.13 khi bộ đọc trả thiếu tệp
+
+28158a0 và 8ed329d. Phase 10/14 PASS trong phạm vi thử. Đo 36 lượt qua scripts.recovery_trial với Qwen 2.5 7B cục bộ. ReAct và quy tắc thử lại khớp 12/12 mỗi phương pháp. Chín lần đọc lại sau VERIFY, sáu lần có bằng chứng mới. Đã kiểm 2116 ca Python, tám ca PostgreSQL riêng, 47 ca giao diện, mypy và Edge demo MOCK_TEST_ONLY. Phase 15 IN_PROGRESS. Chờ người ngoài nhóm cung cấp hồ sơ và phiếu độc lập. Giữ 11/15.

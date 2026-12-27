@@ -15,6 +15,25 @@ Cập nhật ngày 27/12. Nhóm đã tích hợp nhánh KhoaTuan11 tại 8a46044
 | 85 | README dẫn đến tài liệu chính. Bản bàn giao tách tài liệu lịch sử khỏi phần trình bày. | Giữ đường dẫn gốc trong Git để bảo toàn liên kết và hash cũ. |
 | 86 | Có phân công trình bày đề xuất bên dưới. | Cần nhóm xác nhận đóng góp thực tế. |
 
+## Thử bổ sung A.8.13 sau phản biện
+
+[Mở báo cáo 36 lượt](defense/recovery11.html) · [Nhận hồ sơ mới](CHAM_NGOAI_NHOM_11.md)
+
+Mỗi ca chạy ba lần bằng từng phương pháp. R0 trả tệp trùng bản sao sau lần đầu, R1 trả tệp khác, R2 thiếu tệp suốt lượt, R3 có đủ tệp từ đầu. Chỉ mục cho biết bốn nguồn. Khi đọc thiếu và đã thử mọi công cụ phù hợp, đồ thị chuyển qua VERIFY. Qwen có thể chọn đọc lại hoặc dừng. Lịch thử không ấn định thời điểm VERIFY. Ca này có một công cụ phù hợp và dùng mô phỏng lỗi trả thiếu tệp.
+
+| Cách đọc | Số lượt đúng | Giây trung bình | Nhận xét |
+| --- | ---: | ---: | --- |
+| Một lần | 6/12 | 0,0174 | R0 và R1 bị báo thiếu vì tệp chưa đến |
+| Thử lại theo quy tắc | 12/12 | 0,0011 | Đọc bổ sung trước khi đánh giá |
+| ReAct và VERIFY | 12/12 | 1,6360 | Chọn đọc lại 9/12 lần, 6 lần có tệp mới, R2 vẫn thiếu 3/3 |
+
+R1 chuyển từ thiếu sang đạt một phần. R0 chuyển sang đạt. R3 không cần đọc lại. Thời gian bao gồm khởi tạo nên không dùng chênh lệch nhỏ giữa hai phương pháp cố định để suy ra lợi thế. Tần suất trong tập thử do thiết kế tình huống chi phối. Phép đo chứng minh giá trị của lần đọc bổ sung. Chưa có bằng chứng AI tốt hơn quy tắc thử lại.
+
+~~~powershell
+python -X utf8 -m scripts.recovery_trial work/restore-new
+python -X utf8 -m scripts.recovery_report work/restore-new work/restore-new/index.html
+~~~
+
 ## Kết quả trên cùng bộ đầu vào
 
 | Cách thu | Khớp | Sai | Báo thiếu đúng trên số lần báo thiếu | Giây trung bình |
@@ -71,3 +90,14 @@ Chỉ đưa hai ZIP trắng trong [thư mục phiếu](../work/cham_that_va_bao_
 | Lê Đăng Khoa | Gói chấm mù và giới hạn của đối chiếu nội bộ | Commit 8a46044 và hai phiếu trống |
 
 Trong 5 phút, dành 30 giây giới thiệu tài sản, 90 giây mở trace A.8.8, 60 giây đối chiếu Lynis, 60 giây giải thích T15 và 60 giây mở báo cáo, viện dẫn và giới hạn. Chỉ trình bày T15 như bài thử mô phỏng riêng.
+
+
+## Đối chiếu đóng góp với Git
+
+| Thành viên | Mốc có thể mở để kiểm tra | Chủ đề cần trình bày |
+| --- | --- | --- |
+| Toàn | 9577cdb, 6e62786, 5ae8d4d | Phản hồi VERIFY, đối chiếu A.6.3, bộ thử nhiều nguồn |
+| Tú | a747308, 00af3c9, 27d5b25, 28158a0 | Dữ liệu thử, backend, điều kiện đọc và kiểm tra khi trả thiếu |
+| Khoa | 81a9e35, 8a46044 | Đánh giá bằng chứng, gói chấm mù, giới hạn của kết quả nội bộ |
+
+Các mốc gắn với tên tác giả Git, gồm công việc có hỗ trợ của Codex. Số commit không đo được số giờ hay tỷ lệ đóng góp. Phần thực tế từng người đảm nhiệm cần được nhóm xác nhận khi bảo vệ.
