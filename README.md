@@ -1,5 +1,7 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
+**[Báo cáo đồ án chuyên ngành Nhóm 11 trên Google Drive](https://drive.google.com/drive/folders/1TIm1vaQTr4ndJBXUrAsRAulLkrAnGLvM)**
+
 Nhóm 11 xây dựng công cụ hỗ trợ đánh giá theo ISO/IEC 27001:2022. Người đánh giá chọn đối tượng, nộp hồ sơ, xem bằng chứng cho từng kết luận và theo dõi việc khắc phục đến khi xác minh lại. Hệ thống xuất PDF, Excel và bản tuyên bố áp dụng (SoA) dự thảo.
 
 [Mở demo ngoại tuyến](docs/defense/start.html) · [Video 4 phút 54 giây](https://youtu.be/jIyFGoDJbEg) · [Kết quả sau phản biện](docs/PHAN_BIEN_11.md)
