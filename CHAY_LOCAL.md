@@ -24,16 +24,16 @@ Thông tin này đã được kiểm tra đăng nhập với database hiện t�
 Mở Docker Desktop và Ollama, sau đó chạy trong PowerShell:
 
 ```powershell
-cd D:\AI_Agent_ISO27001
-docker compose -f docker-compose.enterprise-lab.yml up -d postgres
-docker compose -f docker-compose.a8.yml up -d
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+cd D:\ISO27001-AI-Agent
+powershell -NoProfile -File scripts/Start-Local.ps1
 ```
+
+Nếu PostgreSQL chưa chạy, kiểm tra cổng trong .env. Máy trình bày dùng container iso27001-toantuan7-postgres trên cổng 55433. Dùng docker start iso27001-toantuan7-postgres nếu container đó đang dừng. Chạy lại launcher sau khi DB sẵn sàng.
 
 Mở terminal thứ hai để chạy giao diện có tự cập nhật khi sửa mã:
 
 ```powershell
-cd D:\AI_Agent_ISO27001\frontend-react
+cd D:\ISO27001-AI-Agent\frontend-react
 npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
@@ -44,7 +44,7 @@ Không cần dừng PostgreSQL Windows. Dữ liệu Docker được giữ trong 
 ## Build và kiểm tra
 
 ```powershell
-cd D:\AI_Agent_ISO27001\frontend-react
+cd D:\ISO27001-AI-Agent\frontend-react
 npm.cmd run build
 cd ..
 .\.venv\Scripts\python.exe -m pytest tests -q
