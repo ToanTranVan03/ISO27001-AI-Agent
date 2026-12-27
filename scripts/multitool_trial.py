@@ -138,6 +138,10 @@ def run(output, repeats=1, seed=20261223, limit=None):
     if manifest.get("protocol") == "balanced-dependencies-v1":
         for name in ("review_trial.py", "review_summary.py"):
             code[name] = sha256((ROOT / "scripts" / name).read_bytes()).hexdigest()
+    if manifest.get("protocol") == "partial-reader-v1":
+        code["recovery_trial.py"] = sha256(
+            (ROOT / "scripts/recovery_trial.py").read_bytes()
+        ).hexdigest()
     code_path = output / "code.json"
     if code_path.exists():
         assert json.loads(code_path.read_text())["sha256"] == code, (
@@ -161,168 +165,7 @@ def run(output, repeats=1, seed=20261223, limit=None):
             for method in methods if (ci + repeat) % 2 == 0 else reversed(methods):
                 if (case["case_id"], repeat, method) in done:
                     continue
-                calls, checks = [], []
-
-                class Recorder:
-                    def __init__(self, *a, **kw):
-                        self.client = original_client(*a, **kw)
-
-                    def chat(self, **kw):
-                        started = time.perf_counter()
-                        # Only rubric, scoped observations and tool choices; never case/gold.
-                        # A neutral ID such as T12 can occur in an ISO timestamp
-                        # (T12:00); inspect forbidden keys, not substring matches.
-                        assert all(
-                            '"case_id":' not in message["content"]
-                            and '"expected":' not in message["content"]
-                            and '"ground_truth":' not in message["content"]
-                            for message in kw["messages"]
-                        )
-                        try:
-                            response = self.client.chat(**kw)
-                            calls.append(
-                                dict(
-                                    seconds=time.perf_counter() - started,
-                                    request=kw,
-                                    response=response.model_dump()
-                                    if hasattr(response, "model_dump")
-                                    else response,
-                                )
-                            )
-                            return response
-                        except Exception as exc:
-                            calls.append(
-                                dict(
-                                    seconds=time.perf_counter() - started, error=type(exc).__name__
-                                )
-                            )
-                            raise
-
-                received = set()
-                dependency = case.get("dependency")
-
-                def collect(cid, aid, tool):
-                    assert (cid, aid) == (case["control_id"], case["assessment_id"])
-                    if dependency and tool == dependency[1] and dependency[0] not in received:
-                        raise ConnectionError("Synthetic dependency not ready")
-                    received.add(tool)
-                    if tool == "read_probe_receipts" and case["fault"]:
-                        if case["fault"] == "error":
-                            raise ConnectionError("Isolated reader fault injection")
-                        if case["fault"] == "timeout":
-                            raise TimeoutError(
-                                "Isolated reader timeout injection; no artificial sleep"
-                            )
-                    batch = [deepcopy(s) for s in case["sources"] if react.source_tool(s) == tool]
-                    if tool == "read_probe_receipts" and case["fault"] == "partial":
-                        batch = batch[:0]
-                    return batch, {}
-
-                verify = graph.node_verify
-
-                def record_verify(state):
-                    before = state["compliance_status"]
-                    result = verify(state)
-                    checks.append(
-                        dict(
-                            before=before,
-                            after=result["compliance_status"],
-                            rationale=result["rationale"],
-                        )
-                    )
-                    return result
-
-                reconsider = react.reconsider_evidence
-
-                def one_pass(state):
-                    react.resume_trace(state, "skipped", "experimental_no_recollection")
-                    return state
-
-                state = dict(
-                    assessment_id=case["assessment_id"],
-                    control_id=case["control_id"],
-                    control_name=case["control_id"],
-                    objective=(
-                        "Đối chiếu hồ sơ theo rubric nghiên cứu; "
-                        "thiếu nguồn giữ chưa đủ bằng chứng. " + case.get("guidance", "")
-                    ),
-                    source_mode="user_evidence_only",
-                    react_enabled=True,
-                    collected_evidences=[],
-                    audit_trail=[],
-                    stored_source_counts={
-                        tool: sum(react.source_tool(s) == tool for s in case["sources"])
-                        for tool in react.TOOLS
-                    },
-                )
-                started = time.perf_counter()
-                if method == "REACT_PREREQUISITES_VERIFY":
-                    state["reader_prerequisites"] = {dependency[1]: dependency[0]}
-                started_at = datetime.now(UTC).isoformat()
-                error, result = None, {}
-                decide = react.react_decide
-
-                def checkpoint(current):
-                    if case.get("checkpoint") == len(
-                        current.get("react_observations", [])
-                    ) and not current.get("react_feedback"):
-                        current.update(react_tool="", react_finished=True)
-                        current["audit_trail"].append("EXPERIMENT: scheduled early VERIFY")
-                        return current
-                    return decide(current)
-
-                with (
-                    patch.object(react, "react_decide", checkpoint),
-                    patch.object(react, "read_stored_sources", collect),
-                    patch.object(react.ollama, "Client", Recorder),
-                    patch.object(graph, "node_verify", record_verify),
-                    patch.object(react, "TOOLS", tuple(case["tool_order"])),
-                    patch.object(
-                        react,
-                        "reconsider_evidence",
-                        one_pass if method == "REACT_ONE_PASS_VERIFY" else reconsider,
-                    ),
-                ):
-                    try:
-                        if method in ("FIXED_READERS_VERIFY", "DEPENDENCY_RULE_VERIFY"):
-                            state["react_deadline"] = time.monotonic() + 35
-                            state["react_observations"] = []
-                            order = list(case["tool_order"])
-                            if method == "DEPENDENCY_RULE_VERIFY":
-                                order.remove(dependency[0])
-                                order.insert(0, dependency[0])
-                            for tool in order:
-                                if state["stored_source_counts"][tool]:
-                                    state["react_tool"] = tool
-                                    react.react_observe(state)
-                            state["react_enabled"] = bool(dependency)
-                            result = graph.node_report(record_verify(graph.node_evaluate(state)))
-                        else:
-                            result = graph.build_iso_agent_graph().invoke(state)
-                    except Exception as exc:
-                        error = type(exc).__name__ + ": " + str(exc)
-                result = result or state
-                row = dict(
-                    case_id=case["case_id"],
-                    repeat=repeat,
-                    method=method,
-                    run_id=str(uuid5(NAMESPACE_URL, f"{case['assessment_id']}/{method}/{repeat}")),
-                    started_at=started_at,
-                    finished_at=datetime.now(UTC).isoformat(),
-                    control_id=case["control_id"],
-                    expected=case["expected"],
-                    actual=result.get("compliance_status"),
-                    error=error,
-                    seconds=time.perf_counter() - started,
-                    observations=result.get("react_observations", []),
-                    verifications=checks,
-                    read_ids=[s["evidence_id"] for s in result.get("collected_evidences", [])],
-                    required_ids=case["required_ids"],
-                    trace=result.get("audit_trail", []),
-                    model_calls=calls,
-                    fault_injection=case["fault"],
-                    full_result=result,
-                )
+                row = _trial(case, repeat, method, original_client)
                 rows.append(row)
                 save(rows_path, rows)
                 print(
@@ -335,6 +178,194 @@ def run(output, repeats=1, seed=20261223, limit=None):
                     flush=True,
                 )
     summarize(output)
+
+
+def _recorder(original_client, calls):
+    class Recorder:
+        def __init__(self, *a, **kw):
+            self.client = original_client(*a, **kw)
+
+        def chat(self, **kw):
+            started = time.perf_counter()
+            # Only rubric, scoped observations and tool choices; never case/gold.
+            # A neutral ID such as T12 can occur in an ISO timestamp
+            # (T12:00); inspect forbidden keys, not substring matches.
+            assert all(
+                '"case_id":' not in message["content"]
+                and '"expected":' not in message["content"]
+                and '"ground_truth":' not in message["content"]
+                for message in kw["messages"]
+            )
+            try:
+                response = self.client.chat(**kw)
+                calls.append(
+                    dict(
+                        seconds=time.perf_counter() - started,
+                        request=kw,
+                        response=response.model_dump()
+                        if hasattr(response, "model_dump")
+                        else response,
+                    )
+                )
+                return response
+            except Exception as exc:
+                calls.append(dict(seconds=time.perf_counter() - started, error=type(exc).__name__))
+                raise
+
+    return Recorder
+
+
+def _collector(case):
+    received = set()
+    dependency = case.get("dependency")
+
+    def collect(cid, aid, tool):
+        assert (cid, aid) == (case["control_id"], case["assessment_id"])
+        if dependency and tool == dependency[1] and dependency[0] not in received:
+            raise ConnectionError("Synthetic dependency not ready")
+        retry = tool in received
+        received.add(tool)
+        if tool == "read_probe_receipts" and case["fault"]:
+            if case["fault"] == "error":
+                raise ConnectionError("Isolated reader fault injection")
+            if case["fault"] == "timeout":
+                raise TimeoutError("Isolated reader timeout injection; no artificial sleep")
+        batch = [deepcopy(s) for s in case["sources"] if react.source_tool(s) == tool]
+        if tool == "read_probe_receipts" and case["fault"] == "partial":
+            batch = batch[:0]
+        if "delayed" in case and (
+            case["fault"] == "absent" or (case["fault"] != "complete" and not retry)
+        ):
+            batch = [s for s in batch if s["evidence_id"] != case["delayed"]]
+        return batch, {}
+
+    return collect
+
+
+def _execute(method, case, state, record_verify):
+    dependency = case.get("dependency")
+    if method in (
+        "FIXED_READERS_VERIFY",
+        "DEPENDENCY_RULE_VERIFY",
+        "RULE_RETRY_VERIFY",
+    ):
+        state["react_deadline"] = time.monotonic() + 35
+        state["react_observations"] = []
+        order = list(case["tool_order"])
+        if method == "DEPENDENCY_RULE_VERIFY":
+            order.remove(dependency[0])
+            order.insert(0, dependency[0])
+        for tool in order:
+            if state["stored_source_counts"][tool]:
+                state["react_tool"] = tool
+                react.react_observe(state)
+        if method == "RULE_RETRY_VERIFY":
+            for tool in react.unread_indexed_tools(state):
+                if len(state["react_observations"]) < react.MAX_STEPS:
+                    state["react_tool"] = tool
+                    react.react_observe(state)
+        state["react_enabled"] = bool(dependency or "delayed" in case)
+        return graph.node_report(record_verify(graph.node_evaluate(state)))
+    else:
+        return graph.build_iso_agent_graph().invoke(state)
+
+
+def _trial(case, repeat, method, original_client):
+    calls, checks = [], []
+
+    dependency = case.get("dependency")
+    Recorder = _recorder(original_client, calls)
+    collect = _collector(case)
+    verify = graph.node_verify
+
+    def record_verify(state):
+        before = state["compliance_status"]
+        result = verify(state)
+        checks.append(
+            dict(
+                before=before,
+                after=result["compliance_status"],
+                rationale=result["rationale"],
+            )
+        )
+        return result
+
+    reconsider = react.reconsider_evidence
+
+    def one_pass(state):
+        react.resume_trace(state, "skipped", "experimental_no_recollection")
+        return state
+
+    state = dict(
+        assessment_id=case["assessment_id"],
+        control_id=case["control_id"],
+        control_name=case["control_id"],
+        objective=(
+            "Đối chiếu hồ sơ theo rubric nghiên cứu; "
+            "thiếu nguồn giữ chưa đủ bằng chứng. " + case.get("guidance", "")
+        ),
+        source_mode="user_evidence_only",
+        react_enabled=True,
+        collected_evidences=[],
+        audit_trail=[],
+        stored_source_counts={
+            tool: sum(react.source_tool(s) == tool for s in case["sources"]) for tool in react.TOOLS
+        },
+    )
+    started = time.perf_counter()
+    if method == "REACT_PREREQUISITES_VERIFY":
+        state["reader_prerequisites"] = {dependency[1]: dependency[0]}
+    started_at = datetime.now(UTC).isoformat()
+    error, result = None, {}
+    decide = react.react_decide
+
+    def checkpoint(current):
+        if case.get("checkpoint") == len(current.get("react_observations", [])) and not current.get(
+            "react_feedback"
+        ):
+            current.update(react_tool="", react_finished=True)
+            current["audit_trail"].append("EXPERIMENT: scheduled early VERIFY")
+            return current
+        return decide(current)
+
+    with (
+        patch.object(react, "react_decide", checkpoint),
+        patch.object(react, "read_stored_sources", collect),
+        patch.object(react.ollama, "Client", Recorder),
+        patch.object(graph, "node_verify", record_verify),
+        patch.object(react, "TOOLS", tuple(case["tool_order"])),
+        patch.object(
+            react,
+            "reconsider_evidence",
+            one_pass if method == "REACT_ONE_PASS_VERIFY" else reconsider,
+        ),
+    ):
+        try:
+            result = _execute(method, case, state, record_verify)
+        except Exception as exc:
+            error = type(exc).__name__ + ": " + str(exc)
+    result = result or state
+    return dict(
+        case_id=case["case_id"],
+        repeat=repeat,
+        method=method,
+        run_id=str(uuid5(NAMESPACE_URL, f"{case['assessment_id']}/{method}/{repeat}")),
+        started_at=started_at,
+        finished_at=datetime.now(UTC).isoformat(),
+        control_id=case["control_id"],
+        expected=case["expected"],
+        actual=result.get("compliance_status"),
+        error=error,
+        seconds=time.perf_counter() - started,
+        observations=result.get("react_observations", []),
+        verifications=checks,
+        read_ids=[s["evidence_id"] for s in result.get("collected_evidences", [])],
+        required_ids=case["required_ids"],
+        trace=result.get("audit_trail", []),
+        model_calls=calls,
+        fault_injection=case["fault"],
+        full_result=result,
+    )
 
 
 def summarize(output):
@@ -374,7 +405,20 @@ def summarize(output):
             model_calls=sum(len(r["model_calls"]) for r in group),
             tool_calls=sum(len(r["observations"]) for r in group),
             complete_source_runs=sum(set(r["required_ids"]) <= set(r["read_ids"]) for r in group),
-            post_verify_reads=sum('"event": "reevaluate"' in e for r in group for e in r["trace"]),
+            post_verify_reads=sum(
+                e.startswith("REACT OBSERVE ")
+                and any(
+                    earlier.startswith('REACT RESUME {"event": "started"')
+                    for earlier in r["trace"][:i]
+                )
+                for r in group
+                for i, e in enumerate(r["trace"])
+            ),
+            post_verify_reevaluations=sum(
+                e.startswith('REACT RESUME {"event": "reevaluate"')
+                for r in group
+                for e in r["trace"]
+            ),
         )
     save(
         output / "summary.json",
