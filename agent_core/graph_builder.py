@@ -114,11 +114,11 @@ def node_collect(state: AgentState):
     state["audit_trail"].append("COLLECT")
     return state
 
-def node_evaluate(state: AgentState, rubric_override=None):
-    from evidence_collectors import a819_live_reads, a88_live_reads
+def _evaluate_structured(state: AgentState):
+    """Apply scoped rules first, leaving model classification as the fallback."""
     from agent_core.control_matrix import evaluate as evaluate_records,TRACE as RECORD_TRACE
     decision=None
-    if state.get('assessment_id') and rubric_override is None:
+    if state.get('assessment_id'):
         from uuid import UUID
         from backend import a8_api
         try:
@@ -133,7 +133,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
                     rationale=excluded['scope'],proposed_evidence_ids=[])
                 state['audit_trail'].append(RECORD_TRACE+json.dumps(excluded,ensure_ascii=False))
                 return state
-    if state.get('control_id')=='A.6.3' and state.get('assessment_id') and rubric_override is None:
+    if state.get('control_id')=='A.6.3' and state.get('assessment_id'):
         from agent_core.training_sources import evaluate as evaluate_training
         training=evaluate_training(state.get('collected_evidences',[]),state['assessment_id'])
         if training is not None:
@@ -142,7 +142,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(training,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE TRAINING SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
-    if state.get('control_id') in ('A.7.2','A.8.13') and state.get('assessment_id') and rubric_override is None:
+    if state.get('control_id') in ('A.7.2','A.8.13') and state.get('assessment_id'):
         from agent_core.operational_sources import physical_entry,backup_restore
         handler=physical_entry if state['control_id']=='A.7.2' else backup_restore
         joined=handler(state.get('collected_evidences',[]),state['assessment_id'])
@@ -152,7 +152,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE OPERATIONAL SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
-    if state.get('control_id','').startswith('A.6.') and state.get('assessment_id') and rubric_override is None:
+    if state.get('control_id','').startswith('A.6.') and state.get('assessment_id'):
         from agent_core.people_sources import evaluate as evaluate_people
         joined=evaluate_people(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'])
         if joined is not None:
@@ -161,7 +161,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE PEOPLE SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
-    if state.get('control_id','').startswith('A.7.') and state.get('assessment_id') and rubric_override is None:
+    if state.get('control_id','').startswith('A.7.') and state.get('assessment_id'):
         from agent_core.physical_sources import evaluate as evaluate_physical
         joined=evaluate_physical(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'])
         if joined is not None:
@@ -170,7 +170,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE PHYSICAL INSPECTION SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
-    if state.get('control_id','').startswith('A.8.') and state.get('assessment_id') and rubric_override is None:
+    if state.get('control_id','').startswith('A.8.') and state.get('assessment_id'):
         from agent_core.technical_sources import evaluate as evaluate_technical
         joined=evaluate_technical(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'])
         if joined is not None:
@@ -179,7 +179,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append(RECORD_TRACE+json.dumps(joined,ensure_ascii=False))
             state['audit_trail'].append('EVALUATE TECHNICAL SOURCE JOIN; NO LLM CLASSIFICATION')
             return state
-    if state.get('assessment_id') and rubric_override is None:
+    if state.get('assessment_id'):
         report=evaluate_records(state['control_id'],state.get('collected_evidences',[]),state['assessment_id'],decision=decision)
         if report is not None:
             state.update(control_record_report=report,compliance_status=report['conclusion'],confidence=0.0,
@@ -188,6 +188,15 @@ def node_evaluate(state: AgentState, rubric_override=None):
             state['audit_trail'].append('EVALUATE REGISTERED RECORD RULES; NO LLM CLASSIFICATION')
             return state
 
+    return None
+
+
+def node_evaluate(state: AgentState, rubric_override=None):
+    from evidence_collectors import a819_live_reads, a88_live_reads
+    if rubric_override is None and state.get("assessment_id"):
+        result = _evaluate_structured(state)
+        if result is not None:
+            return result
     if (state.get("source_mode") == "user_evidence_only" and state.get("react_enabled")
             and state.get("assessment_id") == a88_live_reads.ASSESSMENT
             and state.get("control_id") == "A.8.8"):
@@ -230,7 +239,11 @@ def node_evaluate(state: AgentState, rubric_override=None):
                          proposed_evidence_ids=[])
             state["audit_trail"].append("EVALUATE DEFER MODEL " + json.dumps(pending_tools))
             return state
-    import re
+    return _evaluate_model(state, rubric_override, package_lab,
+                           [policy, measurement] if package_lab else state["collected_evidences"])
+
+
+def _evaluate_model(state, rubric_override, package_lab, sources):
     import os
     logging.getLogger(__name__).info("Evaluating evidence and rubric with configured model")
 
@@ -246,7 +259,7 @@ def node_evaluate(state: AgentState, rubric_override=None):
 
     safe_evidences = []
     injection_hits = 0
-    for ev in ([policy, measurement] if package_lab else state["collected_evidences"]):
+    for ev in sources:
         ev_copy = dict(ev)
         sanitized_text, hits = sanitize_evidence_text(ev_copy.get("content", ""))
         ev_copy["content"] = sanitized_text
@@ -325,12 +338,19 @@ Bằng chứng: {json.dumps(pack_evidence(safe_evidences), ensure_ascii=False, s
         options={"temperature": 0.0, "num_predict": 512, "num_ctx": num_ctx}
     )
     
+    return _apply_model_response(state, resp, package_lab, sources)
+
+
+def _apply_model_response(state, resp, package_lab, sources):
+    from evidence_collectors import a819_live_reads
+
     parsed = ControlEvaluationOutput.model_validate_json(resp["message"]["content"])
     state["compliance_status"] = parsed.status
     state["confidence"] = parsed.confidence
     state["rationale"] = parsed.rationale
     state["proposed_evidence_ids"] = parsed.evidence_ids
     if package_lab:
+        policy, measurement = sources
         version = json.loads(measurement["content"])["installed_version"]
         expected = "Compliant" if version == a819_live_reads.APPROVED else "Non-Compliant"
         required = {policy["evidence_id"], measurement["evidence_id"]}

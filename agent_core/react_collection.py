@@ -238,6 +238,13 @@ def react_decide(state):
     stop_code = reason
     if timeout <= 0:
         reason = stop_code = "time_limit"
+    elif (not state.get("react_feedback") and observed and remaining
+          and all(t in TOOLS for t in remaining)
+          and all(any(row["tool"] == t for row in observed) for t in remaining)
+          and unread_indexed_tools(state)):
+        # Every eligible reader was tried. Verify partial evidence before a retry.
+        state["react_finished"] = True
+        reason = stop_code = "incomplete_reader_coverage"
     elif remaining and len(observed) < MAX_STEPS:
         for attempt in (1, 2):
             timeout = state["react_deadline"] - time.monotonic()

@@ -32,6 +32,7 @@ const RESUME_LABELS={
   reevaluate:'Đánh giá lại với nguồn mới',
 };
 const STOP_REASONS={
+  incomplete_reader_coverage:'Đã thử các nguồn hiện có nhưng vẫn thiếu tệp. Chuyển sang VERIFY để kiểm tra trước khi đọc lại.',
   verify_insufficient:'VERIFY vẫn kết luận chưa đủ bằng chứng.',
   time_limit:'Đã hết thời gian của lượt.',
   tool_limit:'Đã hết số lượt đọc công cụ.',
