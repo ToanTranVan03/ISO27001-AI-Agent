@@ -4,10 +4,8 @@ Fixed paths and cases only. No host access, external network, arbitrary commands
 designer labels or prepared pass/fail fields. Returns operation transcripts.
 """
 import base64
-import csv
 import hashlib
 import hmac
-import io
 import json
 import os
 from pathlib import Path

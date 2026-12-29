@@ -1,6 +1,5 @@
 """Scoped cache and bounded, rate-aware GitHub GETs. No credentials in storage."""
 import base64
-from datetime import datetime,timezone
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json

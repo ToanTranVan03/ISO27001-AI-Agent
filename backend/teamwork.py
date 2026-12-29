@@ -9,7 +9,7 @@ import os
 import re
 import secrets
 from datetime import datetime, timezone, timedelta
-from uuid import UUID, uuid4, uuid5, NAMESPACE_URL
+from uuid import uuid4, uuid5, NAMESPACE_URL
 from typing import Any
 
 from psycopg.types.json import Jsonb

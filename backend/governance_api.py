@@ -1,5 +1,5 @@
 """Versioned risk and source-backed requirement registers; not automatic SoA decisions."""
-from uuid import UUID,uuid4
+from uuid import UUID
 from typing import Literal
 from datetime import date
 from fastapi import APIRouter,Depends,HTTPException
