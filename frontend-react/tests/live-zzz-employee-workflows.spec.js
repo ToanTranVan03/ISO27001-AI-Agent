@@ -1,9 +1,11 @@
+import { captureTrial } from './private-capture.mjs'
 import {test,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 test.use({baseURL:process.env.UI_BASE_URL,channel:process.env.ISO_PLAYWRIGHT_CHANNEL||'msedge',headless:true});
 test.setTimeout(180000);
+captureTrial(test)
 test('employee workflows: own identity, training retest, NDA versions, MFA and asset sources with separate review',async({request,page},testInfo)=>{
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database only');
  const login=async username=>{const r=await request.post('/api/auth/login',{data:{username,password:username==='release_admin'?process.env.INITIAL_ADMIN_PASSWORD:process.env.ISO_ASSESSOR_PASSWORD}});expect(r.status()).toBe(200);return (await r.json()).access_token;};

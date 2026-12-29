@@ -35,7 +35,11 @@ def main():
     parser.add_argument("--seed", type=int, default=20261208, help="Dataset seed for benchmark")
     parser.add_argument("--cases-per-company", type=int, default=6, help="Case cap for each synthetic company")
     parser.add_argument("--methods", default="M1,M2,M3,M4", help="Comma-separated methods for benchmark")
+    parser.add_argument("--lab-case", choices=[f"{m}:{s}" for m in ("M1", "M2", "M3", "M4")
+                                               for s in ("approved", "no-approval", "false-success")])
     args = parser.parse_args()
+    if args.lab_case and args.check != "a88-actions":
+        parser.error("--lab-case requires a88-actions")
     if args.check not in ('postgres', 'benchmark'):
         subprocess.run([sys.executable, str(ROOT / 'scripts/check_frontend_build.py')],
                        cwd=ROOT, check=True)
@@ -139,6 +143,7 @@ def main():
                 env["ISO_CLEAN_DEMO_MODEL"] = args.real_model or ""
                 if args.check == 'remediation-revisions':env['ISO_REMEDIATION_REVISIONS']='1'
                 if args.check == "a88-actions":
+                    env["ISO_ISOLATED_A88_CASE"] = args.lab_case or ""
                     env["ISO_A88_BENCHMARK_MODEL"] = args.real_model or "qwen2.5:7b"
                 flags = {
                     "demo": ["--clean-demo"],

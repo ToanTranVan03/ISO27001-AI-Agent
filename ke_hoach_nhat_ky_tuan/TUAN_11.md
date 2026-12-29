@@ -70,3 +70,10 @@ và tài liệu tuần 11. Giữ log, phiếu, dữ liệu thử và video ngoà
 - Kiểm video 4:59 cục bộ. Xem 03:11–03:43 để đối chiếu hai lượt A.8.8. Chưa xác nhận máy người nhận.
 - Chuyển thêm 12 tài liệu chuyên sâu. Giữ nguyên các bản lưu có mã băm.
 - Hai lần chạy bộ thử hành động A.8.8 đều có 3/12 ca tĩnh đạt và 9 ca bị chặn trước khi tạo phát hiện. Không thay điều kiện nhận nguồn.
+
+### 29/12/2026 — Tách phép thử hành động A.8.8 khỏi bộ dữ liệu mô phỏng
+
+- Giữ nguyên lần thử trên khách hàng mô phỏng (3/12, chín ca bị chặn do xuất xứ). API yêu cầu bản đo do máy chủ thu trong cùng đợt. Không đổi nhãn của nguồn.
+- Đợt riêng trên Enterprise Lab mặc định, mỗi ca một PostgreSQL và đích Docker dùng một lần. 12/12 khớp hành vi dự kiến. M2 chỉ đọc ở ba ca. Với M1, M3 và M4, thiếu duyệt trả 409, có duyệt đo được 1.1.0 và chờ xác minh, báo thành công giả vẫn ở 1.0.0 và chưa đạt. Vai trò thử, không đóng hồ sơ thật.
+- Chạy từ môi trường thử đã cài theo hướng dẫn: `python scripts/check_disposable.py a88-actions --lab-case M1:approved --output work/kiem-m1-moi`. Thay M1 bằng M2–M4, chọn approved, no-approval hoặc false-success và đường dẫn mới mỗi lần. Cần Docker, ảnh lab, PostgreSQL thử và Ollama. Chỉ bật ISO_TEST_SCREENSHOTS=1 khi cần ảnh riêng của bộ roles trên Edge.
+- Hồi quy trên nền f5c141b: pytest 2.125 đạt và 8 bỏ qua, PostgreSQL riêng 8/8, JavaScript 47/47. Giữ nguyên điều kiện nghiệm thu và số liệu lịch sử.

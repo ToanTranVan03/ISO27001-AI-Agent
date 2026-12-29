@@ -1010,3 +1010,10 @@ Phase 15 – IN_PROGRESS. Nền 737c5ee. Sau khi build React, pytest -q đạt 2
 
 ## Giai đoạn 15 • Kiểm tra bộ nộp 29/12 • IN_PROGRESS
 Nền 7797267. Chạy hai lần trên PostgreSQL riêng với `python scripts/check_disposable.py a88-actions --output work/final-a88-1` (lần sau dùng thư mục mới). M2 đạt 3/3 phép đọc tĩnh. M1, M3 và M4 bị chặn 9/9 khi tạo phát hiện do đợt mô phỏng không thỏa điều kiện xuất xứ biên nhận máy chủ. Chưa đến phê duyệt, thực thi hoặc xác minh. Không tính từ chối sớm là kiểm thử quyền thành công. Cần thống nhất hợp đồng nguồn lab cho bộ thử trước khi nghiệm thu phần này.
+
+### 29/12/2026 — Tách phép thử hành động A.8.8 khỏi bộ dữ liệu mô phỏng
+
+- Giữ nguyên lần thử trên khách hàng mô phỏng (3/12, chín ca bị chặn do xuất xứ). API yêu cầu bản đo do máy chủ thu trong cùng đợt. Không đổi nhãn của nguồn.
+- Đợt riêng trên Enterprise Lab mặc định, mỗi ca một PostgreSQL và đích Docker dùng một lần. 12/12 khớp hành vi dự kiến. M2 chỉ đọc ở ba ca. Với M1, M3 và M4, thiếu duyệt trả 409, có duyệt đo được 1.1.0 và chờ xác minh, báo thành công giả vẫn ở 1.0.0 và chưa đạt. Vai trò thử, không đóng hồ sơ thật.
+- Chạy từ môi trường thử đã cài theo hướng dẫn: `python scripts/check_disposable.py a88-actions --lab-case M1:approved --output work/kiem-m1-moi`. Thay M1 bằng M2–M4, chọn approved, no-approval hoặc false-success và đường dẫn mới mỗi lần. Cần Docker, ảnh lab, PostgreSQL thử và Ollama. Chỉ bật ISO_TEST_SCREENSHOTS=1 khi cần ảnh riêng của bộ roles trên Edge.
+- Hồi quy trên nền f5c141b: pytest 2.125 đạt và 8 bỏ qua, PostgreSQL riêng 8/8, JavaScript 47/47. Giữ nguyên điều kiện nghiệm thu và số liệu lịch sử.

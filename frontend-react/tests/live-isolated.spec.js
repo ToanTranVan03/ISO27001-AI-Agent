@@ -1,3 +1,4 @@
+import { captureTrial } from './private-capture.mjs'
 import {test,expect} from '@playwright/test';
 import {fileURLToPath} from 'node:url';
 
@@ -6,6 +7,7 @@ const enabled=process.env.ISO_ISOLATED_TEST==='1'&&/^iso_acceptance_[a-f0-9]{12}
 test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',headless:true,actionTimeout:15000});
 test.setTimeout(180000);
 
+captureTrial(test)
 test('real isolated writes: source, review, SoA lifecycle and two synthetic raters',async({page})=>{
  test.skip(!enabled,'Only run through run_isolated_acceptance.py against a disposable database');
  const adminName=process.env.INITIAL_ADMIN_USERNAME;
@@ -93,7 +95,8 @@ test('real isolated writes: source, review, SoA lifecycle and two synthetic rate
  const run=await request('POST',base+'/a8/runs',{profile:'mixed',mode:'rules',transport:'files'});
  let finished;
  await expect.poll(async()=>{finished=await request('GET',base+'/a8/runs/'+run.run_id);return finished.state;},{timeout:30000}).toBe('finished');
- await page.getByRole('button',{name:'Đăng xuất',exact:true}).click();
+  if(process.env.ISO_TEST_SCREENSHOTS==='1') await page.screenshot({path:test.info().outputPath('step-'+Date.now()+'.png'),mask:[page.locator('input')]});
+  await page.getByRole('button',{name:'Đăng xuất',exact:true}).click();
  for(const username of ['release_rater1','release_rater2']){
   const token=await login(username,process.env.ISO_ASSESSOR_PASSWORD);
   const blind=await request('GET',base+'/a8/runs/'+run.run_id,undefined,token);

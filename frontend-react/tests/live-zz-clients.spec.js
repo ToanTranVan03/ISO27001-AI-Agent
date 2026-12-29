@@ -1,9 +1,11 @@
+import { captureTrial } from './private-capture.mjs'
 import {test,expect} from '@playwright/test';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 test.use({baseURL:process.env.UI_BASE_URL,channel:'msedge',headless:true,actionTimeout:20000});
 test.setTimeout(480000);
+captureTrial(test)
 test('real client UI and lifecycle: empty inventory, tenant isolation, model advice, collaboration and before-after exports',async({page,request})=>{
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable DB only');
  const login=async username=>{const r=await request.post('/api/auth/login',{data:{username,password:username==='release_admin'?process.env.INITIAL_ADMIN_PASSWORD:process.env.ISO_ASSESSOR_PASSWORD}});expect(r.status()).toBe(200);return (await r.json()).access_token;};
@@ -88,7 +90,8 @@ test('real client UI and lifecycle: empty inventory, tenant isolation, model adv
  const report=await call('GET',rem+'/report');expect(report.certification_claim).toBe(false);expect(report.context[0].document.name).toBe('SYNTHETIC Client A');
  for(const [ext,magic] of [['pdf','%PDF'],['xlsx','PK']]){const r=await request.get(rem+'/report.'+ext,{headers:{Authorization:`Bearer ${admin}`}});expect(r.status()).toBe(200);expect((await r.body()).subarray(0,magic.length).toString()).toBe(magic);}
  await page.getByRole('button',{name:'Tổng quan 56 control',exact:true}).click();await page.getByText('Tư vấn & khắc phục · từ phát hiện đến xác minh',{exact:true}).click();await expect(page.getByRole('heading',{name:'Dashboard tư vấn và khắc phục'})).toBeVisible();
- await page.getByRole('combobox',{name:'Danh sách công việc theo control',exact:true}).selectOption('has_verified_action');
+  if(process.env.ISO_TEST_SCREENSHOTS==='1') await page.screenshot({path:test.info().outputPath('step-'+Date.now()+'.png'),mask:[page.locator('input')]});
+  await page.getByRole('combobox',{name:'Danh sách công việc theo control',exact:true}).selectOption('has_verified_action');
  await page.getByRole('combobox',{name:'Chọn đợt đánh giá',exact:true}).selectOption(bid);await page.getByRole('button',{name:'Doanh nghiệp',exact:true}).click();await expect(page.getByRole('heading',{name:'SYNTHETIC Client B',exact:true})).toBeVisible();expect((await call('GET',`/api/assessments/${bid}/enterprise/company`)).people).toHaveLength(0);
  await page.goBack();await page.goBack();await expect(page.getByRole('combobox',{name:'Chọn đợt đánh giá',exact:true})).toHaveValue(aid);
  await page.reload();await expect(page.getByRole('combobox',{name:'Chọn đợt đánh giá',exact:true})).toHaveValue(aid);
@@ -99,7 +102,7 @@ test('real client UI and lifecycle: empty inventory, tenant isolation, model adv
  expect(zip.status()).toBe(200);expect((await zip.body()).subarray(0,2).toString()).toBe('PK');
  await call('POST','/api/demo-dataset/download',{sizes:[3],months:2,seed:5},owner,403);
  const root=path.resolve('..'),dataset=path.join(process.env.ISO_ISOLATED_DIRECTORY,'generated-demo'),receipt=path.join(process.env.ISO_ISOLATED_DIRECTORY,'generated-import-receipt.json');
- const python=path.join(root,'.venv','Scripts','python.exe');
+ const python=process.env.ISO_TEST_PYTHON || path.join(root,'.venv','Scripts','python.exe');
  execFileSync(python,['generate_enterprise_dataset.py','generate','--output',dataset,'--sizes','6','--months','2'],{cwd:root,timeout:30000});
  execFileSync(python,['import_enterprise_dataset.py','--dataset',dataset,'--base',process.env.UI_BASE_URL,'--receipt',receipt,'--execute'],{cwd:root,timeout:120000,env:{...process.env,ISO_IMPORT_USERNAME:'release_admin',ISO_IMPORT_PASSWORD:process.env.INITIAL_ADMIN_PASSWORD}});
  const imported=JSON.parse(readFileSync(receipt,'utf8'));expect(imported.completed).toBe(true);expect(imported.errors).toEqual([]);expect(imported.model_called).toBe(false);

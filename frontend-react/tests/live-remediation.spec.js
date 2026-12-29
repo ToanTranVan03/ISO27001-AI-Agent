@@ -1,8 +1,10 @@
+import { captureTrial } from './private-capture.mjs'
 import {test,expect} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 test.use({baseURL:process.env.UI_BASE_URL});
 test.setTimeout(360000);
 
+captureTrial(test, true)
 test('real remediation: approve, assign, evidence, reject, recheck, verify, preserve and export',async({request})=>{
  test.skip(process.env.ISO_ISOLATED_TEST!=='1'||!/^iso_acceptance_[a-f0-9]{12}$/.test(process.env.ISO_ISOLATED_DBNAME||''),'Disposable database required');
  const login=async(user,password)=>{const r=await request.post('/api/auth/login',{data:{username:user,password}});expect(r.status()).toBe(200);return (await r.json()).access_token;};

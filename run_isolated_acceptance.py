@@ -833,15 +833,18 @@ def main():
                     specs=['tests/live-a88-react.spec.js']
                 if args.a88_action_benchmark:
                     benchmark=output.resolve().parent/'benchmark'
-                    result=subprocess.run([sys.executable,'-X','utf8','-m','scripts.a88_action_benchmark',
+                    module = ('scripts.a88_lab_case' if env.get('ISO_ISOLATED_A88_CASE')
+                              else 'scripts.a88_action_benchmark')
+                    result=subprocess.run([sys.executable,'-X','utf8','-m',module,
                                            '--output',str(benchmark)],cwd=ROOT,env=env,capture_output=True,
                                           text=True,encoding='utf-8',errors='replace',timeout=420)
                     (directory/'action-benchmark.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
                     report.update(benchmark_exit_code=result.returncode, benchmark_result=str(benchmark/'report.json'))
                 else:
                     browser_timeout=5400 if env.get('ISO_ABC_ACCEPTANCE_TRIAL')=='1' else 1800 if args.record_matrix or args.training and env.get('ISO_TRAINING_SCENARIO_BANK')=='1' else 900 if args.candidate_engine=='llm' or args.remediation else 420 if args.extended else 240
+                    env['ISO_TEST_PYTHON'] = sys.executable
                     with (directory/'browser.log').open('w',encoding='utf-8') as browser_log:
-                        result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--headed'] if args.headed else []),
+                        result=subprocess.run(['node',str(runner),'test',*specs,'--workers=1','--reporter=list','--output',str(directory/'browser-results')]+(['--config=acceptance-screens.config.mjs'] if env.get('ISO_TEST_SCREENSHOTS')=='1' else [])+(['--headed'] if args.headed else []),
                             cwd=ROOT/'frontend-react',env=env,stdout=browser_log,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=browser_timeout)
                     report['browser_exit_code']=result.returncode
                 report['passed']=result.returncode==0

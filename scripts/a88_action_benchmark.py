@@ -198,15 +198,20 @@ def require_same_target(asset, baseline, measured, receipt, *, simulate_noop=Fal
 
 
 def run_case(client, admin, method, scenario, asset_id, model, case_path, result):
-    approve_trial = scenario != "no-approval"
-    simulate_noop = scenario == "false-success"
     label = f"A88 mô phỏng {method} {scenario}"
     new = api(client, "POST", "/api/clients", admin, {
         "name": label, "sector": "Nghiệm thu công cụ thử", "contact": "Vai trò mô phỏng",
         "data_classification": "synthetic_development",
         "campaign": {"name": label, "isms_scope": "Một phiên bản ứng dụng mẫu Linux trong Docker cô lập."},
     }, 201).json()
-    assessment = new["campaign"]["assessment_id"]
+    run_prepared_case(client, admin, method, scenario, asset_id, model, case_path, result,
+                      new["campaign"]["assessment_id"], new["client_id"])
+
+
+def run_prepared_case(client, admin, method, scenario, asset_id, model, case_path, result,
+                      assessment, client_id):
+    approve_trial = scenario != "no-approval"
+    simulate_noop = scenario == "false-success"
     remedy = f"/api/assessments/{assessment}/remediation"
     result["assessment_id"] = assessment
     prefix = f"/api/assessments/{assessment}/enterprise/scope56/controls/A.8.8/sources/"
@@ -308,18 +313,26 @@ def run_case(client, admin, method, scenario, asset_id, model, case_path, result
                           matches_expected=True)
             return
 
-        member_path = f"/api/clients/{new['client_id']}/campaigns/{assessment}/members"
         password = os.environ["ISO_ASSESSOR_PASSWORD"]
         members = {}
         for role in ("operator", "consultant"):
             username = f"a88_{method.lower()}_{scenario.replace('-', '_')}_{role}"
-            member = api(client, "POST", member_path, admin, {
-                "username": username, "display_name": f"Vai trò mô phỏng {role}", "password": password,
-                "role": role,
-            }, 201).json()
+            profile = {"username": username, "display_name": f"Vai trò mô phỏng {role}", "password": password}
+            if client_id is None:
+                from backend.teamwork import DEMO_ASSESSMENT_ID
+                check(assessment == DEMO_ASSESSMENT_ID, "Expected the isolated demo campaign")
+                member = api(client, "POST", "/api/team/users", admin, profile, 201).json()
+                api(client, "PUT", remedy + "/roles", admin, {"user_id": member["user_id"], "role": role})
+            else:
+                member_path = f"/api/clients/{client_id}/campaigns/{assessment}/members"
+                member = api(client, "POST", member_path, admin, {**profile, "role": role}, 201).json()
             members[role] = (member["user_id"], login(client, username, password))
         operator_id, operator = members["operator"]
         assignee_id, executor = members["consultant"]
+        if client_id is None:
+            api(client, "POST", remedy + "/software-lab/baseline", operator,
+                {"platform_target": "linux_lab"}, 403)
+            result["operator_collect_http"] = 403
         record = event("approve", admin, assignee=operator_id, due_date="2099-12-31")
         record = event("start", operator)
         record = execute(executor, 200)
