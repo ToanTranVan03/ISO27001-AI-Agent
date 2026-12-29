@@ -126,9 +126,17 @@ def scoped_lab_runner(asset_id, approve, expected=None, *, simulate_noop=False):
     return receipt
 
 
+class LabSourceBlocked(ValueError):
+    """The requested action could not start. Never count this as a successful denial."""
+
+
 def api(client, http, path, token=None, body=None, status=200):
     headers = {"Authorization": "Bearer " + token} if token else None
     response = client.request(http, path, headers=headers, json=body)
+    if (http == "POST" and path.endswith("/remediation/findings")
+            and status == 201 and response.status_code == 409
+            and response.json().get("detail") == "Cần nguồn do công cụ lab tạo trong chính đợt này."):
+        raise LabSourceBlocked("HTTP 409: baseline rejected by same-campaign lab origin check")
     check(response.status_code == status, f"{http} {path}: expected {status}, got {response.status_code}")
     return response
 
@@ -400,6 +408,9 @@ def run(output, model):
                     with fresh_target(image, result["run_id"]) as asset:
                         result["asset_id"] = asset
                         run_case(client, admin, method, scenario, asset, model, case_path, result)
+                except LabSourceBlocked as error:
+                    result.update(error=str(error), matches_expected=False, http_status=409,
+                                  blocked_at="create_finding", execution="NOT_RUN", status="BLOCKED")
                 except Exception as error:
                     result.update(error=f"{type(error).__name__}: {error}", matches_expected=False)
                 result["wall_seconds"] = monotonic() - tick
