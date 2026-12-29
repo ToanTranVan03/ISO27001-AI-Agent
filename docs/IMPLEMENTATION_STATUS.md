@@ -999,3 +999,7 @@ chuyên gia. Hai ZIP, zlib1g CLOSED, DB vận hành và 11/15 PASS giữ nguyên
 ## 27/12 · A.8.13 khi bộ đọc trả thiếu tệp
 
 28158a0 và 8ed329d. Phase 10/14 PASS trong phạm vi thử. Đo 36 lượt qua scripts.recovery_trial với Qwen 2.5 7B cục bộ. ReAct và quy tắc thử lại khớp 12/12 mỗi phương pháp. Chín lần đọc lại sau VERIFY, sáu lần có bằng chứng mới. Đã kiểm 2116 ca Python, tám ca PostgreSQL riêng, 47 ca giao diện, mypy và Edge demo MOCK_TEST_ONLY. Phase 15 IN_PROGRESS. Chờ người ngoài nhóm cung cấp hồ sơ và phiếu độc lập. Giữ 11/15.
+
+### 29/12 · Kiểm chứng sau phản biện trên nền 1349567
+
+Phase 14 PASS trong phạm vi thử kỹ thuật. Phase 15 IN_PROGRESS. Chạy lại bằng scripts.recovery_trial và scripts.review_lynis, xem [phương pháp và giới hạn](INDEX.md). Còn thiếu người chấm ngoài nhóm, bộ dữ liệu bên ngoài và xác nhận nộp. Không thay đổi AC.

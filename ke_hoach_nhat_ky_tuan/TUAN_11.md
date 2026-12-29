@@ -1,13 +1,13 @@
 # Tuần 11 — Hoàn thiện báo cáo và chuẩn bị nộp đồ án
 
 - **Thời gian:** 21–27/12/2026 (thứ Hai–Chủ nhật).
-- **Cập nhật:** 27/12/2026, giờ Việt Nam.
+- **Cập nhật:** 29/12/2026, giờ Việt Nam.
 - **Mục tiêu:** Chốt báo cáo Word/PDF, slide thuyết trình, video và bộ source theo yêu cầu nộp bài.
 - **Chuyển tiếp:** [Nhật ký tuần 10](TUAN_10.md). Giữ nguyên các kết quả và giới hạn nghiệm thu đã ghi; không coi việc nộp báo cáo là hoàn thành các AC còn thiếu.
 
 ## Theo dõi công việc
 
-- [ ] Rà nội dung báo cáo đồ án, đối chiếu số liệu với minh chứng và phiên bản mã nguồn.
+- [x] Rà nội dung báo cáo đồ án, đối chiếu số liệu với minh chứng và phiên bản mã nguồn.
 - [ ] Chỉnh trình bày Word: mục lục, số trang, bảng biểu, hình ảnh, tài liệu tham khảo và phụ lục.
 - [ ] Xuất PDF, mở lại kiểm tra bố cục và nội dung.
 - [ ] Chốt PowerPoint thống nhất với báo cáo, ghi rõ phạm vi mô phỏng và hạn chế.
@@ -51,3 +51,9 @@ và tài liệu tuần 11. Giữ log, phiếu, dữ liệu thử và video ngoà
 ## 27/12 · A.8.13 khi bộ đọc trả thiếu tệp
 
 28158a0 và 8ed329d. Phase 10/14 PASS trong phạm vi thử. Đo 36 lượt qua scripts.recovery_trial với Qwen 2.5 7B cục bộ. ReAct và quy tắc thử lại khớp 12/12 mỗi phương pháp. Chín lần đọc lại sau VERIFY, sáu lần có bằng chứng mới. Đã kiểm 2116 ca Python, tám ca PostgreSQL riêng, 47 ca giao diện, mypy và Edge demo MOCK_TEST_ONLY. Phase 15 IN_PROGRESS. Chờ người ngoài nhóm cung cấp hồ sơ và phiếu độc lập. Giữ 11/15.
+
+## 29/12 · Đối chiếu sau tuần 11
+
+- Rà báo cáo, slide và ma trận ABC. Có Word và slide trên máy, chưa có biên nhận nộp. Cần kiểm lại khai báo sử dụng AI, bản cập nhật thực nghiệm, PDF và video trước khi chốt.
+- Chạy A.8.13 với năm ca nội bộ mới, ba lần mỗi cấu hình. Đọc một lần khớp 9/15, quy tắc và ReAct cùng 15/15. Đối chiếu lại bốn trường kiểm kê Lynis trên container riêng.
+- [Mục lục và giới hạn thực nghiệm](../docs/INDEX.md). Chưa có hồ sơ độc lập mới. Giữ 11/15 điều kiện nghiệm thu.
