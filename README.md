@@ -4,7 +4,7 @@
 
 Nhóm 11 xây dựng công cụ hỗ trợ đánh giá theo ISO/IEC 27001:2022. Người đánh giá chọn đối tượng, nộp hồ sơ, xem bằng chứng cho từng kết luận và theo dõi việc khắc phục đến khi xác minh lại. Hệ thống xuất PDF, Excel và bản tuyên bố áp dụng (SoA) dự thảo.
 
-[Mở demo ngoại tuyến](docs/defense/start.html) · [Video 4 phút 54 giây](https://youtu.be/jIyFGoDJbEg) · [Kết quả sau phản biện](docs/PHAN_BIEN_11.md)
+[Mục lục tài liệu](docs/INDEX.md) · [Mở demo ngoại tuyến](docs/defense/start.html) · [Video 4 phút 54 giây](https://youtu.be/jIyFGoDJbEg) · [Kết quả sau phản biện](docs/PHAN_BIEN_11.md)
 
 ## Chạy ứng dụng
 
@@ -15,6 +15,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
 npm.cmd --prefix frontend-react ci
+ollama pull qwen2.5:7b
 docker compose -f docker-compose.enterprise-lab.yml up -d --wait postgres
 powershell -NoProfile -File scripts/Start-Local.ps1
 ~~~
@@ -33,8 +34,9 @@ Qwen chọn nguồn trong danh sách được phép. LangGraph lưu các bước
 
 | Chỉ số | Ý nghĩa |
 | --- | --- |
-| 56/56 control và 113/113 tiêu chí | Có báo cáo mẫu tích lũy từ nhiều lượt mô phỏng. Chưa thể suy ra tỷ lệ đạt ISO. |
-| 11/15 mục nghiệm thu đạt | AC03, AC06, AC11, AC13 còn điều kiện cần hoàn thành. |
+| ABC mô phỏng | 56/56 nhãn khớp thiết kế (41 đạt, 8 một phần, 7 thiếu bằng chứng). Có kết quả cho 112/113 tiêu chí nghiên cứu. |
+| [Độ phủ báo cáo mẫu](docs/REACT_MULTITOOL_1223.md) | 113/113 tiêu chí khi cộng thêm các lượt khác. Đây không phải tỷ lệ tuân thủ ISO hay độ chính xác trên doanh nghiệp thật. |
+| 11/15 mục nghiệm thu nội bộ đạt | AC03, AC06, AC11, AC13 còn điều kiện cần hoàn thành. |
 | AC06 và A.8.8 | Khoa đối chiếu nội bộ 27/27 và 2/2. Số nhãn độc lập được xác nhận lần lượt là 0/27 và 0/2. |
 | 20 ca giữ riêng tuần 11 | Cả ba cấu hình khớp 20/20 đáp án thiết kế. Đọc cố định nhanh hơn khoảng 140 lần. |
 
