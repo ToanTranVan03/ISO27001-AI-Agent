@@ -1,7 +1,37 @@
 # Đối chiếu và tích hợp đóng góp của Lê Đăng Khoa
 
-Cập nhật 20/12/2026. Tài liệu này ghi riêng kết quả lịch sử và phần bổ sung hiện tại;
+Cập nhật 29/12/2026. Tài liệu này ghi riêng kết quả lịch sử và phần bổ sung hiện tại;
 không dùng số bài kiểm thử làm tỷ lệ đúng ISO hoặc thay nhãn chuyên gia.
+
+## Tuần 11 — kiểm tra lại minh chứng của Lê Đăng Khoa
+
+Từ gốc kho, lấy commit nguồn nếu máy chưa có rồi chạy kiểm tra ngoại tuyến.
+
+```shell
+git fetch origin KhoaTuan11
+python scripts/multitool_hard_cases.py
+```
+
+Chương trình đọc trực tiếp đối tượng Git tại `54f5902`, kiểm SHA-256 của bộ đề,
+đáp án, kết quả và hai tệp Lynis. Với 54 lượt đã lưu, chương trình đối chiếu
+mã nguồn bằng chứng, giới hạn ba lần đọc trong năm công cụ, tính lại VERIFY và
+đếm nhãn khớp đáp án thiết kế. Không gọi lại Qwen hay ghi vào cơ sở dữ liệu.
+
+| [Thử nghiệm run-003](https://github.com/ToanTranVan03/ISO27001-AI-Agent/blob/54f590289f869581359562b91ba79da13d1f3f04/docs/a8-validation-artifacts/react-hard/run-003/summary.json) | Khớp trên 6 ca mô phỏng × 3 lần | Trung bình mỗi lượt |
+|---|---:|---:|
+| Đọc cố định rồi dùng mô hình đánh giá | 0/18 | 19,355 giây |
+| ReAct một lượt | 6/18 | 46,329 giây |
+| ReAct có đọc bổ sung | 6/18 | 71,447 giây |
+
+Cấu hình cuối chỉ đọc hai nguồn trước khi kiểm tra ba nguồn bắt buộc nên
+cả 18 lượt đều quay lại. Đọc thêm tốn thời gian và không tăng số nhãn khớp
+so với ReAct một lượt. Đây là phép thử riêng, không gộp với bộ 20 ca hay
+dùng làm kết quả của luồng LangGraph chính.
+
+[Lynis 3.1.7](https://github.com/ToanTranVan03/ISO27001-AI-Agent/blob/54f590289f869581359562b91ba79da13d1f3f04/docs/DOI_CHIEU_LYNIS_LAB_A8.md)
+ghi chỉ số gia cố 62 trên Debian 12. Chỉ số này không đo tỷ lệ tuân thủ ISO.
+Giữ riêng với lượt Lynis 3.0.8. Không sao chép nhật ký máy, thay bộ phiếu
+chuyên gia hoặc đổi tên kho minh chứng đang được main tham chiếu.
 
 ## 1. Nguồn và nguyên tắc tích hợp
 
