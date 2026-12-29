@@ -81,7 +81,22 @@ def dashboard(records,controls,today):
         for a in actions if a.get('resources') or a.get('estimated_effort')]
     remaining_issues=[dict(control_id=r['document']['control_id'],finding_id=r['record_id'],description=r['document']['description'],risk=r['document'].get('risk','unconfirmed'))
         for r in findings if not r['document']['actions'] or any(a['state'] not in ('VERIFIED','CLOSED') for a in r['document']['actions'])]
+    departments={}
+    for a in actions:
+        name=(a.get('department') or '').strip() or 'Chưa phân bộ phận'
+        row=departments.setdefault(name,dict(department=name,total=0,completed=0,
+                                             overdue=0,rework=0,awaiting_verification=0))
+        row['total']+=1
+        if a['state'] in ('VERIFIED','CLOSED'):
+            row['completed']+=1
+        elif a.get('due_date') and a['due_date']<today:
+            row['overdue']+=1
+        row['rework']+=int(a['state']=='REWORK')
+        row['awaiting_verification']+=int(a['state']=='AWAITING_VERIFICATION')
+    for row in departments.values():
+        row['completion_percent']=round(100*row['completed']/row['total'],2)
     return dict(findings=len(findings),actions=len(actions),by_state=states,
+        by_department=[departments[k] for k in sorted(departments)],
         overdue=sum(bool(a.get('due_date')) and a['due_date']<today for a in active),
         due_soon=sum(bool(a.get('due_date')) and today<=a['due_date']<=limit for a in active),
         completed=done,completion_percent=round(100*done/len(actions),2) if actions else None,
