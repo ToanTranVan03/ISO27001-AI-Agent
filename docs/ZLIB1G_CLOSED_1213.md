@@ -83,6 +83,6 @@ báo cáo thực nghiệm và archive); validator QA xác nhận53 nhóm/56 mã/
 không thay trạng thái QA lịch sử. Sáu trang ngoại tuyến và payload vẫn khớp hash.
 Không gọi đây là một lần chạy lại benchmark hoặc nghiệm thu VM thật.
 
-[Quy trình kế nhiệm và hợp đồng](REMEDIATION_REVISION_1213.md) ·
+[Quy trình kế nhiệm và hợp đồng](archive/development/REMEDIATION_REVISION_1213.md) ·
 [Biên nhận và đối chiếu Debian lịch sử](A88_DOI_CHIEU_DEBIAN_1201.md) ·
 [Việc tiếp theo của AC11](AC11_LO_TRINH_SAU_ZLIB_1213.md).

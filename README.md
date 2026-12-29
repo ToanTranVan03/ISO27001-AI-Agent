@@ -2,7 +2,7 @@
 
 **[Báo cáo, slide thuyết trình và video demo mới của Nhóm 11 trên Google Drive](https://drive.google.com/drive/folders/1TIm1vaQTr4ndJBXUrAsRAulLkrAnGLvM)**
 
-Nhóm 11 xây dựng công cụ hỗ trợ đánh giá theo ISO/IEC 27001:2022. Người đánh giá chọn đối tượng, nộp hồ sơ, xem bằng chứng cho từng kết luận và theo dõi việc khắc phục đến khi xác minh lại. Hệ thống xuất PDF, Excel và bản tuyên bố áp dụng (SoA) dự thảo.
+Đề tài **Xây dựng hệ thống AI Agent đánh giá tuân thủ an toàn thông tin theo tiêu chuẩn ISO/IEC 27001:2022** là nguyên mẫu nghiên cứu trong phòng thí nghiệm. Người đánh giá chọn đối tượng, nộp hồ sơ, xem bằng chứng cho từng kết luận và theo dõi việc khắc phục đến khi xác minh lại. Hệ thống xuất PDF, Excel và bản tuyên bố áp dụng (SoA) dự thảo.
 
 [Mục lục tài liệu](docs/INDEX.md) · [Mở demo ngoại tuyến](docs/defense/start.html) · [Video 4 phút 54 giây](https://youtu.be/jIyFGoDJbEg) · [Kết quả sau phản biện](docs/PHAN_BIEN_11.md)
 
@@ -30,7 +30,7 @@ Với máy đã cài, mở Docker và Ollama rồi chạy dòng cuối. Mở [�
 
 [Thử nghiệm mới với 84 lượt](docs/defense/review11.html) gồm 72 lượt so sánh và 12 lượt kiểm tra riêng. Với điều kiện thứ tự được cấu hình, ReAct và quy tắc cùng khớp 18/18 lượt. Quy tắc nhanh hơn. Cấu hình này cần chính sách do máy chủ cung cấp.
 
-Qwen chọn nguồn trong danh sách được phép. LangGraph lưu các bước đọc, kiểm tra viện dẫn và cho phép thu bổ sung khi còn ngân sách. Bộ luật xác định nhãn đối với hồ sơ có cấu trúc. Người phụ trách duyệt khắc phục, người xác minh kiểm tra bằng chứng mới.
+React gửi yêu cầu qua FastAPI, PostgreSQL lưu kết quả. Qwen chọn nguồn trong danh sách được phép. LangGraph lưu các bước đọc, kiểm tra viện dẫn và cho phép thu bổ sung khi còn ngân sách. Bộ luật xác định nhãn đối với hồ sơ có cấu trúc. Người phụ trách duyệt khắc phục, người xác minh kiểm tra bằng chứng mới.
 
 | Chỉ số | Ý nghĩa |
 | --- | --- |
@@ -43,3 +43,5 @@ Qwen chọn nguồn trong danh sách được phép. LangGraph lưu các bước
 [Ma trận 56 control](docs/MA_TRAN_56_CONTROL.md) · [Nghiệm thu](docs/ACCEPTANCE.md) · [Thực nghiệm](docs/defense/experiment-results.html) · [Trace A.8.8](docs/defense/a88-react-archive.html) · [Lịch sử và lệnh kiểm thử](CHANGELOG.md)
 
 Phạm vi nghiên cứu gồm các tiêu chí chọn lọc về con người, vật lý và công nghệ. Kết quả chỉ hỗ trợ người thẩm định trong phạm vi bằng chứng đã thu. Việc cấp chứng nhận ISO nằm ngoài phạm vi dự án.
+
+Các phép thử chưa chứng minh Agent chính xác hơn quy tắc. [Trần Văn Toàn](docs/ARCHITECTURE.md) phụ trách kiến trúc, Agent và tổng hợp. Lê Đoàn Văn Tú phụ trách quy trình khắc phục và xác minh. [Lê Đăng Khoa](docs/KHOA_TUAN9_TUAN10_TICH_HOP.md) bổ sung nguồn kỹ thuật, chấm mù và đối chứng.

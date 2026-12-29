@@ -10,7 +10,7 @@ Ca mô phỏng EMP-001, laptop DEVICE-001 tại Kho CNTT. Rubric của đồ án
 | Trả bổ sung, thẩm định và xác minh | API thật ghi yêu cầu bổ sung cho nguồn sai; tài khoản tư vấn khác người tiếp nhận và nhân viên rà nguồn đúng, thẩm định tiêu chí và đóng hành động. Lưu cả lần trả và lần đạt cùng baseline. |
 | Báo cáo | Tải PDF/Excel từ React. Mở bằng pypdf/openpyxl để rà tiếng Việt, mã thiết bị, người xác minh, nguồn và lịch sử. Chưa rà bố cục desktop. |
 
-MFA trước đó đã đạt lượt tập trung, bao gồm phản hồi bổ sung, xác minh theo tiêu chí, xuất PDF/Excel, chặn truy cập ngoài quyền và lưu sau restart. [Biên nhận MFA](../work/mfa-scoped-final.json). Các bước chưa bấm UI được ghi riêng trong [hồ sơ MFA](NGHIEM_THU_KHAC_PHUC_MFA.md). Lượt bàn giao chỉ dùng dữ liệu mô phỏng. Hai tệp báo cáo trước–sau lưu bản chụp cuối của lượt thử.
+MFA trước đó đã đạt lượt tập trung, bao gồm phản hồi bổ sung, xác minh theo tiêu chí, xuất PDF/Excel, chặn truy cập ngoài quyền và lưu sau restart. [Biên nhận MFA](../work/mfa-scoped-final.json). Các bước chưa bấm UI được ghi riêng trong [hồ sơ MFA](archive/verification/NGHIEM_THU_KHAC_PHUC_MFA.md). Lượt bàn giao chỉ dùng dữ liệu mô phỏng. Hai tệp báo cáo trước–sau lưu bản chụp cuối của lượt thử.
 
 ## Chạy lại
 

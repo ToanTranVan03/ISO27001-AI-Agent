@@ -1,6 +1,6 @@
 # Nhóm 11 · ReAct trong đồ thị đánh giá chính
 
-Lượt React chạy qua Edge đã hoàn tất ở mốc mới. [Mã lượt, báo cáo, thời gian và gói chấm](NGHIEM_THU_REACT_EDGE_A88.md).
+Lượt React chạy qua Edge đã hoàn tất ở mốc mới. [Mã lượt, báo cáo, thời gian và gói chấm](archive/verification/NGHIEM_THU_REACT_EDGE_A88.md).
 
 **Đường chạy:** Tổng quan 56 control → chọn control → **Agent đánh giá hồ sơ đã thu (không dùng preset)**. API tạo job sau khi kiểm tra thành viên của đợt. Worker dùng `build_iso_agent_graph()` và lưu trace vào lịch sử đánh giá.
 
@@ -57,7 +57,7 @@ Qwen2.5:7b chạy cục bộ qua đồ thị chính với hồ sơ A.8.8 thật 
 
 Mỗi dòng đối chiếu cần mã tài sản, control/tiêu chí, mã và hash nguồn từng bên, phiên bản rubric, kết luận, khớp/lệch và lý do. Nếu dùng Lynis/OpenSCAP, ghi bản công cụ, profile và ánh xạ từng phép kiểm trước khi tính. Hai công cụ chưa được xác nhận hoạt động trên cùng đối tượng. Phân loại lỗi theo thu nguồn, ánh xạ, suy luận hoặc trạng thái, giữ kết quả trước sửa.
 
-Giữ riêng mốc lịch sử **214/216 trên 108 ca** và đối chiếu AI **4/4**. Hai lượt A.8.16 là minh chứng lịch sử cùng một ca. Qwen đọc ngưỡng 0 và `delivery=failed` nhưng kết luận thiếu bằng chứng, bị cổng rubric chặn. [Truy vết A.8.16](KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
+Giữ riêng mốc lịch sử **214/216 trên 108 ca** và đối chiếu AI **4/4**. Hai lượt A.8.16 là minh chứng lịch sử cùng một ca. Qwen đọc ngưỡng 0 và `delivery=failed` nhưng kết luận thiếu bằng chứng, bị cổng rubric chặn. [Truy vết A.8.16](archive/verification/KIEM_CHUNG_A816_VA_CHAM_MU_A88_2911.md)
 
 ## Kịch bản 5 phút
 
@@ -68,4 +68,4 @@ Giữ riêng mốc lịch sử **214/216 trên 108 ca** và đối chiếu AI **
 | 2:30–4:00 | Mở hồ sơ vừa chạy, chỉ trạng thái và mã nguồn viện dẫn. Nếu trình bày PDF/Excel trước–sau đã lưu, nêu rõ mốc REWORK và dùng đúng biên nhận cũ. |
 | 4:00–5:00 | Mở bảng chỉ số ở trên. Giải thích ca lịch sử A.8.16 nếu cần một ví dụ kết luận sai bị chặn. |
 
-[Hướng dẫn khởi động](../CHAY_LOCAL.md) · [Biên bản Linux và tài liệu xuất đã lưu](NGHIEM_THU_REACT_A88_LINUX.md). Kịch bản 5 phút là phân bổ thời gian dự kiến. Còn chờ một lần bấm và bấm giờ trên giao diện.
+[Hướng dẫn khởi động](../CHAY_LOCAL.md) · [Biên bản Linux và tài liệu xuất đã lưu](archive/verification/NGHIEM_THU_REACT_A88_LINUX.md). Kịch bản 5 phút là phân bổ thời gian dự kiến. Còn chờ một lần bấm và bấm giờ trên giao diện.

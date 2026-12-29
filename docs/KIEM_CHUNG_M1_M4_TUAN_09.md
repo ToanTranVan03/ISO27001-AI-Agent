@@ -33,9 +33,9 @@ Lượt `5fece2fd-98de-4904-a78a-477c3fb8a09d` chạy **120 ca trên 20 doanh ng
 
 M3 và M4 đều báo thiếu ở 16/16 ca được loại khỏi phạm vi. Bảng giữ các lỗi này ngoài mẫu số `báo thiếu nhầm` của 71 ca có kết luận áp dụng. Đáp án là nhãn thiết kế cho dữ liệu tổng hợp. Số liệu chuyên gia của A.8.8 được theo dõi theo phiếu độc lập.
 
-[Truy vết đủ 20 ca M4 lệch đến snapshot, rubric và nguồn viện dẫn](PHAN_TICH_SAI_LECH_M4_91211.md)
+[Truy vết đủ 20 ca M4 lệch đến snapshot, rubric và nguồn viện dẫn](archive/experiments/PHAN_TICH_SAI_LECH_M4_91211.md)
 
-[Hồi quy cổng M4 trên cùng 120 ca và đối chiếu SHA-256](HOI_QUY_CONG_M4_91211.md)
+[Hồi quy cổng M4 trên cùng 120 ca và đối chiếu SHA-256](archive/experiments/HOI_QUY_CONG_M4_91211.md)
 
 Trên bộ mới seed `91216`, phép đo cùng Qwen và cùng cấu hình cho kết quả M4 **27/36 → 35/36**. [Đối chiếu trước–sau và ca còn lệch](DOI_CHIEU_M4_TRUOC_SAU_91216.md)
 

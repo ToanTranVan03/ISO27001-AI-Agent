@@ -69,4 +69,4 @@ Lệnh: `python -m pytest -q tests/test_control_matrix.py tests/test_control_mat
 
 Có luật hồ sơ và adapter không đồng nghĩa hoàn thiện toàn bộ control. 56/56 là độ phủ registry/đường hồ sơ; không phải tỷ lệ tuân thủ doanh nghiệp. Lượt Edge mới chỉ kiểm sáu ca A.6.1/A.6.5 và phỏng vấn; 56/56 đường Edge dùng kết quả QA lịch sử tại 511f9c4.
 
-Xem [biên bản và tám đầu việc còn mở](FINAL_BUSINESS_VALIDATION_1213.md).
+Xem [biên bản và tám đầu việc còn mở](archive/verification/FINAL_BUSINESS_VALIDATION_1213.md).

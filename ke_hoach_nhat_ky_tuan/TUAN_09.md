@@ -11,7 +11,7 @@
 
 - Biên nhận và sáu tài liệu `zlib1g` khớp SHA-256; phiên bản đọc lại `1:1.2.13.dfsg-1+deb12u1`, hồ sơ lúc đó Chờ xác minh.
 - Kho tiếp nhận có 56 manifest trống. SoA chính: **19/56** control có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu nguồn, **0** thẩm định hiện hành và **0** quyết định áp dụng.
-- [Hồ sơ gói](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) · [Nguồn cần bổ sung](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md).
+- [Hồ sơ gói](../docs/A88_DOI_CHIEU_DEBIAN_1201.md) · [Nguồn cần bổ sung](../docs/archive/reports/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md).
 
 ### 08/12 — Luồng React, benchmark và SoA lab
 
@@ -20,7 +20,7 @@
 - **M1–M4:** số gốc **120/120 · 72/120 · 72/120 · 100/120**. Sau sửa, M4 hồi quy **120/120**; bộ mới **27/36 → 35/36**, giữ riêng ca H03. Lỗi H03 tái diễn **0/3** và **0/5** ở các nhóm đã thử; không đổi kết quả lịch sử.
 - **AC06:** các nhóm đủ ý/thiếu ý/diễn đạt tương đương đạt **2/2** mỗi nhóm; ba câu mới **3/3**, ba cặp cùng nghĩa nhất quán theo đáp án thiết kế.
 - **SoA lab:** A.8.13 khôi phục khớp bản sao; A.8.15 phân biệt có/không có sự kiện tại máy thu; A.8.19 phân biệt gói, danh mục và quyền ghi. VERIFY A.8.19 đạt **8/8** tiêu chí hồi quy; bộ mới Qwen gốc **7/10**, VERIFY mới **10/10**. Không thay quyết định đợt chính.
-- [Đào tạo](../docs/NGHIEM_THU_DAO_TAO_A63_A68.md) · [Benchmark](../docs/KIEM_CHUNG_M1_M4_TUAN_09.md) · [H03](../docs/KIEM_TRA_TAI_DIEN_H03_91223.md) · [A.8.13](../docs/NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) · [A.8.15](../docs/NGHIEM_THU_NHAT_KY_A815_1201.md) · [A.8.19](../docs/NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md).
+- [Đào tạo](../docs/NGHIEM_THU_DAO_TAO_A63_A68.md) · [Benchmark](../docs/KIEM_CHUNG_M1_M4_TUAN_09.md) · [H03](../docs/archive/verification/KIEM_TRA_TAI_DIEN_H03_91223.md) · [A.8.13](../docs/archive/verification/NGHIEM_THU_THAM_DINH_LAI_A813_1201.md) · [A.8.15](../docs/archive/verification/NGHIEM_THU_NHAT_KY_A815_1201.md) · [A.8.19](../docs/NGHIEM_THU_GOI_VA_QUYEN_A819_1201.md).
 
 ### 09/12 — Môi trường, Qwen thật và Docker trên D
 
@@ -57,7 +57,7 @@
 - **AC06:** kiểm 10 nhóm tình huống, 30 câu cơ bản và 21 câu sai/mâu thuẫn, hỏi bổ sung tối đa ba lượt; chưa thay phiếu chuyên gia.
 - **Thu nguồn:** giữ bộ v2 **43/45**; hồi quy sau index/guard **45/45**, nhận thiếu đúng **30/30**. Bộ mới tám ca × hai lượt trước/sau cùng **16/16**; model call **48 → 27**, trung vị **9,182150 → 4,546240 giây**. Adapter bộ nhớ, chưa đo I/O lab hoặc chứng minh vượt baseline tuyến tính.
 - **QA nền `4dafa36`:** **1.375 Python**, PostgreSQL riêng **8/8**, JavaScript **36/36**, lint/build/Ruff/mypy đạt. Edge kiểm **56/56 đường hồ sơ, 112 lượt đánh giá**; **116/116** thao tác API bảo vệ từ chối danh tính sai, chín đường công khai đúng thiết kế. Kiểm mất model, API gián đoạn, reload/retry, nộp trùng/lô lỗi và báo cáo. Kiểm kê 125 route, 51 component, 219 khai báo nút; chưa kiểm mọi tổ hợp nút × vai trò.
-- [Bản đồ 56 mã](../docs/CONTROL_56_DELIVERY_1212.md) · [Ba chu trình](../docs/OPERATIONAL_SOURCE_LOOPS_1212.md) · [Bàn giao sản phẩm](../docs/BAN_GIAO_SAN_PHAM_1212.md) · [AC06](../docs/AC06_10_NHOM_TINH_HUONG.md) · [Thực nghiệm](../docs/EXPERIMENT.md) · [QA](../docs/QA_PRE_DEFENSE_FINAL.md).
+- [Bản đồ 56 mã](../docs/CONTROL_56_DELIVERY_1212.md) · [Ba chu trình](../docs/OPERATIONAL_SOURCE_LOOPS_1212.md) · [Bàn giao sản phẩm](../docs/archive/reports/BAN_GIAO_SAN_PHAM_1212.md) · [AC06](../docs/AC06_10_NHOM_TINH_HUONG.md) · [Thực nghiệm](../docs/EXPERIMENT.md) · [QA](../docs/archive/verification/QA_PRE_DEFENSE_FINAL.md).
 
 ### 13/12 — Bàn giao chính thức và xử lý zlib1g
 
@@ -76,7 +76,7 @@
 - **AC11 trước VM:** nối contract LAB, gate/hash/expiry, ledger PostgreSQL, React, đo lại/xác minh/phục hồi và PDF/Excel/JSON qua transport giả. Edge đo **900→300→900 giây**, hai yêu cầu đồng thời chỉ một EXECUTE;4 route chặn401, sai đợt403. Adapter Windows typed tắt mặc định,6/6 test port giả; chưa kết nối Windows. Python **1.954 đạt/8 PGskip**, PG riêng **8/8**, JavaScript **43/43**,392 luật/448 ràng buộc/8 độc lập và lint/build/Ruff/mypy đạt. Hai hồ sơ zlib1g giữ nguyên. **AC11 vẫn BLOCKED**, checklist11/15 và còn7 việc; [biên bản](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md), [điều kiện lab](../docs/AC11_HUONG_DAN_QUAN_LY_LAB.md).
 - **AC11 registry v2:** bỏ gắn cứng MockTransport trong API; đã nối WindowsTransport qua WindowsPort giả, khóa cấu hình phía server và profile cùng VM/GUID/SID/checkpoint. Edge kiểm ca đạt và **12/12 ca lỗi**; hồ sơ cũ vẫn xuất khi driver tắt, không đổi hash. **1.971 Python/8 PGskip**, PG riêng **8/8**, JavaScript **44/44**, nhóm AC11+export **66/66**, lint/build/Ruff/mypy và archive đạt. Chỉ tài khoản/nguồn thử, không dùng credential Windows thật, không sửa vận hành/zlib1g. AC11 vẫn BLOCKED, **11/15 PASS và7 việc**; còn concrete WinRM/Hyper-V port và nghiệm thu VM thật. [Chi tiết v2](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
 - **Kiểm cuối và dừng bài:** **1.915 Python**, 8 PostgreSQL skip mặc định nhưng riêng **8/8**, JavaScript **40/40**, Edge khắc phục **1/1**, lint/build/Ruff/mypy và CI đạt. PDF/Excel gửi xác minh khớp PostgreSQL. Đã dừng API 8000/8001, Ollama, hai container và cửa sổ tự động hóa theo yêu cầu; giữ dữ liệu và kết quả lịch sử. Sau đó đã mở lại cổng8001, DB/lab/Ollama theo yêu cầu; ứng dụng đang chạy khi kiểm CLOSED.
-- [QA chính thức](../docs/qa-pre-defense-final/README.md) · [Nghiệp vụ](../docs/FINAL_BUSINESS_VALIDATION_1213.md) · [Ma trận 56 mã](../docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md) · [Kế nhiệm/phạm vi và nút duyệt](../docs/REMEDIATION_REVISION_1213.md) · [Gói và biên nhận](../docs/A88_DOI_CHIEU_DEBIAN_1201.md).
+- [QA chính thức](../docs/qa-pre-defense-final/README.md) · [Nghiệp vụ](../docs/archive/verification/FINAL_BUSINESS_VALIDATION_1213.md) · [Ma trận 56 mã](../docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md) · [Kế nhiệm/phạm vi và nút duyệt](../docs/archive/development/REMEDIATION_REVISION_1213.md) · [Gói và biên nhận](../docs/A88_DOI_CHIEU_DEBIAN_1201.md).
 
 ## Theo dõi công việc tuần 9
 
@@ -101,8 +101,8 @@
 - [ ] **AC11:** đã nối registry/WindowsTransport qua port giả trong luồng chính, kiểm12 ca lỗi và xuất báo cáo; còn concrete port Windows, VM/snapshot/allowlist/quyền/phê duyệt và nghiệm thu thực thi thật. [Đặc tả](../CODEX_BUILD_SPEC.md#11-hybrid-lab-setup-and-demonstration) · [Kết quả mới và điều kiện](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
 - [ ] **AC06:** luồng phỏng vấn/Qwen/intake có sẵn; chuyên gia vẫn **0/27**, tỷ lệ đồng ý để trống. [Nhận phiếu](../docs/CHAM_DOC_LAP_AC06.md).
 - [ ] **AC13/A.8.8 độc lập:** gói khóa/phiếu trống/intake đã kiểm; chuyên gia thật **0/2**, hai phiếu cũ chỉ tham khảo. [Quy trình](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md).
-- [ ] **A.8.8 REWORK:** cần chính sách/lịch sử quét đúng phạm vi và hồ sơ vá trên cùng VM được cấp quyền; bản kiểm kê 06/12 chỉ là gói Debian lab với cảnh báo mô phỏng. [Nguồn còn thiếu](../docs/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
-- [ ] **SoA chính:** vẫn **19/56** có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu; **0** thẩm định hiện hành và **0** quyết định áp dụng. Cần hồ sơ vận hành A.6.2/A.8.13/A.8.15/A.8.19 và quyết định đúng vai trò. [Đầu vào](../docs/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md).
+- [ ] **A.8.8 REWORK:** cần chính sách/lịch sử quét đúng phạm vi và hồ sơ vá trên cùng VM được cấp quyền; bản kiểm kê 06/12 chỉ là gói Debian lab với cảnh báo mô phỏng. [Nguồn còn thiếu](../docs/archive/development/A88_THU_LAP_VA_CHUAN_BI_VA_VM.md).
+- [ ] **SoA chính:** vẫn **19/56** có nguồn ngoài preset, **18/56** đọc được, **37/56** thiếu; **0** thẩm định hiện hành và **0** quyết định áp dụng. Cần hồ sơ vận hành A.6.2/A.8.13/A.8.15/A.8.19 và quyết định đúng vai trò. [Đầu vào](../docs/archive/reports/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md).
 - [ ] **Diễn tập:** tiếp tục hoãn bấm giờ lời nói và thao tác của Toàn; giữ video dự phòng, không tự điền thời lượng. [Kịch bản](../docs/CHOT_BAO_VE_A88_A819_A816.md#kịch-bản-5-phút).
 
 ## Đồng bộ GitHub

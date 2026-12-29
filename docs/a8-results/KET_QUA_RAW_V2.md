@@ -54,6 +54,6 @@
 - [Bảng theo control CSV](raw-v2-combined.csv)
 - [Baseline raw v2](raw-v2-rules.json)
 - [SoA đọc được](SOA_RAW_V2.md), [SoA JSON](raw-v2-soa.json)
-- [Quy trình chấm mù và phê duyệt](../QUY_TRINH_NGHIEM_THU_A8.md)
+- [Quy trình chấm mù và phê duyệt](../archive/verification/QUY_TRINH_NGHIEM_THU_A8.md)
 
 Kiểm chứng phần mềm: **235 test Python đạt**, build thành công. API thật đã chạy đủ 18 control từ Docker, chưa có nhãn human, SoA đúng trạng thái chưa duyệt. Công cụ điều khiển Windows báo native pipe unavailable nên chưa xác nhận bấm toàn bộ UI.

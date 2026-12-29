@@ -26,3 +26,8 @@ playwright-report/
 # Local backend process output
 /backend-enterprise.stdout.log
 /backend-enterprise.stderr.log
+
+# Local defense packages and build output
+/NHOM_11_HO_SO_NOP_VA_BAO_VE_CHINH_THUC/
+/NGHIEM_THU_KY_THUAT_CUOI_NHOM_11/
+/docs/a8-results/*-build*.log

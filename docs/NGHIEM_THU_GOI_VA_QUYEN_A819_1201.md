@@ -4,7 +4,7 @@ Ngày 01/12/2026 · Mốc mã `1d1d77c` · Rubric `a8-live-v2-active` · Engine 
 
 ## Phạm vi đã chứng minh trước đợt này
 
-Hai nguồn trong [hồ sơ bàn giao](BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) trỏ về các lượt `0b7dc9e9-4d6c-4e0a-9a0f-df3a78feea9e` và `67d38694-724e-4cc1-83f8-9df07f5cc3b2`, cùng tài sản `08b11382ce92`. Cả hai trace ghi 105 dòng kiểm kê, trong đó `base-files` là `12.4+deb12u15`. `test -w` dưới tài khoản `labworker` trả 1 ở thư mục `755 root root`. Hai lượt thiếu phép đo đối chứng cho tài khoản được cấp quyền. Tệp `approved.tsv` chỉ chứa chuỗi thử `not-the-installed-inventory`, nên chứng minh tình huống hai tệp lệch nhau. Để kết luận một gói ngoài danh mục cần danh mục hợp lệ có phạm vi và thời điểm áp dụng.
+Hai nguồn trong [hồ sơ bàn giao](archive/reports/BAN_GIAO_THAM_DINH_NHOM_NHO_1201.md) trỏ về các lượt `0b7dc9e9-4d6c-4e0a-9a0f-df3a78feea9e` và `67d38694-724e-4cc1-83f8-9df07f5cc3b2`, cùng tài sản `08b11382ce92`. Cả hai trace ghi 105 dòng kiểm kê, trong đó `base-files` là `12.4+deb12u15`. `test -w` dưới tài khoản `labworker` trả 1 ở thư mục `755 root root`. Hai lượt thiếu phép đo đối chứng cho tài khoản được cấp quyền. Tệp `approved.tsv` chỉ chứa chuỗi thử `not-the-installed-inventory`, nên chứng minh tình huống hai tệp lệch nhau. Để kết luận một gói ngoài danh mục cần danh mục hợp lệ có phạm vi và thời điểm áp dụng.
 
 [Đối chiếu kỹ thuật trước đó](DOI_CHIEU_KIEM_KE_DEBIAN_A819.md) đã xác nhận **3/3** tình huống cho đúng một gói `base-files`, dựa trên kết quả LangGraph và `dpkg-query` từ cùng tài sản Debian. Phép đo đó tập trung vào tên và phiên bản gói.
 

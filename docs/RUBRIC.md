@@ -6,4 +6,4 @@ Bộ quy tắc dùng quan sát đã xác minh từ nguồn nghiệp vụ. Trư�
 
 Mỗi cặp tiêu chí và đối tượng chỉ tính một lần. Sau khi loại trừ các trường hợp có lý do, các đối tượng trong cùng tiêu chí chia đều trọng số của tiêu chí. Điểm trụ cột sử dụng trọng số tiêu chí, còn điểm tổng hợp dùng 60/20/20. Khi trụ cột thiếu dữ liệu cần thiết, chỉ số tổng hợp phụ thuộc vào trụ cột đó hiển thị N/A. Điểm đối chứng cho mỗi tiêu chí trọng số bằng nhau. Điểm trên phần đã biết, độ bao phủ và cận dưới/cận trên dùng mẫu số tương ứng. Hồ sơ hành động đang chờ không được đưa vào như bằng chứng hoàn thành.
 
-Xem [ma trận truy vết](CONTROL_TRACEABILITY.md) để đối chiếu mã và nhóm tình huống. Các nguồn nghiệp vụ, triển khai công cụ, bộ sinh kịch bản và luồng phỏng vấn được kiểm thử ở các phase tiếp theo.
+Xem [ma trận truy vết](archive/development/CONTROL_TRACEABILITY.md) để đối chiếu mã và nhóm tình huống. Các nguồn nghiệp vụ, triển khai công cụ, bộ sinh kịch bản và luồng phỏng vấn được kiểm thử ở các phase tiếp theo.

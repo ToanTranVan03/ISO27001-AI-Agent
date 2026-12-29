@@ -2,7 +2,7 @@
 
 **Bổ sung 13/12:** có bản Excel trống tạo từ ZIP khóa bằng
 `scripts/review_workbook.py`, chuyển lại CSV trước sàng lọc;
-[cách dùng và giới hạn](FINAL_BUSINESS_VALIDATION_1213.md#phiếu-excel--không-sửa-hai-zip-đã-khóa).
+[cách dùng và giới hạn](archive/verification/FINAL_BUSINESS_VALIDATION_1213.md#phiếu-excel--không-sửa-hai-zip-đã-khóa).
 Không sửa ZIP hoặc tính bản Excel trống thành nhãn chuyên gia.
 
 **Bản clone mới:** dùng `python -X utf8 scripts/check_intake.py --output work/intake-portable` rồi mở `work/intake-portable/a88-result.html`. Đây là bộ thử riêng có mã lượt/nguồn mô phỏng, nhận đủ 2 nhãn và cố ý đồng ý 1/2; không thay gói hoặc kết luận của lượt `a8cb2edc…`. [Nghiệm thu bản sạch](NGHIEM_THU_BAN_GIAO_NHAN_PHIEU_1211.md). Những lệnh dùng ZIP/snapshot trong `work/` ở phần lịch sử bên dưới cần các tệp gốc của máy điều phối.
@@ -82,7 +82,7 @@ Có thể dựng lại ZIP vào một tên mới từ nguồn đã lưu, không 
 | Quét lỗ hổng định kỳ | Chưa đủ bằng chứng | `WEB-d755782d3355988b69fce1647d8b5abf` là kiểm kê container dùng cảnh báo mô phỏng. Rubric yêu cầu chính sách tần suất và bản ghi các kỳ cùng phạm vi với nguồn cảnh báo phù hợp. | Chờ phiếu | — |
 | Xác minh bản vá hệ điều hành | Chưa đủ bằng chứng | `LIVE-A88-06457c490873cf651358` và `LIVE-A88-3ca178f9f7b95d1627ca` ghi hiện trạng container. Rubric yêu cầu đo trước, biên nhận đã duyệt và đo lại trên cùng VM, kèm trạng thái khởi động lại nếu liên quan. | Chờ phiếu | — |
 
-**0/2 tiêu chí có nhãn độc lập hợp lệ**. Số khớp trên số nhãn hợp lệ và tỷ lệ để trống. Lượt Edge cũ `032917c6-262d-4d02-af28-88ed8adfa387` giữ mốc Codex **khớp căn cứ 2/2** và chưa có cặp nhãn từng tiêu chí để so trực tiếp. SoA vẫn là dự thảo. [Đối chiếu lượt cũ](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex)
+**0/2 tiêu chí có nhãn độc lập hợp lệ**. Số khớp trên số nhãn hợp lệ và tỷ lệ để trống. Lượt Edge cũ `032917c6-262d-4d02-af28-88ed8adfa387` giữ mốc Codex **khớp căn cứ 2/2** và chưa có cặp nhãn từng tiêu chí để so trực tiếp. SoA vẫn là dự thảo. [Đối chiếu lượt cũ](archive/verification/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex)
 
 Ở lượt mới, Qwen ban đầu đề xuất **Không đạt** cho vá OS. Cổng rubric chặn vì hai phép đọc chỉ ghi hiện trạng container. Lần thử lại trả **Chưa đủ bằng chứng**. Dùng trace đã lưu để minh họa sự khác nhau giữa thiếu hồ sơ và đủ hồ sơ để xác nhận không đạt. [JSON và trace dành cho điều phối viên](a8-results/a88-criterion-edge-1201.json)
 

@@ -54,6 +54,6 @@ Runner A.8.8 cần cấu hình kết nối PostgreSQL cục bộ và bản gốc
 
 ## Đối chiếu và giới hạn
 
-[Lượt Edge gốc](a8-results/a88-react-ui-acceptance-2911.json) `032917c6-262d-4d02-af28-88ed8adfa387` chỉ có nhãn cấp control. [Phiếu Codex và bảng đối chiếu cũ](DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) ghi **khớp căn cứ 2/2, chưa có cặp nhãn để so trực tiếp**. Mỗi lượt dùng bộ nguồn riêng, nên kết luận đã lưu của Codex không được ghép với lượt mới.
+[Lượt Edge gốc](a8-results/a88-react-ui-acceptance-2911.json) `032917c6-262d-4d02-af28-88ed8adfa387` chỉ có nhãn cấp control. [Phiếu Codex và bảng đối chiếu cũ](archive/verification/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) ghi **khớp căn cứ 2/2, chưa có cặp nhãn để so trực tiếp**. Mỗi lượt dùng bộ nguồn riêng, nên kết luận đã lưu của Codex không được ghép với lượt mới.
 
 Lượt mới chưa có phiếu chuyên gia hợp lệ. Tỷ lệ khớp chuyên gia để trống và SoA giữ trạng thái dự thảo. Hồ sơ và bộ phiếu của lượt cũ được giữ riêng.

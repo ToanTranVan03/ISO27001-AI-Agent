@@ -1,6 +1,6 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
-[Nghiệm thu ABC 20/12: 150 nhân viên, 56 đường đánh giá và giới hạn](docs/ABC_NGHIEM_THU_NGHIEP_VU_1220.md). Dữ liệu mô phỏng; không thay checklist hoặc hồ sơ vận hành.
+[Nghiệm thu ABC 20/12: 150 nhân viên, 56 đường đánh giá và giới hạn](docs/archive/verification/ABC_NGHIEM_THU_NGHIEP_VU_1220.md). Dữ liệu mô phỏng; không thay checklist hoặc hồ sơ vận hành.
 [Bản chốt ABC: phân tích 56/56, viện dẫn SARIF và lời video](docs/ABC_BAN_GIAO_CUOI_1220.md).
 
 **Cập nhật 13/12, 17:46:** [hành động kế nhiệm zlib1g đã CLOSED](docs/ZLIB1G_CLOSED_1213.md), chỉ một gói Debian lab; không đóng toàn A.8.8, không thay nhãn chuyên gia hoặc checklist **11/15 PASS**. [Phần code và đầu vào còn thiếu của AC11](docs/AC11_LO_TRINH_SAU_ZLIB_1213.md).
@@ -11,7 +11,7 @@
 
 **Nhóm thực hiện** — Nhóm 11.
 
-[Kiểm định nghiệp vụ 13/12](docs/FINAL_BUSINESS_VALIDATION_1213.md) ·
+[Kiểm định nghiệp vụ 13/12](docs/archive/verification/FINAL_BUSINESS_VALIDATION_1213.md) ·
 [Ma trận đủ56 control và giới hạn](docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md).
 Đã tích hợp fast-forward bản sửa `9aaf6be` vào `main` ngày 13/12/2026; checklist giữ **11/15 PASS**.
 
@@ -93,7 +93,7 @@ Bộ lịch sử có **214/216 lượt khớp đáp án thiết kế** trên 108
 
 ## Cài từ bản clone mới
 
-**Hoàn thiện sản phẩm 12/12:** [OCR, ánh xạ bảng, UI và bàn giao sạch](docs/BAN_GIAO_SAN_PHAM_1212.md).
+**Hoàn thiện sản phẩm 12/12:** [OCR, ánh xạ bảng, UI và bàn giao sạch](docs/archive/reports/BAN_GIAO_SAN_PHAM_1212.md).
 Giữ riêng danh mục nghiên cứu26 mã với độ phủ bộ luật hồ sơ56 mã; chưa thay
 11/15 PASS bằng số lượng test hoặc số control có nguồn mô phỏng.
 
@@ -106,7 +106,7 @@ Sau khi Docker chạy, build `docker build -f docker/ocr.Dockerfile -t
 iso-evidence-ocr:1 .`; kiểm bằng `python scripts/check_ocr.py --output work/ocr-moi`.
 Trong bước nộp nguồn, mở **Kiểm tra trước** và đối chiếu văn bản với bản gốc;
 trang không rõ không tự được dùng để kết luận. Không cần OCR để mở tài liệu có
-chữ. [Cách cài, bằng chứng và giới hạn](docs/OCR_LOCAL_1212.md).
+chữ. [Cách cài, bằng chứng và giới hạn](docs/archive/development/OCR_LOCAL_1212.md).
 
 Chuẩn bị Python 3.11 trở lên, Node.js 24, Microsoft Edge và Docker Desktop ở chế độ Linux containers. Mở Docker Desktop và kiểm tra daemon bằng `docker info --format '{{.OSType}}'`. Kết quả cần là `linux`. Lần đầu cần tải phụ thuộc Python, npm và ảnh `pgvector/pgvector:pg16` nếu máy chưa có. Chạy các lệnh từ thư mục gốc repo trong PowerShell.
 
@@ -225,6 +225,6 @@ Build frontend trước pytest vì bộ kiểm tra có ca mở trang React do Fa
 
 ## Tài liệu
 
-- [Hướng dẫn sử dụng](HUONG_DAN.md) · [Tư vấn và khắc phục](docs/TU_VAN_VA_KHAC_PHUC_ISO.md)
-- [Thu hồ sơ, thẩm định và duyệt SoA](docs/THU_HO_SO_VA_THAM_DINH_56.md) · [Hồ sơ giao chấm độc lập A.8.8](docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+- [Hướng dẫn sử dụng](HUONG_DAN.md) · [Tư vấn và khắc phục](docs/archive/development/TU_VAN_VA_KHAC_PHUC_ISO.md)
+- [Thu hồ sơ, thẩm định và duyệt SoA](docs/archive/development/THU_HO_SO_VA_THAM_DINH_56.md) · [Hồ sơ giao chấm độc lập A.8.8](docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 - [Nhật ký các tuần](ke_hoach_nhat_ky_tuan/README.md) · [Nhật ký tuần 8](ke_hoach_nhat_ky_tuan/TUAN_08.md)

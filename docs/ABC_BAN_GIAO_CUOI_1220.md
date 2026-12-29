@@ -103,6 +103,6 @@ Lời dự kiến ở [abc-video-narration-1220.json](abc-video-narration-1220.j
 
 - `work/ABC_Acceptance/01_Bao_cao_tong_hop/ABC_Ban_giao_cuoi.html`.
 - `work/ABC_Acceptance/06_Video_Demo/ABC-Nghiem-thu.vi.srt` và `Loi-thuyet-minh-ABC.md`.
-- [Runner và giới hạn từng luồng](ABC_NGHIEM_THU_NGHIEP_VU_1220.md).
+- [Runner và giới hạn từng luồng](archive/verification/ABC_NGHIEM_THU_NGHIEP_VU_1220.md).
 
 **Có thể đóng băng chức năng để chuẩn bị bảo vệ nguyên mẫu lab sau khi CI bản sửa đạt.** Không nên gọi đã hoàn tất kiểm toán 56 control hoặc triển khai sản xuất. Không cần chạy benchmark mới để chốt bộ ABC; còn chờ nguồn thật/thẩm quyền, chuyên gia AC06 0/27 và A.8.8 0/2, quyền nguồn ISO/ánh xạ AC03 và môi trường VM AC11. Checklist giữ **11/15 PASS**.

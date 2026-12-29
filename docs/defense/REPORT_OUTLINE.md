@@ -124,4 +124,4 @@
 ### TÀI LIỆU THAM KHẢO & PHỤ LỤC
 - **Phụ lục A:** Danh mục 56 Control và ma trận loại bằng chứng (`docs/MA_TRAN_56_CONTROL.md`).
 - **Phụ lục B:** Cấu trúc JSON Schema của AI Đánh giá (`ControlEvaluationOutput`) và AI Tư vấn Khắc phục (`Advice`).
-- **Phụ lục C:** Minh chứng kết quả kiểm thử tự động và biên nhận kiểm thử ghi thật (`docs/FINAL_ACCEPTANCE_2026.md`).
+- **Phụ lục C:** Minh chứng kết quả kiểm thử tự động và biên nhận kiểm thử ghi thật (`docs/archive/verification/FINAL_ACCEPTANCE_2026.md`).

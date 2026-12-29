@@ -1,5 +1,7 @@
 # Nhóm 11 · Đọc hồ sơ theo câu hỏi
 
+Tài liệu theo giai đoạn được lưu tại [kho lịch sử](archive/). Giữ đường dẫn trực tiếp cho tài liệu được phần mềm, bộ kiểm thử và báo cáo sử dụng. Tra [đóng góp của Khoa](KHOA_TUAN9_TUAN10_TICH_HOP.md) theo mốc tích hợp.
+
 | Cần kiểm tra | Tài liệu chính |
 |---|---|
 | 1. Sản phẩm làm gì và chạy thế nào? | [Tổng quan](../README.md) và [cài đặt](../CHAY_LOCAL.md) |

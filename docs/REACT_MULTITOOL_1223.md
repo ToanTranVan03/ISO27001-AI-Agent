@@ -16,7 +16,7 @@ Q4_K_M, Ollama 0.40.11; temperature 0, context 4096 ở bước chọn tool.
 - Reader lỗi/thiếu có thể được Qwen chọn lại một lần trong cùng ngân sách.
   VERIFY phản hồi phần thiếu từ cả báo cáo hồ sơ chung; không chọn tool thay model.
 - React hiện danh sách lựa chọn của từng bước, nguồn thu được và tóm tắt dữ kiện.
-- [A.6.3 v3](A63_AWARENESS_V3.md) tách đào tạo, bài làm và điểm nhận thức khai báo;
+- [A.6.3 v3](archive/development/A63_AWARENESS_V3.md) tách đào tạo, bài làm và điểm nhận thức khai báo;
   thiếu điểm không thành Đạt. Ngưỡng 80 là chính sách nghiên cứu, không phải ISO.
 
 ## Kết quả đo

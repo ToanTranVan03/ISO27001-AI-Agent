@@ -26,4 +26,4 @@ npm run lint
 npm run build
 ```
 
-Xem [quy trình nghiệm thu raw v2](../docs/QUY_TRINH_NGHIEM_THU_A8.md). Chưa có người thật đánh giá thì không hiển thị độ đúng human; không tự tạo phê duyệt. Thư mục `dist/`, `node_modules/` và thông tin đăng nhập không đưa vào Git.
+Xem [quy trình nghiệm thu raw v2](../docs/archive/verification/QUY_TRINH_NGHIEM_THU_A8.md). Chưa có người thật đánh giá thì không hiển thị độ đúng human; không tự tạo phê duyệt. Thư mục `dist/`, `node_modules/` và thông tin đăng nhập không đưa vào Git.

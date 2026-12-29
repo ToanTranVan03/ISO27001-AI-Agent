@@ -52,11 +52,11 @@ chuyên gia hoặc đổi tên kho minh chứng đang được main tham chiếu
 | SARIF A.8.28 | KhoaTuan9: `evidence_collectors/domain_readers.py` | `evidence_collectors/sarif_reader.py`, `agent_core/technical_sources.py`: kiểm cấu trúc, giữ High/Critical kể cả suppression, viện dẫn về tệp gốc | 7/7 ca Edge với Qwen chọn công cụ; kết luận nghiệp vụ từ rubric/VERIFY |
 | Git A.8.32 | Ý tưởng đọc Git export trong `domain_readers.py` của KhoaTuan9 | `evidence_collectors/development_exports.py`: SHA triển khai, thời điểm, tệp, mô tả; phê duyệt có actor/reference/revision riêng | Commit, review và phê duyệt không thay thế nhau |
 | CI A.8.25 | `_parse_cicd_pipeline` trong reader KhoaTuan9 | Kiểm workflow/run/SHA, trạng thái, phạm vi test; hủy/bỏ qua không thành Đạt | Git/CI tổng 6/6 ca Edge với `MOCK_TEST_ONLY`; không phải đo chất lượng Qwen |
-| CLI chấm mù | KhoaTuan10 `3b40564`: `scripts/interactive_blind_grader.py`, `tests/test_interactive_blind_grader.py` | Main `265460e`: giữ cách hỏi từng ý, kiểm viện dẫn và CSV; thêm kiểm ZIP khóa/manifest/rubric, lưu từng ý, sửa trước chốt, kiểm nháp theo người, khóa phiên và chống ghi đè | 27/27 test CLI; phiếu thử không thành nhãn chuyên gia. [Hướng dẫn](HUONG_DAN_CLI_CHAM_MU.md) |
+| CLI chấm mù | KhoaTuan10 `3b40564`: `scripts/interactive_blind_grader.py`, `tests/test_interactive_blind_grader.py` | Main `265460e`: giữ cách hỏi từng ý, kiểm viện dẫn và CSV; thêm kiểm ZIP khóa/manifest/rubric, lưu từng ý, sửa trước chốt, kiểm nháp theo người, khóa phiên và chống ghi đè | 27/27 test CLI; phiếu thử không thành nhãn chuyên gia. [Hướng dẫn](archive/operation/HUONG_DAN_CLI_CHAM_MU.md) |
 
 Thu GitHub trực tiếp, cache/ETag/cooldown và tải snapshot được main phát triển tiếp
 sau phần Git/CI export; không gán toàn bộ phần này cho mã nguồn nhánh Khoa.
-Xem [biên bản GitHub](GITHUB_READONLY_ACCEPTANCE.md).
+Xem [biên bản GitHub](archive/verification/GITHUB_READONLY_ACCEPTANCE.md).
 
 ## 3. Kết quả lịch sử đã nghiệm thu ngày 18/12
 
@@ -115,7 +115,7 @@ Lệnh chạy lại từ gốc repo:
 ```
 
 Chọn output PostgreSQL mới, không ghi đè biên bản cũ. Xem lệnh CLI cho từng gói
-và quy trình nhận phiếu tại [hướng dẫn sử dụng](HUONG_DAN_CLI_CHAM_MU.md).
+và quy trình nhận phiếu tại [hướng dẫn sử dụng](archive/operation/HUONG_DAN_CLI_CHAM_MU.md).
 
 ## 5. Những phần không tích hợp và lý do
 
