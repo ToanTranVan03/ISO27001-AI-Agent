@@ -52,7 +52,7 @@ Bộ bốn ca mới chạy trong **57,025 giây**, một ca được chốt cả
 
 Hồi quy Edge đạt ở lượt `516d3840-80d0-4f6a-b238-7ba73f90ed85`. LangGraph dùng Qwen để chọn phép đọc lab, sau đó rubric chốt hai tiêu chí **Chưa đủ bằng chứng**. Đã mở và tải báo cáo JSON trên giao diện. DB PostgreSQL thử đã dọn và số bản ghi chính giữ nguyên theo kiểm tra của runner. [Báo cáo Edge bản hoàn chỉnh](../../a8-results/a88-edge-rule-final-1201.json)
 
-Bộ pytest tập trung đạt **29** bài. `pytest -q` đạt **615** bài, 8 bài PostgreSQL cần DSN bỏ qua trong lượt mặc định. [Lần chạy PostgreSQL riêng](../../BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql) đã đạt **8/8**. Frontend lint và build đạt. Build có cảnh báo kích thước bundle.
+Bộ pytest tập trung đạt **29** bài. `pytest -q` đạt **615** bài, 8 bài PostgreSQL cần DSN bỏ qua trong lượt mặc định. [Lần chạy PostgreSQL riêng](../../verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql) đã đạt **8/8**. Frontend lint và build đạt. Build có cảnh báo kích thước bundle.
 
 Kết quả trên dùng nguồn lab mô phỏng. Hiệu lực vá trên VM thật vẫn chờ nghiệm thu riêng. Lượt Edge đã khóa, kết quả lịch sử **214/216** và chấm độc lập **0/2** được theo dõi riêng.
 

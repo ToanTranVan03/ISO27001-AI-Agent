@@ -33,7 +33,7 @@ adapter/luật đối chiếu trường; VERIFY kiểm tổng số và viện d�
 
 React tải tệp thật, mở từng đối tượng, reload và tải PDF/Excel mỗi lượt.
 Hậu kiểm PostgreSQL xác nhận nguồn viện dẫn của 39 lượt. Đợt chính không đổi.
-[Tóm tắt mã lượt](physical-source-summary-1212.json).
+[Tóm tắt mã lượt](../physical-source-summary-1212.json).
 
 - [A.7.4 đủ hồ sơ](http://127.0.0.1:50689/#view=scope56&assessment=5a802749-7c13-4bc4-bf50-4760f09c16aa&control=A.7.4&job=18962598-debb-467a-9162-e0fa7b204392).
 - [A.7.14 sai lệch, có lỗi model](http://127.0.0.1:50689/#view=scope56&assessment=4c2ae3c7-29da-43bb-b409-89b93ffa3f5d&control=A.7.14&job=36ccefa7-81c8-484f-a06e-31b3b3976145).

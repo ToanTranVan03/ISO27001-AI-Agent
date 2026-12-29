@@ -152,7 +152,7 @@ về: thay `create` bằng `csv`, thêm `--workbook <phiếu-đã-điền.xlsx>`
 
 ## Ma trận 56 và kiểm qua ứng dụng
 
-[Đủ 56 dòng, trường đo và giới hạn](../../FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md):
+[Đủ 56 dòng, trường đo và giới hạn](../../verification/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md):
 registry có 56 mã/112 phép so trường, catalog UI có113 mô tả tiêu chí; hai số
 khác mẫu số. Không đổi tên 112 phép so thành 113 kiểm chứng độc lập.
 Ma trận7 trạng thái ×56 đạt392/392; tám ràng buộc fail-closed ×56 đạt448/448.

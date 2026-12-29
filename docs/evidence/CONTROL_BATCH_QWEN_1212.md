@@ -1,6 +1,6 @@
 # Runner tuần tự Qwen · 56 profile · 12/12/2026
 
-[Bảng kết quả từng mã, mã lượt và hash báo cáo](control-batch-summary-1212.json).
+[Bảng kết quả từng mã, mã lượt và hash báo cáo](../control-batch-summary-1212.json).
 Nền `f8e7852` cộng diff runner có manifest SHA trong
 `work/control-batch-real-1212/final.json`.
 

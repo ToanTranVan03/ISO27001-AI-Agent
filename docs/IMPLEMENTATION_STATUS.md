@@ -9,7 +9,7 @@
 
 ## AC11 · 14/12/2026 · BLOCKED
 
-Trên nền `c41a01e`, đã nối [Hyper-V Direct](AC11_HUONG_DAN_QUAN_LY_LAB.md) theo cấu hình server. `python -m pytest -q tests/test_ac11_direct.py` kiểm giao thức bằng tiến trình giả. `python scripts/check_disposable.py ac11 --output work/ac11-w10` dùng WindowsPort thử qua Edge và DB riêng, 900 → 300 → 900 giây, 12 ca bất thường. Chưa kết nối máy khách, cần kiểm trên VM có quyền và checkpoint. Các ghi nhận cũ bên dưới giữ theo thời điểm.
+Trên nền `c41a01e`, đã nối [Hyper-V Direct](technical/AC11_HUONG_DAN_QUAN_LY_LAB.md) theo cấu hình server. `python -m pytest -q tests/test_ac11_direct.py` kiểm giao thức bằng tiến trình giả. `python scripts/check_disposable.py ac11 --output work/ac11-w10` dùng WindowsPort thử qua Edge và DB riêng, 900 → 300 → 900 giây, 12 ca bất thường. Chưa kết nối máy khách, cần kiểm trên VM có quyền và checkpoint. Các ghi nhận cũ bên dưới giữ theo thời điểm.
 
 ## Phase 09/15 · phục hồi đường demo và bàn giao sau kiểm định · 13/12/2026 · IN_PROGRESS
 
@@ -51,7 +51,7 @@ WindowsTransport typed mặc định tắt, không có network port được đ�
 WhatIf/hash/identity, re-read chống drift và exact checkpoint bằng6/6 test giả.
 Kiểm cuối:1.953 Python đạt/8 PostgreSQLskip, nhóm AC11/API/port38/38,
 cùng kiểm xuất48/48. Đây là phần bổ sung sau mốc1.947 của nhóm tích hợp.
-[Biên bản tích hợp](AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn quản lý lab](AC11_HUONG_DAN_QUAN_LY_LAB.md).
+[Biên bản tích hợp](AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn quản lý lab](technical/AC11_HUONG_DAN_QUAN_LY_LAB.md).
 AC11 BLOCKED: cần concrete port/VM và các bước thực tế đã duyệt.
 
 ## Phase 12/15 · AC11 tích hợp mock trong ứng dụng · 13/12/2026 · IN_PROGRESS
@@ -243,14 +243,14 @@ ngoài mẫu, UI/Dashboard và bàn giao sạch được kiểm tiếp, không g
 IN_PROGRESS toàn đợt. Đã sửa header/ngày nguồn mới,32 bài nguồn mới cùng sáu
 ca COSMOS qua graph đạt;30 job Qwen/Edge/PG bộ phát triển khớp30/30 nhưng không
 coi là held-out. Bộ website sáu nhóm đạt năm, đang truy batch trước khi chốt.
-[Phạm vi, lỗi và lệnh](SYSTEM_VALIDATION_1212.md). Không thay checklist/chuyên gia.
+[Phạm vi, lỗi và lệnh](evidence/SYSTEM_VALIDATION_1212.md). Không thay checklist/chuyên gia.
 
 ## Hậu kiểm tiêu chí nhân sự · 12/12/2026
 
 Sửa tên nguồn bị dùng làm tên tiêu chí và trường hợp roster sai kỳ còn hiện
 Đạt ở dòng cá nhân. Tên tiêu chí theo catalog, per-subject giữ cả hai trạng thái;
 38 bài nguồn đạt, bảy ca sai kỳ giữ unknown. Phát lại21 nguồn cũ không đổi nhãn;
-lượt mới A.6.2 trên Edge3/3,9 HTTP200. [Minh chứng](PEOPLE_RAW_SOURCE_1212.md).
+lượt mới A.6.2 trên Edge3/3,9 HTTP200. [Minh chứng](evidence/PEOPLE_RAW_SOURCE_1212.md).
 Không sửa trace lịch sử hoặc nhãn chuyên gia. Các kết quả1291 bài ở mục trước
 là mốc trước bảy bài hồi quy mới này; full suite mới1298 đạt/tám skip,
 Ruff/mypy đạt. PostgreSQL8/8 gần nhất và JavaScript28/28 được ghi riêng.
@@ -275,21 +275,21 @@ PASS cho hai tiêu chí hồ sơ nghiên cứu: danh sách50 người, bộ đ�
 CSV150 dòng. Ba ca + bổ sung chứng từ qua Qwen/React/PG: bốn job/12 HTTP200;
 47→50 hồ sơ hợp lệ, vai trò thử xác minh CLOSED và dòng SoA truy được thẩm định
 cùng quyết định áp dụng riêng. Không thay kiểm ngữ nghĩa AC06 hoặc chuyên gia.
-Sửa lỗi giới hạn envelope reader và tách bảng DOCX. [Biên nhận, giới hạn, lệnh](A63_AWARENESS_SOURCE_1212.md).
+Sửa lỗi giới hạn envelope reader và tách bảng DOCX. [Biên nhận, giới hạn, lệnh](evidence/A63_AWARENESS_SOURCE_1212.md).
 
 ## Nguồn công nghệ A.8 · 12/12/2026
 
 PASS cho kiểm đơn vị 33 adapter nguồn ngoài A.8.13: 114 bài nguồn + ba bài
 export, gồm danh mục hết hạn, thiếu thật, tool success/đo sai và hash sai.
 IN_PROGRESS cho lượt nghiệm thu Qwen 99 bộ; chưa dùng kết quả đang chạy để chốt.
-[Phạm vi nghiệp vụ, lệnh và manifest](TECHNICAL_RAW_SOURCE_1212.md).
+[Phạm vi nghiệp vụ, lệnh và manifest](evidence/TECHNICAL_RAW_SOURCE_1212.md).
 
 ## Nguồn vật lý A.7 · 12/12/2026
 
 PASS cho đối chiếu hồ sơ thử của 13 control còn lại: 39 job/39 khớp thiết kế,
 nguồn XLSX/CSV/DOCX/JSON, PDF/Excel và PostgreSQL đối chiếu được từng tài sản.
 Một lượt có lỗi model và dùng fallback, giữ nguyên dấu vết. A.7.2 đã có luồng
-khắc phục riêng. [Nguồn, mẫu số và lệnh](PHYSICAL_RAW_SOURCE_1212.md).
+khắc phục riêng. [Nguồn, mẫu số và lệnh](evidence/PHYSICAL_RAW_SOURCE_1212.md).
 Không nhận đã kiểm tra vật lý ngoài hiện trường hoặc hoàn thành toàn văn ISO.
 
 ## Nguồn nhân sự còn lại và chỉ mục chọn công cụ · 12/12/2026
@@ -299,7 +299,7 @@ cộng A.6.3 đã có: CSV/DOCX/JSON ghép đúng đối tượng, mốc và has
 18 đi qua mapper/khớp, ba A.6.8 chưa đọc nguồn (nhãn cuối khớp19/21); giữ kết quả.
 Thêm metadata số nguồn theo công cụ, không đưa nội dung/đáp án hoặc ép lựa chọn;
 lượt mới A.6.8 khớp3/3 qua mapper, chín HTTP200. Edge tải DOCX đúng hash, reload;
-resume đợt thử không reseed/gọi model. [Mẫu số, giới hạn và lệnh](PEOPLE_RAW_SOURCE_1212.md).
+resume đợt thử không reseed/gọi model. [Mẫu số, giới hạn và lệnh](evidence/PEOPLE_RAW_SOURCE_1212.md).
 Nguồn nhân sự chưa được xác thực chuyên môn; nhãn chuyên gia/checklist không đổi.
 
 ## Nguồn A.7.2/A.8.13 và khắc phục · 12/12/2026
@@ -308,7 +308,7 @@ PASS trong phạm vi hai phép thử nguồn: quyền/nhật ký CSV mô phỏng
 khôi phục thật trên container mới cô lập. Bốn job/Qwen thật/12 HTTP 200, hai hành
 động tiêu chí CLOSED bởi vai trò xác minh thử, PDF/Excel/SoA tải và truy được
 vai trò cùng nguồn mới. Nguồn đợt thử giữ cờ mô phỏng; đợt chính không đổi.
-Hồi quy A.6.3 bảy ca + bổ sung đạt trên luồng nhãn mới. [Minh chứng và giới hạn](OPERATIONAL_SOURCE_LOOPS_1212.md).
+Hồi quy A.6.3 bảy ca + bổ sung đạt trên luồng nhãn mới. [Minh chứng và giới hạn](evidence/OPERATIONAL_SOURCE_LOOPS_1212.md).
 Giai đoạn nguồn nghiệp vụ 56 vẫn IN_PROGRESS: ba adapter nguồn riêng mới đã
 nghiệm thu (A.6.3/A.7.2/A.8.13), không dùng kết quả smoke 56 để nhận đã hoàn tất
 53 adapter nguồn còn lại. Các probe/luồng cũ vẫn được theo dõi riêng.
@@ -318,7 +318,7 @@ nghiệm thu (A.6.3/A.7.2/A.8.13), không dùng kết quả smoke 56 để nhậ
 PASS cho cơ chế job/resume được kiểm: 56 job kết thúc, 170 HTTP 200, 52 trace
 thông thường/bốn degraded; khớp smoke 55/56. Hậu kiểm đầu lỗi giả định có viện dẫn,
 đã sửa và kiểm lại ba control qua Edge/PG. Giữ số lần đầu, không đổi AC hoặc nhận
-đây là 56 mapper nguồn nghiệp vụ. [Kết quả và giới hạn](CONTROL_BATCH_QWEN_1212.md).
+đây là 56 mapper nguồn nghiệp vụ. [Kết quả và giới hạn](evidence/CONTROL_BATCH_QWEN_1212.md).
 
 ## A.6.3 · nguồn gốc và bổ sung chứng từ · 12/12/2026
 
@@ -326,7 +326,7 @@ PASS trong phạm vi đối chiếu hồ sơ thử: XLSX 50 nhân viên + CSV + 
 bảy tình huống trên React/Qwen thật khớp 7/7; bổ sung ba chứng từ trên cùng đợt
 đưa 47 lên 50 hồ sơ hợp lệ. Tám lượt/24 HTTP 200, PDF/Excel khớp 50 mã, SoA truy
 được vai trò thẩm định/quyết định. Toàn control vẫn chưa đủ minh chứng bài kiểm tra;
-không nâng AC06 hoặc tính nhãn chuyên gia. [Biên bản và lệnh](A63_RAW_SOURCE_ACCEPTANCE_1212.md).
+không nâng AC06 hoặc tính nhãn chuyên gia. [Biên bản và lệnh](evidence/A63_RAW_SOURCE_ACCEPTANCE_1212.md).
 Giai đoạn reader/agent/report IN_PROGRESS cho phạm vi 56: mapper nguồn đào tạo
 đã chạy; không gọi đây là hoàn tất ánh xạ nghiệp vụ nguồn gốc cho cả 56 control.
 
@@ -451,7 +451,7 @@ Nền `78f0b36`; đã tái hiện bản archive sạch thiếu lệnh `work/inta
 
 ## A.8.8 · Nhận phiếu thử và mở nguồn từ bất đồng · 11/12/2026
 
-Nền `82f985a`; bổ sung chế độ thử và xuất bảng điều phối JSON/HTML từ CLI A.8.8 hiện có. Phiếu thử đủ **2/2**, đồng ý **1/2**, chuyên gia **0/2**, tỷ lệ chuyên gia trống. Edge đã bấm từ tiêu chí vá OS bất đồng đến đúng JSON nguồn/`scope`/`output`: dữ liệu hiện trạng container chưa đủ hồ sơ vá trên VM. Có rubric, hai căn cứ và báo cáo Agent gốc; nguồn sao chép đúng byte từ ZIP. Chặn nâng phiếu thử/AI thành chuyên gia và chặn ghi đè kết quả khác phiếu hoặc nguồn khác hash. [Lệnh và bằng chứng nghiệm thu](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#nghiệm-thu-nhận-phiếu-và-mở-nguồn-bất-đồng--11122026).
+Nền `82f985a`; bổ sung chế độ thử và xuất bảng điều phối JSON/HTML từ CLI A.8.8 hiện có. Phiếu thử đủ **2/2**, đồng ý **1/2**, chuyên gia **0/2**, tỷ lệ chuyên gia trống. Edge đã bấm từ tiêu chí vá OS bất đồng đến đúng JSON nguồn/`scope`/`output`: dữ liệu hiện trạng container chưa đủ hồ sơ vá trên VM. Có rubric, hai căn cứ và báo cáo Agent gốc; nguồn sao chép đúng byte từ ZIP. Chặn nâng phiếu thử/AI thành chuyên gia và chặn ghi đè kết quả khác phiếu hoặc nguồn khác hash. [Lệnh và bằng chứng nghiệm thu](verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#nghiệm-thu-nhận-phiếu-và-mở-nguồn-bất-đồng--11122026).
 
 **32/32** test nhóm A.8.8 đạt; bộ Python đầy đủ **768 đạt, 8 PostgreSQL bỏ qua**, 15,04 giây trên nền trên và diff A.8.8. Phần AC06 đã push [`82f985a`](https://github.com/ToanTranVan03/ISO27001-AI-Agent/commit/82f985ab722c5f2f18900c1f83ae3352c1eb5dbe), [CI đúng SHA đạt](https://github.com/ToanTranVan03/ISO27001-AI-Agent/actions/runs/48708472197). Kiểm đầu vào sau hai luồng: chưa có CSV chuyên gia mới; zlib1g vẫn AWAITING_VERIFICATION, 0 kết luận và 6 tài liệu; SoA đợt chính vẫn 19/56 có nguồn ngoài preset, 18/56 đọc được, 37/56 còn thiếu, 0 thẩm định và 0 quyết định; 56 manifest tiếp nhận trống. Chưa có bộ A.8.13 vận hành, nguồn ISO/quyền/rà ánh xạ hoặc VM được duyệt để gỡ các mục còn mở. Giữ **AC06 0/27, A.8.8 0/2, checklist 11/15 PASS**. Phiếu, nguồn xuất, log và nhật ký riêng ngoài Git.
 
@@ -475,7 +475,7 @@ Phát lại 9 đề xuất cũ: thô vẫn **18/19**, sau kiểm nghĩa có **18
 
 ## Đối chiếu kỹ thuật Codex cho AC13/A.8.8 · 11/12/2026
 
-Đã chấm bản sao **2/2 tiêu chí** đúng lượt `a8cb2edc…` từ ba nguồn của ZIP đã khóa, lưu phiếu trước khi đọc lại Agent. Codex đã biết kết quả cũ qua ngữ cảnh, khai đã xem; giữ ngoài kho chuyên gia. Kết luận Codex đều Chưa đủ bằng chứng, khớp Agent cuối **2/2**; đề xuất Qwen đầu khớp **1/2**, sai ở việc suy hiện trạng container thành Không đạt về vá OS, đã bị cổng rubric chặn. Kiểm đủ **14/14** trường viện dẫn Codex và **3/3** nguồn Agent về hash, tài sản, thời điểm; không thấy nhãn cuối khớp nhưng viện dẫn sai. [Bản tổng hợp và hash](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#đánh-giá-kỹ-thuật-codex--11122026).
+Đã chấm bản sao **2/2 tiêu chí** đúng lượt `a8cb2edc…` từ ba nguồn của ZIP đã khóa, lưu phiếu trước khi đọc lại Agent. Codex đã biết kết quả cũ qua ngữ cảnh, khai đã xem; giữ ngoài kho chuyên gia. Kết luận Codex đều Chưa đủ bằng chứng, khớp Agent cuối **2/2**; đề xuất Qwen đầu khớp **1/2**, sai ở việc suy hiện trạng container thành Không đạt về vá OS, đã bị cổng rubric chặn. Kiểm đủ **14/14** trường viện dẫn Codex và **3/3** nguồn Agent về hash, tài sản, thời điểm; không thấy nhãn cuối khớp nhưng viện dẫn sai. [Bản tổng hợp và hash](verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#đánh-giá-kỹ-thuật-codex--11122026).
 
 Dùng lại **49/49** bài vừa chạy cho gói/tiếp nhận AC06, nhận xét Qwen và báo cáo/gói A.8.8; phần này chỉ đổi tài liệu. Chạy thêm suite mặc định trên `HEAD 7fa85cb` và diff tài liệu A.8.8: **749 đạt, 8 PostgreSQL bỏ qua**, 15,07 giây; log cục bộ `work/codex-review-20261211/python-tests.log`. Không gộp 8 bài bỏ qua vào số đạt. Chi tiết ở `work/codex-review-20261211/`, không đưa Git. Không đổi nhãn chuyên gia (**AC06 0/27, A.8.8 0/2**), tỷ lệ/thời lượng chuyên gia để trống; AC06/AC13 giữ `IN_PROGRESS`, checklist **11/15 PASS**. Không sửa gói chấm mù, hồ sơ REWORK, SoA hay nhật ký cá nhân.
 
@@ -600,10 +600,10 @@ Nền `main` tại `9c68accb5bfe9f6530db3e563e90b1737dae923b`. Bản kiểm th�
 ## Cập nhật 01/12/2026 · Phase 09 và 13
 
 - Commit `116eba9` xuất kết luận hai tiêu chí A.8.8 qua LangGraph, lưu trace theo lượt và hiển thị trong báo cáo React/JSON. Cổng kiểm tra giới hạn theo đợt, tài sản và nguồn của từng tiêu chí. Lượt Qwen thật `a8cb2edc-38c2-4595-94d0-6187422a44f5` cho thấy một đề xuất bị chặn và một lần sửa hợp lệ.
-- `python -m pytest -q` đạt 596 test, 8 bỏ qua theo DSN. Lint/build và hai lượt Edge A.8.8/A.8.19 đạt. Bộ nguồn đủ và ca sai viện dẫn được kiểm bằng fixture. [Lệnh chạy và biên bản](NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md)
+- `python -m pytest -q` đạt 596 test, 8 bỏ qua theo DSN. Lint/build và hai lượt Edge A.8.8/A.8.19 đạt. Bộ nguồn đủ và ca sai viện dẫn được kiểm bằng fixture. [Lệnh chạy và biên bản](verification/NGHIEM_THU_KET_LUAN_TIEU_CHI_A88.md)
 - Bước sau là thu bằng chứng quét định kỳ, hồ sơ vá VM được cấp quyền và nhãn chuyên gia của đúng lượt. SoA giữ trạng thái dự thảo.
-- Phase 14 đã chuẩn bị gói chấm mù và CLI sàng lọc cho lượt A.8.8 mới. Đã kiểm ba nguồn, rubric, phiếu hợp lệ và phiếu sai hash. `python -m pytest -q` đạt 605 test, 8 bỏ qua theo DSN. Chờ người có chuyên môn trả phiếu, hiện 0/2 nhãn hợp lệ. [Hồ sơ giao chấm](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
-- Đã chạy bù **8/8 test PostgreSQL** trên DB thử pgvector với đủ ba DSN, 0 lỗi và 0 bỏ qua. Kết quả chấm A.8.8 tiếp tục chờ phiếu chuyên gia. [Lệnh chạy và kết quả](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql)
+- Phase 14 đã chuẩn bị gói chấm mù và CLI sàng lọc cho lượt A.8.8 mới. Đã kiểm ba nguồn, rubric, phiếu hợp lệ và phiếu sai hash. `python -m pytest -q` đạt 605 test, 8 bỏ qua theo DSN. Chờ người có chuyên môn trả phiếu, hiện 0/2 nhãn hợp lệ. [Hồ sơ giao chấm](verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+- Đã chạy bù **8/8 test PostgreSQL** trên DB thử pgvector với đủ ba DSN, 0 lỗi và 0 bỏ qua. Kết quả chấm A.8.8 tiếp tục chờ phiếu chuyên gia. [Lệnh chạy và kết quả](verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql)
 - Phase 14 đã kiểm chứng **6 ca A.8.8 mô phỏng** qua Qwen2.5:7b và LangGraph chính. Cả Qwen lần đầu và pipeline cuối khớp **11/12** tiêu chí, cổng chặn 2 đề xuất trong cùng một tiêu chí. Lưu manifest, trace, số đo và lệnh chạy lại. Chấm độc lập vẫn 0/2. [Báo cáo kiểm chứng](archive/verification/KIEM_CHUNG_TU_DONG_A88_LAB_1201.md)
 - Phase 09/14 đã sửa tầng chuẩn bị bằng chứng sau vá và chạy Qwen thật. Ca 06 khớp ngay lần đầu. Hai bộ sau sửa khớp **10/12** và **7/8**, tổng cộng ba tiêu chí chuyển rà. `pytest -q` đạt 611 bài và bỏ qua 8 bài cần DSN riêng. [Kết quả và giới hạn](archive/verification/KIEM_CHUNG_SUA_A88_LAB_06_1201.md)
 - Phase 09/14 đã chạy hai bộ nguồn đã khóa và hồi quy Edge với bản `106584e`. Qwen lần đầu khớp **7/7** và **5/5** tiêu chí được giao. Rubric chốt tám tiêu chí thiếu bằng chứng và pipeline khớp **12/12** và **8/8**. Ca 06 giữ đúng. `pytest -q` đạt 615 bài, 8 bài cần DSN bỏ qua. [Bảng trước–sau và trace JSON](archive/development/HOI_QUY_THIEU_BANG_CHUNG_A88_1201.md)
@@ -794,7 +794,7 @@ Lockfile được cài trên Windows và trong ảnh Linux. Ngày 26-11-2026 mig
 - Phase 07 / IN_PROGRESS từ mốc `69a7251`. `python -X utf8 -m evidence_collectors.a88_debian_tracker` đối chiếu **102/105** dòng của bản kiểm kê Debian 12 với Tracker chính thức đã khóa SHA-256. Kiểm thử tập trung **24/24**, so với `dpkg` **246/246** cặp, toàn bộ Python **673 đạt, 8 bỏ qua** do thiếu DSN PostgreSQL thử. Kết quả chỉ ở cấp gói nguồn tại một thời điểm. [Lệnh, hash và giới hạn](A88_DOI_CHIEU_DEBIAN_1201.md)
 - Phase 11 / IN_PROGRESS từ mốc `cf65244`. API đã nộp hai phần báo cáo Debian, kiểm lần chạy lại dùng cùng mã và tải được qua Edge với SHA-256 khớp. Nháp `zlib1g:amd64` ở `PENDING_APPROVAL`, đầu việc cũ vẫn `REWORK`. Chờ xác nhận kho bảo mật đã ký, phạm vi và phục hồi trước khi trình duyệt. [Hồ sơ, nguồn và nháp](A88_DOI_CHIEU_DEBIAN_1201.md#nộp-vào-hồ-sơ-a88-và-rà-một-gói)
 - Phase 11 / IN_PROGRESS từ mốc `e1cab8f`. APT trên bản sao xác minh Bookworm Security và mô phỏng `apt-get -s` chỉ nâng `zlib1g:amd64`. Thử dựng bản phục hồi từ đúng ảnh gốc, khớp hash cơ sở gói và chạy kiểm nén/giải nén. API đã lưu kết quả vào nháp `PENDING_APPROVAL`. Còn chờ phê duyệt thực thi, hồ sơ vá OS trên VM và lịch sử kiểm kê theo kỳ. [Minh chứng và dòng duyệt](A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-tra-trước-khi-trình-duyệt-cập-nhật)
-- Phase 14 / IN_PROGRESS từ mốc `06a70dd`. Lệnh `prepare_a88_criterion_handoff.py check` kiểm đúng hash ZIP và có số báo thiếu đúng/nhầm cùng thời gian khi phiếu được xác nhận. Kiểm thử tập trung **31 đạt**, toàn bộ Python **674 đạt, 8 bỏ qua** do thiếu DSN chuyên biệt. Chấm độc lập **0/2 nhãn hợp lệ**. [Lệnh, nguồn và mẫu số](BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+- Phase 14 / IN_PROGRESS từ mốc `06a70dd`. Lệnh `prepare_a88_criterion_handoff.py check` kiểm đúng hash ZIP và có số báo thiếu đúng/nhầm cùng thời gian khi phiếu được xác nhận. Kiểm thử tập trung **31 đạt**, toàn bộ Python **674 đạt, 8 bỏ qua** do thiếu DSN chuyên biệt. Chấm độc lập **0/2 nhãn hợp lệ**. [Lệnh, nguồn và mẫu số](verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 - Phase 13 / PASS trong phạm vi demo A.8.8 đã chạy. Kiểm lại hồ sơ REWORK trên Edge, phục hồi container giữ cùng mã tài sản và chạy `run_isolated_acceptance.py --execute --a88-react-only` trên DB thử. Lần đầu chặn phép đọc khi container tắt. Lần chạy lại Edge **1/1** với hai nguồn LIVE. [Kết quả và minh chứng](CHOT_BAO_VE_A88_A819_A816.md#kiểm-tra-lại-sau-khởi-động-ngày-0112)
 - Mốc `2199858`. Phase 11 / IN_PROGRESS: APT mô phỏng lại trên bản sao với chỉ mục đã xác minh, chỉ đổi `zlib1g`. API và Edge tải được hai bản gốc đã khôi phục, chờ duyệt nháp. Phase 14 / IN_PROGRESS: PostgreSQL cô lập **8/8**, gói chấm còn **0/2** nhãn độc lập. Phase 15 / IN_PROGRESS: ma trận đợt chính đã rà, SoA vẫn dự thảo. [Hồ sơ APT](A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-lại-trước-khi-toàn-duyệt) · [Kiểm thử](CHOT_BAO_VE_A88_A819_A816.md#kiểm-thử-postgresql-bản-demo) · [Ma trận](archive/development/PHIEU_THU_NGUON_38_2911.md)
 - Phase 11 / BLOCKED cho đầu việc nâng `zlib1g:amd64`. GET bảng khắc phục cổng 8000 xác nhận chưa lưu phê duyệt và mốc nguồn đã khác. Công cụ A.8.8 hiện hỗ trợ ứng dụng mẫu. `apt-get -s` trên bản sao chỉ nâng một gói, kiểm phục hồi đạt, phiên bản đo trên đích vẫn là bản cũ. Cần mốc nguồn và phê duyệt hiện hành cùng quy trình lab cho thao tác nâng gói. [Kết quả kiểm trước thực thi](A88_DOI_CHIEU_DEBIAN_1201.md#kiểm-trạng-thái-phê-duyệt-và-điều-kiện-thực-thi)
@@ -892,7 +892,7 @@ dùng kết quả cùng phần mã không đổi; CI kiểm lại đúng SHA c�
 
 ## Chiều sâu nguồn · 12/12/2026 · IN_PROGRESS
 
-Kiểm định tiếp: [biên bản theo nhóm](SYSTEM_VALIDATION_1212.md),
+Kiểm định tiếp: [biên bản theo nhóm](evidence/SYSTEM_VALIDATION_1212.md),
 [đủ56 lượt và biên nhận model](qwen-coverage-audit-1212.json). Bộ doanh nghiệp mới
 đã giúp sửa alias header/ngày year-first;30/30 ca phát triển đi qua reader và khớp
 luật hồ sơ. Nhóm role đầu đạt5/6, batch sửa hai giả định test về Không áp dụng và
@@ -1007,3 +1007,6 @@ Phase 14 PASS trong phạm vi thử kỹ thuật. Phase 15 IN_PROGRESS. Chạy l
 ### 29/12/2026 • Kiểm tra đóng gói sau phản biện
 
 Phase 15 – IN_PROGRESS. Nền 737c5ee. Sau khi build React, pytest -q đạt 2.122, bỏ qua 8 PostgreSQL. Bộ check_disposable postgres đạt riêng 8/8. Edge demo, training, records, remediation-revisions và ac11 đạt trong DB thử (AC11 mô phỏng). Bộ a88-actions gặp HTTP 409 khi tạo phát hiện vì nguồn đợt mô phỏng mang CONTROL_RECORD_SYNTHETIC trong khi bước này yêu cầu SERVER_SOFTWARE_LAB. Không đổi phân loại để chạy qua cổng. Cần rà hợp đồng nguồn lab trước khi nghiệm thu lại phép thử bổ sung. Xem [nhật ký](../ke_hoach_nhat_ky_tuan/TUAN_11.md).
+
+## Giai đoạn 15 • Kiểm tra bộ nộp 29/12 • IN_PROGRESS
+Nền 7797267. Chạy hai lần trên PostgreSQL riêng với `python scripts/check_disposable.py a88-actions --output work/final-a88-1` (lần sau dùng thư mục mới). M2 đạt 3/3 phép đọc tĩnh. M1, M3 và M4 bị chặn 9/9 khi tạo phát hiện do đợt mô phỏng không thỏa điều kiện xuất xứ biên nhận máy chủ. Chưa đến phê duyệt, thực thi hoặc xác minh. Không tính từ chối sớm là kiểm thử quyền thành công. Cần thống nhất hợp đồng nguồn lab cho bộ thử trước khi nghiệm thu phần này.

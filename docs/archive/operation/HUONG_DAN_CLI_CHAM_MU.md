@@ -109,7 +109,7 @@ CSV đã chốt không bị sửa. Phiếu, nháp và khóa đặt trong `work/`
 
 Chỉ khi đã có căn cứ người chấm đáp ứng điều kiện độc lập mới dùng
 `--confirm-reviewer` theo [quy trình AC06](../../CHAM_DOC_LAP_AC06.md) hoặc
-[quy trình A.8.8](../../BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). Không xác nhận phiếu thử/AI
+[quy trình A.8.8](../../verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md). Không xác nhận phiếu thử/AI
 thành chuyên gia. Bộ tiếp nhận hiện có giữ phiếu gốc, chống nhập trùng và tạo bảng
 đối chiếu; không cần tạo luồng thống kê thứ hai trong CLI.
 

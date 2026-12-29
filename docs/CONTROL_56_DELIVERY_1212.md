@@ -2,7 +2,7 @@
 
 ## Bản hiện tại · nguồn gốc theo đối tượng
 
-**Kiểm định bổ sung:** [biên bản và lệnh chạy](SYSTEM_VALIDATION_1212.md) ·
+**Kiểm định bổ sung:** [biên bản và lệnh chạy](evidence/SYSTEM_VALIDATION_1212.md) ·
 [56 lượt có biên nhận Qwen](qwen-coverage-audit-1212.json) ·
 [36 ca doanh nghiệp mới, nguồn và thời gian](new-company-validation-1212.json).
 Ba control đại diện trên dữ liệu mới khớp36/36 nhãn thiết kế; không suy thành độ
@@ -45,9 +45,9 @@ Nền đã có31 mã chuyên biệt một phần,56 profile trường và18 prob
 không hiểu “chưa có module mới” là hệ thống trước đó không có chức năng.
 
 [Tóm tắt56 mã và hash payload](native-source-summary-1212.json).
-[A.6 nhân sự](PEOPLE_RAW_SOURCE_1212.md) · [A.6.3 bộ đề/khắc phục](A63_AWARENESS_SOURCE_1212.md) ·
-[A.7 vật lý](PHYSICAL_RAW_SOURCE_1212.md) · [A.8 công nghệ](TECHNICAL_RAW_SOURCE_1212.md) ·
-[A.7.2/A.8.13 khắc phục](OPERATIONAL_SOURCE_LOOPS_1212.md).
+[A.6 nhân sự](evidence/PEOPLE_RAW_SOURCE_1212.md) · [A.6.3 bộ đề/khắc phục](evidence/A63_AWARENESS_SOURCE_1212.md) ·
+[A.7 vật lý](evidence/PHYSICAL_RAW_SOURCE_1212.md) · [A.8 công nghệ](evidence/TECHNICAL_RAW_SOURCE_1212.md) ·
+[A.7.2/A.8.13 khắc phục](evidence/OPERATIONAL_SOURCE_LOOPS_1212.md).
 
 ### Từng control: đường nguồn, mã và lượt có thể mở
 
@@ -187,11 +187,11 @@ CI của commit tài liệu trước khi workflow của chính SHA đó kết th
 Các mốc dưới đây được giữ để truy lịch sử; số mã còn thiếu adapter và112 phép
 so là trạng thái ở từng mốc đó, đã được cập nhật bằng phần nguồn mới phía trên.
 
-**Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](PHYSICAL_RAW_SOURCE_1212.md),
+**Cập nhật nguồn vật lý:** [13 adapter A.7 theo hồ sơ gốc](evidence/PHYSICAL_RAW_SOURCE_1212.md),
 39/39 ca thử đi qua mapper, gồm một lượt degraded. Bảng nền dưới đây giữ lịch sử
 phạm vi luật hợp đồng; không dùng nhãn đó thay cho phạm vi adapter mới.
 
-**Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](PEOPLE_RAW_SOURCE_1212.md)
+**Đợt nguồn nhân sự tiếp theo:** [bảy adapter A.6 còn lại](evidence/PEOPLE_RAW_SOURCE_1212.md)
 đã có dữ liệu CSV/DOCX gốc và lượt Qwen thực; cùng A.6.3 thành8/8 mã con người có
 mapper nguồn theo đối tượng trong phạm vi hồ sơ đã định nghĩa. Tính cả A.7.2 và
 A.8.13, có10 mã được bổ sung adapter nguồn riêng sau `9f12b9f`; không tính đây
@@ -200,9 +200,9 @@ là đã hoàn tất adapter mới cho46 mã còn lại hoặc xác thực toàn
 **Bổ sung sau reader `9f12b9f`:** A.6.3 đã đọc XLSX/CSV gốc cho 50 nhân viên;
 A.7.2 đọc/ghép quyền và nhật ký theo vùng/thời điểm; A.8.13 đối chiếu bytes bản
 sao–khôi phục. Ba chu trình khắc phục có vai trò thử, nguồn mới, đánh giá lại và
-SoA đã chạy; xem [A.6.3](A63_RAW_SOURCE_ACCEPTANCE_1212.md) và
-[hai ca vận hành thử](OPERATIONAL_SOURCE_LOOPS_1212.md).
-[Runner Qwen 56](CONTROL_BATCH_QWEN_1212.md) là kiểm đường chạy hồ sơ cấu trúc:
+SoA đã chạy; xem [A.6.3](evidence/A63_RAW_SOURCE_ACCEPTANCE_1212.md) và
+[hai ca vận hành thử](evidence/OPERATIONAL_SOURCE_LOOPS_1212.md).
+[Runner Qwen 56](evidence/CONTROL_BATCH_QWEN_1212.md) là kiểm đường chạy hồ sơ cấu trúc:
 56 job hoàn tất/52 trace thường/bốn degraded, khớp smoke55/56. Không thay cột
 "thiếu để kết luận toàn control" bằng số lượt Qwen hoặc coi53 mã khác đã có
 adapter nguồn nghiệp vụ mới.

@@ -52,7 +52,7 @@ Qwen2.5:7b từ Ollama cục bộ, digest `845dbda0ea48ed749caafd9e6037047aa19ac
 
 Trong ca 06, Qwen viện dẫn đúng ba nguồn vá OS của `A88-FIXTURE-VM-06`. Biên nhận `WEB-2add1eac108e3d6fb5b0d95efc8cba91` ghi `status: succeeded`. Phép đo sau `WEB-e6930a83359fee2494cd01ede7c892fd` ghi `patch_present: false` và `os_build: fixture-v1`. Theo rubric, hồ sơ đủ và phép đo sau xác nhận bản vá vắng mặt dẫn đến **Không đạt**. Qwen trả **Đạt** hai lần dù viện dẫn đúng. Cổng ghi `criterion_rubric_mismatch` cả hai lần, bỏ trống kết luận tiêu chí và giữ lý do. Sai lệch quan sát được nằm ở chọn nhãn từ dữ kiện, chưa xác nhận mô hình dựa vào trường nào để chọn nhãn.
 
-Bản kiểm riêng bằng rubric khớp **12/12** đáp án, gồm **3/3** tiêu chí đủ bằng chứng để kết luận không đạt và **5/5** tiêu chí thiếu nguồn hoặc còn mâu thuẫn. Trong lượt Qwen, ReAct lấy nguồn ở cả sáu ca và thực hiện thêm 12 lượt đọc không sinh nguồn mới trước khi dừng theo giới hạn công cụ. Prompt giữ nguyên trong đợt này. Bộ pytest mặc định đạt **605** bài, 8 test PostgreSQL chuyên biệt đã đạt **8/8** ở [lần chạy riêng](../../BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql).
+Bản kiểm riêng bằng rubric khớp **12/12** đáp án, gồm **3/3** tiêu chí đủ bằng chứng để kết luận không đạt và **5/5** tiêu chí thiếu nguồn hoặc còn mâu thuẫn. Trong lượt Qwen, ReAct lấy nguồn ở cả sáu ca và thực hiện thêm 12 lượt đọc không sinh nguồn mới trước khi dừng theo giới hạn công cụ. Prompt giữ nguyên trong đợt này. Bộ pytest mặc định đạt **605** bài, 8 test PostgreSQL chuyên biệt đã đạt **8/8** ở [lần chạy riêng](../../verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql).
 
 ## Chạy lại
 

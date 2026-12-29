@@ -37,7 +37,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 
 | Công việc | Kết quả |
 | --- | --- |
-| [AC11 trước VM](../docs/AC11_HUONG_DAN_QUAN_LY_LAB.md) | Tích hợp PowerShell Direct, mặc định khóa. Mô phỏng trên Edge kiểm 12 tình huống bất thường và phục hồi từ 300 về 900 giây. Chưa thử trên VM thật. |
+| [AC11 trước VM](../docs/technical/AC11_HUONG_DAN_QUAN_LY_LAB.md) | Tích hợp PowerShell Direct, mặc định khóa. Mô phỏng trên Edge kiểm 12 tình huống bất thường và phục hồi từ 300 về 900 giây. Chưa thử trên VM thật. |
 | [Giao diện và phân quyền](../docs/TONG_KIEM_DINH_TUAN_10.html) | Sửa lỗi đọc danh sách doanh nghiệp sau nhập, chỉ thử lại GET một lần. Từ 4/5 lên 5/5 nhóm vai trò, dữ liệu khớp sau khi mở lại API. |
 | Kiểm tra bàn giao | Chạy demo từ bản cài sạch. Mở 56/56 hồ sơ control, kiểm 30 ca A.6.3, OCR và ánh xạ. Cả 122 thao tác API đều từ chối danh tính sai. |
 | Phiếu [AC06](../receive_ac06.py) và [A.8.8](../prepare_a88_criterion_handoff.py) | Kiểm hash hai ZIP, Excel khớp CSV 27/27 và 2/2 dòng. Bổ sung macro-F1, thời gian, phân biệt thiếu snapshot với thiếu viện dẫn và loại giờ nộp tương lai. Phiếu thử A.8.8 khớp 1/2. |
@@ -56,7 +56,7 @@ port giả hoặc vai trò thử thay nhãn chuyên gia, VM thật hay quyết �
 - [Checklist AC01–AC15](../docs/ACCEPTANCE.md).
 - [Bắt đầu bảo vệ](../docs/defense/start.html) · [Khởi động, 5/10 phút và dự phòng](../docs/BAN_GIAO_BAO_VE_1213.md).
 - [Demo A.8.8 ngày 13/12 và hash](../docs/a8-results/a88-defense-recovery-1213.json) · [Zlib1g CLOSED](../docs/ZLIB1G_CLOSED_1213.md).
-- [AC06](../docs/CHAM_DOC_LAP_AC06.md) · [A.8.8 độc lập](../docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) · [AC03](../docs/AC03_NGUON_CONG_KHAI_1211.md) · [AC11](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
+- [AC06](../docs/CHAM_DOC_LAP_AC06.md) · [A.8.8 độc lập](../docs/verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md) · [AC03](../docs/AC03_NGUON_CONG_KHAI_1211.md) · [AC11](../docs/AC11_KIEM_THU_TRUOC_VM_1213.md).
 
 ## Thứ Sáu · 18/12 — Tích hợp, nghiệm thu và dọn dung lượng
 

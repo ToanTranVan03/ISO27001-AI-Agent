@@ -69,7 +69,7 @@ phải thời lượng Toàn diễn tập). Có11 tài khoản thử; DB thử �
 đổi, khắc phục mở lại được sau khởi động API. Batch gọi Ollama;18 ứng viên vẫn là
 luật, không gán nhãn model. Cả hai kết quả đầu lỗi và lần sửa đều được giữ.
 
-[Bảng đủ56 lượt đã đối chiếu](qwen-coverage-audit-1212.json) có job, nguồn, công cụ,
+[Bảng đủ56 lượt đã đối chiếu](../qwen-coverage-audit-1212.json) có job, nguồn, công cụ,
 thời gian, lỗi chọn công cụ, số lần gọi model và hash báo cáo. Lệnh kiểm lại:
 
 ```powershell
@@ -98,7 +98,7 @@ phải tập nghiệp vụ hoặc nhãn chuyên gia độc lập hoàn toàn**. 
 khóa trước job đầu, không nộp cùng nguồn cho Agent. COSMOS A.7.4/A.8.19 đổi mã
 tài sản, kỳ, hệ thống, tiêu đề cột và vị trí DOCX; mỗi mã có đủ/vi phạm/thiếu nguồn.
 
-[Kết quả36 ca và từng mã lượt](new-company-validation-1212.json) giữ SHA đầu vào mã,
+[Kết quả36 ca và từng mã lượt](../new-company-validation-1212.json) giữ SHA đầu vào mã,
 hash báo cáo, nguồn, URL, kết luận, thời gian và số gọi model. A.6 chạy tại nền
 24ec51b; A.7/A.8 tại fa45d3b, cùng hash mã đánh giá. Không gán các lượt này về SHA
 bàn giao tài liệu sau cùng.

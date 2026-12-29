@@ -9,7 +9,7 @@
 
 - [x] Rà nội dung báo cáo đồ án, đối chiếu số liệu với minh chứng và phiên bản mã nguồn.
 - [x] Chỉnh trình bày Word: mục lục, số trang, bảng biểu, hình ảnh, tài liệu tham khảo và phụ lục.
-- [ ] Xuất PDF, mở lại kiểm tra bố cục và nội dung.
+- [x] Xuất PDF, mở lại kiểm tra bố cục và nội dung.
 - [x] Chốt PowerPoint thống nhất với báo cáo, ghi rõ phạm vi mô phỏng và hạn chế.
 - [ ] Kiểm tra video, phụ đề và các liên kết demo/minh chứng.
 - [x] Chuẩn bị bộ source và hướng dẫn chạy; loại thông tin đăng nhập, dữ liệu riêng và tệp tạm khỏi bộ nộp.
@@ -64,3 +64,9 @@ và tài liệu tuần 11. Giữ log, phiếu, dữ liệu thử và video ngoà
 - Chuyển 111 tài liệu vào [kho lịch sử](../docs/archive/). Giữ các đường dẫn dùng trong công cụ và báo cáo.
 - Video 4:54,36 có ca A.8.8 đọc thêm có chủ đích. Bản phát lại A.8.13 riêng dùng R3 bộ 45 lượt. ReAct đọc lại 9/15, nhận thêm nguồn 6 lượt. Chưa xác nhận toàn bộ liên kết chia sẻ.
 - Kiểm thử cục bộ đạt 2.122 bài Python, PostgreSQL riêng 8/8 và JavaScript 47/47. Bộ thử hành động A.8.8 bổ sung bị chặn do nguồn mô phỏng khác nguồn máy chủ yêu cầu. Giữ kết quả cũ và 11/15 điều kiện nội bộ.
+
+## Chốt hồ sơ kỹ thuật ngày 29/12
+- Word xuất PDF 60 trang, gồm 48 trang từ chương 1 đến hết chương 4. Đã kiểm tra bố cục và số trang. Còn ký và nộp theo yêu cầu của trường.
+- Kiểm video 4:59 cục bộ. Xem 03:11–03:43 để đối chiếu hai lượt A.8.8. Chưa xác nhận máy người nhận.
+- Chuyển thêm 12 tài liệu chuyên sâu. Giữ nguyên các bản lưu có mã băm.
+- Hai lần chạy bộ thử hành động A.8.8 đều có 3/12 ca tĩnh đạt và 9 ca bị chặn trước khi tạo phát hiện. Không thay điều kiện nhận nguồn.

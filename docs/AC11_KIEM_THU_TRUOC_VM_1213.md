@@ -164,7 +164,7 @@ CI thêm bước `check_disposable.py ac11` vào job integration, giữ toàn b�
 3. Cần handler phục hồi exact checkpoint được chủ lab duyệt và bằng chứng mới
    sau phục hồi; mock restore không chứng minh Hyper-V restore thực tế.
 4. Cần VM được cấp quyền, license, mạng cô lập, recovery account, snapshot và
-   phiếu duyệt. Tài liệu [vận hành và biểu mẫu](AC11_HUONG_DAN_QUAN_LY_LAB.md).
+   phiếu duyệt. Tài liệu [vận hành và biểu mẫu](technical/AC11_HUONG_DAN_QUAN_LY_LAB.md).
 
 Code hiện có thể tiếp tục hoàn thiện adapter/contract tests bằng mock, nhưng
 không được đánh dấu VM PASS trước khi các bước thật được vận hành và kiểm.

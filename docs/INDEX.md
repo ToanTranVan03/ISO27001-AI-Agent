@@ -17,6 +17,8 @@ Tài liệu theo giai đoạn được lưu tại [kho lịch sử](archive/). G
 
 [Lịch sử](../CHANGELOG.md), nhật ký build cũ và thư mục bằng chứng giữ nguyên đường dẫn để truy lại phiên bản. AGENTS.md và CODEX_BUILD_SPEC.md dành cho phát triển. Chọn compose.yaml cho nền thử PostgreSQL, docker-compose.enterprise-lab.yml cho ứng dụng doanh nghiệp, docker-compose.a8.yml cho lab A.8.
 
+[Hồ sơ nguồn](evidence/) · [Biên bản kiểm tra](verification/) · [Điều kiện phòng lab](technical/)
+
 ## Phép kiểm bổ sung ngày 29/12 trên 1349567
 
 Năm ca tổng hợp do Codex soạn, ba lần mỗi cách. Mỗi bản sao là chuỗi UTF-8 “Sổ bàn giao mô phỏng của trạm lưu trữ B. Số phiếu 0017. Phiên bản 06.” nối trực tiếp số i từ 0 đến 4. Trường restore giống copy, riêng i = 1 và 4 thay 0017 bằng 0018. Theo thứ tự, delivery là complete, complete, absent, late, late. Nhãn khóa trước lần lượt là Compliant, Partially Compliant, Insufficient Evidence, Compliant, Partially Compliant. Dùng [định dạng và lệnh chạy](CHAM_NGOAI_NHOM_11.md) với thư mục mới. Không dùng mã R của lượt này để tra hồ sơ cũ.

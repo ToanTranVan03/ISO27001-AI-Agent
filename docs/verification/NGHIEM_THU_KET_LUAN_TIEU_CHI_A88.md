@@ -9,7 +9,7 @@ Lượt `a8cb2edc-38c2-4595-94d0-6187422a44f5` chạy trên commit `116eba9` qua
 | `periodic_vulnerability_scan` | **Chưa đủ bằng chứng** | `WEB-d755782d3355988b69fce1647d8b5abf` là kiểm kê container dùng cảnh báo mô phỏng. Cần chính sách tần suất và hồ sơ các kỳ cùng phạm vi, với nguồn cảnh báo phù hợp. |
 | `os_patch_verification` | **Chưa đủ bằng chứng** | `LIVE-A88-06457c490873cf651358` và `LIVE-A88-3ca178f9f7b95d1627ca` là hai phép đọc trực tiếp trên cùng container Debian. Cần hồ sơ đo trước, phê duyệt/thực thi, đo lại trên cùng VM và trạng thái khởi động lại khi liên quan. |
 
-Lần đầu Qwen chọn **Không đạt** cho phép kiểm vá OS. Cổng chặn với `criterion_rubric_mismatch` vì nguồn chỉ cho biết trạng thái container. Lần thứ hai Qwen viện dẫn đúng hai phép đọc và trả **Chưa đủ bằng chứng**. Cả hai phản hồi đều còn trong trace. Đối chiếu lại SHA-256 của ba nguồn với bản gốc và kiểm bản tải JSON khớp với hai dòng hiển thị. [JSON tải từ giao diện](a8-results/a88-criterion-edge-1201.json)
+Lần đầu Qwen chọn **Không đạt** cho phép kiểm vá OS. Cổng chặn với `criterion_rubric_mismatch` vì nguồn chỉ cho biết trạng thái container. Lần thứ hai Qwen viện dẫn đúng hai phép đọc và trả **Chưa đủ bằng chứng**. Cả hai phản hồi đều còn trong trace. Đối chiếu lại SHA-256 của ba nguồn với bản gốc và kiểm bản tải JSON khớp với hai dòng hiển thị. [JSON tải từ giao diện](../a8-results/a88-criterion-edge-1201.json)
 
 ### Kiểm thử
 
@@ -54,6 +54,6 @@ Runner A.8.8 cần cấu hình kết nối PostgreSQL cục bộ và bản gốc
 
 ## Đối chiếu và giới hạn
 
-[Lượt Edge gốc](a8-results/a88-react-ui-acceptance-2911.json) `032917c6-262d-4d02-af28-88ed8adfa387` chỉ có nhãn cấp control. [Phiếu Codex và bảng đối chiếu cũ](archive/verification/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) ghi **khớp căn cứ 2/2, chưa có cặp nhãn để so trực tiếp**. Mỗi lượt dùng bộ nguồn riêng, nên kết luận đã lưu của Codex không được ghép với lượt mới.
+[Lượt Edge gốc](../a8-results/a88-react-ui-acceptance-2911.json) `032917c6-262d-4d02-af28-88ed8adfa387` chỉ có nhãn cấp control. [Phiếu Codex và bảng đối chiếu cũ](../archive/verification/DOI_CHIEU_CUNG_TAI_SAN_EDGE_A88.md#đối-chiếu-ai-tham-khảo--codex) ghi **khớp căn cứ 2/2, chưa có cặp nhãn để so trực tiếp**. Mỗi lượt dùng bộ nguồn riêng, nên kết luận đã lưu của Codex không được ghép với lượt mới.
 
 Lượt mới chưa có phiếu chuyên gia hợp lệ. Tỷ lệ khớp chuyên gia để trống và SoA giữ trạng thái dự thảo. Hồ sơ và bộ phiếu của lượt cũ được giữ riêng.

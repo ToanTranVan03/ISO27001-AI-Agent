@@ -34,7 +34,7 @@ không thay VM ở tiêu chí vá OS; `success` không thay giá trị sau hành
 nhãn thiết kế;295 HTTP200,98 trace thường và một degraded(A.8.22 ca đủ).
 1004,97 giây từ job đầu bắt đầu tới job cuối kết thúc, gồm khoảng thao tác.
 Đây là kiểm hợp đồng nguồn tổng hợp, không phải độ chính xác ISO hoặc nhãn chuyên gia.
-[Mã lượt, hash báo cáo và kết quả99 bộ](technical-source-summary-1212.json).
+[Mã lượt, hash báo cáo và kết quả99 bộ](../technical-source-summary-1212.json).
 
 Hậu kiểm PostgreSQL khớp viện dẫn; PDF/Excel của99 bộ đọc lại và so cả trường
 tiêu chí. Phát lại nguồn bằng mã cập nhật cho cùng99 kết luận/nhãn tiêu chí,

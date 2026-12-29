@@ -10,7 +10,7 @@ Zlib1g CLOSED trên container không thay ca VM/AD/GPO của AC11.
 Đã hoàn thành contract/ledger/API/React, đo lại–xác minh–phục hồi thử và báo cáo,
 cùng adapter Windows typed tắt mặc định, kiểm WhatIf/delta với fake port.
 [Kết quả mới, lệnh và giới hạn](AC11_KIEM_THU_TRUOC_VM_1213.md) ·
-[Biểu mẫu cho quản lý lab](AC11_HUONG_DAN_QUAN_LY_LAB.md).
+[Biểu mẫu cho quản lý lab](technical/AC11_HUONG_DAN_QUAN_LY_LAB.md).
 Vẫn thiếu concrete port Windows thật được nối/kiểm và VM/quyền/phê duyệt;
 AC11 BLOCKED. Các bảng khảo sát dưới đây là trạng thái **trước triển khai mock**.
 

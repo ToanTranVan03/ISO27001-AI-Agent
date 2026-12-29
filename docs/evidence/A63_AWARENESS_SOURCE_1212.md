@@ -30,7 +30,7 @@ kiểm viện dẫn/tổng số. Không nhận đây là Qwen tự chấm ngữ 
 Chu trình có baseline bất biến, phân công/phê duyệt, operator nộp nguồn mới,
 verifier riêng lưu thẩm định có viện dẫn rồi CLOSED, admin ghi áp dụng riêng.
 SoA xuất ra truy được hai vai trò khác nhau; toàn SoA vẫn DRAFT_NOT_APPROVED.
-Đợt chính và thống kê chuyên gia không đổi. [Mã lượt và tóm tắt](training-awareness-summary-1212.json).
+Đợt chính và thống kê chuyên gia không đổi. [Mã lượt và tóm tắt](../training-awareness-summary-1212.json).
 
 - [Sau bổ sung ·50 người](http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=58a2ffe6-c795-4d78-96a0-f74cda9d8fb8).
 - [Trước bổ sung ·47 người](http://127.0.0.1:52433/#view=scope56&assessment=7254d150-882e-4566-b75d-dab6fcc4523c&control=A.6.3&job=d9a3be3e-a947-4cf2-bd1e-0637eb20811f).

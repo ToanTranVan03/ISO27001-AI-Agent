@@ -5,14 +5,14 @@
 
 **Cập nhật 13/12, 17:46:** [hành động kế nhiệm zlib1g đã CLOSED](docs/ZLIB1G_CLOSED_1213.md), chỉ một gói Debian lab; không đóng toàn A.8.8, không thay nhãn chuyên gia hoặc checklist **11/15 PASS**. [Phần code và đầu vào còn thiếu của AC11](docs/AC11_LO_TRINH_SAU_ZLIB_1213.md).
 
-**AC11 trước VM (14/12):** đã nối PowerShell Direct cho Hyper-V, mặc định tắt. Kiểm giao thức bằng phản hồi thử và kiểm 12 ca bất thường trên Edge qua WindowsPort giả. Chưa thực thi trên Windows guest. [Kết quả và lệnh chạy lại](docs/AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn/biểu mẫu lab](docs/AC11_HUONG_DAN_QUAN_LY_LAB.md). AC11 vẫn BLOCKED.
+**AC11 trước VM (14/12):** đã nối PowerShell Direct cho Hyper-V, mặc định tắt. Kiểm giao thức bằng phản hồi thử và kiểm 12 ca bất thường trên Edge qua WindowsPort giả. Chưa thực thi trên Windows guest. [Kết quả và lệnh chạy lại](docs/AC11_KIEM_THU_TRUOC_VM_1213.md) · [Hướng dẫn/biểu mẫu lab](docs/technical/AC11_HUONG_DAN_QUAN_LY_LAB.md). AC11 vẫn BLOCKED.
 
 **Tên đề tài** — Xây dựng hệ thống AI Agent đánh giá tuân thủ an toàn thông tin theo tiêu chuẩn ISO/IEC 27001:2022.
 
 **Nhóm thực hiện** — Nhóm 11.
 
 [Kiểm định nghiệp vụ 13/12](docs/archive/verification/FINAL_BUSINESS_VALIDATION_1213.md) ·
-[Ma trận đủ56 control và giới hạn](docs/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md).
+[Ma trận đủ56 control và giới hạn](docs/verification/FINAL_BUSINESS_56_CONTROL_MATRIX_1213.md).
 Đã tích hợp fast-forward bản sửa `9aaf6be` vào `main` ngày 13/12/2026; checklist giữ **11/15 PASS**.
 
 ## Video demo
@@ -56,7 +56,7 @@ Qwen chọn công cụ; các nhãn hồ sơ mới do bộ luật và VERIFY ki�
 
 ## Chức năng chính
 
-- **Đối chiếu nguồn gốc theo đối tượng.** [Hồ sơ tám control con người](docs/PEOPLE_RAW_SOURCE_1212.md), [đào tạo 50 nhân viên](docs/A63_RAW_SOURCE_ACCEPTANCE_1212.md), [quyền ra vào và khôi phục dữ liệu](docs/OPERATIONAL_SOURCE_LOOPS_1212.md). Các ca thử giữ rõ phạm vi hồ sơ tổng hợp/lab, không xác nhận chữ ký hoặc hành vi ngoài thực tế.
+- **Đối chiếu nguồn gốc theo đối tượng.** [Hồ sơ tám control con người](docs/evidence/PEOPLE_RAW_SOURCE_1212.md), [đào tạo 50 nhân viên](docs/evidence/A63_RAW_SOURCE_ACCEPTANCE_1212.md), [quyền ra vào và khôi phục dữ liệu](docs/evidence/OPERATIONAL_SOURCE_LOOPS_1212.md). Các ca thử giữ rõ phạm vi hồ sơ tổng hợp/lab, không xác nhận chữ ký hoặc hành vi ngoài thực tế.
 
 - **Quản lý hồ sơ theo đợt đánh giá.** Theo dõi doanh nghiệp, tiêu chí và tài sản theo phạm vi từng đợt. Lưu nguồn gốc, phiên bản và SHA-256 của bằng chứng để truy lại khi thẩm định.
 - **Thu và đánh giá bằng chứng bằng ReAct.** Trong LangGraph, Agent chọn công cụ đọc được backend cho phép. Với A.8.8, Agent có thể đọc thêm một lần sau VERIFY nếu kết quả vẫn thiếu bằng chứng, còn ngân sách và có công cụ phù hợp. Báo cáo hiển thị công cụ, thời điểm, mã nguồn và căn cứ kết luận.
@@ -226,5 +226,5 @@ Build frontend trước pytest vì bộ kiểm tra có ca mở trang React do Fa
 ## Tài liệu
 
 - [Hướng dẫn sử dụng](HUONG_DAN.md) · [Tư vấn và khắc phục](docs/archive/development/TU_VAN_VA_KHAC_PHUC_ISO.md)
-- [Thu hồ sơ, thẩm định và duyệt SoA](docs/archive/development/THU_HO_SO_VA_THAM_DINH_56.md) · [Hồ sơ giao chấm độc lập A.8.8](docs/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
+- [Thu hồ sơ, thẩm định và duyệt SoA](docs/archive/development/THU_HO_SO_VA_THAM_DINH_56.md) · [Hồ sơ giao chấm độc lập A.8.8](docs/verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md)
 - [Nhật ký các tuần](ke_hoach_nhat_ky_tuan/README.md) · [Nhật ký tuần 8](ke_hoach_nhat_ky_tuan/TUAN_08.md)

@@ -50,7 +50,7 @@ Ca 06 khớp rubric ngay lần đầu sau sửa. Hai ca 03 và 05 giảm mức k
 
 Bốn kết luận quét định kỳ khớp ở cả Qwen lần đầu và pipeline cuối. Ở A88-POST-03, Qwen tiếp tục nhầm thiếu phép đo với Không đạt dù nhận đúng giá trị `null` và `unverified`. Cổng chặn hai lần với `criterion_rubric_mismatch` rồi để trống kết luận vá OS. Bốn ca chạy hết, 0 lỗi thực thi. Phép đối chiếu bằng rubric riêng khớp **8/8**. [JSON của bốn ca mới](../../a8-results/a88-criterion-lab-new-after-1201.json)
 
-Đã kiểm các yêu cầu thực tế chuyển sang Ollama. Đầu vào có cấu trúc mới và mã nguồn đúng đích, đồng thời không chứa đáp án thiết kế. Bộ pytest tập trung đạt **25** bài. Bộ mặc định đạt **611** bài, bỏ qua 8 bài cần DSN riêng. Mốc PostgreSQL **8/8** được giữ theo [lần chạy riêng](../../BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql).
+Đã kiểm các yêu cầu thực tế chuyển sang Ollama. Đầu vào có cấu trúc mới và mã nguồn đúng đích, đồng thời không chứa đáp án thiết kế. Bộ pytest tập trung đạt **25** bài. Bộ mặc định đạt **611** bài, bỏ qua 8 bài cần DSN riêng. Mốc PostgreSQL **8/8** được giữ theo [lần chạy riêng](../../verification/BAN_GIAO_CHAM_DOC_LAP_A88_1201.md#chạy-bù-postgresql).
 
 ## Bộ ca và lệnh chạy lại
 

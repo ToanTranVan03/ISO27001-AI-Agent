@@ -2,11 +2,11 @@
 
 Tài liệu chuẩn bị; **chưa có ca Windows VM thật được nghiệm thu**. Không thực
 hiện lệnh thay đổi trên host, không dùng Docker làm bằng chứng VM/AD/GPO.
-[Kết quả phần mềm trước VM](AC11_KIEM_THU_TRUOC_VM_1213.md).
+[Kết quả phần mềm trước VM](../AC11_KIEM_THU_TRUOC_VM_1213.md).
 
 ## Cập nhật 14/12/2026 · AC11 vẫn BLOCKED
 
-Đã nối [DirectPort](../src/compliance_ai/ac11_direct.py) với [API](../backend/ac11_api.py) và [script cố định](../lab/Invoke-Ac11Direct.ps1). Đây là phương án Hyper-V cục bộ qua PowerShell Direct. Các mục WinRM dưới đây chỉ áp dụng khi khảo sát phương án khác. Chưa thử lệnh với máy khách thật.
+Đã nối [DirectPort](../../src/compliance_ai/ac11_direct.py) với [API](../../backend/ac11_api.py) và [script cố định](../../lab/Invoke-Ac11Direct.ps1). Đây là phương án Hyper-V cục bộ qua PowerShell Direct. Các mục WinRM dưới đây chỉ áp dụng khi khảo sát phương án khác. Chưa thử lệnh với máy khách thật.
 
 - Giữ mặc định tắt. Chỉ quản lý lab mới cấu hình tiến trình riêng trên host Hyper-V có quyền được cấp. DB riêng có tiền tố `ac11lab`, schema ứng dụng và bảng `ac11_trials` do `backend.ac11_api.initialize()` tạo trên DB thử. Đăng ký đúng thành viên tư vấn, người thi hành và quyền của đợt. Không dùng DB đang vận hành.
 - Điều kiện đăng ký đồng thời gồm `EXECUTION_MODE=LAB`, `LAB_ENABLED=true`, `ISO_AC11_TRANSPORT=HYPERV_DIRECT`, không ở chế độ test cô lập. `ISO_AC11_GUEST_CREDENTIAL` trỏ tới tệp PSCredential mã hóa cục bộ ngoài repo, chỉ tài khoản dịch vụ được đọc. Không đưa bí mật vào JSON hoặc React.
