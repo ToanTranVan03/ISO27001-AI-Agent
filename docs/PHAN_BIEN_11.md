@@ -81,7 +81,7 @@ Dùng review.json để xem so sánh đã tách T15. results.json lưu trace đ�
 
 ## Chấm mù và trình bày
 
-Chỉ đưa hai ZIP trắng trong [thư mục phiếu](../work/cham_that_va_bao_cao/goi_cho_nguoi_cham/) cho người chấm chưa xem đáp án. Ghi thời gian, viện dẫn và lý do. Khóa phiếu trước khi đối chiếu. AC06 nội bộ 27/27 là mức trùng với gợi ý từ khóa. Trường qwen_agreement trong JSON là null. A.8.8 nội bộ khớp 2/2. Cả hai đều do thành viên nhóm thực hiện. Chưa có mẫu số hợp lệ để tính tỷ lệ đồng ý chuyên gia.
+Người chấm chỉ nhận bộ được cấp riêng; liên hệ nhóm và đọc [hướng dẫn tiếp xúc tài liệu](BLIND_REVIEW_ACCESS.md). Ghi thời gian, viện dẫn và lý do. Khóa phiếu trước khi đối chiếu. AC06 nội bộ 27/27 là mức trùng với gợi ý từ khóa. Trường qwen_agreement trong JSON là null. A.8.8 nội bộ khớp 2/2. Cả hai đều do thành viên nhóm thực hiện. Chưa có mẫu số hợp lệ để tính tỷ lệ đồng ý chuyên gia.
 
 | Người trình bày đề xuất | Phần trình bày | Minh chứng để mở |
 | --- | --- | --- |

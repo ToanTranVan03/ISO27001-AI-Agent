@@ -44,3 +44,9 @@ Các bộ nghiên cứu V3, ngữ nghĩa, GD1B và GD1C/GD1C.1 giữ mẫu số,
 Đã đọc biên bản bàn giao V3; báo cáo GD1/GD1B/GD1C/GD1C.1; tệp tổng hợp kết quả GD1C.1; báo cáo GD2/GD2.1/GD2.1.1 và tệp kết quả kiểm thử; báo cáo rà soát, video/luyện bảo vệ; checkpoint AC03 và phiếu nguồn mới nhất.
 
 Danh sách tệp, hash và vị trí đối chiếu chi tiết được giữ cục bộ để kiểm toán nội bộ. Bản công khai không đính kèm các nguồn có thể làm lộ thiết kế chấm mù hoặc thông tin cá nhân. Chỉ cung cấp thêm bản phù hợp sau khi kiểm quyền và phạm vi độc lập của người nhận.
+
+## Giới hạn tiếp xúc và dữ liệu từng công khai
+
+Tách nhánh tiến độ chỉ tách cách trình bày, không hạn chế truy cập đáp án. Một số bản sao nội bộ được rút khỏi cây hiện tại bằng commit thường sau khi bảo toàn; fixture/kết quả có phụ thuộc vẫn có thể còn. Nội dung đã công khai có thể tồn tại trong commit cũ, nhánh khác, fork, clone, cache hoặc bản tải xuống. Không coi thay đổi này là khôi phục tính bí mật hoặc chấm mù.
+
+Người tham gia tự khai đã xem repo/video/rubric/trace/kết quả nào, thời điểm và phạm vi; điều phối viên giữ phiếu gốc, khóa trước khi mở kết quả. Người đã tiếp xúc được phân loại đúng, không loại chỉ vì bất đồng với AI; không tính nhiều vòng cùng người thành nhiều mẫu độc lập.

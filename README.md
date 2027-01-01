@@ -1,5 +1,17 @@
 # HIVEFIVE · ISO27001-AI-Agent
 
+## Tài liệu dành cho người tham gia đánh giá
+
+Repo có tài liệu phát triển, fixture kiểm thử và kết quả nghiên cứu. Người đang chấm độc lập chỉ dùng bộ được cấp riêng; không xem báo cáo hoặc trace trước khi nộp và khóa phiếu. Nếu đã xem, khai đúng phạm vi tiếp xúc. Không gửi thông tin cá nhân hoặc phiếu thật lên repo.
+
+**Liên hệ nhóm để nhận bộ được chỉ định.** Xem [hướng dẫn về tiếp xúc tài liệu và giới hạn lịch sử Git](docs/BLIND_REVIEW_ACCESS.md). Nhánh riêng trong cùng repository không cách ly đáp án.
+
+
+## Tiến độ bổ sung phục vụ giảng viên
+
+[Nhánh tiến độ Nhóm 11](https://github.com/ToanTranVan03/ISO27001-AI-Agent/blob/docs/nhom11-progress-2027-01-01/docs/lecturer-progress/README.md) tổng hợp các công việc sau khi chốt V3, trạng thái xử lý góp ý, kết quả đã kiểm chứng và những điều kiện còn thiếu. Bộ nộp V3 và mã nguồn nghiệp vụ không bị thay thế bởi nhánh tài liệu này.
+
+
 **[Báo cáo, slide thuyết trình và video demo mới của Nhóm 11 trên Google Drive](https://drive.google.com/drive/folders/1TIm1vaQTr4ndJBXUrAsRAulLkrAnGLvM)**
 
 Đề tài **Xây dựng hệ thống AI Agent đánh giá tuân thủ an toàn thông tin theo tiêu chuẩn ISO/IEC 27001:2022** là nguyên mẫu nghiên cứu trong phòng thí nghiệm. Người đánh giá chọn đối tượng, nộp hồ sơ, xem bằng chứng cho từng kết luận và theo dõi việc khắc phục đến khi xác minh lại. Hệ thống xuất PDF, Excel và bản tuyên bố áp dụng (SoA) dự thảo.
